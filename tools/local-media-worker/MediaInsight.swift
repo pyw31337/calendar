@@ -112,7 +112,7 @@ let koreanTagByLabel: [String: String] = [
   // 9. 이동 / 장소 / 숙소
   "car": "자동차", "vehicle": "차량", "automobile": "승용차", "taxi": "택시", "bus": "버스", "van": "승합차",
   "train": "기차", "subway": "지하철", "railway": "철도", "station": "역", "airport": "공항", "airplane": "비행기",
-  "flight": "항공", "ship": "배", "ferry": "페리", "port": "항구", "harbor": "항구", "yacht": "요트",
+  "flight": "항공", "ship": "배", "ferry": "페리", "port": "항구", "harbor": "항구",
   "bridge": "다리", "road": "도로", "street": "거리", "city": "도시", "building": "건물", "hotel": "호텔",
   "resort": "리조트", "lodging": "숙소", "pension": "펜션", "pool_villa": "풀빌라", "room": "방",
   "shopping_mall": "쇼핑몰", "department_store": "백화점", "market": "시장", "supermarket": "마트",
