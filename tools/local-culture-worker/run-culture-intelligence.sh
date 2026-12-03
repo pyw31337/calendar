@@ -35,14 +35,18 @@ run_bounded() {
   return "$exit_code"
 }
 
-# Pull only a clean main checkout (or rebase diverged snapshot-only commits cleanly).
+# Pull only a clean main checkout (or discard local read-only snapshot edits before rebasing).
 if [[ "${MOYEORA_CULTURE_AUTO_PULL:-1}" == "1" ]] \
-  && [[ "$(/usr/bin/git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null)" == "main" ]] \
-  && [[ -z "$(/usr/bin/git -C "$REPO_DIR" status --porcelain --untracked-files=no 2>/dev/null)" ]]; then
-  if ! GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false run_bounded 30 \
-    /usr/bin/git -C "$REPO_DIR" pull --rebase -X ours --quiet origin main; then
-    /usr/bin/git -C "$REPO_DIR" rebase --abort >/dev/null 2>&1 || true
-    print -u2 "[culture-worker] auto-pull unavailable; continuing with the current clean checkout"
+  && [[ "$(/usr/bin/git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null)" == "main" ]]; then
+  if [[ "${MOYEORA_CULTURE_PUSH:-0}" != "1" ]]; then
+    /usr/bin/git -C "$REPO_DIR" checkout -- public-vite/data/culture-*.json scripts/data/culture-poster-cache.json 2>/dev/null || true
+  fi
+  if [[ -z "$(/usr/bin/git -C "$REPO_DIR" status --porcelain --untracked-files=no 2>/dev/null)" ]]; then
+    if ! GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false run_bounded 30 \
+      /usr/bin/git -C "$REPO_DIR" pull --rebase -X ours --quiet origin main; then
+      /usr/bin/git -C "$REPO_DIR" rebase --abort >/dev/null 2>&1 || true
+      print -u2 "[culture-worker] auto-pull unavailable; continuing with the current clean checkout"
+    fi
   fi
 fi
 
