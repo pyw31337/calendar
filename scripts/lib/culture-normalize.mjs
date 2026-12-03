@@ -305,6 +305,10 @@ function bookingIdentitiesConflict(a, b) {
     !(left.link && right.link && left.link === right.link)));
 }
 
+export function cultureListingsCanMerge(a, b) {
+  return venuesMatch(a.venue, b.venue) && !bookingIdentitiesConflict(a, b) && duplicateDateWindowMatches(a, b);
+}
+
 function mergeSourceListings(base, other) {
   const merged = [...sourceListingFor(base), ...sourceListingFor(other)];
   const seen = new Set();
@@ -404,9 +408,7 @@ export function mergeDuplicates(items) {
         for (let j = i + 1; j < group.length; j++) {
           if (used[j]) continue;
           const other = group[j];
-          if (!venuesMatch(base.venue, other.venue)) continue;
-          if (bookingIdentitiesConflict(base, other)) continue;
-          if (!duplicateDateWindowMatches(base, other)) continue;
+          if (!cultureListingsCanMerge(base, other)) continue;
           used[j] = true;
           mergedCount++;
           changed = true;
