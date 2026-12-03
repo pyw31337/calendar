@@ -296,6 +296,15 @@ function sourceListingKey(listing) {
   return [listing?.source, listing?.id, listing?.link, listing?.website].map(value => String(value || '').trim()).join('|');
 }
 
+// Different listing identities from the same booking provider can represent separate
+// runs, branches, or programs even when their names, venues and date windows overlap.
+function bookingIdentitiesConflict(a, b) {
+  return sourceListingFor(a).some(left => sourceListingFor(b).some(right =>
+    left.source !== 'unknown' && left.source === right.source &&
+    left.id && right.id && left.id !== right.id &&
+    !(left.link && right.link && left.link === right.link)));
+}
+
 function mergeSourceListings(base, other) {
   const merged = [...sourceListingFor(base), ...sourceListingFor(other)];
   const seen = new Set();
@@ -396,6 +405,7 @@ export function mergeDuplicates(items) {
           if (used[j]) continue;
           const other = group[j];
           if (!venuesMatch(base.venue, other.venue)) continue;
+          if (bookingIdentitiesConflict(base, other)) continue;
           if (!duplicateDateWindowMatches(base, other)) continue;
           used[j] = true;
           mergedCount++;

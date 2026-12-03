@@ -101,6 +101,19 @@ test('same title at different venues remains separate even when one listing is o
   assert.equal(out.length, 2);
 });
 
+test('overlapping runs from different listings at one provider retain their dates and IDs', () => {
+  const base = { id: 'seongsu', title: 'Special GIG [성수]', venue: 'entry55',
+    startDate: '2024-08-31', endDate: '2026-12-19', source: 'kopis', link: 'https://www.kopis.or.kr/event/PF247431' };
+  const separate = { ...base, id: 'sadang', title: 'Special GIG [사당]',
+    startDate: '2023-01-28', link: 'https://www.kopis.or.kr/event/PF209512' };
+  const alias = { ...base, id: 'same-booking' };
+  const result = mergeDuplicates([base, separate, alias]);
+  assert.deepEqual(result.items.map(({ id, startDate }) => [id, startDate]), [
+    ['seongsu', '2024-08-31'], ['sadang', '2023-01-28'],
+  ]);
+  assert.equal(result.mergedCount, 1);
+});
+
 test('HTML entities (including double-encoded ones) and tags are cleaned', () => {
   assert.equal(decodeHtmlEntities('상설전시 &&#35;39;깨달음&&#35;39;'), "상설전시 '깨달음'");
   assert.equal(decodeHtmlEntities('동탄공룡월드&amp;키즈카페'), '동탄공룡월드&키즈카페');
