@@ -35,12 +35,13 @@ run_bounded() {
   return "$exit_code"
 }
 
-# Pull only a clean main checkout. Local uncommitted work is never overwritten.
+# Pull only a clean main checkout (or rebase diverged snapshot-only commits cleanly).
 if [[ "${MOYEORA_CULTURE_AUTO_PULL:-1}" == "1" ]] \
   && [[ "$(/usr/bin/git -C "$REPO_DIR" rev-parse --abbrev-ref HEAD 2>/dev/null)" == "main" ]] \
   && [[ -z "$(/usr/bin/git -C "$REPO_DIR" status --porcelain --untracked-files=no 2>/dev/null)" ]]; then
   if ! GIT_TERMINAL_PROMPT=0 GIT_ASKPASS=/usr/bin/false run_bounded 30 \
-    /usr/bin/git -C "$REPO_DIR" pull --ff-only --quiet origin main; then
+    /usr/bin/git -C "$REPO_DIR" pull --rebase -X ours --quiet origin main; then
+    /usr/bin/git -C "$REPO_DIR" rebase --abort >/dev/null 2>&1 || true
     print -u2 "[culture-worker] auto-pull unavailable; continuing with the current clean checkout"
   fi
 fi
@@ -81,6 +82,14 @@ if [[ "${MOYEORA_CULTURE_PUSH:-0}" == "1" ]]; then
   /usr/bin/git add public-vite/data/culture-*.json scripts/data/culture-poster-cache.json
   if ! /usr/bin/git diff --cached --quiet; then
     /usr/bin/git commit -m "data: refresh culture intelligence snapshot"
-    /usr/bin/git push origin main
+    for attempt in 1 2 3; do
+      if /usr/bin/git push origin main; then
+        break
+      fi
+      /usr/bin/git pull --rebase -X ours --quiet origin main || {
+        /usr/bin/git rebase --abort >/dev/null 2>&1 || true
+        break
+      }
+    done
   fi
 fi
