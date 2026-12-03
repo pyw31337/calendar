@@ -1,6 +1,6 @@
 {
   "schema": "lets.tier2_outing_crosscheck.v1",
-  "generated_at": "2026-12-03T09:34:50.056006+09:00",
+  "generated_at": "2026-12-03T10:02:05.252490+09:00",
   "summary": {
     "total_candidates_validated": 62,
     "by_source": {
@@ -1248,7 +1248,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-0-23694",
+      "source_id": "seoul-ev-0-63329",
       "kind": "culture_event",
       "title": "앰비규어스댄스컴퍼니 [세 개의 심장]",
       "category": "무용",
@@ -1262,7 +1262,7 @@
       "lng": 127.028078834421,
       "url": "https://www.instagram.com/amdaco/",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-0-23694",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-0-63329",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1301,7 +1301,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-1-46547",
+      "source_id": "seoul-ev-1-85355",
       "kind": "culture_event",
       "title": "[도암 키즈 아카데미] 2027 DOAM WINTER KIDS ART CAMP: 겨울을 바라보는 세 가지 시선",
       "category": "교육/체험",
@@ -1315,7 +1315,7 @@
       "lng": 126.96904312496109,
       "url": "https://doam.me/Academy_Program_Information/?q=YToxOntzOjEyOiJrZXl3b3JkX3R5cGUiO3M6MzoiYWxsIjt9&bmode=view&idx=175399418&t=board",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-1-46547",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-1-85355",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1353,7 +1353,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-2-94016",
+      "source_id": "seoul-ev-2-34869",
       "kind": "culture_event",
       "title": "2026 제야의 종 타종행사",
       "category": "축제-시민화합",
@@ -1367,7 +1367,7 @@
       "lng": 126.983677617361,
       "url": "https://www.winta.co.kr/program-festivals#festival-3",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-2-94016",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-2-34869",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -1405,7 +1405,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-3-67945",
+      "source_id": "seoul-ev-3-71013",
       "kind": "culture_event",
       "title": "귀를 기울이면 필름 콘서트",
       "category": "클래식",
@@ -1419,7 +1419,7 @@
       "lng": 127.104446890835,
       "url": "https://whisperoftheheart-filmconcert.com/kr/",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-3-67945",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-3-71013",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1458,7 +1458,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-7-22933",
+      "source_id": "seoul-ev-7-4337",
       "kind": "culture_event",
       "title": "2026 송년음악회 [One Voice, One Dream]",
       "category": "국악",
@@ -1472,7 +1472,7 @@
       "lng": 127.009818464555,
       "url": "http://worldpansori.com/?wHuLfc4e",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-7-22933",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-7-4337",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1510,7 +1510,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-8-96351",
+      "source_id": "seoul-ev-8-45512",
       "kind": "culture_event",
       "title": "연극 [안녕, 피터팬]",
       "category": "연극",
@@ -1524,7 +1524,7 @@
       "lng": 127.004021190026,
       "url": "https://ticket.yes24.com/perf/61332",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-8-96351",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-8-45512",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1562,7 +1562,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-11-38415",
+      "source_id": "seoul-ev-11-28676",
       "kind": "culture_event",
       "title": "동물의 사육제에 초대받은 하피스트",
       "category": "클래식",
@@ -1576,7 +1576,7 @@
       "lng": 126.924892738645,
       "url": "https://blog.naver.com/handawoori/224476016853",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-11-38415",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-11-28676",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1614,7 +1614,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-12-78605",
+      "source_id": "seoul-ev-12-9937",
       "kind": "culture_event",
       "title": "첩첩산맥 : 소리의 지형도",
       "category": "국악",
@@ -1628,7 +1628,7 @@
       "lng": 127.009818464555,
       "url": "https://nol.yanolja.com/ticket/products/26016679",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-12-78605",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-12-9937",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1666,7 +1666,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-13-68254",
+      "source_id": "seoul-ev-13-58690",
       "kind": "culture_event",
       "title": "[서초문화재단] 2026서리풀 어울림 콘서트 [바이올리니스트 김지선의 Dia:logue-graph]",
       "category": "클래식",
@@ -1680,7 +1680,7 @@
       "lng": 126.99165409240258,
       "url": "https://www.seochocf.or.kr/site/main/seocho/show/view?show_idx=1020",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-13-68254",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-13-58690",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -1718,7 +1718,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-14-49553",
+      "source_id": "seoul-ev-14-99395",
       "kind": "culture_event",
       "title": "2026 카즈미 타테이시 트리오 내한공연-지브리, 재즈를 만나다-(서울)",
       "category": "콘서트",
@@ -1732,7 +1732,7 @@
       "lng": 126.900109255921,
       "url": "https://tickets.interpark.com/goods/26010060",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-14-49553",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-14-99395",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -1771,7 +1771,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-15-45825",
+      "source_id": "seoul-ev-15-79369",
       "kind": "culture_event",
       "title": "기미르 개인전 [변온 비늘 근처] 한반도 토종&해양 파충류 세밀화",
       "category": "전시/미술",
@@ -1785,7 +1785,7 @@
       "lng": 126.964724177276,
       "url": "https://m.blog.naver.com/mir_gallery/224448254555",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-15-45825",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-15-79369",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -1823,7 +1823,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-17-32189",
+      "source_id": "seoul-ev-17-97007",
       "kind": "culture_event",
       "title": "[미래한강본부] 2026 한강페스티벌-겨울 [Hangang River Festival-Winter]",
       "category": "축제-기타",
@@ -1837,7 +1837,7 @@
       "lng": 126.93522205907573,
       "url": "https://www.seoul.go.kr/festa/hangang/",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-17-32189",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-17-97007",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -1875,7 +1875,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-19-16808",
+      "source_id": "seoul-ev-19-75496",
       "kind": "culture_event",
       "title": "[백범김구기념관] 중학생 진로(학예사) 체험프로그램 [나도 박물관 사람!]",
       "category": "교육/체험",
@@ -1889,7 +1889,7 @@
       "lng": 126.959253034196,
       "url": "https://www.kimkoomuseum.org/inf/inf_1_view.asp?BoardDiv=Notice&Idx=5302",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-19-16808",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-19-75496",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -1928,7 +1928,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-21-56218",
+      "source_id": "seoul-ev-21-60400",
       "kind": "culture_event",
       "title": "[서울역사박물관] 기증유물 특별전 《사대부본색 정원용》",
       "category": "전시/미술",
@@ -1942,7 +1942,7 @@
       "lng": 126.97052372473162,
       "url": "https://museum.seoul.go.kr/www/board/NR_boardView.do?sortName=&q_listType=THUMBNAIL&searchVal=&bbsCd=1002&endDt=&searchKey=TITLE___1002&sso=ok&regPwd=N&museumCd=&pageType=&sortOrder=&q_exhSttus=next&startDt=&currentPage=&seq=20261130195341129&ctgCd=&showSummaryYn=N",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-21-56218",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-21-60400",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -1980,7 +1980,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-23-74633",
+      "source_id": "seoul-ev-23-65673",
       "kind": "culture_event",
       "title": "[마포문화재단] 2026 M 송년발레 [호두까기 인형]",
       "category": "무용",
@@ -1994,7 +1994,7 @@
       "lng": 126.9455874749264,
       "url": "https://www.mfac.or.kr/performance/whole_view.jsp?sc_b_category=17&sc_b_code=BOARD_1207683401&pk_seq=2705&page=1",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-23-74633",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-23-65673",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -2032,7 +2032,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-27-15788",
+      "source_id": "seoul-ev-27-30215",
       "kind": "culture_event",
       "title": "힙합 뮤지컬 [킬링 맥벌스]",
       "category": "뮤지컬/오페라",
@@ -2046,7 +2046,7 @@
       "lng": 127.003205541939,
       "url": "https://nol.yanolja.com/ticket/products/26016385",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-27-15788",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-27-30215",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -2084,7 +2084,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-29-54443",
+      "source_id": "seoul-ev-29-51920",
       "kind": "culture_event",
       "title": "[세종문화회관] 2026 유니버설발레단 [호두까기인형]",
       "category": "무용",
@@ -2098,7 +2098,7 @@
       "lng": 126.97577534746529,
       "url": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37726&menuNo=200320#none",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-29-54443",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-29-51920",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -2136,7 +2136,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-31-84561",
+      "source_id": "seoul-ev-31-98168",
       "kind": "culture_event",
       "title": "[쿼드, 연극의 질문들] 서안화차",
       "category": "연극",
@@ -2150,7 +2150,7 @@
       "lng": 127.00371665858,
       "url": "https://www.quad.or.kr/product/performance/1279",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-31-84561",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-31-98168",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "price_noted"
@@ -2188,7 +2188,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-32-47319",
+      "source_id": "seoul-ev-32-44609",
       "kind": "culture_event",
       "title": "제51회 대한민국전승공예대전",
       "category": "전시/미술",
@@ -2202,7 +2202,7 @@
       "lng": 127.044624837573,
       "url": "http://www.kpicaa.co.kr/event2/notice-e2/?mode=view&board_pid=50",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-32-47319",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-32-44609",
         "coordinate_verified_capital_area": true,
         "vacancy_guessed": false,
         "price_status": "verified_free"
@@ -2241,7 +2241,7 @@
     },
     {
       "source": "data.seoul.go.kr/OA-15486",
-      "source_id": "seoul-ev-33-41667",
+      "source_id": "seoul-ev-33-91533",
       "kind": "culture_event",
       "title": "2026 제11회 서화·공예 명장대전",
       "category": "전시/미술",
@@ -2255,7 +2255,7 @@
       "lng": 126.987230558854,
       "url": "https://www.kiroart.or.kr/",
       "validation": {
-        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-33-41667",
+        "source_key": "data.seoul.go.kr/OA-15486:seoul-ev-33-91533",
         "coordinate_verified_capital_area": false,
         "vacancy_guessed": false,
         "price_status": "verified_free"
