@@ -8,9 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  duplicateDateWindowMatches,
-  normalizeTitleForMatch,
-  venuesMatch
+  cultureListingsCanMerge,
+  normalizeTitleForMatch
 } from './lib/culture-normalize.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -44,7 +43,7 @@ for (const group of sameTitleGroups) {
   for (let i = 0; i < group.length; i += 1) {
     for (let j = i + 1; j < group.length; j += 1) {
       const a = group[i], b = group[j];
-      if (venuesMatch(a.venue, b.venue) && duplicateDateWindowMatches(a, b)) {
+      if (cultureListingsCanMerge(a, b)) {
         mergeCandidates.push({ ids: [a.id, b.id], title: a.title, sources: [a.source, b.source] });
       }
     }
