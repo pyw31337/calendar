@@ -14,3 +14,5 @@ The authoritative workflow files remain in this repository under `.github/workfl
 - To return a local job to the Mac mini, stop the iMac job first and verify the old Mac mini plist and inputs before enabling it.
 
 - culture-sync-daily.yml publishes normalized derivatives from the CultureFlow feed at 04:43 KST. CultureFlow owns collection and its GitHub fallback starts at 03:00 KST. To roll back the reservation, restore the previous cron and check the next source snapshot timestamp.
+
+- The CultureFlow projection checks the owner version at 04:43 and 18:43 KST. Scheduled repeats fetch only the small owner manifest. A new version is staged locally and promoted after both archive reads agree and the quality check succeeds. The recorded version refers to the input; a category with a failed quality check retains its earlier snapshot. Roll back by restoring the earlier workflow at 04:43 KST.
