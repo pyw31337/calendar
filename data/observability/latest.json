@@ -1,13 +1,13 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "calendar-20261202T151137Z",
-  "observed_at": "2026-12-02T15:11:37.018290+00:00",
+  "run_id": "calendar-20261205T010515Z",
+  "observed_at": "2026-12-05T01:05:15.210873+00:00",
   "service_id": "calendar",
   "source": "persisted_calendar_data",
   "stages": {
     "collect": {
       "status": "success",
-      "ok": 7115,
+      "ok": 7636,
       "artifact": true
     },
     "analyze": {
@@ -24,10 +24,10 @@
     }
   },
   "counts": {
-    "records": 7115
+    "records": 7636
   },
   "artifacts": {
-    "files": 4
+    "files": 6
   },
   "note": "Persisted calendar public data snapshot."
 }
