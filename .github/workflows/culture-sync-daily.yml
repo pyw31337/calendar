@@ -1,7 +1,7 @@
 name: Culture Performances Daily Sync
 
 # Pulls the culture-portal+kopis+interpark+timeticket+yes24-exclusive, festival, and sports
-# (야구/축구/농구/배구/핸드볼) slices of Culture Flow's public performances feed once a day and
+# (야구/축구/농구/배구/핸드볼) slices of Culture Flow's public performances feed when the owner version changes and
 # commits normalized snapshots to public-vite/data/culture-{performances,festivals,sports,movies}.json
 # (movies was written but never added here, so the 영화 tab sat on a stale snapshot). See
 # scripts/sync-culture-performances.mjs for why this never touches any of these files on a
@@ -11,7 +11,8 @@ name: Culture Performances Daily Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '43 19 * * *' # 04:43 KST, after CultureFlow's 03:00 KST fallback and 70-minute job budget
+    - cron: '43 19 * * *' # 04:43 KST, after the early fallback window
+    - cron: '43 9 * * *'  # 18:43 KST, to pick up a later owner publication
 
 permissions:
   contents: write
@@ -26,19 +27,28 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+      - name: Stage a new CultureFlow version
+        id: owner
+        run: node scripts/stage-culture-owner.mjs "$RUNNER_TEMP"
       - name: Sync culture performances snapshot
+        if: steps.owner.outputs.changed == 'true'
+        env:
+          CULTURE_SYNC_SOURCE_FILE: ${{ runner.temp }}/culture-owner-feed.json
         run: node scripts/sync-culture-performances.mjs
       - name: Enforce culture snapshot quality
+        if: steps.owner.outputs.changed == 'true'
         run: node scripts/culture-quality-report.mjs --strict --output=/tmp/culture-quality-report.json
       - name: Commit if changed
+        if: steps.owner.outputs.changed == 'true'
         run: |
-          if git diff --quiet -- 'public-vite/data/culture-*.json' 'scripts/data/culture-poster-cache.json'; then
-            echo "No change in culture snapshots or poster cache."
+          cp "$RUNNER_TEMP/culture-owner-source.json" public-vite/data/culture-owner-source.json
+          git add -- 'public-vite/data/culture-*.json' 'scripts/data/culture-poster-cache.json'
+          if git diff --cached --quiet; then
+            echo "No change in culture snapshots or source version."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -- 'public-vite/data/culture-*.json' 'scripts/data/culture-poster-cache.json'
           git commit -m "chore: daily culture performances/festivals/sports/movies snapshot sync"
           # main can move while the sync runs (a merged PR); only data files changed here, so a
           # rebase onto the new tip is conflict-free.
