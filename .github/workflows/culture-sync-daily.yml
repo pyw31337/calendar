@@ -11,7 +11,7 @@ name: Culture Performances Daily Sync
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 16 * * *' # 01:00 KST -- after Culture Flow's own 00:00 KST data refresh
+    - cron: '43 19 * * *' # 04:43 KST, after CultureFlow's 03:00 KST fallback and 70-minute job budget
 
 permissions:
   contents: write
