@@ -450,10 +450,10 @@ async function main() {
       normalized = result.items;
       if (result.mergedCount > 0) console.log(`[sync-culture-performances] ${feed.label}: merged ${result.mergedCount} duplicate listing(s)`);
     }
-    await enrichAllFeedPosters(normalized, feed.label);
+    if (process.env.CULTURE_ENRICH_POSTERS !== "0") await enrichAllFeedPosters(normalized, feed.label);
     writeFeedIfHealthy(outputPath, normalized, feed.label);
   }
-  savePosterCache();
+  if (process.env.CULTURE_ENRICH_POSTERS !== "0") savePosterCache();
 }
 
 await main();
