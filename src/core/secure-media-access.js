@@ -6,11 +6,20 @@ import { getIdTokenSafe } from './app-auth.js';
 // @firebase/storage-compat does not implement).
 const STORAGE_HOST = 'firebasestorage.googleapis.com';
 const MAX_CACHED_OBJECT_URLS = 160;
+const MAX_FAILED_MEDIA_CACHE = 400;
+const MAX_CONCURRENT_READS = 8;
+const FAILED_403_COOLDOWN_MS = 20_000;
+const FAILED_404_COOLDOWN_MS = 300_000;
 const activeObjectUrls = new WeakMap();
 const requestedSources = new WeakMap();
+const failedSources = new WeakMap();
 const pendingImages = new WeakMap();
 const objectUrlCache = new Map();
+const failedMediaCache = new Map();
 const inflightBlobs = new Map();
+const readWaiters = [];
+let activeReads = 0;
+let cachedAuthUid = '';
 let rawFetchRef = null;
 let inflightTokenRefresh = null;
 let lastTokenRefreshAt = 0;
@@ -115,13 +124,27 @@ function rememberObjectUrl(mediaUrl, blob) {
   return objectUrl;
 }
 
+async function withReadSlot(taskFn) {
+  if (activeReads >= MAX_CONCURRENT_READS) {
+    await new Promise(resolve => readWaiters.push(resolve));
+  }
+  activeReads += 1;
+  try {
+    return await taskFn();
+  } finally {
+    activeReads = Math.max(0, activeReads - 1);
+    const next = readWaiters.shift();
+    if (next) next();
+  }
+}
+
 export async function readSecureStorageBlob(raw, maxBytes = 32 * 1024 * 1024) {
   const mediaUrl = toAuthenticatedStorageMediaUrl(raw);
   if (!mediaUrl) throw new Error('invalid storage media url');
   const existing = inflightBlobs.get(mediaUrl);
   if (existing) return existing;
 
-  const task = (async () => {
+  const task = withReadSlot(async () => {
     const fetchFn = getRawFetch();
     if (!fetchFn) throw new Error('fetch unavailable');
     let token = await resolveAuthToken(false);
@@ -140,7 +163,11 @@ export async function readSecureStorageBlob(raw, maxBytes = 32 * 1024 * 1024) {
         });
       }
     }
-    if (!response.ok) throw new Error(`storage read failed (${response.status})`);
+    if (!response.ok) {
+      const err = new Error(`storage read failed (${response.status})`);
+      err.status = response.status;
+      throw err;
+    }
     const contentLength = Number(response.headers?.get?.('content-length') || 0);
     if (maxBytes > 0 && contentLength > maxBytes) {
       throw new Error(`storage object exceeds maxBytes (${contentLength} > ${maxBytes})`);
@@ -150,7 +177,7 @@ export async function readSecureStorageBlob(raw, maxBytes = 32 * 1024 * 1024) {
       throw new Error(`storage blob exceeds maxBytes (${blob.size} > ${maxBytes})`);
     }
     return blob;
-  })();
+  });
 
   inflightBlobs.set(mediaUrl, task);
   try {
@@ -160,17 +187,55 @@ export async function readSecureStorageBlob(raw, maxBytes = 32 * 1024 * 1024) {
   }
 }
 
-async function resolveCachedObjectUrl(raw) {
+function syncAuthFailureScope() {
+  const currentUid = String(globalThis.firebase?.auth?.()?.currentUser?.uid || '');
+  if (currentUid !== cachedAuthUid) {
+    cachedAuthUid = currentUid;
+    failedMediaCache.clear();
+  }
+}
+
+function rememberFailedMedia(mediaUrl, status, message) {
+  const cooldownMs = status === 403 ? FAILED_403_COOLDOWN_MS : FAILED_404_COOLDOWN_MS;
+  failedMediaCache.delete(mediaUrl);
+  failedMediaCache.set(mediaUrl, { status, message, expiresAt: Date.now() + cooldownMs });
+  while (failedMediaCache.size > MAX_FAILED_MEDIA_CACHE) {
+    const oldestKey = failedMediaCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    failedMediaCache.delete(oldestKey);
+  }
+}
+
+export async function resolveCachedObjectUrl(raw) {
   const mediaUrl = toAuthenticatedStorageMediaUrl(raw);
   if (!mediaUrl) throw new Error('invalid storage media url');
+  syncAuthFailureScope();
   const cached = objectUrlCache.get(mediaUrl);
   if (cached) {
     objectUrlCache.delete(mediaUrl);
     objectUrlCache.set(mediaUrl, cached);
     return cached;
   }
-  const blob = await readSecureStorageBlob(mediaUrl);
-  return rememberObjectUrl(mediaUrl, blob);
+  const failed = failedMediaCache.get(mediaUrl);
+  if (failed) {
+    if (failed.expiresAt > Date.now()) {
+      const err = new Error(failed.message);
+      err.status = failed.status;
+      err.silent = true;
+      throw err;
+    }
+    failedMediaCache.delete(mediaUrl);
+  }
+  try {
+    const blob = await readSecureStorageBlob(mediaUrl);
+    return rememberObjectUrl(mediaUrl, blob);
+  } catch (error) {
+    const status = Number(error?.status || 0);
+    if (status === 403 || status === 404 || status === 410) {
+      rememberFailedMedia(mediaUrl, status, error?.message || `storage read failed (${status})`);
+    }
+    throw error;
+  }
 }
 
 function installSecureMediaFetch(target) {
@@ -200,6 +265,7 @@ function installSecureImageSource(target) {
     const raw = String(value || '');
     if (!isFirebaseStorageUrl(raw)) {
       requestedSources.delete(this);
+      failedSources.delete(this);
       nativeSet.call(this, value);
       return;
     }
@@ -207,11 +273,13 @@ function installSecureImageSource(target) {
     const cached = mediaUrl ? objectUrlCache.get(mediaUrl) : '';
     if (cached) {
       requestedSources.delete(this);
+      failedSources.delete(this);
       activeObjectUrls.set(this, cached);
       nativeSet.call(this, cached);
       return;
     }
-    if (requestedSources.get(this) === raw) return;
+    if (failedSources.get(this) === raw || requestedSources.get(this) === raw) return;
+    failedSources.delete(this);
     requestedSources.set(this, raw);
     // Remove `src` while fetching instead of assigning `''`: setting `src=""` resolves to the
     // HTML document URL and fires an immediate `error` event that makes MediaThumb unmount the
@@ -220,15 +288,19 @@ function installSecureImageSource(target) {
     resolveCachedObjectUrl(raw).then(objectUrl => {
       if (requestedSources.get(this) !== raw) return;
       requestedSources.delete(this);
+      failedSources.delete(this);
       activeObjectUrls.set(this, objectUrl);
       nativeSet.call(this, objectUrl);
     }).catch(error => {
       if (requestedSources.get(this) === raw) {
         requestedSources.delete(this);
+        failedSources.set(this, raw);
         nativeRemoveAttribute.call(this, 'src');
         try { this.dispatchEvent(new Event('error')); } catch (_) {}
       }
-      console.warn('[secure-media] authenticated image read failed', error?.code || error?.message || error);
+      if (!error?.silent) {
+        console.warn('[secure-media] authenticated image read failed', error?.code || error?.message || error);
+      }
     });
   };
   setSecureSource.__gatherSecureMediaWrapped = true;
@@ -287,6 +359,10 @@ export function __resetSecureMediaForTests(customFetch = null) {
   rawFetchRef = customFetch;
   inflightTokenRefresh = null;
   lastTokenRefreshAt = 0;
+  cachedAuthUid = '';
+  activeReads = 0;
+  readWaiters.length = 0;
+  failedMediaCache.clear();
   inflightBlobs.clear();
   for (const url of objectUrlCache.values()) {
     try { if (typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (_) {}

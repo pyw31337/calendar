@@ -153,3 +153,78 @@ test('concurrent 401 reads share a single forced getIdToken refresh', async () =
     globalThis.firebase = prevFirebase;
   }
 });
+
+test('resolveCachedObjectUrl memoizes 403/404 failures and resets when signed-in uid changes', async () => {
+  let currentUid = 'uid-a';
+  let fetchCount = 0;
+  const prevFirebase = globalThis.firebase;
+  globalThis.firebase = {
+    auth: () => ({
+      currentUser: {
+        uid: currentUid,
+        async getIdToken() {
+          return `tok-${currentUid}`;
+        }
+      }
+    })
+  };
+  media.__resetSecureMediaForTests(async () => {
+    fetchCount += 1;
+    return { ok: false, status: 403, headers: { get: () => '0' } };
+  });
+  try {
+    const url = 'https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fjhair%2Fdeny.webp?alt=media';
+    await assert.rejects(() => media.resolveCachedObjectUrl(url), /storage read failed \(403\)/);
+    await assert.rejects(() => media.resolveCachedObjectUrl(url), /storage read failed \(403\)/);
+    assert.equal(fetchCount, 1);
+
+    currentUid = 'uid-b';
+    await assert.rejects(() => media.resolveCachedObjectUrl(url), /storage read failed \(403\)/);
+    assert.equal(fetchCount, 2);
+  } finally {
+    media.__resetSecureMediaForTests(null);
+    globalThis.firebase = prevFirebase;
+  }
+});
+
+test('readSecureStorageBlob bounds concurrent fetches to prevent tab freezes', async () => {
+  let inflight = 0;
+  let peakInflight = 0;
+  const prevFirebase = globalThis.firebase;
+  globalThis.firebase = {
+    auth: () => ({
+      currentUser: {
+        uid: 'uid-conc',
+        async getIdToken() {
+          return 'tok-conc';
+        }
+      }
+    })
+  };
+  media.__resetSecureMediaForTests(async () => {
+    inflight += 1;
+    if (inflight > peakInflight) peakInflight = inflight;
+    await new Promise(r => setTimeout(r, 10));
+    inflight -= 1;
+    return {
+      ok: true,
+      status: 200,
+      headers: { get: () => '2' },
+      async blob() {
+        return new Blob(['ok'], { type: 'image/webp' });
+      }
+    };
+  });
+  try {
+    const requests = Array.from({ length: 20 }, (_, i) =>
+      media.readSecureStorageBlob(`https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fjhair%2Fitem-${i}.webp?alt=media`)
+    );
+    const blobs = await Promise.all(requests);
+    assert.equal(blobs.length, 20);
+    assert.ok(peakInflight <= 8, `expected peak concurrency <= 8, got ${peakInflight}`);
+    assert.ok(peakInflight >= 2, `expected concurrent batching, got ${peakInflight}`);
+  } finally {
+    media.__resetSecureMediaForTests(null);
+    globalThis.firebase = prevFirebase;
+  }
+});
