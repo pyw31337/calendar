@@ -106,9 +106,19 @@ export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalT
       // The SDK keeps the anonymous session on this device, so the same user comes back on
       // every visit instead of a new one per page load.
       if (!auth.currentUser) {
-        await new Promise(resolve => {
-          const stop = auth.onAuthStateChanged(() => { stop(); resolve(); });
-        });
+        const initialized = await withTimeout(new Promise((resolve, reject) => {
+          let stop = () => {};
+          let settled = false;
+          const finish = callback => value => {
+            if (settled) return;
+            settled = true;
+            stop();
+            callback(value);
+          };
+          stop = auth.onAuthStateChanged(finish(resolve), finish(reject));
+          if (settled) stop();
+        }).then(() => true), 10000);
+        if (initialized !== true) throw new Error('Firebase Auth 초기 상태 확인 시간이 초과되었습니다.');
       }
       if (auth.currentUser?.isAnonymous) await auth.signOut();
       const user = auth.currentUser;
