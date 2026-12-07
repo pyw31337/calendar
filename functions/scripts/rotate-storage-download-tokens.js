@@ -2,12 +2,13 @@
 // Run from the repository root: node functions/scripts/rotate-storage-download-tokens.js
 // Uses the active Firebase Admin Application Default Credentials. This intentionally revokes all
 // existing long-lived Firebase download URLs and prevents browser/CDN reuse of cached media.
-const admin = require('firebase-admin');
+const { getApps, initializeApp } = require('firebase-admin/app');
+const { getStorage } = require('firebase-admin/storage');
 
-if (!admin.apps.length) admin.initializeApp();
+if (!getApps().length) initializeApp();
 
 async function main() {
-  const bucket = admin.storage().bucket();
+  const bucket = getStorage().bucket();
   const [files] = await bucket.getFiles({ autoPaginate: true });
   let changed = 0;
   let cursor = 0;
