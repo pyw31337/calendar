@@ -181,6 +181,13 @@ export async function sendVerificationEmail() {
   await user.sendEmailVerification();
 }
 
+export async function sendPasswordReset(email) {
+  if (!state.auth) throw new Error('Firebase Authentication is not ready');
+  const trimmed = String(email || '').trim();
+  if (!trimmed) throw new Error('비밀번호를 재설정할 이메일을 입력해 주세요.');
+  await state.auth.sendPasswordResetEmail(trimmed);
+}
+
 export async function signInWithGoogle() {
   if (!state.auth) throw new Error('Firebase Authentication is not ready');
   const firebase = globalThis.firebase;

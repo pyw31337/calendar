@@ -144,7 +144,16 @@ export function AppSettingsModal({
               baseUrl && /*#__PURE__*/React.createElement("button", {
                 type: "button",
                 className: "btn btn-secondary",
-                onClick: () => { if (typeof window !== 'undefined') window.location.assign(baseUrl); }
+                onClick: () => {
+                  if (typeof window === 'undefined') return;
+                  try {
+                    const next = new URL(baseUrl, window.location.href);
+                    next.searchParams.set('choose', '1');
+                    window.location.assign(next.toString());
+                  } catch (_) {
+                    window.location.assign(baseUrl);
+                  }
+                }
               }, "캘린더 선택"),
               /*#__PURE__*/React.createElement("button", {
                 type: "button",

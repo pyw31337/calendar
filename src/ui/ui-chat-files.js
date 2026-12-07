@@ -624,6 +624,47 @@ export function DocumentLightbox(props) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
     setZoomLevel(ZOOM_DEFAULT);
   };
+  var isStorageUrl = function(url) {
+    var raw = String(url || "").trim();
+    return raw.indexOf("gs://") === 0 || (raw.indexOf("firebasestorage.googleapis.com") !== -1 && raw.indexOf("/o/") !== -1);
+  };
+  var handleSecureFileClick = function(openInNewTab) {
+    return function(e) {
+      var targetUrl = current && current.url;
+      if (!targetUrl || !isStorageUrl(targetUrl)) return;
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      var readyBlobUrl = preview && preview.status === "ready" ? preview.url : null;
+      var runWithUrl = function(blobUrl, shouldRevoke) {
+        if (openInNewTab) {
+          window.open(blobUrl, "_blank", "noopener,noreferrer");
+        } else {
+          var a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = (current && current.name) || "file";
+          a.rel = "noopener noreferrer";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+        if (shouldRevoke) {
+          setTimeout(function() { try { URL.revokeObjectURL(blobUrl); } catch (_) {} }, 60000);
+        }
+      };
+      if (readyBlobUrl && String(readyBlobUrl).indexOf("blob:") === 0) {
+        runWithUrl(readyBlobUrl, false);
+        return;
+      }
+      fetch(targetUrl, { method: "GET" })
+        .then(function(res) {
+          if (!res.ok) throw new Error("http-" + res.status);
+          return res.blob();
+        })
+        .then(function(blob) {
+          runWithUrl(URL.createObjectURL(blob), true);
+        })
+        .catch(function() {});
+    };
+  };
 
   var ModalBox = (window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div";
 
@@ -708,8 +749,9 @@ export function DocumentLightbox(props) {
               onZoomReset: handleZoomReset
             }) : null,
             React.createElement("a", {
-              href: current.url, target: "_blank", rel: "noopener noreferrer",
+              href: (preview.status === "ready" && preview.url) || current.url, target: "_blank", rel: "noopener noreferrer",
               download: current.name || undefined,
+              onClick: handleSecureFileClick(false),
               style: {
                 height: "32px", padding: isMobile ? "0 8px" : "0 10px", borderRadius: "8px",
                 border: "1px solid #000", background: "#000",
@@ -769,6 +811,7 @@ export function DocumentLightbox(props) {
                     }, current.name || ""),
                     React.createElement("a", {
                       href: current.url, target: "_blank", rel: "noopener noreferrer",
+                      onClick: handleSecureFileClick(true),
                       style: {
                         height: "40px", padding: "0 16px", borderRadius: "12px", background: "#57606F",
                         color: "#fff", display: "inline-flex", alignItems: "center", fontWeight: 800,

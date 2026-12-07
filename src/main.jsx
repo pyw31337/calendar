@@ -413,7 +413,8 @@ async function boot() {
 
     const { getCalendarIdFromURL } = await import('./core/app-domain-helpers.js');
     const explicitCalId = !isAdminRoute ? getCalendarIdFromURL() : null;
-    if (!isAdminRoute && !explicitCalId) {
+    const forceChooser = !isAdminRoute && params.get('choose') === '1';
+    if (!isAdminRoute && (!explicitCalId || forceChooser)) {
       const { resolveCalendarLanding } = await import('./core/calendar-access-resolver.js');
       let lastActiveCalId = '';
       try { lastActiveCalId = window.localStorage?.getItem('gather_last_active_cal_id') || ''; } catch (_) {}
@@ -421,6 +422,13 @@ async function boot() {
       const db = window.firebase?.firestore?.() || null;
       const calendarIds = window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS || [];
       const landing = await resolveCalendarLanding({ user, db, calendarIds, lastActiveCalId }).catch(() => null);
+      if (forceChooser) {
+        try {
+          const cleanUrl = new URL(window.location.href);
+          cleanUrl.searchParams.delete('choose');
+          window.history.replaceState({}, '', `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
+        } catch (_) {}
+      }
       const enterCalendar = async (calId, participantId = '') => {
         try { window.localStorage?.setItem('gather_last_active_cal_id', calId); } catch (_) {}
         if (participantId) {
@@ -432,12 +440,13 @@ async function boot() {
         try {
           const nextUrl = new URL(window.location.href);
           nextUrl.searchParams.delete('cal');
+          nextUrl.searchParams.delete('choose');
           nextUrl.searchParams.set('id', calId);
           window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
         } catch (_) {}
         await finishAppBoot();
       };
-      if (landing?.autoSelectCalId) {
+      if (!forceChooser && landing?.autoSelectCalId) {
         await enterCalendar(landing.autoSelectCalId, landing.autoParticipantId);
         return;
       }

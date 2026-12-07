@@ -37,6 +37,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
           <label data-name-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">이름<input data-name autocomplete="name" maxlength="80" style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
           <label style="display:grid;gap:6px;font-size:13px;font-weight:700">이메일<input data-email type="email" autocomplete="email" required style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
           <label style="display:grid;gap:6px;font-size:13px;font-weight:700">비밀번호<input data-password type="password" autocomplete="current-password" minlength="6" required style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
+          <div data-reset-wrap style="display:flex;justify-content:flex-end;margin-top:-4px"><button type="button" data-reset-password style="border:0;background:transparent;color:#526078;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0">비밀번호를 잊으셨나요?</button></div>
           <button data-submit type="submit" style="height:48px;margin-top:4px;border:0;border-radius:12px;background:#315bd6;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer">로그인</button>
         </form>
       </section>
@@ -49,18 +50,26 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   const password = root.querySelector('[data-password]');
   const nameWrap = root.querySelector('[data-name-wrap]');
   const name = root.querySelector('[data-name]');
+  const resetWrap = root.querySelector('[data-reset-wrap]');
+  const resetBtn = root.querySelector('[data-reset-password]');
   const submit = root.querySelector('[data-submit]');
   let mode = 'login';
+  const setNotice = (message, isSuccess = false) => {
+    notice.style.color = isSuccess ? '#1e6f43' : '#a33b38';
+    notice.textContent = message || '';
+  };
   const setBusy = busy => {
     submit.disabled = busy;
     if (googleButton) googleButton.disabled = busy;
+    if (resetBtn) resetBtn.disabled = busy;
     submit.textContent = busy ? '잠시만요…' : mode === 'login' ? '로그인' : '회원가입';
   };
-  const setMode = next => {
+  const setMode = (next, { clearNotice = true } = {}) => {
     mode = next;
     nameWrap.hidden = mode !== 'signup';
     nameWrap.style.display = mode === 'signup' ? 'grid' : 'none';
     name.required = mode === 'signup';
+    if (resetWrap) resetWrap.style.display = mode === 'login' ? 'flex' : 'none';
     password.autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     root.querySelectorAll('[data-mode]').forEach(button => {
       const active = button.dataset.mode === mode;
@@ -68,41 +77,75 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
       button.style.color = active ? '#3058be' : '#69758a';
     });
     submit.textContent = mode === 'login' ? '로그인' : '회원가입';
-    notice.textContent = '';
+    if (clearNotice) setNotice('');
   };
   root.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
-  setMode('login');
+  setMode('login', { clearNotice: false });
   googleButton?.addEventListener('click', async () => {
-    notice.textContent = '';
+    setNotice('');
     setBusy(true);
     try {
       await authApi.signInWithGoogle();
       window.location.reload();
     } catch (error) {
-      notice.textContent = errorText(error, 'google');
+      setNotice(errorText(error, 'google'));
+      setBusy(false);
+    }
+  });
+  resetBtn?.addEventListener('click', async () => {
+    const targetEmail = String(email.value || '').trim();
+    if (!targetEmail) {
+      setNotice('비밀번호 재설정 메일을 받을 이메일을 먼저 입력해 주세요.');
+      email.focus();
+      return;
+    }
+    setNotice('');
+    setBusy(true);
+    try {
+      await authApi.sendPasswordReset?.(targetEmail);
+      setNotice('비밀번호 재설정 메일을 보냈습니다. 메일함을 확인해 주세요.', true);
+    } catch (error) {
+      setNotice(errorText(error, 'email'));
+    } finally {
       setBusy(false);
     }
   });
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    notice.textContent = '';
+    setNotice('');
     setBusy(true);
     try {
       if (mode === 'signup') await authApi.createEmailAccount(email.value, password.value, name.value);
       else await authApi.signInWithEmail(email.value, password.value);
       window.location.reload();
     } catch (error) {
-      notice.textContent = errorText(error, 'email');
+      setNotice(errorText(error, 'email'));
       setBusy(false);
     }
   });
-  if (status === 'registration-pending') {
-    const retry = document.createElement('button');
-    retry.type = 'button';
-    retry.textContent = '다시 확인';
-    retry.style.cssText = 'width:100%;height:42px;margin-top:12px;border:1px solid #d7dce6;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer';
-    retry.addEventListener('click', () => window.location.reload());
-    form.after(retry);
+  if (status === 'registration-pending' || status === 'disabled') {
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;margin-top:12px';
+    if (status === 'registration-pending') {
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.textContent = '다시 확인';
+      retry.style.cssText = 'flex:1;height:42px;border:1px solid #d7dce6;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer';
+      retry.addEventListener('click', () => window.location.reload());
+      actions.appendChild(retry);
+    }
+    if (typeof authApi?.signOutRegisteredUser === 'function') {
+      const signOutBtn = document.createElement('button');
+      signOutBtn.type = 'button';
+      signOutBtn.textContent = '다른 계정으로 로그인';
+      signOutBtn.style.cssText = 'flex:1;height:42px;border:1px solid #d7dce6;border-radius:10px;background:#fff;color:#526078;font:inherit;font-weight:700;cursor:pointer';
+      signOutBtn.addEventListener('click', async () => {
+        await authApi.signOutRegisteredUser();
+        window.location.reload();
+      });
+      actions.appendChild(signOutBtn);
+    }
+    if (actions.children.length) form.after(actions);
   }
   root.dataset.authGate = '1';
 }

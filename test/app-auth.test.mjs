@@ -138,3 +138,17 @@ test('signInWithGoogle invokes GoogleAuthProvider with account selection prompt'
     globalThis.firebase = prevFirebase;
   }
 });
+
+test('sendPasswordReset trims email and rejects blank input', async () => {
+  auth.__resetAuthStateForTests();
+  const sent = [];
+  const fakeAuth = {
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
+    async sendPasswordResetEmail(email) { sent.push(email); }
+  };
+  await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth }) });
+  await assert.rejects(() => auth.sendPasswordReset('   '), /이메일/);
+  await auth.sendPasswordReset('  user@example.com ');
+  assert.deepEqual(sent, ['user@example.com']);
+});
