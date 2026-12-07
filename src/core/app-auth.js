@@ -181,11 +181,26 @@ export async function sendVerificationEmail() {
   await user.sendEmailVerification();
 }
 
+/**
+ * Where the reset mail's "continue" button lands. Without this Firebase keeps the user on
+ * metro-live-2918e.firebaseapp.com after the change, which is a dead "Site Not Found" page —
+ * the reset looked like it had failed. Coming back to /calendar/?reset=1 puts them on the
+ * login screen with a confirmation instead.
+ */
+function passwordResetActionCodeSettings() {
+  const loc = globalThis.location;
+  if (!loc || typeof loc.origin !== 'string' || !/^https?:/.test(loc.origin)) return undefined;
+  const path = typeof loc.pathname === 'string' ? loc.pathname : '/';
+  const url = `${loc.origin}${path}${path.includes('?') ? '&' : '?'}reset=1`;
+  return { url, handleCodeInApp: false };
+}
+
 export async function sendPasswordReset(email) {
   if (!state.auth) throw new Error('Firebase Authentication is not ready');
   const trimmed = String(email || '').trim();
   if (!trimmed) throw new Error('비밀번호를 재설정할 이메일을 입력해 주세요.');
-  await state.auth.sendPasswordResetEmail(trimmed);
+  const actionCodeSettings = passwordResetActionCodeSettings();
+  await state.auth.sendPasswordResetEmail(trimmed, actionCodeSettings);
 }
 
 export async function signInWithGoogle() {

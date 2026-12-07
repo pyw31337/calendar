@@ -145,10 +145,21 @@ test('sendPasswordReset trims email and rejects blank input', async () => {
   const fakeAuth = {
     currentUser: null,
     onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
-    async sendPasswordResetEmail(email) { sent.push(email); }
+    async sendPasswordResetEmail(email, settings) { sent.push([email, settings]); }
   };
   await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth }) });
   await assert.rejects(() => auth.sendPasswordReset('   '), /이메일/);
-  await auth.sendPasswordReset('  user@example.com ');
-  assert.deepEqual(sent, ['user@example.com']);
+  const prevLocation = globalThis.location;
+  globalThis.location = { origin: 'https://pyw31337.github.io', pathname: '/calendar/' };
+  try {
+    await auth.sendPasswordReset('  user@example.com ');
+  } finally {
+    globalThis.location = prevLocation;
+  }
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0][0], 'user@example.com');
+  // The reset mail must return the user to the app (not Firebase's bare action page).
+  const settings = sent[0][1];
+  assert.equal(settings.handleCodeInApp, false);
+  assert.equal(settings.url, 'https://pyw31337.github.io/calendar/?reset=1');
 });

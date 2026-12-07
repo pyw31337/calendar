@@ -7,6 +7,10 @@ function errorText(error, provider = 'email') {
   if (code.includes('popup-blocked')) return '팝업이 차단됐습니다. 브라우저에서 팝업을 허용해 주세요.';
   if (code.includes('account-exists-with-different-credential')) return '이미 다른 로그인 방식으로 가입된 이메일입니다. 기존 방식으로 로그인해 주세요.';
   if (code.includes('unauthorized-domain')) return '현재 도메인이 Firebase Auth 승인 도메인에 등록되지 않았습니다.';
+  if (code.includes('unauthorized-continue-uri')) return '비밀번호 재설정 링크의 도메인이 Firebase 승인 도메인에 없습니다. 관리자에게 문의해 주세요.';
+  if (code.includes('too-many-requests')) return '요청이 너무 잦아 잠시 막혔습니다. 1~2분 뒤에 다시 시도해 주세요.';
+  if (code.includes('invalid-email')) return '이메일 주소 형식을 확인해 주세요.';
+  if (code.includes('network-request-failed')) return '네트워크 연결을 확인하고 다시 시도해 주세요.';
   if (code.includes('operation-not-allowed')) {
     return provider === 'google'
       ? 'Google 로그인이 아직 Firebase 콘솔에서 활성화되지 않았습니다. 이메일로 로그인하거나 관리자에게 문의해 주세요.'
@@ -26,7 +30,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
         <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#71809a">LET'S CALENDAR</div>
         <h1 style="margin:10px 0 6px;font-size:25px">로그인하고 시작하기</h1>
         <p style="margin:0 0 22px;color:#657188;line-height:1.55">가입한 계정으로 로그인하면 캘린더와 모임 정보를 볼 수 있습니다.</p>
-        <div data-auth-notice style="margin-bottom:14px;color:#a33b38;font-size:14px" role="status">${status === 'disabled' ? '이 계정은 이용이 중지되었습니다.' : status === 'registration-pending' ? '가입 정보를 확인 중입니다. 잠시 후 새로고침해 주세요.' : status === 'unavailable' ? '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.' : ''}</div>
+        <div data-auth-notice style="margin-bottom:14px;color:#a33b38;font-size:14px" role="status">${status === 'disabled' ? '이 계정은 이용이 중지되었습니다.' : status === 'registration-pending' ? '이 계정은 아직 승인되지 않았습니다. 초대된 계정만 사용할 수 있습니다. 이메일 계정으로 로그인하거나 관리자에게 승인을 요청해 주세요.' : status === 'unavailable' ? '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.' : ''}</div>
         <button type="button" data-google style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d7dce6;border-radius:12px;background:#fff;color:#172033;font:inherit;font-size:15px;font-weight:700;cursor:pointer">${GOOGLE_MARK}<span>Google로 계속하기</span></button>
         <div style="display:flex;align-items:center;gap:12px;margin:18px 0;color:#98a1b1;font-size:12px"><span style="height:1px;flex:1;background:#e8ebf1"></span><span>또는 이메일로 계속하기</span><span style="height:1px;flex:1;background:#e8ebf1"></span></div>
         <div data-auth-mode style="display:flex;gap:8px;margin-bottom:16px">
@@ -54,6 +58,9 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   const resetBtn = root.querySelector('[data-reset-password]');
   const submit = root.querySelector('[data-submit]');
   let mode = 'login';
+  const resetParam = (() => {
+    try { return new URLSearchParams(globalThis.location?.search || '').get('reset'); } catch (_) { return null; }
+  })();
   const setNotice = (message, isSuccess = false) => {
     notice.style.color = isSuccess ? '#1e6f43' : '#a33b38';
     notice.textContent = message || '';
@@ -81,6 +88,9 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   };
   root.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
   setMode('login', { clearNotice: false });
+  if (resetParam === '1' && status === 'signed-out') {
+    setNotice('비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.', true);
+  }
   googleButton?.addEventListener('click', async () => {
     setNotice('');
     setBusy(true);
@@ -103,7 +113,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
     setBusy(true);
     try {
       await authApi.sendPasswordReset?.(targetEmail);
-      setNotice('비밀번호 재설정 메일을 보냈습니다. 메일함을 확인해 주세요.', true);
+      setNotice('비밀번호 재설정 메일을 보냈습니다. 받은편지함에 없으면 스팸함(Junk)도 확인해 주세요. 링크는 1시간 동안 사용할 수 있습니다.', true);
     } catch (error) {
       setNotice(errorText(error, 'email'));
     } finally {
