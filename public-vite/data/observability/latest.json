@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "calendar-20261207T044037Z",
-  "observed_at": "2026-12-07T04:40:37.828923+00:00",
+  "run_id": "calendar-20261207T050058Z",
+  "observed_at": "2026-12-07T05:00:58.842316+00:00",
   "service_id": "calendar",
   "source": "persisted_calendar_data+analysis",
   "stages": {
@@ -29,7 +29,7 @@
   "counts": {
     "records": 7509,
     "increment": 0,
-    "previous_records": 7575,
+    "previous_records": 7509,
     "calendar_items": 7447,
     "upcoming": 3924,
     "expired": 3401,
@@ -37,11 +37,11 @@
     "analysis_issues": 6
   },
   "artifacts": {
-    "files": 7
+    "files": 8
   },
   "analysis": {
     "schema": "lets_calendar_analysis_v1",
-    "generated_at": "2026-12-07T04:40:38.150515+00:00",
+    "generated_at": "2026-12-07T05:00:59.076772+00:00",
     "metrics_count": 3,
     "quality": {
       "issue_count": 6,
