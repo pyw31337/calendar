@@ -108,6 +108,7 @@ test('a saved original is kept when the thumb upload fails', async () => {
           throw err;
         }
       };
+      return ref;
     }
   };
   const originalBlob = new Blob([Uint8Array.from([9])], { type: 'image/webp' });

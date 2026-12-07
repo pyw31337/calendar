@@ -117,7 +117,7 @@
         // An app-scoped path can be left over from a previously installed web app.
         // If a valid requested calendar accompanies it, promote that requested id
         // into the matching path before React or the manifest chooser starts. Thus
-        // `/app/jhair/?id=cw` becomes `/app/cw/`, preserving the intended 모아엘가
+        // `/app/jhair/?id=cw` becomes `/app/cw/`, preserving the requested calendar
         // visit while leaving only one calendar identity in the visible URL.
         if (appMatch && queryId && queryId !== appMatch[1] && manifestByCalendar[queryId]) {
           var correctedAppPath = window.location.pathname.replace(/\/app\/[A-Za-z0-9_-]+(?=\/|$)/, '/app/' + queryId);
@@ -137,7 +137,7 @@
         }
         // Per-calendar install scope. Every manifest used to share scope "./" (/calendar/), so on
         // Android (Chrome/Samsung Internet/Whale) the first installed calendar claimed every
-        // /calendar/ URL: visiting ?id=cw offered "open 제이헤어" instead of installing 모아엘가.
+        // /calendar/ URL, so installs could resolve to the wrong calendar label.
         // Each calendar now lives under its own path, /calendar/app/<id>/ (a copy of this page
         // with <base href="../../">, written by copy-static-to-dist.mjs), and its manifest's scope
         // is that path. Browser visits can be moved there in place. A pre-existing iOS home-screen
