@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { URL } from 'node:url';
 import vm from 'node:vm';
-import { setTimeout } from 'node:timers';
 import console from 'node:console';
 
 // Runs sw.js against in-memory Cache Storage / fetch stubs.
