@@ -6,7 +6,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="Pragma" content="no-cache" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="build-sha" content="a6d0500b086d8e865ea76e7142510b309777833f" />
+    <meta name="build-sha" content="cc231816099686d69db0d762990147d2d0671965" />
     <meta name="v2-polish" content="2026-09-21-search-page" />
     <title>렛츠 캘린더</title>
     <meta name="description" content="만남의 처음부터 끝까지. 약속일정 조율 / 정산 / 추억 공유 까지 한번에." />
@@ -118,7 +118,7 @@
         // An app-scoped path can be left over from a previously installed web app.
         // If a valid requested calendar accompanies it, promote that requested id
         // into the matching path before React or the manifest chooser starts. Thus
-        // `/app/jhair/?id=cw` becomes `/app/cw/`, preserving the intended 모아엘가
+        // `/app/jhair/?id=cw` becomes `/app/cw/`, preserving the requested calendar
         // visit while leaving only one calendar identity in the visible URL.
         if (appMatch && queryId && queryId !== appMatch[1] && manifestByCalendar[queryId]) {
           var correctedAppPath = window.location.pathname.replace(/\/app\/[A-Za-z0-9_-]+(?=\/|$)/, '/app/' + queryId);
@@ -138,7 +138,7 @@
         }
         // Per-calendar install scope. Every manifest used to share scope "./" (/calendar/), so on
         // Android (Chrome/Samsung Internet/Whale) the first installed calendar claimed every
-        // /calendar/ URL: visiting ?id=cw offered "open 제이헤어" instead of installing 모아엘가.
+        // /calendar/ URL, so installs could resolve to the wrong calendar label.
         // Each calendar now lives under its own path, /calendar/app/<id>/ (a copy of this page
         // with <base href="../../">, written by copy-static-to-dist.mjs), and its manifest's scope
         // is that path. Browser visits can be moved there in place. A pre-existing iOS home-screen
@@ -168,9 +168,8 @@
             history.replaceState(history.state, '', rootPath + 'app/' + id + '/' + (routedQuery ? '?' + routedQuery : '') + window.location.hash);
           } catch (_) {}
         }
-        // The install label is the calendar identity, not the service brand. The generic
-        // manifest remains 렛츠 캘린더 only when no calendar has been selected yet.
-        var titleByCalendar = { kkot: "꽃잎반", cw: "모아엘가", jhair: "제이헤어" };
+        // Keep public bootstrap markup generic; calendar names are private until sign-in.
+        var titleByCalendar = { kkot: "렛츠 캘린더", cw: "렛츠 캘린더", jhair: "렛츠 캘린더" };
         var manifestHref = (id && manifestByCalendar[id]) || 'manifest.json';
         var link = document.createElement('link');
         link.setAttribute('rel', 'manifest');
@@ -415,7 +414,7 @@
         50% { transform: scale(1.3); opacity: 1; }
       }
     </style>
-    <script type="module" crossorigin src="/calendar/assets/index-DeB8KDsl.js"></script>
+    <script type="module" crossorigin src="/calendar/assets/index-IafTeXNY.js"></script>
     <link rel="modulepreload" crossorigin href="/calendar/assets/rolldown-runtime-D1y7pCx4.js">
     <link rel="modulepreload" crossorigin href="/calendar/assets/vendor-react-DfXFE28X.js">
     <link rel="modulepreload" crossorigin href="/calendar/assets/vendor-DFLxtAlF.js">
@@ -463,7 +462,7 @@
             var m = window.location.pathname.match(/\/app\/([A-Za-z0-9_-]+)/) || window.location.pathname.match(/\/share\/([A-Za-z0-9_-]+)/);
             if (m) calId = m[1];
           }
-          var titles = { kkot: "꽃잎반", cw: "모아엘가", jhair: "제이헤어" };
+          var titles = { kkot: "렛츠 캘린더", cw: "렛츠 캘린더", jhair: "렛츠 캘린더" };
           if (calId && titles[calId]) {
             var el = document.getElementById('app-splash-title');
             if (el) el.textContent = titles[calId];

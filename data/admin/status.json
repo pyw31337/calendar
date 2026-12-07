@@ -3,10 +3,10 @@
  "service_id": "calendar",
  "service_name": "모여라달력",
  "repo": "pyw31337/calendar",
- "generated_at": "2026-12-07T04:40:38+00:00",
+ "generated_at": "2026-12-07T05:00:59+00:00",
  "build": {
-  "id": "calendar-20261207T044037Z",
-  "built_at": "2026-12-07T04:40:38+00:00"
+  "id": "calendar-20261207T050058Z",
+  "built_at": "2026-12-07T05:00:59+00:00"
  },
  "overall": {
   "level": "attn",
@@ -125,7 +125,7 @@
    "id": "obs",
    "label": "관측 원장",
    "ok": true,
-   "detail": "run_id=calendar-20261207T044037Z"
+   "detail": "run_id=calendar-20261207T050058Z"
   }
  ],
  "coverage": [],
@@ -152,13 +152,13 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-07T04:40:37.828923+00:00",
-  "observed_at": "2026-12-07T04:40:37.828923+00:00",
-  "run_id": "calendar-20261207T044037Z",
+  "last_success_at": "2026-12-07T05:00:58.842316+00:00",
+  "observed_at": "2026-12-07T05:00:58.842316+00:00",
+  "run_id": "calendar-20261207T050058Z",
   "counts": {
    "records": 7509,
    "increment": 0,
-   "previous_records": 7575,
+   "previous_records": 7509,
    "calendar_items": 7447,
    "upcoming": 3924,
    "expired": 3401,
@@ -225,7 +225,7 @@
  },
  "analysis": {
   "schema": "lets_calendar_analysis_v1",
-  "generated_at": "2026-12-07T04:40:38.150515+00:00",
+  "generated_at": "2026-12-07T05:00:59.076772+00:00",
   "metrics_count": 3,
   "quality_issue_count": 6
  }
