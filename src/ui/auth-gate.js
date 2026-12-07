@@ -60,6 +60,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
     mode = next;
     nameWrap.hidden = mode !== 'signup';
     nameWrap.style.display = mode === 'signup' ? 'grid' : 'none';
+    name.required = mode === 'signup';
     password.autocomplete = mode === 'login' ? 'current-password' : 'new-password';
     root.querySelectorAll('[data-mode]').forEach(button => {
       const active = button.dataset.mode === mode;

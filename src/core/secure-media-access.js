@@ -1,27 +1,158 @@
-// Firebase Storage download URLs include bearer tokens. Render Storage images through the
-// authenticated SDK instead, so the bucket's registered-account rules apply to every read.
-const STORAGE_HOST = 'firebasestorage.googleapis.com';
-const activeObjectUrls = new WeakMap();
-const pendingImages = new WeakMap();
-const requestedSources = new WeakMap();
+import { getIdTokenSafe } from './app-auth.js';
 
-function isFirebaseStorageUrl(value) {
+// Firebase Storage download URLs include bearer tokens. Fetch Storage assets using the signed-in
+// user's Firebase ID token (`Authorization: Firebase <token>`) against the tokenless media URL so
+// registered-account Storage rules apply to every read, without requiring `ref.getBlob()` (which
+// @firebase/storage-compat does not implement).
+const STORAGE_HOST = 'firebasestorage.googleapis.com';
+const MAX_CACHED_OBJECT_URLS = 160;
+const activeObjectUrls = new WeakMap();
+const requestedSources = new WeakMap();
+const pendingImages = new WeakMap();
+const objectUrlCache = new Map();
+const inflightBlobs = new Map();
+let rawFetchRef = null;
+
+function getRawFetch() {
+  if (rawFetchRef) return rawFetchRef;
+  if (typeof globalThis !== 'undefined' && typeof globalThis.fetch === 'function') {
+    return globalThis.fetch.bind(globalThis);
+  }
+  return null;
+}
+
+export function isFirebaseStorageUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return false;
+  if (raw.startsWith('gs://')) return raw.length > 5;
   try {
-    const url = new URL(value, document.baseURI);
+    const base = typeof document !== 'undefined' && document.baseURI ? document.baseURI : 'https://localhost/';
+    const url = new URL(raw, base);
     return url.hostname === STORAGE_HOST && url.pathname.includes('/o/');
   } catch (_) { return false; }
 }
 
+/**
+ * Strip any legacy bearer `token=` query param and return the canonical `?alt=media` endpoint.
+ * Supports both `https://firebasestorage.googleapis.com/v0/b/.../o/...` and `gs://bucket/path`.
+ */
+export function toAuthenticatedStorageMediaUrl(value) {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  if (raw.startsWith('gs://')) {
+    const rest = raw.slice(5).replace(/^\/+/, '');
+    const slash = rest.indexOf('/');
+    if (slash <= 0 || slash === rest.length - 1) return '';
+    const bucket = rest.slice(0, slash);
+    const objectPath = rest.slice(slash + 1).split('/').map(encodeURIComponent).join('%2F');
+    return `https://${STORAGE_HOST}/v0/b/${encodeURIComponent(bucket)}/o/${objectPath}?alt=media`;
+  }
+  try {
+    const base = typeof document !== 'undefined' && document.baseURI ? document.baseURI : 'https://localhost/';
+    const url = new URL(raw, base);
+    if (url.hostname !== STORAGE_HOST || !url.pathname.includes('/o/')) return '';
+    url.searchParams.delete('token');
+    url.searchParams.set('alt', 'media');
+    return url.toString();
+  } catch (_) {
+    return '';
+  }
+}
+
+async function resolveAuthToken(forceRefresh = false) {
+  try {
+    const currentUser = globalThis.firebase?.auth?.()?.currentUser;
+    if (currentUser && typeof currentUser.getIdToken === 'function') {
+      const token = await currentUser.getIdToken(forceRefresh);
+      if (token) return token;
+    }
+  } catch (_) {}
+  if (forceRefresh) return '';
+  return (await getIdTokenSafe()) || '';
+}
+
+function rememberObjectUrl(mediaUrl, blob) {
+  if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') return '';
+  const existing = objectUrlCache.get(mediaUrl);
+  if (existing) {
+    objectUrlCache.delete(mediaUrl);
+    objectUrlCache.set(mediaUrl, existing);
+    return existing;
+  }
+  const objectUrl = URL.createObjectURL(blob);
+  objectUrlCache.set(mediaUrl, objectUrl);
+  while (objectUrlCache.size > MAX_CACHED_OBJECT_URLS) {
+    const oldestKey = objectUrlCache.keys().next().value;
+    if (oldestKey === undefined) break;
+    const oldestUrl = objectUrlCache.get(oldestKey);
+    objectUrlCache.delete(oldestKey);
+    try { if (oldestUrl) URL.revokeObjectURL(oldestUrl); } catch (_) {}
+  }
+  return objectUrl;
+}
+
 export async function readSecureStorageBlob(raw, maxBytes = 32 * 1024 * 1024) {
-  const storage = window.__gatherFirebaseStorage || window.firebase?.storage?.();
-  const ref = storage?.refFromURL(raw);
-  if (!ref || typeof ref.getBlob !== 'function') throw new Error('authenticated media reader unavailable');
-  return ref.getBlob(maxBytes);
+  const mediaUrl = toAuthenticatedStorageMediaUrl(raw);
+  if (!mediaUrl) throw new Error('invalid storage media url');
+  const existing = inflightBlobs.get(mediaUrl);
+  if (existing) return existing;
+
+  const task = (async () => {
+    const fetchFn = getRawFetch();
+    if (!fetchFn) throw new Error('fetch unavailable');
+    let token = await resolveAuthToken(false);
+    if (!token) throw new Error('authenticated media reader unavailable');
+    let response = await fetchFn(mediaUrl, {
+      method: 'GET',
+      headers: { Authorization: `Firebase ${token}` }
+    });
+    if (response.status === 401 || response.status === 403) {
+      const refreshed = await resolveAuthToken(true);
+      if (refreshed && refreshed !== token) {
+        token = refreshed;
+        response = await fetchFn(mediaUrl, {
+          method: 'GET',
+          headers: { Authorization: `Firebase ${token}` }
+        });
+      }
+    }
+    if (!response.ok) throw new Error(`storage read failed (${response.status})`);
+    const contentLength = Number(response.headers?.get?.('content-length') || 0);
+    if (maxBytes > 0 && contentLength > maxBytes) {
+      throw new Error(`storage object exceeds maxBytes (${contentLength} > ${maxBytes})`);
+    }
+    const blob = await response.blob();
+    if (maxBytes > 0 && blob?.size > maxBytes) {
+      throw new Error(`storage blob exceeds maxBytes (${blob.size} > ${maxBytes})`);
+    }
+    return blob;
+  })();
+
+  inflightBlobs.set(mediaUrl, task);
+  try {
+    return await task;
+  } finally {
+    if (inflightBlobs.get(mediaUrl) === task) inflightBlobs.delete(mediaUrl);
+  }
+}
+
+async function resolveCachedObjectUrl(raw) {
+  const mediaUrl = toAuthenticatedStorageMediaUrl(raw);
+  if (!mediaUrl) throw new Error('invalid storage media url');
+  const cached = objectUrlCache.get(mediaUrl);
+  if (cached) {
+    objectUrlCache.delete(mediaUrl);
+    objectUrlCache.set(mediaUrl, cached);
+    return cached;
+  }
+  const blob = await readSecureStorageBlob(mediaUrl);
+  return rememberObjectUrl(mediaUrl, blob);
 }
 
 function installSecureMediaFetch(target) {
   if (!target || typeof target.fetch !== 'function' || target.fetch.__gatherSecureMediaWrapped) return;
   const baseFetch = target.fetch.bind(target);
+  if (!rawFetchRef) rawFetchRef = baseFetch;
   const wrapped = async (input, init) => {
     const url = typeof input === 'string' ? input : input?.url;
     const method = String(init?.method || input?.method || 'GET').toUpperCase();
@@ -42,18 +173,31 @@ function installSecureImageSource(target) {
   const nativeSetAttribute = prototype.setAttribute;
   const setSecureSource = function setSecureSource(value) {
     const raw = String(value || '');
-    if (!isFirebaseStorageUrl(raw)) { nativeSet.call(this, value); return; }
+    if (!isFirebaseStorageUrl(raw)) {
+      requestedSources.delete(this);
+      nativeSet.call(this, value);
+      return;
+    }
+    const mediaUrl = toAuthenticatedStorageMediaUrl(raw);
+    const cached = mediaUrl ? objectUrlCache.get(mediaUrl) : '';
+    if (cached) {
+      requestedSources.delete(this);
+      activeObjectUrls.set(this, cached);
+      nativeSet.call(this, cached);
+      return;
+    }
     requestedSources.set(this, raw);
     nativeSet.call(this, '');
-    readSecureStorageBlob(raw).then(blob => {
+    resolveCachedObjectUrl(raw).then(objectUrl => {
       if (requestedSources.get(this) !== raw) return;
-      const previous = activeObjectUrls.get(this);
-      if (previous) URL.revokeObjectURL(previous);
-      const objectUrl = URL.createObjectURL(blob);
+      requestedSources.delete(this);
       activeObjectUrls.set(this, objectUrl);
       nativeSet.call(this, objectUrl);
     }).catch(error => {
-      if (requestedSources.get(this) === raw) nativeSet.call(this, '');
+      if (requestedSources.get(this) === raw) {
+        requestedSources.delete(this);
+        nativeSet.call(this, '');
+      }
       console.warn('[secure-media] authenticated image read failed', error?.code || error?.message || error);
     });
   };
@@ -73,13 +217,10 @@ async function secureImage(image) {
   if (!raw || !isFirebaseStorageUrl(raw) || pendingImages.get(image) === raw) return;
   pendingImages.set(image, raw);
   try {
-    const blob = await readSecureStorageBlob(raw);
+    const objectUrl = await resolveCachedObjectUrl(raw);
     if (pendingImages.get(image) !== raw || !image.isConnected || image.getAttribute('src') !== raw) return;
-    const objectUrl = URL.createObjectURL(blob);
-    const previousObjectUrl = activeObjectUrls.get(image);
-    if (previousObjectUrl) URL.revokeObjectURL(previousObjectUrl);
     activeObjectUrls.set(image, objectUrl);
-    image.setAttribute('src', objectUrl);
+    image.src = objectUrl;
     pendingImages.delete(image);
   } catch (error) {
     // Keep a broken image placeholder instead of leaving a bearer URL in the DOM or retrying it
@@ -114,10 +255,19 @@ export function installSecureMediaAccess(root = document) {
   return () => {
     observer.disconnect();
     delete root.__gatherSecureMediaObserver;
-    root.querySelectorAll?.('img').forEach(image => {
-      const objectUrl = activeObjectUrls.get(image);
-      if (objectUrl) URL.revokeObjectURL(objectUrl);
-      activeObjectUrls.delete(image);
-    });
+    for (const url of objectUrlCache.values()) {
+      try { URL.revokeObjectURL(url); } catch (_) {}
+    }
+    objectUrlCache.clear();
   };
+}
+
+// Test-only reset.
+export function __resetSecureMediaForTests(customFetch = null) {
+  rawFetchRef = customFetch;
+  inflightBlobs.clear();
+  for (const url of objectUrlCache.values()) {
+    try { if (typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (_) {}
+  }
+  objectUrlCache.clear();
 }

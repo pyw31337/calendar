@@ -390,24 +390,76 @@ async function boot() {
     if (isAdminRoute) {
       await loadAdminUi();
     }
-    // firebase SDK is already fully loaded (awaited above, before any imports started), so
-    // app-firebase-data.js's top-level firebase.initializeApp() call (evaluated as part of this
-    // import) can safely assume window.firebase exists.
-    const { __gatherStartApp: startApp } = await import('./core/app-main.js');
-    startApp();
-    appAuth.watchAccountAccess(() => window.location.reload());
-    // Closing sheets/modals fade and slide out instead of vanishing in one frame (V2 only).
-    installOverlayExitMotion(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
-    // Text fields: capsule when one line, rounded box sized to a wrapped placeholder (V2).
-    installFieldShape(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
-    // The ready contract means app-main has bound all shared helpers and started the React tree,
-    // not merely that its prerequisite chunks finished. Vite 8/Rolldown made the final dynamic
-    // import boundary visible enough for tests and fast clients to observe the old premature flag.
-    const root = document.getElementById('root');
-    if (root) root.dataset.booted = '1';
-    window.__GATHER_BOOT_READY__ = true;
-    dismissSplashScreen();
-    try { sessionStorage.removeItem(BOOT_RETRY_KEY); } catch (_) {}
+    const finishAppBoot = async () => {
+      // firebase SDK is already fully loaded (awaited above, before any imports started), so
+      // app-firebase-data.js's top-level firebase.initializeApp() call (evaluated as part of this
+      // import) can safely assume window.firebase exists.
+      const { __gatherStartApp: startApp } = await import('./core/app-main.js');
+      startApp();
+      appAuth.watchAccountAccess(() => window.location.reload());
+      // Closing sheets/modals fade and slide out instead of vanishing in one frame (V2 only).
+      installOverlayExitMotion(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
+      // Text fields: capsule when one line, rounded box sized to a wrapped placeholder (V2).
+      installFieldShape(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
+      // The ready contract means app-main has bound all shared helpers and started the React tree,
+      // not merely that its prerequisite chunks finished. Vite 8/Rolldown made the final dynamic
+      // import boundary visible enough for tests and fast clients to observe the old premature flag.
+      const root = document.getElementById('root');
+      if (root) root.dataset.booted = '1';
+      window.__GATHER_BOOT_READY__ = true;
+      dismissSplashScreen();
+      try { sessionStorage.removeItem(BOOT_RETRY_KEY); } catch (_) {}
+    };
+
+    const { getCalendarIdFromURL } = await import('./core/app-domain-helpers.js');
+    const explicitCalId = !isAdminRoute ? getCalendarIdFromURL() : null;
+    if (!isAdminRoute && !explicitCalId) {
+      const { resolveCalendarLanding } = await import('./core/calendar-access-resolver.js');
+      let lastActiveCalId = '';
+      try { lastActiveCalId = window.localStorage?.getItem('gather_last_active_cal_id') || ''; } catch (_) {}
+      const user = appAuth.getFirebaseAuth()?.currentUser || null;
+      const db = window.firebase?.firestore?.() || null;
+      const calendarIds = window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS || [];
+      const landing = await resolveCalendarLanding({ user, db, calendarIds, lastActiveCalId }).catch(() => null);
+      const enterCalendar = async (calId, participantId = '') => {
+        try { window.localStorage?.setItem('gather_last_active_cal_id', calId); } catch (_) {}
+        if (participantId) {
+          try {
+            const chosen = window.GATHER_APP_NOTIFICATIONS?.getChosenChatParticipantId?.(calId);
+            if (!chosen) window.GATHER_APP_NOTIFICATIONS?.setStoredChatParticipantId?.(calId, participantId);
+          } catch (_) {}
+        }
+        try {
+          const nextUrl = new URL(window.location.href);
+          nextUrl.searchParams.delete('cal');
+          nextUrl.searchParams.set('id', calId);
+          window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+        } catch (_) {}
+        await finishAppBoot();
+      };
+      if (landing?.autoSelectCalId) {
+        await enterCalendar(landing.autoSelectCalId, landing.autoParticipantId);
+        return;
+      }
+      if (landing && Array.isArray(landing.all) && landing.all.length > 0) {
+        const { renderCalendarChooser } = await import('./ui/calendar-chooser.js');
+        const root = document.getElementById('root');
+        renderCalendarChooser(root, {
+          user,
+          landing,
+          onSelectCalendar: enterCalendar,
+          onSignOut: async () => {
+            await appAuth.signOutRegisteredUser();
+            window.location.reload();
+          }
+        });
+        if (root) root.dataset.booted = '1';
+        window.__GATHER_BOOT_READY__ = true;
+        dismissSplashScreen();
+        return;
+      }
+    }
+    await finishAppBoot();
   } catch (err) {
     console.error('[P6] boot failed', err);
     const splash = document.getElementById('app-splash');
