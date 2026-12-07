@@ -247,13 +247,13 @@ async function checkPage(browser, baseUrl, viewport, calId, view) {
 
 async function checkManifests(browser, baseUrl) {
   const context = await browser.newContext();
-  for (const [id, expectedNameFragment] of CALENDARS) {
+  for (const [id] of CALENDARS) {
     try {
       const res = await context.request.get(`${baseUrl}manifest-${id}.json`);
       if (!res.ok()) { fail(`manifest-${id}.json`, `HTTP ${res.status()}`); continue; }
       const json = await res.json();
-      if (typeof json.name !== 'string' || !json.name.includes(expectedNameFragment)) {
-        fail(`manifest-${id}.json`, `name에 "${expectedNameFragment}"가 없음: ${json.name}`);
+      if (json.name !== '렛츠 캘린더' || json.short_name !== '렛츠 캘린더') {
+        fail(`manifest-${id}.json`, `공개 이름이 일반 이름이 아님: ${json.name}`);
       } else if (!Array.isArray(json.icons) || json.icons.length === 0) {
         fail(`manifest-${id}.json`, 'icons 배열이 비어있음');
       } else {

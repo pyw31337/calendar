@@ -66,16 +66,12 @@ function loadWorker() {
 
 const IMG = 'https://firebasestorage.googleapis.com/v0/b/demo.appspot.com/o/chatImages%2Fcal_x%2Fa_thumb_1b.webp?alt=media&token=t';
 
-test('storage images are fetched once in CORS mode, then served from the media cache', async () => {
+test('private storage images bypass the service worker and its caches', async () => {
   const w = loadWorker();
   const first = await w.dispatch(w.request(IMG));
-  assert.equal(first.status, 200);
-  assert.deepEqual(w.fetchCalls, [{ url: IMG, mode: 'cors' }]);
-  await new Promise(resolve => setTimeout(resolve, 0));
-  const second = await w.dispatch(w.request(IMG));
-  assert.equal(second.status, 200);
-  assert.equal(w.fetchCalls.length, 1, 'second view costs no download');
-  assert.ok(w.stores.get('moyeora-media-v1').map.has(IMG));
+  assert.equal(first, null);
+  assert.deepEqual(w.fetchCalls, []);
+  assert.deepEqual([...w.stores.keys()], []);
 });
 
 test('video range requests and non-storage URLs are left to the network', async () => {

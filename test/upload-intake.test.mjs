@@ -81,19 +81,17 @@ test('a saved original is kept when the thumb upload fails', async () => {
   window.__gatherFirebaseStorage = {
     ref(path) {
       const ok = path.includes('_original_');
-      return {
+      const ref = {
         path,
+        bucket: 'files.example',
+        fullPath: path,
         put() {
           return {
             cancel() {},
             pause() {},
             resume() {},
             snapshot: {
-              ref: {
-                async getDownloadURL() {
-                  return `https://files.example/${path}`;
-                }
-              }
+              ref
             },
             on(_event, _progress, error, complete) {
               if (ok) complete();

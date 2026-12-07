@@ -167,9 +167,8 @@
             history.replaceState(history.state, '', rootPath + 'app/' + id + '/' + (routedQuery ? '?' + routedQuery : '') + window.location.hash);
           } catch (_) {}
         }
-        // The install label is the calendar identity, not the service brand. The generic
-        // manifest remains 렛츠 캘린더 only when no calendar has been selected yet.
-        var titleByCalendar = { kkot: "꽃잎반", cw: "모아엘가", jhair: "제이헤어" };
+        // Keep public bootstrap markup generic; calendar names are private until sign-in.
+        var titleByCalendar = { kkot: "렛츠 캘린더", cw: "렛츠 캘린더", jhair: "렛츠 캘린더" };
         var manifestHref = (id && manifestByCalendar[id]) || 'manifest.json';
         var link = document.createElement('link');
         link.setAttribute('rel', 'manifest');
@@ -455,7 +454,7 @@
             var m = window.location.pathname.match(/\/app\/([A-Za-z0-9_-]+)/) || window.location.pathname.match(/\/share\/([A-Za-z0-9_-]+)/);
             if (m) calId = m[1];
           }
-          var titles = { kkot: "꽃잎반", cw: "모아엘가", jhair: "제이헤어" };
+          var titles = { kkot: "렛츠 캘린더", cw: "렛츠 캘린더", jhair: "렛츠 캘린더" };
           if (calId && titles[calId]) {
             var el = document.getElementById('app-splash-title');
             if (el) el.textContent = titles[calId];
