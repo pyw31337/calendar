@@ -3,6 +3,7 @@
  */
 
 import { COLOR_THEMES, COLOR_THEME_GROUPS } from '../core/color-themes.js';
+import { signOutToAuthGate } from '../core/app-auth.js';
 
 /* P6 ESM classic-compat: free names that live scripts shared via global lexical scope */
 function __gatherUiDeps() { return window.GATHER_UI_DEPS || {}; }
@@ -113,7 +114,47 @@ export function AppSettingsModal({
           /*#__PURE__*/React.createElement("ol", { style: { margin: 0, paddingLeft: '18px' } },
             helpSteps.map((step, i) => /*#__PURE__*/React.createElement("li", { key: i, style: { marginBottom: '4px' } }, step))
           )
-        )
+        ),
+        /*#__PURE__*/React.createElement("div", {
+          "aria-hidden": "true",
+          style: { height: '0', borderTop: '1px solid var(--border-subtle)', margin: '12px 0' }
+        }),
+        (() => {
+          const authUser = typeof window !== 'undefined' ? window.firebase?.auth?.()?.currentUser : null;
+          const accountLabel = String(authUser?.displayName || authUser?.email || '로그인 계정').trim();
+          const baseUrl = (typeof window !== 'undefined' && window.GATHER_APP_UTILS?.getAppBaseUrl?.(window.location)) || '';
+          const triggerLogout = () => {
+            const runSignOut = () => {
+              signOutToAuthGate(baseUrl).catch(() => {});
+            };
+            if (typeof onRequestConfirm === 'function') {
+              onRequestConfirm('로그아웃', '현재 계정에서 로그아웃할까요?', runSignOut);
+            } else {
+              setLocalConfirmDialog({ title: '로그아웃', message: '현재 계정에서 로그아웃할까요?', onConfirm: runSignOut });
+            }
+          };
+          return /*#__PURE__*/React.createElement("div", {
+            style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', padding: '8px 4px', flexWrap: 'wrap' }
+          },
+            /*#__PURE__*/React.createElement("div", { style: { minWidth: 0 } },
+              /*#__PURE__*/React.createElement("div", { style: { fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)' } }, "로그인 계정"),
+              /*#__PURE__*/React.createElement("div", { style: { fontSize: 'var(--font-size-base)', fontWeight: 700, color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, accountLabel)
+            ),
+            /*#__PURE__*/React.createElement("div", { style: { display: 'flex', gap: '8px', flexShrink: 0 } },
+              baseUrl && /*#__PURE__*/React.createElement("button", {
+                type: "button",
+                className: "btn btn-secondary",
+                onClick: () => { if (typeof window !== 'undefined') window.location.assign(baseUrl); }
+              }, "캘린더 선택"),
+              /*#__PURE__*/React.createElement("button", {
+                type: "button",
+                className: "btn btn-secondary",
+                style: { color: '#b42318' },
+                onClick: triggerLogout
+              }, "로그아웃")
+            )
+          );
+        })()
       )
     ),
     localConfirmDialog && ConfirmDialog && /*#__PURE__*/React.createElement(ConfirmDialog, {

@@ -191,7 +191,17 @@ export async function signInWithGoogle() {
 
 export async function signOutRegisteredUser() {
   if (state.auth) await state.auth.signOut();
+  else await globalThis.firebase?.auth?.()?.signOut?.();
   state.status = 'signed-out';
+}
+
+export async function signOutToAuthGate(baseUrl = '') {
+  await signOutRegisteredUser();
+  try { globalThis.localStorage?.removeItem('gather_last_active_cal_id'); } catch (_) {}
+  if (typeof globalThis.location !== 'undefined') {
+    if (baseUrl) globalThis.location.assign(baseUrl);
+    else globalThis.location.reload();
+  }
 }
 
 export function watchAccountAccess(onRevoked) {

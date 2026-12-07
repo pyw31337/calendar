@@ -17,6 +17,7 @@ import {
 import { TABLER_ICONS } from './v2/tabler-icons.js';
 import { syncThemeColor } from './v2/theme-color-sync.js';
 import { readChosenParticipantId, subscribeParticipantChange } from '../core/current-participant.js';
+import { signOutToAuthGate } from '../core/app-auth.js';
 
 const bentoClass = value => String(value || '').split(/\s+/).filter(Boolean).map(name => `bp-${name}`).join(' ');
 
@@ -231,6 +232,11 @@ const TAB_ICON_NODES = {
     ['path', { d: 'M9 17H7A5 5 0 0 1 7 7h2' }],
     ['path', { d: 'M15 7h2a5 5 0 1 1 0 10h-2' }],
     ['path', { d: 'M8 12h8' }],
+  ],
+  logout: [
+    ['path', { d: 'M14 8v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2' }],
+    ['path', { d: 'M9 12h12l-3-3' }],
+    ['path', { d: 'M18 15l3-3' }],
   ],
 };
 
@@ -3489,6 +3495,7 @@ const MORE_ITEMS = [
   { id: 'calendar-settings', label: '캘린더 설정' },
   { id: 'app-settings', label: '앱 설정' },
   { id: 'admin', label: '관리자 진입' },
+  { id: 'logout', label: '로그아웃' },
 ];
 
 const MORE_ITEM_ICONS = {
@@ -3498,6 +3505,7 @@ const MORE_ITEM_ICONS = {
   'calendar-settings': 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9c.13.36.35.68.63.94.28.26.62.44 1 .5H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z',
   'app-settings': 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
   admin: 'M12 2 3 6v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V6l-9-4Z',
+  logout: 'M14 8v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-2M9 12h12l-3-3M18 15l3-3',
 };
 
 function MoreItemIcon({ id }) {
@@ -4280,8 +4288,24 @@ export function RenewalAppShell({ activeCalId, calendar, moreContext, calendarCo
       onClosed: () => { Promise.resolve(trigger()).then(() => setOpenMoreModal(id)).catch(() => {}); },
     });
   };
+  const handleAccountLogout = () => {
+    setIsSideNavOpen(false);
+    const runSignOut = () => {
+      const baseUrl = window.GATHER_APP_UTILS?.getAppBaseUrl?.(window.location) || '';
+      signOutToAuthGate(baseUrl).catch(() => {
+        calendarContext?.showToast?.('로그아웃 중 문제가 생겼습니다. 다시 시도해 주세요.', 'error');
+      });
+    };
+    if (typeof calendarContext?.showConfirmDialog === 'function') {
+      calendarContext.showConfirmDialog('로그아웃', '현재 계정에서 로그아웃할까요?', runSignOut);
+    } else {
+      runSignOut();
+    }
+  };
+
   const handleSelectMoreItem = (id) => {
     setSelectedMoreItem(id);
+    if (id === 'logout') { handleAccountLogout(); return; }
     if (id === 'admin') { moreContext.onOpenAdmin(); return; }
     if (!REAL_MORE_MODAL_IDS.includes(id)) return; // search: selection only for now
     if (id === 'anniversaries') setAnniversaryOverride(null); // opened from the 더보기 list itself, not a date's edit/add flow
@@ -4820,6 +4844,10 @@ export function RenewalAppShell({ activeCalId, calendar, moreContext, calendarCo
       React.createElement('button', { type: 'button', className: bentoClass('side-nav-item renewal-shell-side-nav-quick-item'), title: '설정', onClick: () => openMoreModalById('app-settings') },
         React.createElement('span', { className: bentoClass('side-nav-item-icon') }, React.createElement(TabIcon, { id: 'settings' })),
         React.createElement('span', { className: bentoClass('side-nav-item-title') }, '설정')
+      ),
+      React.createElement('button', { type: 'button', className: bentoClass('side-nav-item renewal-shell-side-nav-quick-item'), title: '로그아웃', onClick: handleAccountLogout },
+        React.createElement('span', { className: bentoClass('side-nav-item-icon') }, React.createElement(TabIcon, { id: 'logout' })),
+        React.createElement('span', { className: bentoClass('side-nav-item-title') }, '로그아웃')
       ),
       React.createElement('button', { type: 'button', className: bentoClass('side-nav-collapse-btn renewal-shell-side-collapse'), title: isSideNavCollapsed ? '메뉴 펼치기' : '메뉴 접기', 'aria-label': isSideNavCollapsed ? '메뉴 펼치기' : '메뉴 접기', onClick: () => {
         // Phone/tablet keeps the expanded PC rail as an overlay. 접기 dismisses

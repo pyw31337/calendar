@@ -171,6 +171,7 @@ function installSecureImageSource(target) {
   if (!descriptor?.get || !descriptor?.set || descriptor.set.__gatherSecureMediaWrapped) return;
   const nativeSet = descriptor.set;
   const nativeSetAttribute = prototype.setAttribute;
+  const nativeRemoveAttribute = prototype.removeAttribute;
   const setSecureSource = function setSecureSource(value) {
     const raw = String(value || '');
     if (!isFirebaseStorageUrl(raw)) {
@@ -186,8 +187,12 @@ function installSecureImageSource(target) {
       nativeSet.call(this, cached);
       return;
     }
+    if (requestedSources.get(this) === raw) return;
     requestedSources.set(this, raw);
-    nativeSet.call(this, '');
+    // Remove `src` while fetching instead of assigning `''`: setting `src=""` resolves to the
+    // HTML document URL and fires an immediate `error` event that makes MediaThumb unmount the
+    // <img> before the authenticated Storage fetch finishes.
+    nativeRemoveAttribute.call(this, 'src');
     resolveCachedObjectUrl(raw).then(objectUrl => {
       if (requestedSources.get(this) !== raw) return;
       requestedSources.delete(this);
@@ -196,7 +201,8 @@ function installSecureImageSource(target) {
     }).catch(error => {
       if (requestedSources.get(this) === raw) {
         requestedSources.delete(this);
-        nativeSet.call(this, '');
+        nativeRemoveAttribute.call(this, 'src');
+        try { this.dispatchEvent(new Event('error')); } catch (_) {}
       }
       console.warn('[secure-media] authenticated image read failed', error?.code || error?.message || error);
     });
@@ -217,19 +223,9 @@ async function secureImage(image) {
   if (!raw || !isFirebaseStorageUrl(raw) || pendingImages.get(image) === raw) return;
   pendingImages.set(image, raw);
   try {
-    const objectUrl = await resolveCachedObjectUrl(raw);
-    if (pendingImages.get(image) !== raw || !image.isConnected || image.getAttribute('src') !== raw) return;
-    activeObjectUrls.set(image, objectUrl);
-    image.src = objectUrl;
-    pendingImages.delete(image);
-  } catch (error) {
-    // Keep a broken image placeholder instead of leaving a bearer URL in the DOM or retrying it
-    // anonymously. The account gate and Storage rules remain the access boundary.
-    if (pendingImages.get(image) === raw) {
-      image.removeAttribute('src');
-      pendingImages.delete(image);
-    }
-    console.warn('[secure-media] authenticated image read failed', error?.code || error?.message || error);
+    image.src = raw;
+  } finally {
+    if (pendingImages.get(image) === raw) pendingImages.delete(image);
   }
 }
 
