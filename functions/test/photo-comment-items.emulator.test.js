@@ -4,6 +4,7 @@
 //   npm run test:functions:emulator   (from the repo root)
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { ensureActiveTestAccount, authenticatedFetch } = require('./firestore-auth-context');
 const { initializeApp } = require('firebase-admin/app');
 const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const items = require('../photo-comment-items');
@@ -18,9 +19,10 @@ const str = v => ({ stringValue: v });
 const num = v => ({ integerValue: String(v) });
 const nul = () => ({ nullValue: null });
 const restBase = cal => `http://${host}/v1/projects/${project}/databases/(default)/documents/calendars/${cal}`;
-const put = (cal, path, fields, query = '') => fetch(`${restBase(cal)}/${path}${query}`, {
+const put = (cal, path, fields, query = '') => authenticatedFetch(`${restBase(cal)}/${path}${query}`, {
   method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields })
 });
+test.before(async () => ensureActiveTestAccount());
 const comment = (id, extra = {}) => ({
   id: str(id), assetKey: str('asset:v1:abc'), participantId: str('p_yuri'), text: str('좋다'),
   createdAt: num(1790000000000), updatedAt: num(1790000000000), deletedAt: nul(), ...extra
@@ -32,7 +34,7 @@ test('rules: a browser can add, edit and soft-delete one comment, never hard-del
   assert.equal((await put(cal, 'photoCommentItems/cmt_1', comment('cmt_1', { text: str('수정') }))).status, 200, 'edit');
   assert.equal((await put(cal, 'photoCommentItems/cmt_1', comment('cmt_1', { deletedAt: num(1790000001000) }))).status, 200, 'soft delete');
   assert.equal((await put(cal, 'photoCommentItems/cmt_1', comment('cmt_1'))).status, 200, 'undo delete');
-  assert.equal((await fetch(`${restBase(cal)}/photoCommentItems/cmt_1`, { method: 'DELETE' })).status, 403, 'no hard delete');
+  assert.equal((await authenticatedFetch(`${restBase(cal)}/photoCommentItems/cmt_1`, { method: 'DELETE' })).status, 403, 'no hard delete');
 });
 
 test('rules: malformed or rewritten comments are rejected', async () => {
@@ -46,7 +48,7 @@ test('rules: malformed or rewritten comments are rejected', async () => {
   assert.equal((await put(cal, 'photoCommentItems/cmt_7', comment('cmt_7', { migratedFrom: str('photoComments') }))).status, 403, 'only the migration marks migrated items');
   assert.equal((await put(cal, 'photoCommentItems/cmt_1', comment('cmt_1', { createdAt: num(5) }))).status, 403, 'createdAt is fixed');
   assert.equal((await put(cal, 'photoCommentSummary/counts', { counts: { mapValue: { fields: {} } } })).status, 403, 'summary is server-only');
-  assert.equal((await fetch(`${restBase(cal)}/photoCommentSummary/counts`)).status === 403, false, 'summary is readable');
+  assert.equal((await authenticatedFetch(`${restBase(cal)}/photoCommentSummary/counts`)).status === 403, false, 'summary is readable');
 });
 
 test('legacy threads migrate create-only to their one owning photo, and counts follow', async () => {

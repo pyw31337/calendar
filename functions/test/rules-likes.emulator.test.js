@@ -5,6 +5,7 @@
 //   npm run test:functions:emulator   (from the repo root)
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { ensureActiveTestAccount, authenticatedFetch } = require('./firestore-auth-context');
 
 const host = process.env.FIRESTORE_EMULATOR_HOST;
 if (!host) throw new Error('Run under `firebase emulators:exec` (FIRESTORE_EMULATOR_HOST unset).');
@@ -20,15 +21,17 @@ const like = (extra = {}) => ({
   thumb: str('https://example.test/t.jpg'), url: str('https://example.test/f.jpg'),
   likedAt: num(1790000000000), target: map({ messageId: str('m1'), imageIndex: num(0) }), ...extra
 });
-const put = (id, fields) => fetch(`${base}/${id}`, {
+const put = (id, fields) => authenticatedFetch(`${base}/${id}`, {
   method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields })
 });
+
+test.before(async () => ensureActiveTestAccount());
 
 test('a like document can be created, read and deleted', async () => {
   const id = 'photo_0123456789abcdef';
   assert.equal((await put(id, like())).status, 200);
-  assert.equal((await fetch(`${base}/${id}`)).status, 200);
-  assert.equal((await fetch(`${base}/${id}`, { method: 'DELETE' })).status, 200);
+  assert.equal((await authenticatedFetch(`${base}/${id}`)).status, 200);
+  assert.equal((await authenticatedFetch(`${base}/${id}`, { method: 'DELETE' })).status, 200);
 });
 
 test('every like kind is accepted', async () => {

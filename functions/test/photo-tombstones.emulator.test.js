@@ -5,6 +5,7 @@
 //   npm run test:functions:emulator   (from the repo root)
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { ensureActiveTestAccount, authenticatedFetch } = require('./firestore-auth-context');
 
 if (!process.env.FIRESTORE_EMULATOR_HOST) throw new Error('Run under `firebase emulators:exec` (FIRESTORE_EMULATOR_HOST unset).');
 
@@ -20,6 +21,7 @@ const CAL = `cal_${CAL_ID}`;
 const db = getFirestore();
 const bucket = getStorage().bucket(BUCKET);
 const root = db.collection('calendars').doc(CAL);
+test.before(async () => ensureActiveTestAccount());
 const hex = n => String(n).repeat(64).slice(0, 64);
 const fp = n => `sha256:${hex(n)}`;
 const path = (name, kind) => `chatImages/${CAL_ID}/${name}_${kind}_10b.jpg`;
@@ -124,8 +126,8 @@ test('browsers can read a note (batchGet included) but never write one', async (
   await reset();
   await root.collection('photoTombstones').doc(hex(6)).set({ fingerprint: fp(6), imageUrl: photo('e').imageUrl, thumbUrl: photo('e').thumbUrl, assetKey: 'asset:v1:x', deletedAt: 1 });
   const name = `projects/${PROJECT}/databases/(default)/documents/calendars/${CAL}/photoTombstones`;
-  assert.equal((await fetch(`${rest}/calendars/${CAL}/photoTombstones/${hex(6)}`)).status, 200);
-  const batch = await fetch(`${rest}:batchGet`, {
+  assert.equal((await authenticatedFetch(`${rest}/calendars/${CAL}/photoTombstones/${hex(6)}`)).status, 200);
+  const batch = await authenticatedFetch(`${rest}:batchGet`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ documents: [`${name}/${hex(6)}`, `${name}/${hex(7)}`] }),
   });
@@ -135,12 +137,12 @@ test('browsers can read a note (batchGet included) but never write one', async (
   assert.equal(rows.filter(row => row.missing).length, 1);
   assert.equal(rows.find(row => row.found).found.fields.imageUrl.stringValue, photo('e').imageUrl);
 
-  const forged = await fetch(`${rest}/calendars/${CAL}/photoTombstones/${hex(8)}`, {
+  const forged = await authenticatedFetch(`${rest}/calendars/${CAL}/photoTombstones/${hex(8)}`, {
     method: 'PATCH', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ fields: { fingerprint: { stringValue: fp(8) }, imageUrl: { stringValue: 'https://evil.test/x.jpg' } } }),
   });
   assert.equal(forged.status, 403);
-  const removed = await fetch(`${rest}/calendars/${CAL}/photoTombstones/${hex(6)}`, { method: 'DELETE' });
+  const removed = await authenticatedFetch(`${rest}/calendars/${CAL}/photoTombstones/${hex(6)}`, { method: 'DELETE' });
   assert.equal(removed.status, 403);
-  assert.equal((await fetch(`${rest}/calendars/not-a-calendar/photoTombstones/${hex(6)}`)).status, 403);
+  assert.equal((await authenticatedFetch(`${rest}/calendars/not-a-calendar/photoTombstones/${hex(6)}`)).status, 403);
 });
