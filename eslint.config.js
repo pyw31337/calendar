@@ -97,6 +97,14 @@ export default [
       sourceType: 'commonjs',
       globals: globals.node
     },
+  {
+    files: ['functions/scripts/**/*.js'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      sourceType: 'commonjs',
+      globals: globals.node
+    }
+  },
     rules: {
       'no-unused-vars': ['warn', { args: 'none', varsIgnorePattern: '^_', caughtErrors: 'none' }],
       'no-empty': ['error', { allowEmptyCatch: true }]

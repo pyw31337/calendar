@@ -1,5 +1,3 @@
-const esc = value => String(value || '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-
 function errorText(error) {
   const code = String(error?.code || '');
   if (code.includes('email-already-in-use')) return '이미 가입된 이메일입니다. 로그인해 주세요.';
