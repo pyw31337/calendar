@@ -1,4 +1,4 @@
-import { firebaseConfig } from './app-firebase-data.js';
+import { firebaseConfig } from './firebase-config.js';
 import { sanitizeText, withTimeout, getDirectChatMediaInfo } from './app-domain-helpers.js';
 
 const React = window.React;

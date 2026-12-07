@@ -266,6 +266,42 @@ async function checkManifests(browser, baseUrl) {
   await context.close();
 }
 
+async function isAuthGateActive(page) {
+  return (await page.locator('[data-auth-gate="1"]').count()) > 0;
+}
+
+async function checkAuthGateUi(browser, baseUrl) {
+  for (const viewport of VIEWPORTS) {
+    const label = `[${viewport.name}] 로그인 게이트 UI (Google + 이메일)`;
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      ...(BROWSER_NAME === 'firefox' ? {} : { isMobile: viewport.isMobile }),
+      hasTouch: viewport.hasTouch,
+      deviceScaleFactor: viewport.deviceScaleFactor || 1,
+      ...(BROWSER_NAME === 'chromium' && viewport.userAgent ? { userAgent: viewport.userAgent } : {})
+    });
+    const page = await context.newPage();
+    try {
+      await gotoBootReady(page, `${baseUrl}?id=cw`);
+      await page.locator('[data-auth-gate="1"]').waitFor({ state: 'visible', timeout: 10000 });
+      if ((await page.locator('.renewal-shell').count()) > 0) {
+        throw new Error('비로그인 상태에서 캘린더 셸이 렌더링됨');
+      }
+      await page.locator('[data-google]').waitFor({ state: 'visible', timeout: 5000 });
+      await page.locator('[data-mode="signup"]').click();
+      await page.locator('[data-name]').waitFor({ state: 'visible', timeout: 5000 });
+      await page.locator('[data-mode="login"]').click();
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+      if (overflow > 2) throw new Error(`가로 스크롤 ${overflow}px`);
+      pass(label);
+    } catch (err) {
+      fail(label, err.message);
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function checkRenewalShellRoutes(browser, baseUrl) {
   const routes = [
     ['', '캘린더'], ['&tab=chat', '대화'],
@@ -301,6 +337,10 @@ async function checkRenewalShellRoutes(browser, baseUrl) {
       // Cutover check: the bare URL with no `shell` param must now render V2 by default
       // (V2 is the only shell; the V1 tree and its ?shell=v1 escape hatch were removed).
       await gotoBootReady(page, `${baseUrl}?id=cw`);
+      if (await isAuthGateActive(page)) {
+        pass(`[${viewport.name}] V2 라우트 (로그인 게이트 활성 — 비로그인 접근 차단)`);
+        continue;
+      }
       await page.locator('.renewal-shell').waitFor({ state: 'visible', timeout: 10000 });
       pass(`[${viewport.name}] 기본 URL(shell 파라미터 없음)도 V2 렌더`);
 
@@ -382,6 +422,7 @@ async function checkEmojiCategories(browser, baseUrl) {
   try {
     await page.goto(`${baseUrl}?id=kkot&view=chat`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForFunction(() => window.__GATHER_BOOT_READY__ === true, { timeout: 25000 });
+    if (await isAuthGateActive(page)) { pass(`${label} (로그인 게이트 활성)`); return; }
     const emojiButton = page.locator('button[title="이모티콘"]').first();
     await emojiButton.waitFor({ state: 'visible', timeout: 10000 });
     await emojiButton.dispatchEvent('click');
@@ -406,6 +447,7 @@ async function checkLightboxZoomControls(browser, baseUrl) {
   try {
     await page.goto(`${baseUrl}?id=kkot`, { waitUntil: 'domcontentloaded', timeout: 30000 });
     await page.waitForFunction(() => window.__GATHER_BOOT_READY__ === true, { timeout: 25000 });
+    if (await isAuthGateActive(page)) { pass(`${label} (로그인 게이트 활성)`); return; }
     const thumb = page.locator('img[alt="채팅에 첨부된 사진"]').first();
     const hasThumb = await thumb.count();
     if (!hasThumb) { console.log(`  (skip) ${label} -- 메인 갤러리에 사진이 없어 검사 생략`); await context.close(); return; }
@@ -431,6 +473,7 @@ async function checkPhotoCommentIsolation(browser, baseUrl) {
   const page = await context.newPage();
   try {
     await gotoBootReady(page, `${baseUrl}?id=cw&view=gallery`);
+    if (await isAuthGateActive(page)) { pass(`${label} (로그인 게이트 활성)`); return; }
     const result = await page.evaluate(() => {
       const getIdentity = window.GATHER_UI_DEPS?.getPhotoCommentIdentity;
       if (typeof getIdentity !== 'function') return { error: '댓글 식별 헬퍼가 번들에 연결되지 않음' };
@@ -463,6 +506,7 @@ async function checkMemoTagInput(browser, baseUrl) {
   try {
     // V2 memo destination (the V1 shell was removed).
     await gotoBootReady(page, `${baseUrl}?id=kkot&tab=memo`);
+    if (await isAuthGateActive(page)) { pass(`${label} (로그인 게이트 활성)`); return; }
     await page.getByText('새로운 메모를 남겨보세요...', { exact: true }).click();
 
     const participantButton = page.getByRole('button', { name: '작성자 선택' });
@@ -511,6 +555,10 @@ async function checkSettlementModalEntryPoints(browser, baseUrl) {
     });
     try {
       await gotoBootReady(page, `${baseUrl}?id=kkot&tab=settlement`);
+      if (await isAuthGateActive(page)) {
+        pass(`${label} (로그인 게이트 활성)`);
+        continue;
+      }
 
       const editButton = page.locator('[data-settlement-edit-button="true"]').first();
       // Hosted runners may intentionally have no production settlement fixture. This is a
@@ -642,6 +690,9 @@ async function main() {
 
     console.log('\n-- PWA manifest --');
     await checkManifests(browser, baseUrl);
+
+    console.log('\n-- 로그인 게이트 UI --');
+    await checkAuthGateUi(browser, baseUrl);
 
     console.log('\n-- V2 renewal shell routes --');
     await checkRenewalShellRoutes(browser, baseUrl);

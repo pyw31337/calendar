@@ -326,9 +326,6 @@ async function boot() {
     // continue into the calendar UI without an active registered account.
     const appAuth = await import('./core/app-auth.js');
     appAuth.installFirestoreAuthFetch(window);
-    // Initialize the Firebase app before Auth starts; the normal app module imports the same
-    // cached module later after authentication has passed.
-    await import('./core/app-firebase-data.js');
     const authStatus = await appAuth.startRegisteredAuth({ loadScript: src => loadScriptWithRetry(src, 15000) });
     if (authStatus !== 'authorized') {
       const { renderAuthGate } = await import('./ui/auth-gate.js');
@@ -397,8 +394,8 @@ async function boot() {
     // app-firebase-data.js's top-level firebase.initializeApp() call (evaluated as part of this
     // import) can safely assume window.firebase exists.
     const { __gatherStartApp: startApp } = await import('./core/app-main.js');
-    appAuth.watchAccountAccess(() => window.location.reload());
     startApp();
+    appAuth.watchAccountAccess(() => window.location.reload());
     // Closing sheets/modals fade and slide out instead of vanishing in one frame (V2 only).
     installOverlayExitMotion(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
     // Text fields: capsule when one line, rounded box sized to a wrapped placeholder (V2).

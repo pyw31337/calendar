@@ -85,3 +85,56 @@ test('an active registered account is required before the app can start', async 
   assert.equal(status, 'authorized');
   assert.equal(await auth.getIdTokenSafe(), 'member-token');
 });
+
+test('startRegisteredAuth initializes Firebase app when compat SDK is loaded but uninitialized', async () => {
+  auth.__resetAuthStateForTests();
+  let initializedWith = null;
+  const user = { uid: 'member-2', isAnonymous: false, getIdToken: async () => 'google-token' };
+  const fakeAuth = { currentUser: user, onAuthStateChanged() { return () => {}; } };
+  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true }) }) }) }) };
+  const fb = {
+    apps: [],
+    initializeApp(cfg) {
+      initializedWith = cfg;
+      this.apps.push({ options: cfg });
+    },
+    auth: () => fakeAuth,
+    firestore: () => db
+  };
+  const status = await auth.startRegisteredAuth({ firebaseGlobal: () => fb });
+  assert.equal(status, 'authorized');
+  assert.equal(initializedWith?.projectId, 'metro-live-2918e');
+});
+
+test('signInWithGoogle invokes GoogleAuthProvider with account selection prompt', async () => {
+  auth.__resetAuthStateForTests();
+  const calls = [];
+  class FakeGoogleAuthProvider {
+    setCustomParameters(params) { calls.push(['params', params]); }
+  }
+  const fakeAuth = {
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
+    async signInWithPopup(provider) {
+      calls.push(['popup', provider instanceof FakeGoogleAuthProvider]);
+      return { user: { uid: 'g-1' } };
+    }
+  };
+  const prevFirebase = globalThis.firebase;
+  globalThis.firebase = {
+    apps: [{}],
+    auth: Object.assign(() => fakeAuth, { GoogleAuthProvider: FakeGoogleAuthProvider })
+  };
+  try {
+    const status = await auth.startRegisteredAuth();
+    assert.equal(status, 'signed-out');
+    const result = await auth.signInWithGoogle();
+    assert.equal(result.user.uid, 'g-1');
+    assert.deepEqual(calls, [
+      ['params', { prompt: 'select_account' }],
+      ['popup', true]
+    ]);
+  } finally {
+    globalThis.firebase = prevFirebase;
+  }
+});

@@ -470,19 +470,24 @@ export function AdminDashboard({ initialCalendars }) {
     return () => { cancelled = true; };
   }, [activeTab, adminViewMode, userAdminRefresh]);
 
-  const disableRegisteredUser = async user => {
+  const disableRegisteredUser = user => {
     if (!user?.uid || !user.active || user.email?.toLowerCase() === 'pyw213@naver.com') return;
-    if (!window.confirm(`${user.email || user.displayName || user.uid} 계정을 강제 탈퇴 처리할까요?\n로그인과 서비스 데이터 접근이 차단됩니다.`)) return;
-    const session = getAdminSession();
-    if (!session?.password) { setRegisteredUsersError('관리자 세션이 만료되었습니다. 다시 로그인해 주세요.'); return; }
-    setDisablingUid(user.uid);
-    try {
-      await callUserAdminEndpoint('adminDisableRegisteredUser', { password: session.password, uid: user.uid });
-      setRegisteredUsers(rows => rows.map(row => row.uid === user.uid ? { ...row, active: false } : row));
-      showAdminToast('계정을 강제 탈퇴 처리했습니다.', 'success');
-    } catch (error) {
-      setRegisteredUsersError(error.message || '계정 탈퇴 처리에 실패했습니다.');
-    } finally { setDisablingUid(''); }
+    requestConfirm(
+      '계정 강제 탈퇴',
+      `${user.email || user.displayName || user.uid} 계정을 강제 탈퇴 처리할까요?\n로그인과 서비스 데이터 접근이 차단됩니다.`,
+      async () => {
+        const session = getAdminSession();
+        if (!session?.password) { setRegisteredUsersError('관리자 세션이 만료되었습니다. 다시 로그인해 주세요.'); return; }
+        setDisablingUid(user.uid);
+        try {
+          await callUserAdminEndpoint('adminDisableRegisteredUser', { password: session.password, uid: user.uid });
+          setRegisteredUsers(rows => rows.map(row => row.uid === user.uid ? { ...row, active: false } : row));
+          showAdminToast('계정을 강제 탈퇴 처리했습니다.', 'success');
+        } catch (error) {
+          setRegisteredUsersError(error.message || '계정 탈퇴 처리에 실패했습니다.');
+        } finally { setDisablingUid(''); }
+      }
+    );
   };
 
   // 밈 이미지 풀은 calendarId로 나뉘지 않는 전역 컬렉션이라, 탭을 처음 열 때 한 번만 불러온다.
@@ -2341,7 +2346,21 @@ export function AdminDashboard({ initialCalendars }) {
           onClick: () => setUserAdminRefresh(value => value + 1)
         }, registeredUsersLoading ? '불러오는 중…' : '새로고침')
       ),
-      registeredUsersError && /*#__PURE__*/React.createElement("div", { role: 'alert', style: { marginTop: '14px', color: '#b42318', fontSize: '0.9rem' } }, registeredUsersError),
+      registeredUsersError && /*#__PURE__*/React.createElement("div", { role: 'alert', style: { marginTop: '14px', color: '#b42318', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' } },
+        /*#__PURE__*/React.createElement("span", null, registeredUsersError),
+        registeredUsersError.includes('관리자 인증 계정') && window.firebase?.auth?.()?.currentUser && !window.firebase.auth().currentUser.emailVerified && /*#__PURE__*/React.createElement("button", {
+          type: 'button',
+          className: 'btn btn-secondary',
+          onClick: async () => {
+            try {
+              await window.firebase.auth().currentUser.sendEmailVerification();
+              showAdminToast('인증 메일을 보냈습니다. 메일함에서 인증 후 새로고침해 주세요.', 'success');
+            } catch (err) {
+              showAdminToast(err?.message || '인증 메일을 보내지 못했습니다.', 'error');
+            }
+          }
+        }, '인증 메일 보내기')
+      ),
       registeredUsersLoading && registeredUsers.length === 0
         ? /*#__PURE__*/React.createElement("p", { style: { padding: '20px 0', color: 'var(--text-muted)' } }, "가입 이력을 불러오는 중입니다…")
         : registeredUsers.length === 0

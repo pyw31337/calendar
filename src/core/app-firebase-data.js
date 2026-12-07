@@ -60,6 +60,7 @@ import {
 } from './app-domain-helpers.js';
 import { enqueueWriteOperation } from './app-write-queue.js';
 import { mergeCategoriesById } from './calendar-settings-diff.js';
+import { firebaseConfig } from './firebase-config.js';
 const GATHER_APP_CONSTANTS = window.GATHER_APP_CONSTANTS || {};
 const GATHER_APP_UTILS = window.GATHER_APP_UTILS || {};
 const FIRESTORE_REQUEST_TIMEOUT_MS = 12000;
@@ -1017,15 +1018,6 @@ function subscribeAnniversaries(calId, onSnapshot, onError) {
 }
 
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAEtPNOA2IxUwEt62SSEG1FKdv1g2pQVMI",
-  authDomain: "metro-live-2918e.firebaseapp.com",
-  projectId: "metro-live-2918e",
-  storageBucket: "metro-live-2918e.firebasestorage.app",
-  messagingSenderId: "154827314076",
-  appId: "1:154827314076:web:9cf0148e89914033c5ee59",
-  measurementId: "G-JF0HTXZVV0"
-};
 if (typeof window !== "undefined") window.__gatherFirebaseConfig = firebaseConfig;
 let firebaseDb = null;
 if (typeof window !== 'undefined' && window.__GATHER_FIREBASE_STATE_VERSION == null) window.__GATHER_FIREBASE_STATE_VERSION = 0;
@@ -1160,7 +1152,7 @@ function attemptFirebaseInit() {
       // browser (mobile just happened to work fine on Firestore's untouched default transport;
       // PC Whale didn't). Passing both flags explicitly while merging the settings applies
       // forced long-polling without inheriting auto-detection or replacing the default host.
-      if (!firestoreSettingsApplied) {
+      if (!firestoreSettingsApplied && !(typeof window !== 'undefined' && window.__gatherFirestoreSettingsApplied)) {
         // Safari/WebKit intermittently rejects the forced WebChannel XHR as an access-control
         // failure on image-heavy pages. Let its SDK select the transport automatically; keep the
         // proven forced-long-polling workaround for Whale/Chromium and Firefox.
@@ -1178,6 +1170,7 @@ function attemptFirebaseInit() {
           experimentalAutoDetectLongPolling: isAppleWebKit
         });
         firestoreSettingsApplied = true;
+        if (typeof window !== 'undefined') window.__gatherFirestoreSettingsApplied = true;
       }
     } catch (settingsErr) {
       console.warn('Firestore settings init notice:', settingsErr);

@@ -6,6 +6,8 @@
  * fetch wrapper installed here, so none of the ~50 call sites need to change.
  */
 
+import { applyFirestoreTransportSettings, ensureFirebaseApp } from './firebase-config.js';
+
 const FIRESTORE_REST_PREFIX = 'https://firestore.googleapis.com/';
 // A REST call made while sign-in is still in flight waits at most this long for the token.
 const TOKEN_WAIT_MS = 1500;
@@ -93,7 +95,7 @@ export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalT
   state.status = 'loading';
   state.ready = (async () => {
     try {
-      let fb = firebaseGlobal();
+      let fb = ensureFirebaseApp(firebaseGlobal);
       if (!fb || !fb.apps || !fb.apps.length) throw new Error('firebase app not initialized');
       if (typeof fb.auth !== 'function') {
         if (typeof loadScript !== 'function') throw new Error('no script loader');
@@ -137,6 +139,7 @@ export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalT
 }
 
 async function waitForActiveAccount(firebase, user) {
+  applyFirestoreTransportSettings(firebase);
   const db = firebase.firestore();
   for (let attempt = 0; attempt < 12; attempt += 1) {
     try {
@@ -164,7 +167,18 @@ export async function createEmailAccount(email, password, displayName = '') {
   const credential = await state.auth.createUserWithEmailAndPassword(String(email || '').trim(), String(password || ''));
   const name = String(displayName || '').trim().slice(0, 80);
   if (name && credential.user?.updateProfile) await credential.user.updateProfile({ displayName: name });
+  if (credential.user && !credential.user.emailVerified && typeof credential.user.sendEmailVerification === 'function') {
+    credential.user.sendEmailVerification().catch(() => {});
+  }
   return credential;
+}
+
+export async function sendVerificationEmail() {
+  const user = state.auth?.currentUser;
+  if (!user || typeof user.sendEmailVerification !== 'function') {
+    throw new Error('이메일 인증을 보낼 로그인 계정이 없습니다.');
+  }
+  await user.sendEmailVerification();
 }
 
 export async function signInWithGoogle() {
