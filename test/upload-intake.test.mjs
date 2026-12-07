@@ -102,6 +102,14 @@ test('a saved original is kept when the thumb upload fails', async () => {
         async delete() {
           deleted.push(path);
         },
+        async getMetadata() {
+          if (!ok) {
+            const err = new Error('missing');
+            err.code = 'storage/object-not-found';
+            throw err;
+          }
+          return { size: '1' };
+        },
         async getDownloadURL() {
           const err = new Error('missing');
           err.code = 'storage/object-not-found';

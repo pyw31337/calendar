@@ -1200,6 +1200,13 @@ function isHttpsDownloadUrl(url) {
 }
 
 async function readExistingDownloadUrl(ref) {
+  try {
+    // A tokenless URL is only a stable object address, not proof the upload completed.
+    // Confirm the object survived before returning it after a watchdog timeout.
+    await ref.getMetadata();
+  } catch (_) {
+    return '';
+  }
   const url = getTokenlessStorageUrl(ref);
   return isHttpsDownloadUrl(url) ? url : '';
 }
