@@ -29,6 +29,7 @@ ops-backups/
 *.png
 !history/*.png
 !icons/*.png
+!og-1200x630.png
 scripts/data/*
 !scripts/data/culture-poster-cache.json
 
