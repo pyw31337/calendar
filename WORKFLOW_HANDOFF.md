@@ -25,3 +25,12 @@ The authoritative workflow files remain in this repository under `.github/workfl
 - To roll back the auth bootstrap in these workflows, restore the prior `firestore-anon-auth.mjs` import and remove the step-level `GOOGLE_APPLICATION_CREDENTIALS_JSON` mapping. Do not roll back the registered-user Firestore/Storage rules while keeping the app's registration gate enabled.
 - The source workflow files are authoritative; no schedule, trigger, or secret name changed.
 - Storage photos now use authenticated `getBlob()` reads and are excluded from service-worker caches. Keep `storage-cors.json` aligned with the production origin. After deploying the new client and rules, run `node functions/scripts/rotate-storage-download-tokens.js` once with Firebase Admin credentials to revoke legacy bearer URLs and set private no-store metadata.
+
+## 2026-12-07 Firebase 프로젝트 이관 (letscalendar-app)
+
+- The Firebase backend moved from `metro-live-2918e` to `letscalendar-app` (Blaze, asia-northeast3 Firestore, US-WEST1 Storage). The old project keeps its data as a rollback path and still hosts `hairShops` for the hair-shop app, so do not delete anything there.
+- The `FIREBASE_SERVICE_ACCOUNT` Actions secret now holds the `letscalendar-app` service-account key; every workflow that authenticates through `scripts/lib/firestore-service-auth.mjs` therefore targets the new project.
+- `deploy-firebase-backend.yml` passes `--project letscalendar-app` and writes `functions/.env.letscalendar-app`. Scheduled functions keep their Cloud Scheduler jobs in `us-central1` with `Asia/Seoul` time zones.
+- Firestore documents were copied by export/import including all subcollections (56,387 documents). Media URLs stored inside documents were repointed to `letscalendar-app.firebasestorage.app`; new uploads already use the new bucket.
+- Storage rules call `firestore.get()`; the project needs `roles/firebaserules.firestoreServiceAgent` on `service-<number>@firebase-rules` and `service-<number>@gcp-sa-firebasestorage`, otherwise every media read is denied.
+- Roll back by restoring the previous client config/workflow project id and the old `FIREBASE_SERVICE_ACCOUNT` value; no data needs to be moved back because `metro-live-2918e` was left intact.
