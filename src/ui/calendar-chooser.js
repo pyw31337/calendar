@@ -22,6 +22,7 @@ export function renderCalendarChooser(root, {
   const allCalendars = Array.isArray(landing?.all) ? landing.all : [];
   const initialMatched = Array.isArray(landing?.matched) ? landing.matched : [];
   const lastActiveCalId = String(landing?.lastActiveCalId || '').trim();
+  const isAdmin = Boolean(landing?.isAdmin);
   const hasMultipleMatches = initialMatched.length > 1;
 
   root.dataset.booted = '0';
@@ -67,10 +68,12 @@ export function renderCalendarChooser(root, {
       userEmail
     });
     const matched = scored.filter(cal => cal.matchedParticipants.length > 0);
-    const ordered = [
-      ...matched,
-      ...scored.filter(cal => cal.matchedParticipants.length === 0)
-    ];
+    const ordered = !isAdmin && hasMultipleMatches
+      ? (String(queryText || '').trim() ? matched : initialMatched)
+      : [
+          ...matched,
+          ...scored.filter(cal => cal.matchedParticipants.length === 0)
+        ];
     if (!ordered.length) {
       listEl.innerHTML = '<div style="padding:16px;border-radius:12px;background:#f7f8fc;color:#657188;font-size:14px">불러올 수 있는 캘린더가 없습니다.</div>';
       return;

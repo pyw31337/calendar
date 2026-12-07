@@ -92,3 +92,58 @@ test('resolveCalendarLanding returns chooser state when multiple or zero calenda
   assert.equal(none.matched.length, 0);
   assert.equal(none.all.length, 3);
 });
+
+test('resolveCanChooseCalendars shows chooser only for admins or multi-calendar members', async () => {
+  resolver.__resetCalendarResolverForTests();
+  const db = fakeDb({
+    kkot: {
+      id: 'kkot',
+      title: '꽃잎반 캘린더',
+      participants: [{ id: 'k1', name: '박영우' }, { id: 'k2', name: '김유리' }, { id: 'k3', name: '유장용' }]
+    },
+    cw: {
+      id: 'cw',
+      title: '모아엘가 캘린더',
+      participants: [{ id: 'c1', name: '박영우' }, { id: 'c2', name: '김유리' }, { id: 'c3', name: '송은혜' }]
+    },
+    jhair: {
+      id: 'jhair',
+      title: '제이헤어',
+      participants: [{ id: 'j1', name: '박영우' }, { id: 'j2', name: '김유리' }]
+    }
+  });
+  const calendarIds = ['kkot', 'cw', 'jhair'];
+
+  assert.equal(
+    await resolver.resolveCanChooseCalendars({
+      user: { uid: 'u-pyw', email: 'pyw213@naver.com', displayName: '' },
+      db,
+      calendarIds
+    }),
+    true
+  );
+  assert.equal(
+    await resolver.resolveCanChooseCalendars({
+      user: { uid: 'u-yuri', email: 'yuri@example.com', displayName: '김유리' },
+      db,
+      calendarIds
+    }),
+    true
+  );
+  assert.equal(
+    await resolver.resolveCanChooseCalendars({
+      user: { uid: 'u-jy', email: 'jy@example.com', displayName: '유장용' },
+      db,
+      calendarIds
+    }),
+    false
+  );
+  assert.equal(
+    await resolver.resolveCanChooseCalendars({
+      user: { uid: 'u-eh', email: 'eh@example.com', displayName: '송은혜' },
+      db,
+      calendarIds
+    }),
+    false
+  );
+});

@@ -421,7 +421,17 @@ async function boot() {
       const user = appAuth.getFirebaseAuth()?.currentUser || null;
       const db = window.firebase?.firestore?.() || null;
       const calendarIds = window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS || [];
-      const landing = await resolveCalendarLanding({ user, db, calendarIds, lastActiveCalId }).catch(() => null);
+      const isAdminSessionActive = (() => {
+        try {
+          const raw = window.sessionStorage?.getItem('gather_admin_session_v1');
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          return Boolean(parsed?.password && parsed?.authenticatedAt && (Date.now() - parsed.authenticatedAt <= 24 * 60 * 60 * 1000));
+        } catch (_) {
+          return false;
+        }
+      })();
+      const landing = await resolveCalendarLanding({ user, db, calendarIds, lastActiveCalId, isAdminSessionActive }).catch(() => null);
       if (forceChooser) {
         try {
           const cleanUrl = new URL(window.location.href);
@@ -446,7 +456,7 @@ async function boot() {
         } catch (_) {}
         await finishAppBoot();
       };
-      if (!forceChooser && landing?.autoSelectCalId) {
+      if (landing?.autoSelectCalId && (!forceChooser || !landing?.canChoose)) {
         await enterCalendar(landing.autoSelectCalId, landing.autoParticipantId);
         return;
       }

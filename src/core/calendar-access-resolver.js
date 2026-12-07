@@ -1,4 +1,12 @@
 const HANGUL_ONLY_RE = /^[가-힣]+$/;
+const ADMIN_EMAILS = new Set(['pyw213@naver.com', 'pyw31337@gmail.com']);
+const choiceVisibilityCache = new Map();
+
+export function isCalendarAdminUser(user, { isAdminSessionActive = false } = {}) {
+  if (isAdminSessionActive) return true;
+  const email = String(user?.email || '').trim().toLowerCase();
+  return Boolean(email && ADMIN_EMAILS.has(email));
+}
 
 function normalizeName(value) {
   return String(value || '')
@@ -107,11 +115,13 @@ export async function resolveCalendarLanding({
   db,
   calendarIds = [],
   lastActiveCalId = '',
+  isAdminSessionActive = false,
   timeoutMs = 6000
 } = {}) {
+  const isAdmin = isCalendarAdminUser(user, { isAdminSessionActive });
   const ids = [...new Set((Array.isArray(calendarIds) ? calendarIds : []).map(id => String(id || '').trim()).filter(Boolean))];
   if (!db || typeof db.collection !== 'function' || !ids.length) {
-    return { all: [], matched: [], autoSelectCalId: null, autoParticipantId: '' };
+    return { all: [], matched: [], autoSelectCalId: null, autoParticipantId: '', isAdmin, canChoose: isAdmin, lastActiveCalId };
   }
   const snapshots = await withTimeout(
     Promise.all(ids.map(async id => {
@@ -130,6 +140,11 @@ export async function resolveCalendarLanding({
     userEmail: user?.email || ''
   });
   const matched = scored.filter(calendar => calendar.matchedParticipants.length > 0);
+  const canChoose = isAdmin || matched.length > 1;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}`;
+  if (all.length > 0) {
+    choiceVisibilityCache.set(cacheKey, canChoose);
+  }
   if (matched.length === 1) {
     return {
       all: scored,
@@ -138,6 +153,8 @@ export async function resolveCalendarLanding({
       autoParticipantId: matched[0].matchedParticipants.length === 1
         ? String(matched[0].matchedParticipants[0].id || '')
         : '',
+      isAdmin,
+      canChoose,
       lastActiveCalId
     };
   }
@@ -146,6 +163,30 @@ export async function resolveCalendarLanding({
     matched,
     autoSelectCalId: null,
     autoParticipantId: '',
+    isAdmin,
+    canChoose,
     lastActiveCalId
   };
+}
+
+export async function resolveCanChooseCalendars({
+  user,
+  db,
+  calendarIds = [],
+  isAdminSessionActive = false,
+  timeoutMs = 6000
+} = {}) {
+  if (isCalendarAdminUser(user, { isAdminSessionActive })) return true;
+  const ids = [...new Set((Array.isArray(calendarIds) ? calendarIds : []).map(id => String(id || '').trim()).filter(Boolean))];
+  if (!user || !ids.length) return false;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}`;
+  if (choiceVisibilityCache.has(cacheKey)) {
+    return choiceVisibilityCache.get(cacheKey);
+  }
+  const landing = await resolveCalendarLanding({ user, db, calendarIds: ids, isAdminSessionActive, timeoutMs });
+  return Boolean(landing?.canChoose);
+}
+
+export function __resetCalendarResolverForTests() {
+  choiceVisibilityCache.clear();
 }

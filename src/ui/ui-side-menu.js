@@ -4,6 +4,7 @@
 
 import { COLOR_THEMES, COLOR_THEME_GROUPS } from '../core/color-themes.js';
 import { signOutToAuthGate } from '../core/app-auth.js';
+import { resolveCanChooseCalendars } from '../core/calendar-access-resolver.js';
 
 /* P6 ESM classic-compat: free names that live scripts shared via global lexical scope */
 function __gatherUiDeps() { return window.GATHER_UI_DEPS || {}; }
@@ -44,6 +45,41 @@ export function AppSettingsModal({
     { key: 'schedule', label: '일정 알림' }
   ];
   const [localConfirmDialog, setLocalConfirmDialog] = React.useState(null);
+  const [canChooseCalendar, setCanChooseCalendar] = React.useState(false);
+  const authUser = typeof window !== 'undefined' ? window.firebase?.auth?.()?.currentUser : null;
+  const authUid = String(authUser?.uid || '');
+  const authDisplayName = String(authUser?.displayName || '');
+  const authEmail = String(authUser?.email || '');
+
+  React.useEffect(() => {
+    let cancelled = false;
+    const isAdminSessionActive = (() => {
+      try {
+        if (typeof window === 'undefined') return false;
+        const getter = window.GATHER_UI_DEPS?.getAdminSession;
+        if (typeof getter === 'function' && getter()) return true;
+        const raw = window.sessionStorage?.getItem('gather_admin_session_v1');
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        return Boolean(parsed?.password && parsed?.authenticatedAt && (Date.now() - parsed.authenticatedAt <= 24 * 60 * 60 * 1000));
+      } catch (_) {
+        return false;
+      }
+    })();
+    const db = __fb() || (typeof window !== 'undefined' ? window.firebase?.firestore?.() : null);
+    const calendarIds = (typeof window !== 'undefined' && window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS) || [];
+    resolveCanChooseCalendars({
+      user: authUser,
+      db,
+      calendarIds,
+      isAdminSessionActive
+    }).then(allowed => {
+      if (!cancelled) setCanChooseCalendar(Boolean(allowed));
+    }).catch(() => {
+      if (!cancelled) setCanChooseCalendar(false);
+    });
+    return () => { cancelled = true; };
+  }, [authUid, authDisplayName, authEmail]);
 
   return /*#__PURE__*/React.createElement("div", { className: "modal-overlay", onClick: onClose, style: { zIndex: 12000 } },
     /*#__PURE__*/React.createElement(ResizableModalContainer, {
@@ -120,7 +156,6 @@ export function AppSettingsModal({
           style: { height: '0', borderTop: '1px solid var(--border-subtle)', margin: '12px 0' }
         }),
         (() => {
-          const authUser = typeof window !== 'undefined' ? window.firebase?.auth?.()?.currentUser : null;
           const accountLabel = String(authUser?.displayName || authUser?.email || '로그인 계정').trim();
           const baseUrl = (typeof window !== 'undefined' && window.GATHER_APP_UTILS?.getAppBaseUrl?.(window.location)) || '';
           const triggerLogout = () => {
@@ -141,7 +176,7 @@ export function AppSettingsModal({
               /*#__PURE__*/React.createElement("div", { style: { fontSize: 'var(--font-size-base)', fontWeight: 700, color: 'var(--text-main)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' } }, accountLabel)
             ),
             /*#__PURE__*/React.createElement("div", { style: { display: 'flex', gap: '8px', flexShrink: 0 } },
-              baseUrl && /*#__PURE__*/React.createElement("button", {
+              baseUrl && canChooseCalendar && /*#__PURE__*/React.createElement("button", {
                 type: "button",
                 className: "btn btn-secondary",
                 onClick: () => {
