@@ -19,8 +19,8 @@ import { tmpdir } from 'node:os';
 
 const execFileAsync = promisify(execFile);
 
-const PROJECT_ID = 'metro-live-2918e';
-const BUCKET = 'metro-live-2918e.firebasestorage.app';
+const PROJECT_ID = 'letscalendar-app';
+const BUCKET = 'letscalendar-app.firebasestorage.app';
 const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/memePool`;
 const UPSERT_FUNCTION_URL = `https://asia-northeast3-${PROJECT_ID}.cloudfunctions.net/memePoolUpsert`;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '0602';

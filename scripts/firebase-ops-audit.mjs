@@ -1,4 +1,4 @@
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const DATABASE = '(default)';
 const CALENDAR_IDS = (process.env.AUDIT_CALENDAR_IDS || 'kkot,cw,jhair')
   .split(',').map((value) => value.trim()).filter(Boolean);

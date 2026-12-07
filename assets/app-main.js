@@ -2091,13 +2091,12 @@ function subscribeAnniversaries(calId, onSnapshot, onError) {
 
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAEtPNOA2IxUwEt62SSEG1FKdv1g2pQVMI",
-  authDomain: "metro-live-2918e.firebaseapp.com",
-  projectId: "metro-live-2918e",
-  storageBucket: "metro-live-2918e.firebasestorage.app",
-  messagingSenderId: "154827314076",
-  appId: "1:154827314076:web:9cf0148e89914033c5ee59",
-  measurementId: "G-JF0HTXZVV0"
+  apiKey: "AIzaSyArgk0sbRtkktyg_eo7CwTxt9hrfIdXTXQ",
+  authDomain: "letscalendar-app.firebaseapp.com",
+  projectId: "letscalendar-app",
+  storageBucket: "letscalendar-app.firebasestorage.app",
+  messagingSenderId: "514184946878",
+  appId: "1:514184946878:web:32ea83b5d81752c6c9aaef",
 };
 let firebaseDb = null;
 let firebaseStorage = null;
@@ -2683,11 +2682,11 @@ async function writeActivityLogsToFirestore(calendarId, logs) {
   try {
     const writes = validLogs.map(log => ({
       update: {
-        name: `projects/metro-live-2918e/databases/(default)/documents/calendars/cal_${calendarId}/activityLogs/${log.id}`,
+        name: `projects/letscalendar-app/databases/(default)/documents/calendars/cal_${calendarId}/activityLogs/${log.id}`,
         fields: Object.fromEntries(Object.entries(log).map(([key, value]) => [key, jsToFirestoreValue(value)]))
       }
     }));
-    const res = await fetch('https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents:commit', {
+    const res = await fetch('https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents:commit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ writes })
@@ -2717,7 +2716,7 @@ async function fetchActivityLogsFromFirestore(calendarId, recentLimit = null) {
   }
   try {
     const orderPart = recentLimit ? '?orderBy=timestamp%20desc&pageSize=' + recentLimit : '?pageSize=1000';
-    const res = await fetch(`https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents/${basePath}${orderPart}`);
+    const res = await fetch(`https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents/${basePath}${orderPart}`);
     if (!res.ok) return [];
     const data = await res.json();
     const docs = data.documents || [];
@@ -2737,7 +2736,7 @@ async function deleteActivityLogsAfterTimestamp(calendarId, logs, cutoffTimestam
       if (firebaseDb) {
         await firebaseDb.collection('calendars').doc(`cal_${calendarId}`).collection('activityLogs').doc(log.id).delete();
       } else {
-        await fetch(`https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents/calendars/cal_${calendarId}/activityLogs/${log.id}`, { method: 'DELETE' });
+        await fetch(`https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents/calendars/cal_${calendarId}/activityLogs/${log.id}`, { method: 'DELETE' });
       }
     } catch (e) {
       console.warn(`Failed to delete activity log ${log.id} for ${calendarId}:`, e);
@@ -2774,11 +2773,11 @@ async function writePlacesToFirestore(calendarId, places) {
   try {
     const writes = validPlaces.map(place => ({
       update: {
-        name: `projects/metro-live-2918e/databases/(default)/documents/calendars/cal_${calendarId}/places/${place.id}`,
+        name: `projects/letscalendar-app/databases/(default)/documents/calendars/cal_${calendarId}/places/${place.id}`,
         fields: Object.fromEntries(Object.entries(place).map(([key, value]) => [key, jsToFirestoreValue(value)]))
       }
     }));
-    const res = await fetch('https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents:commit', {
+    const res = await fetch('https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents:commit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ writes })
@@ -2801,7 +2800,7 @@ async function fetchPlacesFromFirestore(calendarId) {
     console.warn(`Failed to fetch places for ${calendarId} via SDK, trying REST:`, e);
   }
   try {
-    const res = await fetch(`https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents/${basePath}?pageSize=500`);
+    const res = await fetch(`https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents/${basePath}?pageSize=500`);
     if (!res.ok) return [];
     const data = await res.json();
     const docs = data.documents || [];
@@ -2838,11 +2837,11 @@ async function writeConfirmedMeetingsToFirestore(calendarId, meetings) {
   try {
     const writes = validMeetings.map(meeting => ({
       update: {
-        name: `projects/metro-live-2918e/databases/(default)/documents/calendars/cal_${calendarId}/confirmedMeetings/${meeting.date}`,
+        name: `projects/letscalendar-app/databases/(default)/documents/calendars/cal_${calendarId}/confirmedMeetings/${meeting.date}`,
         fields: Object.fromEntries(Object.entries(meeting).map(([key, value]) => [key, jsToFirestoreValue(value)]))
       }
     }));
-    const res = await fetch('https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents:commit', {
+    const res = await fetch('https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents:commit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ writes })
@@ -2865,7 +2864,7 @@ async function fetchConfirmedMeetingsFromFirestore(calendarId) {
     console.warn(`Failed to fetch confirmed meetings for ${calendarId} via SDK, trying REST:`, e);
   }
   try {
-    const res = await fetch(`https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents/${basePath}?pageSize=500`);
+    const res = await fetch(`https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents/${basePath}?pageSize=500`);
     if (!res.ok) return [];
     const data = await res.json();
     const docs = data.documents || [];
@@ -2887,7 +2886,7 @@ function getFirestoreRetryDelay(attempt) {
 }
 
 async function pushSingleCalendarWithRest(normalizedCal, lastModified, saveMode, retryCount = 18, newActivityLogs = []) {
-  const docPath = `projects/metro-live-2918e/databases/(default)/documents/calendars/cal_${normalizedCal.id}`;
+  const docPath = `projects/letscalendar-app/databases/(default)/documents/calendars/cal_${normalizedCal.id}`;
   const docUrl = `https://firestore.googleapis.com/v1/${docPath}`;
   for (let attempt = 0; attempt <= retryCount; attempt += 1) {
     try {
@@ -2957,7 +2956,7 @@ async function pushSingleCalendarWithRest(normalizedCal, lastModified, saveMode,
         err.nonRetryable = true;
         throw err;
       }
-      const commitRes = await fetch('https://firestore.googleapis.com/v1/projects/metro-live-2918e/databases/(default)/documents:commit', {
+      const commitRes = await fetch('https://firestore.googleapis.com/v1/projects/letscalendar-app/databases/(default)/documents:commit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -131,6 +131,7 @@ export function isInternalServiceUrl(value, options = {}) {
   if (hostname.endsWith('.web.app') || hostname.endsWith('.firebaseapp.com')) {
     if (
       hostname.includes('demo-moyeora') ||
+      hostname.includes('letscalendar-app') ||
       hostname.includes('metro-live') ||
       hostname.includes('moyeora') ||
       (currentHostname && hostname === currentHostname)

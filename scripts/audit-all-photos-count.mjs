@@ -1,4 +1,4 @@
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const CALENDAR_IDS = ['kkot', 'cw', 'jhair'];
 

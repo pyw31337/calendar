@@ -4,7 +4,7 @@
 // is a chat message. Gallery/meeting uploads already carry their source and are left untouched.
 // Run with GOOGLE_OAUTH_ACCESS_TOKEN=... node scripts/migrate-chat-upload-sources.mjs --apply
 
-const projectId = 'metro-live-2918e';
+const projectId = 'letscalendar-app';
 const calendars = process.argv.slice(2).filter(arg => !arg.startsWith('--'));
 const apply = process.argv.includes('--apply');
 const token = process.env.GOOGLE_OAUTH_ACCESS_TOKEN || '';

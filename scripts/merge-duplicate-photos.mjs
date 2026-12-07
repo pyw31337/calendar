@@ -29,7 +29,7 @@ const policy = require('./push-notify-policy.js');
 
 const APPLY = process.env.APPLY === '1';
 const ONLY = String(process.env.CALENDARS || '').split(',').map(s => s.trim()).filter(Boolean);
-const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
+const PROJECT = process.env.GCLOUD_PROJECT || 'letscalendar-app';
 initializeApp({ projectId: PROJECT, storageBucket: process.env.STORAGE_BUCKET || `${PROJECT}.firebasestorage.app` });
 const db = getFirestore();
 const bucket = getStorage().bucket();

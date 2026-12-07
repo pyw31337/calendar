@@ -225,7 +225,7 @@ if (mode === 'vite') {
   }
 }
 
-const FUNCTIONS_BASE = 'https://asia-northeast3-metro-live-2918e.cloudfunctions.net';
+const FUNCTIONS_BASE = 'https://asia-northeast3-letscalendar-app.cloudfunctions.net';
 const functionProbes = [
   ['rebuildPhotoIndex', [405], 'Method not allowed'],
   ['listPublicCalendarSummaries', [401], 'Sign-in required'],

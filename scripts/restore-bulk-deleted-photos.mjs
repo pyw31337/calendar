@@ -25,7 +25,7 @@ const { getStorage } = require('firebase-admin/storage');
 const policy = require('./push-notify-policy.js');
 
 const APPLY = process.env.APPLY === '1';
-const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
+const PROJECT = process.env.GCLOUD_PROJECT || 'letscalendar-app';
 const BUCKET = process.env.STORAGE_BUCKET || `${PROJECT}.firebasestorage.app`;
 const backup = JSON.parse(fs.readFileSync(process.env.BACKUP, 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(process.env.MANIFEST, 'utf8'));

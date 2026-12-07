@@ -16,7 +16,7 @@
 - 캘린더와 공유 자료를 보려면 이메일/비밀번호 계정으로 가입하고 로그인해야 합니다.
 - 신규 계정은 Firestore에 서버 전용 가입 이력으로 기록하고, 운영자 이메일로 가입 알림을 보냅니다.
 - 관리자 대시보드의 회원 탭에서 가입 이력을 확인하고 계정을 강제 탈퇴 처리할 수 있습니다.
-- Storage 이미지도 인증된 Firebase SDK 요청으로만 읽으며, 기존 공개 다운로드 링크는 `node functions/scripts/rotate-storage-download-tokens.js`로 토큰을 폐기해야 합니다. 브라우저 `getBlob()`을 위해 `gsutil cors set storage-cors.json gs://metro-live-2918e.firebasestorage.app` 설정도 적용해야 합니다.
+- Storage 이미지도 인증된 Firebase SDK 요청으로만 읽으며, 기존 공개 다운로드 링크는 `node functions/scripts/rotate-storage-download-tokens.js`로 토큰을 폐기해야 합니다. 브라우저 `getBlob()`을 위해 `gsutil cors set storage-cors.json gs://letscalendar-app.firebasestorage.app` 설정도 적용해야 합니다.
 - Firebase Firestore를 기본 저장소로 사용합니다.
 - 여러 사용자가 동시에 접속해도 Firestore 실시간 구독으로 변경사항을 동기화합니다.
 - 캘린더 설정에서 참여자 이름과 퍼스널 컬러를 변경하면 일정 뱃지에 함께 반영됩니다.

@@ -1,11 +1,10 @@
 export const firebaseConfig = {
-  apiKey: "AIzaSyAEtPNOA2IxUwEt62SSEG1FKdv1g2pQVMI",
-  authDomain: "metro-live-2918e.firebaseapp.com",
-  projectId: "metro-live-2918e",
-  storageBucket: "metro-live-2918e.firebasestorage.app",
-  messagingSenderId: "154827314076",
-  appId: "1:154827314076:web:9cf0148e89914033c5ee59",
-  measurementId: "G-JF0HTXZVV0"
+  apiKey: "AIzaSyArgk0sbRtkktyg_eo7CwTxt9hrfIdXTXQ",
+  authDomain: "letscalendar-app.firebaseapp.com",
+  projectId: "letscalendar-app",
+  storageBucket: "letscalendar-app.firebasestorage.app",
+  messagingSenderId: "514184946878",
+  appId: "1:514184946878:web:32ea83b5d81752c6c9aaef"
 };
 
 /** Initialize the default Firebase app once when the compat SDK is loaded. */

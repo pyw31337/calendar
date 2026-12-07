@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const DATABASE = '(default)';
 const stamp = `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
 const calendarId = `stress_settlement_${stamp}`;

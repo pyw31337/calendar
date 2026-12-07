@@ -6,7 +6,7 @@ set -euo pipefail
 #   RESEND_API_KEY=re_... MEDIA_BRIEF_FROM='모아엘가 <brief@example.com>' \
 #     tools/local-media-worker/configure-media-brief-email.sh
 
-PROJECT_ID="${MOYEORA_FIREBASE_PROJECT:-metro-live-2918e}"
+PROJECT_ID="${MOYEORA_FIREBASE_PROJECT:-letscalendar-app}"
 : "${RESEND_API_KEY:?Set a Resend API key in this command's environment}"
 : "${MEDIA_BRIEF_FROM:?Set a Resend-verified sender, e.g. '모아엘가 <brief@example.com>'}"
 

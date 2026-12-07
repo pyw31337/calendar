@@ -9,7 +9,7 @@
 //   - photos whose copies (message / meeting album / index) carry different tags,
 //   - comment threads keyed by array position, and threads attached to no photo.
 // Never writes. Storage existence is checked with a metadata GET (no download).
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const CALENDAR_IDS = (process.env.AUDIT_CALENDAR_IDS || 'kkot,cw,jhair')
   .split(',').map(value => value.trim()).filter(value => /^[a-z0-9_-]{1,60}$/i.test(value));

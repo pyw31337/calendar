@@ -8,13 +8,13 @@
  *
  * Env:
  *   GATHER_ADMIN_PASSWORD  (required)
- *   GATHER_PROJECT_ID      (default: metro-live-2918e)
+ *   GATHER_PROJECT_ID      (default: letscalendar-app)
  */
 const args = process.argv.slice(2);
 const calendarId = args.includes('--calendar') ? args[args.indexOf('--calendar') + 1] : '';
 const apply = args.includes('--apply');
 const password = process.env.GATHER_ADMIN_PASSWORD || '';
-const projectId = process.env.GATHER_PROJECT_ID || 'metro-live-2918e';
+const projectId = process.env.GATHER_PROJECT_ID || 'letscalendar-app';
 
 if (!calendarId || !/^[A-Za-z0-9_-]{1,64}$/.test(calendarId)) {
   console.error('Usage: node scripts/rebuild-photo-index.mjs --calendar <id> [--apply]');

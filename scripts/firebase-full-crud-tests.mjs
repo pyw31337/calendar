@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const DATABASE = '(default)';
 // This is an end-to-end production write test (including recursive cleanup).  Requiring an
 // explicit opt-in keeps ordinary verification and automated agents from generating Firestore

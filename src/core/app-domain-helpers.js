@@ -2291,7 +2291,7 @@ function queueServerAuditEvent(calendarId, action, note, actor) {
   // Audit transport is deliberately best-effort and never blocks or changes the user action.
   try {
     setTimeout(() => {
-      fetch('https://asia-northeast3-metro-live-2918e.cloudfunctions.net/auditEvent', {
+      fetch('https://asia-northeast3-letscalendar-app.cloudfunctions.net/auditEvent', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload), keepalive: true
       }).catch(() => {});

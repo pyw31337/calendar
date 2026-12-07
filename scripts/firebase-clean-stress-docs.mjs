@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const DATABASE = '(default)';
 const COLLECTION_URL = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/${DATABASE}/documents/calendars?pageSize=300`;
 const EXPLICIT_IDS = (process.env.STRESS_CALENDAR_IDS || '')

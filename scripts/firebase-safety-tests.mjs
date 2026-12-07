@@ -1554,7 +1554,7 @@ restContext.fetch = async (url, options = {}) => {
     return {
       ok: true,
       json: async () => ({
-        name: 'projects/metro-live-2918e/databases/(default)/documents/calendars/cal_cw',
+        name: 'projects/letscalendar-app/databases/(default)/documents/calendars/cal_cw',
         updateTime: '2026-08-03T00:00:00.000000Z',
         fields: {
           calendar: {

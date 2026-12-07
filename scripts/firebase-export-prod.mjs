@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const DATABASE = '(default)';
 const PRODUCTION_DOC_IDS = ['cal_kkot', 'cal_cw', 'cal_jhair'];
 // Durable user data. Push subscriptions and operational rate-limit documents are intentionally

@@ -14,7 +14,7 @@
 // updateTime precondition, so a concurrent edit makes the write fail instead of being lost.
 import { normalizePhotoAssetUrl } from '../src/core/photo-asset.js';
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const CALENDAR_IDS = (process.env.RESTORE_CALENDAR_IDS || '')
   .split(',').map(value => value.trim()).filter(value => /^[a-z0-9_-]{1,60}$/i.test(value));

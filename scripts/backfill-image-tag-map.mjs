@@ -21,7 +21,7 @@ const media = require('./media-commands.js');
 
 const APPLY = process.env.APPLY === '1';
 const ONLY = String(process.env.CALENDARS || '').split(',').map(s => s.trim()).filter(Boolean);
-initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'metro-live-2918e' });
+initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'letscalendar-app' });
 const db = getFirestore();
 
 async function calendarIds() {

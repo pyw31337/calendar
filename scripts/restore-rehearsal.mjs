@@ -139,7 +139,7 @@ ${script}
   const fullBackup = {
     type: 'gather-calendar-data-backup',
     version: 2,
-    projectId: 'metro-live-2918e',
+    projectId: 'letscalendar-app',
     calendars: [{
       docId: 'cal_kkot',
       data: { calendar: restoredCalendar, lastModified: restoredCalendar.updatedAt, revision: restoredCalendar.revision },

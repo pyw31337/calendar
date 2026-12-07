@@ -18,8 +18,8 @@ import { tmpdir } from 'node:os';
 
 const execFileAsync = promisify(execFile);
 
-const PROJECT_ID = 'metro-live-2918e';
-const BUCKET = 'metro-live-2918e.firebasestorage.app';
+const PROJECT_ID = 'letscalendar-app';
+const BUCKET = 'letscalendar-app.firebasestorage.app';
 const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const CALENDAR_IDS = (process.env.CALENDARS || 'cw,kkot,jhair').split(',').map(s => s.trim()).filter(Boolean);
 

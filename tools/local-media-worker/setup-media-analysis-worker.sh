@@ -4,7 +4,7 @@ set -euo pipefail
 # One-time installer for this Mac. It stores the upload token in Keychain, never in the repo or
 # launchd plist. Calendar ids are a comma-separated list, e.g. cw,kkot,jhair.
 WORKER_DIR="${0:A:h}"
-PROJECT_ID="${MOYEORA_FIREBASE_PROJECT:-metro-live-2918e}"
+PROJECT_ID="${MOYEORA_FIREBASE_PROJECT:-letscalendar-app}"
 CALENDARS="${MOYEORA_MEDIA_CALENDARS:-cw}"
 SUPPORT_DIR="$HOME/Library/Application Support/Moyeora"
 AGENT_DIR="$HOME/Library/LaunchAgents"

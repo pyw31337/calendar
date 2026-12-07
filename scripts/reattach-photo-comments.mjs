@@ -21,7 +21,7 @@ const { getFirestore } = require('firebase-admin/firestore');
 
 const APPLY = process.env.APPLY === '1';
 const manifest = JSON.parse(fs.readFileSync(process.env.MANIFEST || 'scripts/reattach-photo-comments.json', 'utf8'));
-initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'metro-live-2918e' });
+initializeApp({ projectId: process.env.GCLOUD_PROJECT || 'letscalendar-app' });
 const root = getFirestore().collection('calendars').doc(`cal_${manifest.calendar}`);
 
 const report = [];

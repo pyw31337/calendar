@@ -64,7 +64,7 @@ function recordLocalErrorLog(entry) {
 function sendServerAuditEvent(payload) {
   if (typeof fetch !== 'function') return;
   try {
-    const endpoint = 'https://asia-northeast3-metro-live-2918e.cloudfunctions.net/auditEvent';
+    const endpoint = 'https://asia-northeast3-letscalendar-app.cloudfunctions.net/auditEvent';
     setTimeout(() => {
       fetch(endpoint, {
         method: 'POST',

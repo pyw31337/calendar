@@ -16,7 +16,7 @@
 import { normalizePhotoAssetUrl } from '../src/core/photo-asset.js';
 import { BULK_TAG_CHUNK_SIZE, joinPhotoTagTokens } from '../src/core/bulk-photo-tags.js';
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const COMMAND_URL = `https://asia-northeast3-${PROJECT_ID}.cloudfunctions.net/mediaCommand`;
 const CALENDAR_IDS = (process.env.REPAIR_CALENDAR_IDS || '')

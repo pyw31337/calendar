@@ -18,7 +18,7 @@ const { getFirestore } = require('firebase-admin/firestore');
 const { getStorage } = require('firebase-admin/storage');
 const media = require('./media-commands.js');
 
-const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
+const PROJECT = process.env.GCLOUD_PROJECT || 'letscalendar-app';
 initializeApp({ projectId: PROJECT, storageBucket: process.env.STORAGE_BUCKET || `${PROJECT}.firebasestorage.app` });
 const db = getFirestore();
 const bucket = getStorage().bucket();

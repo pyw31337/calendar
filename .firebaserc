@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "metro-live-2918e"
+    "default": "letscalendar-app",
+    "metro": "metro-live-2918e"
   }
 }

@@ -17,7 +17,7 @@ import { installFirestoreAuthFetch } from '../../src/core/app-auth.js';
 
 // The browser app's public web API key (src/core/app-firebase-data.js); it only identifies the
 // project and is safe to embed.
-const API_KEY = 'AIzaSyAEtPNOA2IxUwEt62SSEG1FKdv1g2pQVMI';
+const API_KEY = 'AIzaSyArgk0sbRtkktyg_eo7CwTxt9hrfIdXTXQ';
 const REFRESH_MARGIN_MS = 5 * 60 * 1000;
 
 let session = null; // { idToken, refreshToken, expiresAt }

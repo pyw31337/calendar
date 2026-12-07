@@ -20,7 +20,7 @@ import { tmpdir } from 'node:os';
 
 const execFileAsync = promisify(execFile);
 
-const PROJECT_ID = 'metro-live-2918e';
+const PROJECT_ID = 'letscalendar-app';
 const ROOT = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents`;
 const CWEBP_PATH = existsSync('/opt/homebrew/bin/cwebp') ? '/opt/homebrew/bin/cwebp' : 'cwebp';
 const SIPS_PATH = '/usr/bin/sips';

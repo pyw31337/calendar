@@ -72,7 +72,7 @@ test('live feed reads server-written analysis rows without exposing write creden
     } }]), { status: 200 });
   };
   try {
-    const items = await fetchMediaAnalysisFeed({ calendarId: 'cw', projectId: 'metro-live-2918e', force: true });
+    const items = await fetchMediaAnalysisFeed({ calendarId: 'cw', projectId: 'letscalendar-app', force: true });
     assert.deepEqual(items[0], { suggestedTags: ['하니랜드'], faceCount: 1, lastReceivedAt: 1000, id: 'item1' });
   } finally {
     globalThis.fetch = originalFetch;
@@ -88,9 +88,9 @@ test('fetchMediaAnalysisFeed applies customizable bounded limit', async () => {
     return new Response(JSON.stringify([]), { status: 200 });
   };
   try {
-    await fetchMediaAnalysisFeed({ calendarId: 'cw', projectId: 'metro-live-2918e', limit: 120, force: true });
+    await fetchMediaAnalysisFeed({ calendarId: 'cw', projectId: 'letscalendar-app', limit: 120, force: true });
     assert.equal(requestedLimit, 120);
-    await fetchMediaAnalysisFeed({ calendarId: 'cw', projectId: 'metro-live-2918e', limit: 500, force: true });
+    await fetchMediaAnalysisFeed({ calendarId: 'cw', projectId: 'letscalendar-app', limit: 500, force: true });
     assert.equal(requestedLimit, 200);
   } finally {
     globalThis.fetch = originalFetch;
@@ -107,7 +107,7 @@ test('home operations reads only bounded worker health fields after first paint'
     }] }), { status: 200 });
   };
   try {
-    const workers = await fetchMediaAnalysisWorkerStates({ calendarId: 'cw', projectId: 'metro-live-2918e', force: true });
+    const workers = await fetchMediaAnalysisWorkerStates({ calendarId: 'cw', projectId: 'letscalendar-app', force: true });
     assert.deepEqual(workers, [{ id: 'macos-vision-m2', workerId: 'macos-vision-m2', status: 'idle', lastError: '', lastHeartbeatAt: 1234, lastAnalysisAt: 0, latestSummary: null, analysisStats: null }]);
   } finally {
     globalThis.fetch = originalFetch;
@@ -128,10 +128,10 @@ test('AI review actions resolve a canonical photo only on demand and send bounde
     return new Response(JSON.stringify({ ok: true, review: { decision: 'applied', finalTags: ['기존', '하니랜드'] } }), { status: 200 });
   };
   try {
-    const photo = await fetchMediaAnalysisPhoto({ calendarId: 'cw', projectId: 'metro-live-2918e', assetKey: 'asset:v1:abc-123' });
+    const photo = await fetchMediaAnalysisPhoto({ calendarId: 'cw', projectId: 'letscalendar-app', assetKey: 'asset:v1:abc-123' });
     assert.equal(photo.sourceOwner, 'message:m1:0');
     const review = await recordMediaAnalysisFeedback({
-      calendarId: 'cw', projectId: 'metro-live-2918e', assetKey: 'asset:v1:abc-123',
+      calendarId: 'cw', projectId: 'letscalendar-app', assetKey: 'asset:v1:abc-123',
       decision: 'applied', proposedTags: ['하니랜드'], acceptedTags: ['하니랜드'], finalTags: ['기존', '하니랜드']
     });
     assert.deepEqual(review.finalTags, ['기존', '하니랜드']);

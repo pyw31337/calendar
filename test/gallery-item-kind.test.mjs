@@ -7,8 +7,8 @@ import {
 import { isGalleryWebLinkPhoto } from '../src/core/gallery-data.js';
 import { getPhotoTagCompleteness } from '../src/core/photo-tag-completeness.js';
 
-const storageImage = 'https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fkkot%2Fphoto.webp?alt=media&token=abc';
-const storagePdf = 'https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatFiles%2Fkkot%2Fgallery_files_kkot.pdf?alt=media&token=abc';
+const storageImage = 'https://firebasestorage.googleapis.com/v0/b/letscalendar-app.firebasestorage.app/o/chatImages%2Fkkot%2Fphoto.webp?alt=media&token=abc';
+const storagePdf = 'https://firebasestorage.googleapis.com/v0/b/letscalendar-app.firebasestorage.app/o/chatFiles%2Fkkot%2Fgallery_files_kkot.pdf?alt=media&token=abc';
 const webpage = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 
 test('a PDF storage URL is a file, not a photo or a link', () => {

@@ -103,7 +103,7 @@ test('startRegisteredAuth initializes Firebase app when compat SDK is loaded but
   };
   const status = await auth.startRegisteredAuth({ firebaseGlobal: () => fb });
   assert.equal(status, 'authorized');
-  assert.equal(initializedWith?.projectId, 'metro-live-2918e');
+  assert.equal(initializedWith?.projectId, 'letscalendar-app');
 });
 
 test('signInWithGoogle invokes GoogleAuthProvider with account selection prompt', async () => {

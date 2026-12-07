@@ -22,7 +22,7 @@ const items = require('./photo-comment-items.js');
 
 const APPLY = process.env.APPLY === '1';
 const ONLY = String(process.env.CALENDARS || '').split(',').map(s => s.trim()).filter(Boolean);
-const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
+const PROJECT = process.env.GCLOUD_PROJECT || 'letscalendar-app';
 
 initializeApp({ projectId: PROJECT });
 const db = getFirestore();

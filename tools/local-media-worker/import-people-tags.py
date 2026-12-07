@@ -54,7 +54,7 @@ try:
 except Exception:
     pass
 
-PROJECT = 'metro-live-2918e'
+PROJECT = 'letscalendar-app'
 ROOT = f'https://firestore.googleapis.com/v1/projects/{PROJECT}/databases/(default)/documents'
 COMMAND = f'https://asia-northeast3-{PROJECT}.cloudfunctions.net/mediaCommand'
 CACHE = os.path.expanduser('~/Library/Caches/moyeora-people-import')

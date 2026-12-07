@@ -35,7 +35,7 @@ async function sync(endpoint, token, body) {
 
 async function main() {
   const config = JSON.parse(await readFile(configPath, 'utf8'));
-  const project = config.projectId || 'metro-live-2918e';
+  const project = config.projectId || 'letscalendar-app';
   const endpoint = `https://asia-northeast3-${project}.cloudfunctions.net/macWorkerSync`;
   const token = (await run('/usr/bin/security', ['find-generic-password', '-a', config.tokenAccount || process.env.USER || '', '-s', config.tokenService || 'Moyeora Media Analysis Worker', '-w'])).trim();
   const { backupRequestedAt } = await sync(endpoint, token, {});

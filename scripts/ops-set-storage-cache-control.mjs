@@ -17,7 +17,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
+const PROJECT = process.env.GCLOUD_PROJECT || 'letscalendar-app';
 const BUCKET = process.env.STORAGE_BUCKET || `${PROJECT}.firebasestorage.app`;
 const TARGET_CACHE_CONTROL = 'private, no-store, max-age=0';
 const APPLY = process.env.APPLY === '1';

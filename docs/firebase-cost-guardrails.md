@@ -10,7 +10,7 @@
 
 ## 월별 비용 예산 설정
 
-Google Cloud Console에서 `Billing → Budgets & alerts`로 이동해 프로젝트 `metro-live-2918e`에 다음 예산을 만든다.
+Google Cloud Console에서 `Billing → Budgets & alerts`로 이동해 프로젝트 `letscalendar-app`에 다음 예산을 만든다.
 
 1. 월 예산: ₩10,000 (현재 사용량과 팀의 허용 한도에 맞춰 조정)
 2. 알림 기준: 50%, 75%, 90%, 100%

@@ -14,7 +14,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(new URL('../functions/package.json', import.meta.url));
 const { GoogleAuth } = require('google-auth-library');
 
-const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
+const PROJECT = process.env.GCLOUD_PROJECT || 'letscalendar-app';
 const DAYS = Math.max(1, Math.min(30, Number(process.env.DAYS) || 7));
 const DAY = 24 * 60 * 60 * 1000;
 // Free tier (Spark/Blaze no-cost quota) for reference.

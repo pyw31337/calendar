@@ -188,7 +188,7 @@ export async function sendVerificationEmail() {
 
 /**
  * Where the reset mail's "continue" button lands. Without this Firebase keeps the user on
- * metro-live-2918e.firebaseapp.com after the change, which is a dead "Site Not Found" page —
+ * letscalendar-app.firebaseapp.com after the change, which is a dead "Site Not Found" page —
  * the reset looked like it had failed. Coming back to /calendar/?reset=1 puts them on the
  * login screen with a confirmation instead.
  */

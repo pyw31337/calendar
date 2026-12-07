@@ -72,8 +72,8 @@ test('isExternalServiceUrl accepts external services and rejects internal app/me
   // Localhost & Firebase hosting
   assert.equal(isInternalServiceUrl('http://localhost:5173/calendar', opts), true);
   assert.equal(isExternalServiceUrl('http://localhost:5173/calendar', opts), false);
-  assert.equal(isInternalServiceUrl('https://metro-live-2918e.firebaseapp.com', opts), true);
-  assert.equal(isExternalServiceUrl('https://metro-live-2918e.firebaseapp.com', opts), false);
+  assert.equal(isInternalServiceUrl('https://letscalendar-app.firebaseapp.com', opts), true);
+  assert.equal(isExternalServiceUrl('https://letscalendar-app.firebaseapp.com', opts), false);
   assert.equal(isInternalServiceUrl('https://demo-moyeora.web.app', opts), true);
   assert.equal(isExternalServiceUrl('https://demo-moyeora.web.app', opts), false);
 

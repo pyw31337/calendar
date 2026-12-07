@@ -16,7 +16,7 @@ import { lookHashOfFile, similarGroups } from './look-hash.mjs';
 
 const WORKER_DIR = dirname(fileURLToPath(import.meta.url));
 const VISION_SCRIPT = join(WORKER_DIR, 'MediaInsight.swift');
-const DEFAULT_PROJECT_ID = 'metro-live-2918e';
+const DEFAULT_PROJECT_ID = 'letscalendar-app';
 const DEFAULT_MAX_PER_RUN = 80;
 const DEFAULT_CONCURRENCY = 4;
 const MAX_DOWNLOAD_BYTES = 35 * 1024 * 1024;
