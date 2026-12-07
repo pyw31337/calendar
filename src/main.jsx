@@ -321,10 +321,26 @@ async function boot() {
     // often, not less. Loading it first and alone most closely matches the original behavior
     // (a render-blocking <script> in <head>, which reliably worked) while still adding retries.
     await loadFirebaseSdk();
-    // P2-A: Firestore REST calls carry the anonymous user's ID token once sign-in completes.
-    // Installed before any data chunk runs; it passes requests through untouched until then.
+    // P2: Firestore REST calls carry the registered user's ID token.
+    // Requests made before authentication will be rejected by the production rules. Never
+    // continue into the calendar UI without an active registered account.
     const appAuth = await import('./core/app-auth.js');
     appAuth.installFirestoreAuthFetch(window);
+    // Initialize the Firebase app before Auth starts; the normal app module imports the same
+    // cached module later after authentication has passed.
+    await import('./core/app-firebase-data.js');
+    const authStatus = await appAuth.startRegisteredAuth({ loadScript: src => loadScriptWithRetry(src, 15000) });
+    if (authStatus !== 'authorized') {
+      const { renderAuthGate } = await import('./ui/auth-gate.js');
+      renderAuthGate(document.getElementById('root'), appAuth, authStatus);
+      const root = document.getElementById('root');
+      if (root) root.dataset.booted = '1';
+      window.__GATHER_BOOT_READY__ = true;
+      dismissSplashScreen();
+      return;
+    }
+    const { installSecureMediaAccess } = await import('./core/secure-media-access.js');
+    installSecureMediaAccess(document);
     // Firestore listener guard (src/core/firestore-listener-guard.js): defer real unlistens so an
     // identical query re-attached by the next effect reuses the target instead of racing it, and
     // surface the SDK's unrecoverable "INTERNAL ASSERTION FAILED" once so the app can offer a reload.
@@ -381,14 +397,12 @@ async function boot() {
     // app-firebase-data.js's top-level firebase.initializeApp() call (evaluated as part of this
     // import) can safely assume window.firebase exists.
     const { __gatherStartApp: startApp } = await import('./core/app-main.js');
+    appAuth.watchAccountAccess(() => window.location.reload());
     startApp();
     // Closing sheets/modals fade and slide out instead of vanishing in one frame (V2 only).
     installOverlayExitMotion(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
     // Text fields: capsule when one line, rounded box sized to a wrapped placeholder (V2).
     installFieldShape(document, { isEnabled: () => !!document.querySelector('.renewal-shell.v2-design') });
-    // Sign in after the first render so the auth SDK never delays the calendar. Failure is
-    // harmless in P2-A: the rules still accept unauthenticated requests.
-    setTimeout(() => { appAuth.startAnonymousAuth({ loadScript: src => loadScriptWithRetry(src, 15000) }); }, 0);
     // The ready contract means app-main has bound all shared helpers and started the React tree,
     // not merely that its prerequisite chunks finished. Vite 8/Rolldown made the final dynamic
     // import boundary visible enough for tests and fast clients to observe the old premature flag.

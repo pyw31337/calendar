@@ -1,12 +1,11 @@
-import { mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
-const PROJECT_ID = 'metro-live-2918e';
 const BASE_URL = 'https://pyw31337.github.io/calendar';
 const OG_IMAGE_URL = `${BASE_URL}/og-thumb-v5.jpg?v=20261023-calendar`;
 const OUT_DIR = path.resolve('share');
 const FALLBACK_TITLE = '렛츠 캘린더';
-const FALLBACK_DESCRIPTION = '만남의 처음부터 끝까지. 약속일정 조율 / 정산 / 추억 공유 까지 한번에.';
+const FALLBACK_DESCRIPTION = '로그인 후 이용할 수 있습니다.';
 
 function escapeHtml(value) {
   return String(value || '')
@@ -27,23 +26,11 @@ function normalizeCalendar(raw) {
   };
 }
 
-// Goes through the listPublicCalendarSummaries Cloud Function (functions/index.js) rather than a
-// raw Firestore REST `list` on /calendars: that collection's `list` rule was locked down to
-// `if false` (previously `if true` let anyone enumerate every calendar ID and read its full
-// contents, not just the id/title/description this script actually needs) once the admin
-// dashboard's cross-calendar view moved to server-side Cloud Functions instead. This script needs
-// the same enumeration, just scoped to the public fields a share link's OG tags already expose.
+// Share preview pages contain only generic metadata. Enumerate local manifest IDs; never read
+// calendar names/descriptions from Firestore or publish those account details into static HTML.
 async function fetchCalendars() {
-  const url = `https://asia-northeast3-${PROJECT_ID}.cloudfunctions.net/listPublicCalendarSummaries`;
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Calendar summary fetch failed: ${res.status}`);
-  }
-  const json = await res.json();
-  if (!json.ok) {
-    throw new Error(`Calendar summary fetch returned ok:false: ${json.message || 'unknown error'}`);
-  }
-  return (json.calendars || []).map(normalizeCalendar).filter(Boolean);
+  const manifests = (await readdir('.')).filter(file => /^manifest-[A-Za-z0-9_-]{1,64}\.json$/.test(file));
+  return manifests.map(file => normalizeCalendar({ id: file.match(/^manifest-(.+)\.json$/)?.[1] })).filter(Boolean);
 }
 
 // `forwardSearch` keeps any legacy query string (e.g. an old `?view=chat` link generated
@@ -95,8 +82,8 @@ function createShareHtml(calendar, { title, description, calendarUrl, shareUrl, 
 
 function createCalendarShareHtml(calendar) {
   return createShareHtml(calendar, {
-    title: `${calendar.title} 캘린더`,
-    description: `${calendar.title} 캘린더`,
+    title: FALLBACK_TITLE,
+    description: FALLBACK_DESCRIPTION,
     calendarUrl: `${BASE_URL}/?id=${encodeURIComponent(calendar.id)}`,
     shareUrl: `${BASE_URL}/share/${encodeURIComponent(calendar.id)}/`
   });
@@ -104,8 +91,8 @@ function createCalendarShareHtml(calendar) {
 
 function createChatShareHtml(calendar) {
   return createShareHtml(calendar, {
-    title: `${calendar.title} 채팅방`,
-    description: `${calendar.title} 채팅방에서 대화를 확인해보세요.`,
+    title: FALLBACK_TITLE,
+    description: FALLBACK_DESCRIPTION,
     calendarUrl: `${BASE_URL}/?id=${encodeURIComponent(calendar.id)}&view=chat`,
     shareUrl: `${BASE_URL}/share/${encodeURIComponent(calendar.id)}/chat/`,
     forwardSearch: false
@@ -114,8 +101,8 @@ function createChatShareHtml(calendar) {
 
 function createPlacesShareHtml(calendar) {
   return createShareHtml(calendar, {
-    title: `${calendar.title} 장소`,
-    description: `${calendar.title}에 등록된 장소를 지도에서 확인해보세요.`,
+    title: FALLBACK_TITLE,
+    description: FALLBACK_DESCRIPTION,
     calendarUrl: `${BASE_URL}/?id=${encodeURIComponent(calendar.id)}&view=places`,
     shareUrl: `${BASE_URL}/share/${encodeURIComponent(calendar.id)}/places/`,
     forwardSearch: false
@@ -124,8 +111,8 @@ function createPlacesShareHtml(calendar) {
 
 function createMemoShareHtml(calendar) {
   return createShareHtml(calendar, {
-    title: `${calendar.title} 메모`,
-    description: `${calendar.title} 메모를 확인해보세요.`,
+    title: FALLBACK_TITLE,
+    description: FALLBACK_DESCRIPTION,
     calendarUrl: `${BASE_URL}/?id=${encodeURIComponent(calendar.id)}&view=memo`,
     shareUrl: `${BASE_URL}/share/${encodeURIComponent(calendar.id)}/memo/`,
     forwardSearch: true
@@ -134,8 +121,8 @@ function createMemoShareHtml(calendar) {
 
 function createGalleryShareHtml(calendar) {
   return createShareHtml(calendar, {
-    title: `${calendar.title} 갤러리`,
-    description: `${calendar.title} 사진과 링크 갤러리를 확인해보세요.`,
+    title: FALLBACK_TITLE,
+    description: FALLBACK_DESCRIPTION,
     calendarUrl: `${BASE_URL}/?id=${encodeURIComponent(calendar.id)}&view=gallery`,
     shareUrl: `${BASE_URL}/share/${encodeURIComponent(calendar.id)}/gallery/`,
     forwardSearch: false
@@ -144,8 +131,8 @@ function createGalleryShareHtml(calendar) {
 
 function createSettlementShareHtml(calendar) {
   return createShareHtml(calendar, {
-    title: `${calendar.title} 정산`,
-    description: `${calendar.title} 정산 내역을 확인해보세요.`,
+    title: FALLBACK_TITLE,
+    description: FALLBACK_DESCRIPTION,
     calendarUrl: `${BASE_URL}/?id=${encodeURIComponent(calendar.id)}&view=settlement`,
     shareUrl: `${BASE_URL}/share/${encodeURIComponent(calendar.id)}/settlement/`,
     forwardSearch: false

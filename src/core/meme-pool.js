@@ -343,8 +343,11 @@ async function uploadBlobToMemePool(storage, path, blob, contentType) {
   const ref = storage.ref(path);
   // Meme pool assets are never overwritten in place (a re-tag only touches Firestore, not
   // Storage) -- safe to cache forever, so repeat keyboard opens don't re-fetch every thumbnail.
-  await ref.put(blob, { contentType, cacheControl: 'public, max-age=31536000, immutable' });
-  return ref.getDownloadURL();
+  await ref.put(blob, { contentType, cacheControl: 'private, no-store, max-age=0' });
+  const bucket = String(ref.bucket || '').replace(/^gs:\/\//, '');
+  const objectPath = String(ref.fullPath || '').split('/').map(encodeURIComponent).join('%2F');
+  if (!bucket || !objectPath) throw new Error('Storage 경로를 확인할 수 없습니다.');
+  return `https://firebasestorage.googleapis.com/v0/b/${bucket}/o/${objectPath}?alt=media`;
 }
 
 function describeMemeUploadError(err) {

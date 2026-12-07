@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Update Cache-Control metadata for Firebase Storage files to 1 year + immutable:
- *   "public, max-age=31536000, immutable"
+ *   "private, no-store, max-age=0"
  *
  * Safe & idempotent:
  * - Does NOT touch file contents or download/re-upload files.
@@ -19,7 +19,7 @@ import { join } from 'node:path';
 
 const PROJECT = process.env.GCLOUD_PROJECT || 'metro-live-2918e';
 const BUCKET = process.env.STORAGE_BUCKET || `${PROJECT}.firebasestorage.app`;
-const TARGET_CACHE_CONTROL = 'public, max-age=31536000, immutable';
+const TARGET_CACHE_CONTROL = 'private, no-store, max-age=0';
 const APPLY = process.env.APPLY === '1';
 const CONCURRENCY = Math.max(1, Math.min(50, Number(process.env.CONCURRENCY) || 25));
 

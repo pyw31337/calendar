@@ -23,6 +23,14 @@ export function getAdaptiveMediaUploadConcurrency(count, nav = {}) {
   return Math.min(constrained ? 1 : ((Number(nav.hardwareConcurrency) || 8) <= 4 ? 2 : 3), Math.max(1, count));
 }
 
+export function getTokenlessStorageUrl(ref) {
+  const bucket = String(ref?.bucket || '').replace(/^gs:\/\//, '');
+  const objectPath = String(ref?.fullPath || '').split('/').map(encodeURIComponent).join('%2F');
+  return bucket && objectPath
+    ? `https://firebasestorage.googleapis.com/v0/b/${bucket}/o/${objectPath}?alt=media`
+    : '';
+}
+
 export function uploadBlobWithWatchdog({
   ref,
   blob,
@@ -96,7 +104,7 @@ export function uploadBlobWithWatchdog({
     // cache forever. Firebase Storage defaults new objects to no explicit Cache-Control, which
     // makes browsers revalidate every repeat view instead of serving straight from disk cache --
     // the single biggest lever for "여러 썸네일이 느리게 뜬다" on repeat gallery/chat visits.
-    task = ref.put(blob, { contentType, cacheControl: 'public, max-age=31536000, immutable' });
+    task = ref.put(blob, { contentType, cacheControl: 'private, no-store, max-age=0' });
     if (typeof document !== 'undefined') {
       document.addEventListener('visibilitychange', handleVisibilityChange);
       if (document.visibilityState === 'hidden') pauseForLifecycle();
@@ -112,7 +120,9 @@ export function uploadBlobWithWatchdog({
       if (onBytes) onBytes(taskKey, snapshot.bytesTransferred, snapshot.totalBytes);
     }, () => settle(null), async () => {
       try {
-        settle(await task.snapshot.ref.getDownloadURL());
+        // Never mint Firebase's long-lived bearer download token. This stable tokenless URL is
+        // resolved to bytes through the authenticated Storage SDK by secure-media-access.js.
+        settle(getTokenlessStorageUrl(task.snapshot.ref) || null);
       } catch (_) {
         settle(null);
       }

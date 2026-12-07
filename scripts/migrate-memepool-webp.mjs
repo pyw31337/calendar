@@ -162,7 +162,7 @@ async function uploadToFirebaseStorage(fileName, buffer) {
     method: 'POST',
     headers: {
       'Content-Type': 'image/webp',
-      'Cache-Control': 'public, max-age=31536000, immutable'
+      'Cache-Control': 'private, no-store, max-age=0'
     },
     body: buffer
   });

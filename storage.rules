@@ -1,13 +1,17 @@
 rules_version = '2';
 
-// Same trust model as firestore.rules: this project has no real user auth, so these
-// rules validate shape/path only, not who the caller is. Chat and memo images are the
-// only things stored here (see uploadChatImageAssets/uploadMemoImageAssets and their
-// delete counterparts in index.html).
+// Media access requires a registered, active Firebase Auth account. The accountAccess lookup
+// makes administrative removal take effect for both new Storage requests and Firestore reads.
 service firebase.storage {
   match /b/{bucket}/o {
+    function isRegisteredUser() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data.active == true;
+    }
+
     function isCalendarId(id) {
-      return id.matches('^[A-Za-z0-9_-]{1,64}$');
+      return isRegisteredUser() && id.matches('^[A-Za-z0-9_-]{1,64}$');
     }
 
     match /chatImages/{calendarId}/{fileName} {
@@ -64,8 +68,8 @@ service firebase.storage {
     // duplicated. Orphaned files (no calendar's messages reference them anymore) are harmless,
     // same as memePool's orphan-file note.
     match /sharedFiles/{fileName} {
-      allow get: if true;
-      allow write: if request.resource.size <= 20 * 1024 * 1024
+      allow get: if isRegisteredUser();
+      allow write: if isRegisteredUser() && request.resource.size <= 20 * 1024 * 1024
         && (
           request.resource.contentType.matches('image/.*')
           || request.resource.contentType.matches('application/pdf')
@@ -78,16 +82,12 @@ service firebase.storage {
       allow delete: if false;
     }
 
-    // 밈 키보드 이미지 풀. calendarId로 나뉘지 않는 전역 공유 경로다 -- 모든 캘린더가 같은
-    // 해시태그 인덱스를 읽는다. Firestore 쪽 문서(memePool/{memeId})는 admin-gated Cloud
-    // Function으로만 쓸 수 있지만, 이 프로젝트에 실사용자 인증이 없어 Storage 쪽에서 "관리자만"을
-    // 강제할 방법은 없다(다른 모든 업로드 경로와 동일한 신뢰 모델). 문서가 없는 고아 파일은
-    // 아무도 읽지 않아 무해하다.
+    // Shared meme keyboard files remain available to registered accounts only.
     match /memePool/{fileName} {
-      allow get: if true;
-      allow write: if request.resource.size <= 15 * 1024 * 1024
+      allow get: if isRegisteredUser();
+      allow write: if isRegisteredUser() && request.resource.size <= 15 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
-      allow delete: if true;
+      allow delete: if isRegisteredUser();
     }
 
     match /{allPaths=**} {

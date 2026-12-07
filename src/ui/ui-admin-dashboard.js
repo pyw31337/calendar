@@ -134,6 +134,20 @@ function changeAdminPasswordRemote(...args) {
   const f = __gatherUiDeps().changeAdminPasswordRemote || GATHER_APP_UTILS.changeAdminPasswordRemote;
   return typeof f === 'function' ? f(...args) : undefined;
 }
+async function callUserAdminEndpoint(name, body) {
+  const projectId = window.__gatherFirebaseConfig?.projectId || window.firebaseConfig?.projectId || '';
+  if (!projectId) throw new Error('Firebase 프로젝트 설정을 찾을 수 없습니다.');
+  const firebaseAuth = window.firebase?.auth?.();
+  const user = firebaseAuth?.currentUser;
+  if (!user) throw new Error('회원 관리를 하려면 관리자 Google 계정으로 로그인해 주세요.');
+  const idToken = await user.getIdToken();
+  const response = await fetch(`https://asia-northeast3-${encodeURIComponent(projectId)}.cloudfunctions.net/${name}`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${idToken}` }, body: JSON.stringify(body || {})
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok || !payload.ok) throw new Error(payload.message || '회원 정보를 불러오지 못했습니다.');
+  return payload;
+}
 function clearAdminSession(...args) {
   const f = __gatherUiDeps().clearAdminSession || GATHER_APP_UTILS.clearAdminSession;
   return typeof f === 'function' ? f(...args) : undefined;
@@ -417,6 +431,11 @@ export function AdminDashboard({ initialCalendars }) {
   const [photoIndexReport, setPhotoIndexReport] = React.useState(null);
   const [integrityBusy, setIntegrityBusy] = React.useState(false);
   const [integrityReport, setIntegrityReport] = React.useState(null);
+  const [registeredUsers, setRegisteredUsers] = React.useState([]);
+  const [registeredUsersLoading, setRegisteredUsersLoading] = React.useState(false);
+  const [registeredUsersError, setRegisteredUsersError] = React.useState('');
+  const [userAdminRefresh, setUserAdminRefresh] = React.useState(0);
+  const [disablingUid, setDisablingUid] = React.useState('');
 
   // 서버 감사 로그는 더 이상 독립된 탭이 아니라 복구 탭의 로그 상세 팝업에 통합되어 보여진다
   // (openRecoveryLogDetail 참고) -- 예전 '로그' 탭은 로딩이 느리고 채팅/복구 탭과 중복되는
@@ -436,6 +455,35 @@ export function AdminDashboard({ initialCalendars }) {
       .catch(() => { if (!cancelled) setPushHealth(null); });
     return () => { cancelled = true; };
   }, [activeTab, selectedCalId]);
+
+  React.useEffect(() => {
+    if (adminViewMode !== 'global' || activeTab !== 'users') return;
+    const session = getAdminSession();
+    if (!session?.password) return;
+    let cancelled = false;
+    setRegisteredUsersLoading(true);
+    setRegisteredUsersError('');
+    callUserAdminEndpoint('listRegisteredUsers', { password: session.password })
+      .then(result => { if (!cancelled) setRegisteredUsers(Array.isArray(result.users) ? result.users : []); })
+      .catch(error => { if (!cancelled) setRegisteredUsersError(error.message || '회원 정보를 불러오지 못했습니다.'); })
+      .finally(() => { if (!cancelled) setRegisteredUsersLoading(false); });
+    return () => { cancelled = true; };
+  }, [activeTab, adminViewMode, userAdminRefresh]);
+
+  const disableRegisteredUser = async user => {
+    if (!user?.uid || !user.active || user.email?.toLowerCase() === 'pyw213@naver.com') return;
+    if (!window.confirm(`${user.email || user.displayName || user.uid} 계정을 강제 탈퇴 처리할까요?\n로그인과 서비스 데이터 접근이 차단됩니다.`)) return;
+    const session = getAdminSession();
+    if (!session?.password) { setRegisteredUsersError('관리자 세션이 만료되었습니다. 다시 로그인해 주세요.'); return; }
+    setDisablingUid(user.uid);
+    try {
+      await callUserAdminEndpoint('adminDisableRegisteredUser', { password: session.password, uid: user.uid });
+      setRegisteredUsers(rows => rows.map(row => row.uid === user.uid ? { ...row, active: false } : row));
+      showAdminToast('계정을 강제 탈퇴 처리했습니다.', 'success');
+    } catch (error) {
+      setRegisteredUsersError(error.message || '계정 탈퇴 처리에 실패했습니다.');
+    } finally { setDisablingUid(''); }
+  };
 
   // 밈 이미지 풀은 calendarId로 나뉘지 않는 전역 컬렉션이라, 탭을 처음 열 때 한 번만 불러온다.
   const [memePoolAdmin, setMemePoolAdmin] = React.useState([]);
@@ -2272,9 +2320,59 @@ export function AdminDashboard({ initialCalendars }) {
           /*#__PURE__*/React.createElement("button", {
             key: "macbackup", type: "button", className: "admin-tab-button", onClick: () => setActiveTab('macbackup'),
             style: styles.tabButton(activeTab === 'macbackup')
-          }, /*#__PURE__*/React.createElement("span", { className: "admin-tab-icon" }, /*#__PURE__*/React.createElement(HourglassIcon, null)), "백업")
+          }, /*#__PURE__*/React.createElement("span", { className: "admin-tab-icon" }, /*#__PURE__*/React.createElement(HourglassIcon, null)), "백업"),
+          /*#__PURE__*/React.createElement("button", {
+            key: "users", type: "button", className: "admin-tab-button", onClick: () => setActiveTab('users'),
+            style: styles.tabButton(activeTab === 'users')
+          }, /*#__PURE__*/React.createElement("span", { className: "admin-tab-icon" }, /*#__PURE__*/React.createElement(AdminLockIcon, { size: 18 })), "회원")
         ]
       )
+    ),
+
+    activeTab === 'users' && adminViewMode === 'global' && /*#__PURE__*/React.createElement("section", { style: styles.card },
+      /*#__PURE__*/React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' } },
+        /*#__PURE__*/React.createElement("div", null,
+          /*#__PURE__*/React.createElement("h3", { style: styles.cardTitle }, "가입 회원"),
+          /*#__PURE__*/React.createElement("p", { style: { margin: '6px 0 0', color: 'var(--text-muted)', fontSize: '0.86rem' } },
+            `전체 ${registeredUsers.length}명 · 이용 중 ${registeredUsers.filter(user => user.active).length}명 · 가입 알림은 ${'pyw213@naver.com'}으로 발송됩니다.`)
+        ),
+        /*#__PURE__*/React.createElement("button", {
+          type: 'button', className: 'btn btn-secondary', disabled: registeredUsersLoading,
+          onClick: () => setUserAdminRefresh(value => value + 1)
+        }, registeredUsersLoading ? '불러오는 중…' : '새로고침')
+      ),
+      registeredUsersError && /*#__PURE__*/React.createElement("div", { role: 'alert', style: { marginTop: '14px', color: '#b42318', fontSize: '0.9rem' } }, registeredUsersError),
+      registeredUsersLoading && registeredUsers.length === 0
+        ? /*#__PURE__*/React.createElement("p", { style: { padding: '20px 0', color: 'var(--text-muted)' } }, "가입 이력을 불러오는 중입니다…")
+        : registeredUsers.length === 0
+          ? /*#__PURE__*/React.createElement("p", { style: { padding: '20px 0', color: 'var(--text-muted)' } }, "아직 가입한 회원이 없습니다.")
+          : /*#__PURE__*/React.createElement("div", { style: { overflowX: 'auto', marginTop: '16px' } },
+            /*#__PURE__*/React.createElement("table", { style: { width: '100%', borderCollapse: 'collapse', minWidth: '680px', fontSize: '0.88rem' } },
+              /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", { style: { color: 'var(--text-muted)', textAlign: 'left', borderBottom: '1px solid var(--border-color, #e6e9f0)' } },
+                /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "이름 / 이메일"),
+                /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "가입 방식"),
+                /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "가입 시각"),
+                /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "알림 메일"),
+                /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "상태 / 관리")
+              )),
+              /*#__PURE__*/React.createElement("tbody", null, registeredUsers.map(user => /*#__PURE__*/React.createElement("tr", {
+                key: user.uid, style: { borderBottom: '1px solid var(--border-color, #eef0f4)' }
+              },
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } },
+                  /*#__PURE__*/React.createElement("div", { style: { fontWeight: 700 } }, user.displayName || '(이름 미입력)'),
+                  /*#__PURE__*/React.createElement("div", { style: { color: 'var(--text-muted)', marginTop: '3px' } }, user.email || '(이메일 미제공)')),
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, (user.providerIds || []).map(provider => provider === 'google.com' ? 'Google' : provider === 'password' ? '이메일' : provider).join(', ') || '—'),
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.createdAt ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' }).format(new Date(user.createdAt)) : '—'),
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, user.emailStatus === 'sent' ? '발송됨' : user.emailStatus === 'not-configured' ? '메일 설정 필요' : user.emailStatus === 'failed' ? '발송 실패' : '처리 중'),
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.active
+                  ? /*#__PURE__*/React.createElement("button", {
+                    type: 'button', className: 'btn btn-secondary', disabled: disablingUid === user.uid || user.email?.toLowerCase() === 'pyw213@naver.com',
+                    onClick: () => disableRegisteredUser(user), style: { color: '#b42318' }
+                  }, disablingUid === user.uid ? '처리 중…' : '강제 탈퇴')
+                  : /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "탈퇴 처리됨"))
+              )))
+            )
+          )
     ),
 
     activeTab === 'macbackup' && /*#__PURE__*/React.createElement(MacBackupPanel, {

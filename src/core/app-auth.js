@@ -1,17 +1,5 @@
 /**
- * Invisible per-device sign-in (docs/data-architecture-v3.md, phase P2-A).
- *
- * Every browser signs in anonymously with Firebase Auth, so each request the app makes can say
- * "this is the real app on a device", which is what the P2-B rules will require. Nothing about
- * the calendar changes for the person using it: no login screen, same links.
- *
- * P2-A is deliberately harmless on its own. The Firestore/Storage rules still accept
- * unauthenticated requests, so:
- *   - the auth SDK loads after boot, off the critical path;
- *   - if it fails to load, the provider is disabled, or the network is down, the app keeps
- *     working exactly as before, only without the header;
- *   - a Firestore REST call that carries the token and gets 401/403 back is retried once
- *     without it, so a bad token can never break a read that works today.
+ * Registered-user Firebase Auth (P2).
  *
  * The Firestore/Storage SDKs pick the signed-in user up by themselves once the auth component
  * is registered; the app's direct REST calls (firestore.googleapis.com) get the ID token via a
@@ -90,24 +78,17 @@ export function installFirestoreAuthFetch(target = globalThis, getToken = getIdT
     }
     const token = await getToken();
     if (!token) return baseFetch(input, init);
-    const response = await baseFetch(input, withAuthorization(init, token));
-    // While the rules still allow unauthenticated access, a rejected token must not turn a
-    // working request into a failure. The body of a POST init is a string here, so it can be
-    // sent again as is.
-    if (response && (response.status === 401 || response.status === 403) && state.status !== 'required') {
-      return baseFetch(input, init);
-    }
-    return response;
+    return baseFetch(input, withAuthorization(init, token));
   };
   wrapped.__gatherAuthWrapped = true;
   target.fetch = wrapped;
 }
 
 /**
- * Load the auth SDK (lazily) and sign in anonymously. Resolves to the status; never rejects.
+ * Load Firebase Auth and wait for a registered account. Anonymous sessions are signed out.
  * `loadScript(src)` loads a same-origin vendor script (the app's existing retrying loader).
  */
-export function startAnonymousAuth({ loadScript, firebaseGlobal = () => globalThis.firebase } = {}) {
+export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalThis.firebase } = {}) {
   if (state.ready) return state.ready;
   state.status = 'loading';
   state.ready = (async () => {
@@ -129,15 +110,79 @@ export function startAnonymousAuth({ loadScript, firebaseGlobal = () => globalTh
           const stop = auth.onAuthStateChanged(() => { stop(); resolve(); });
         });
       }
-      if (!auth.currentUser) await auth.signInAnonymously();
-      state.status = auth.currentUser ? 'signed-in' : 'unavailable';
+      if (auth.currentUser?.isAnonymous) await auth.signOut();
+      const user = auth.currentUser;
+      if (!user) {
+        state.status = 'signed-out';
+        return state.status;
+      }
+      state.status = await waitForActiveAccount(fb, user);
     } catch (err) {
       state.status = 'unavailable';
-      try { console.info('[auth] anonymous sign-in unavailable, continuing without it:', err && (err.code || err.message)); } catch (_) {}
+      try { console.info('[auth] registered sign-in unavailable:', err && (err.code || err.message)); } catch (_) {}
     }
     return state.status;
   })();
   return state.ready;
+}
+
+async function waitForActiveAccount(firebase, user) {
+  const db = firebase.firestore();
+  for (let attempt = 0; attempt < 12; attempt += 1) {
+    try {
+      const snapshot = await db.collection('accountAccess').doc(user.uid).get();
+      if (snapshot.exists) return snapshot.data()?.active === true ? 'authorized' : 'disabled';
+    } catch (_) {
+      return 'unavailable';
+    }
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  return 'registration-pending';
+}
+
+export function getFirebaseAuth() {
+  return state.auth;
+}
+
+export async function signInWithEmail(email, password) {
+  if (!state.auth) throw new Error('Firebase Authentication is not ready');
+  return state.auth.signInWithEmailAndPassword(String(email || '').trim(), String(password || ''));
+}
+
+export async function createEmailAccount(email, password, displayName = '') {
+  if (!state.auth) throw new Error('Firebase Authentication is not ready');
+  const credential = await state.auth.createUserWithEmailAndPassword(String(email || '').trim(), String(password || ''));
+  const name = String(displayName || '').trim().slice(0, 80);
+  if (name && credential.user?.updateProfile) await credential.user.updateProfile({ displayName: name });
+  return credential;
+}
+
+export async function signInWithGoogle() {
+  if (!state.auth) throw new Error('Firebase Authentication is not ready');
+  const firebase = globalThis.firebase;
+  const provider = new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({ prompt: 'select_account' });
+  return state.auth.signInWithPopup(provider);
+}
+
+export async function signOutRegisteredUser() {
+  if (state.auth) await state.auth.signOut();
+  state.status = 'signed-out';
+}
+
+export function watchAccountAccess(onRevoked) {
+  const user = state.auth?.currentUser;
+  if (!user || user.isAnonymous || typeof onRevoked !== 'function') return () => {};
+  try {
+    return globalThis.firebase.firestore().collection('accountAccess').doc(user.uid).onSnapshot(snapshot => {
+      if (!snapshot.exists || snapshot.data()?.active !== true) {
+        state.status = 'disabled';
+        Promise.resolve(state.auth.signOut()).finally(onRevoked);
+      }
+    }, () => {});
+  } catch (_) {
+    return () => {};
+  }
 }
 
 // Test-only reset.

@@ -5,7 +5,7 @@
 ## 1. 배포
 1. 로컬 검증: `npm run check:all`, `npm run safety:test`, `npm run build`
 2. main push → `Deploy Vite Pages` + `Verify Calendar`
-3. 배포 후: `npm run smoke:live` (HTTPS Cloud Functions `rebuildPhotoIndex` / `kakaoLocalSearchProxy` / `listPublicCalendarSummaries` / `onMessagePhotoIndexWrite` 존재 여부도 같이 확인)
+3. 배포 후: `npm run smoke:live` (HTTPS Cloud Functions `rebuildPhotoIndex` / `listPublicCalendarSummaries`의 비로그인 거부 / `kakaoLocalSearchProxy` / `onMessagePhotoIndexWrite`도 확인)
 4. Firebase Functions 코드가 바뀐 경우에만 `firebase deploy --only functions`를 수동 실행한다. GitHub Actions는 Functions를 배포하지 않는다. 2026-09-10 기준 `rebuildPhotoIndex`와 photoIndex Firestore 트리거는 프로덕션에 이미 올라가 있다.
 5. 운영 데이터 점검: `npm run ops:audit`, `npm run ops:media-audit`
 

@@ -5,7 +5,7 @@ import {
 } from './photo-metadata-tags.js';
 import { reverseGeocodeCoords } from './app-place-search.js';
 import { firebaseConfig, ensureFirebaseStorageReady, checkFirebaseStorageHealth, writeCollectionDocumentWithFallback, fetchMessageRest } from './app-firebase-data.js';
-import { uploadBlobWithWatchdog, retryMediaTask, getAdaptiveMediaUploadConcurrency } from './app-media-upload.js';
+import { uploadBlobWithWatchdog, retryMediaTask, getAdaptiveMediaUploadConcurrency, getTokenlessStorageUrl } from './app-media-upload.js';
 import { stampCompressedIntake, intakeFromCompressed, markFileIntakeSource } from './upload-intake.js';
 import { CHAT_THUMB_MAX_EDGE, CHAT_THUMB_QUALITY, SMALL_THUMB_MAX_EDGE, SMALL_THUMB_QUALITY } from './image-variants.js';
 import { showUndoableToast } from './undo-toast.js';
@@ -1200,13 +1200,8 @@ function isHttpsDownloadUrl(url) {
 }
 
 async function readExistingDownloadUrl(ref) {
-  if (!ref || typeof ref.getDownloadURL !== 'function') return '';
-  try {
-    const url = await ref.getDownloadURL();
-    return isHttpsDownloadUrl(url) ? url : '';
-  } catch (_) {
-    return '';
-  }
+  const url = getTokenlessStorageUrl(ref);
+  return isHttpsDownloadUrl(url) ? url : '';
 }
 
 // One Storage put, then a read of the same ref. A watchdog timeout can fire after the bytes

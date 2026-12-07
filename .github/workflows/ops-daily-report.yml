@@ -35,5 +35,5 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Read-only use: serverAuditLogs (client_error events) is not client-readable.
           GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-          NODE_OPTIONS: --import ./scripts/lib/firestore-anon-auth.mjs
+          NODE_OPTIONS: --import ./scripts/lib/firestore-service-auth.mjs
         run: npm run ops:daily-report -- --publish

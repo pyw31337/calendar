@@ -26,7 +26,7 @@ env:
   CALENDAR_IDS: kkot,cw,jhair
   # NODE_OPTIONS (the auth bootstrap) lives in the checkout, so it is set per step: at job level
   # it also applied to actions/checkout itself, which then failed before the repo existed.
-  AUTH_IMPORT: --import ./scripts/lib/firestore-anon-auth.mjs
+  AUTH_IMPORT: --import ./scripts/lib/firestore-service-auth.mjs
 
 jobs:
   maintain:
@@ -41,12 +41,18 @@ jobs:
         run: npm ci
       - name: Re-align diverged copies
         run: REPAIR_CALENDAR_IDS="$CALENDAR_IDS" APPLY=1 NODE_OPTIONS="$AUTH_IMPORT" node scripts/repair-tag-divergence.mjs > repair-1.json
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - name: Apply automatic tag suggestions
         run: SUGGEST_CALENDAR_IDS="$CALENDAR_IDS" APPLY=1 NODE_OPTIONS="$AUTH_IMPORT" node scripts/apply-tag-suggestions.mjs > suggest.json
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - name: Let the photo index catch up
         run: sleep 60
       - name: Re-align again
         run: REPAIR_CALENDAR_IDS="$CALENDAR_IDS" APPLY=1 NODE_OPTIONS="$AUTH_IMPORT" node scripts/repair-tag-divergence.mjs > repair-2.json
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
       - name: Summary
         if: always()
         run: |

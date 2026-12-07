@@ -173,7 +173,7 @@ async function uploadSmall(token, objectPath, buffer) {
     headers: {
       Authorization: `Bearer ${token}`,
       'Content-Type': 'image/webp',
-      'Cache-Control': 'public, max-age=31536000, immutable',
+      'Cache-Control': 'private, no-store, max-age=0',
     },
     body: buffer,
   });

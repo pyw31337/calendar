@@ -36,6 +36,7 @@ on:
           - merge-duplicate-photos
           - backfill-image-tag-map-dry-run
           - backfill-image-tag-map
+          - rotate-storage-download-tokens
           - audit-orphan-storage
           - usage-report
       delete_us_copies:
@@ -151,7 +152,8 @@ jobs:
         if: inputs.post_deploy != 'none'
         run: npm run ops:export -- --dir ops-backups
         env:
-          NODE_OPTIONS: --import ./scripts/lib/firestore-anon-auth.mjs
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          NODE_OPTIONS: --import ./scripts/lib/firestore-service-auth.mjs
       - name: Keep the backup
         if: inputs.post_deploy != 'none'
         uses: actions/upload-artifact@v4
@@ -232,6 +234,14 @@ jobs:
           if [ "${{ inputs.post_deploy }}" = "backfill-image-tag-map" ]; then
             APPLY=1 node scripts/backfill-image-tag-map.mjs
           fi
+      - name: Revoke public Storage download URLs
+        if: inputs.post_deploy == 'rotate-storage-download-tokens'
+        env:
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          printf '%s' "$GOOGLE_APPLICATION_CREDENTIALS_JSON" > "$RUNNER_TEMP/sa.json"
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
+          node functions/scripts/rotate-storage-download-tokens.js
       # scripts/audit-orphan-storage.mjs: read-only report of Storage files nothing points at.
       - name: Audit orphan Storage files
         if: inputs.post_deploy == 'audit-orphan-storage'

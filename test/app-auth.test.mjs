@@ -36,13 +36,13 @@ test('no signed-in user: the request is sent exactly as before', async () => {
   assert.equal(calls[0].headers.Authorization, undefined);
 });
 
-test('a rejected token never breaks a request that works without it (P2-A)', async () => {
+test('a rejected token is never retried without authentication', async () => {
   const { target, calls } = fakeTarget((input, init) => (init && init.headers && init.headers.Authorization ? 401 : 200));
   auth.installFirestoreAuthFetch(target, async () => 'expired');
   const res = await target.fetch(FS, { method: 'POST', body: '{}' });
-  assert.equal(res.status, 200);
-  assert.equal(calls.length, 2);
-  assert.equal(calls[1].headers.Authorization, undefined);
+  assert.equal(res.status, 401);
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].headers.Authorization, 'Bearer expired');
 });
 
 test('the wrapper installs once and keeps caller-provided Authorization headers', async () => {
@@ -55,24 +55,33 @@ test('the wrapper installs once and keeps caller-provided Authorization headers'
   assert.equal(calls[0].headers.Authorization, 'Bearer admin');
 });
 
-test('sign-in failure resolves to "unavailable" instead of throwing', async () => {
+test('registered sign-in failure resolves to "unavailable" instead of throwing', async () => {
   auth.__resetAuthStateForTests();
-  const status = await auth.startAnonymousAuth({ firebaseGlobal: () => undefined });
+  const status = await auth.startRegisteredAuth({ firebaseGlobal: () => undefined });
   assert.equal(status, 'unavailable');
   assert.equal(await auth.getIdTokenSafe(), '');
 });
 
-test('anonymous sign-in reuses the persisted user and signs in only when there is none', async () => {
+test('anonymous sessions are signed out and never receive service access', async () => {
   auth.__resetAuthStateForTests();
-  let signIns = 0;
   const fakeAuth = {
-    currentUser: null,
-    onAuthStateChanged(cb) { Promise.resolve().then(cb); return () => {}; },
-    async signInAnonymously() { signIns += 1; this.currentUser = { getIdToken: async () => 'anon-token' }; }
+    currentUser: { isAnonymous: true },
+    async signOut() { this.currentUser = null; },
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; }
   };
   const fb = { apps: [{}], auth: () => fakeAuth };
-  const status = await auth.startAnonymousAuth({ firebaseGlobal: () => fb });
-  assert.equal(status, 'signed-in');
-  assert.equal(signIns, 1);
-  assert.equal(await auth.getIdTokenSafe(), 'anon-token');
+  const status = await auth.startRegisteredAuth({ firebaseGlobal: () => fb });
+  assert.equal(status, 'signed-out');
+  assert.equal(await auth.getIdTokenSafe(), '');
+});
+
+test('an active registered account is required before the app can start', async () => {
+  auth.__resetAuthStateForTests();
+  const user = { uid: 'member-1', isAnonymous: false, getIdToken: async () => 'member-token' };
+  const fakeAuth = { currentUser: user, onAuthStateChanged() { return () => {}; } };
+  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true }) }) }) }) };
+  const fb = { apps: [{}], auth: () => fakeAuth, firestore: () => db };
+  const status = await auth.startRegisteredAuth({ firebaseGlobal: () => fb });
+  assert.equal(status, 'authorized');
+  assert.equal(await auth.getIdTokenSafe(), 'member-token');
 });

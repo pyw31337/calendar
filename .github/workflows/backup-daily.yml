@@ -25,7 +25,8 @@ jobs:
         run: npm run ops:export -- --dir ops-backups
         # The auth bootstrap is in the checkout, so it must be step-scoped rather than job-scoped.
         env:
-          NODE_OPTIONS: --import ./scripts/lib/firestore-anon-auth.mjs
+          GOOGLE_APPLICATION_CREDENTIALS_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          NODE_OPTIONS: --import ./scripts/lib/firestore-service-auth.mjs
       - name: Upload backup artifact
         uses: actions/upload-artifact@v4
         with:

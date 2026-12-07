@@ -329,7 +329,7 @@ Message/Meeting/Memo는 `assetIds: string[]`만 가진다. 기존 `imageUrls/thu
 - 테스트: `functions/test/photo-tombstones.emulator.test.js`(트리거·GC·규칙), 스트레스 R11/R12, `test/photo-tombstones.test.mjs`,
   `test/image-dedupe-reuse.test.mjs`.
 
-## 10. P2-B(규칙에 로그인 요구) 검토 (2026-10-12) — 보류 권고
+## 10. P2-B(규칙에 로그인 요구) 검토 (2026-10-12) — 당시 보류 권고
 
 `request.auth != null`만 요구하는 규칙은 지금 켜면 얻는 것보다 위험이 크다.
 - **보호 효과가 작다**: 익명 로그인은 공개 웹 API 키만 있으면 누구나 할 수 있다. 링크(캘린더 ID)를 아는 사람은 지금도 앱을
@@ -344,4 +344,15 @@ Message/Meeting/Memo는 `assetIds: string[]`만 가진다. 기존 `imageUrls/thu
   - 깃허브 워크플로는 대부분 `firestore-anon-auth.mjs`로 준비돼 있다(backup, live-smoke, verify, tag-maintenance, ops report).
 - **켜기로 하면 순서**: ① 맥 도구에 익명 로그인 추가 ② 앱 부팅에서 로그인을 먼저 기다리기(실패하면 지금처럼 토큰 없이)
   ③ 실사용 오류 수집으로 로그인 실패 기기 수 확인 ④ 에뮬레이터 규칙 테스트와 함께 규칙 변경 ⑤ 문제가 생기면 규칙만 되돌리기.
+
+## 11. P2 등록 계정 접근 제어 및 가입 관리 (2026-12-07)
+
+- 이메일/비밀번호 Firebase Auth 로그인을 활성화했다. 익명 세션은 데이터 화면에 진입하지 못한다.
+- 가입 Auth 트리거가 `accountAccess/{uid}`와 서버 전용 `userRegistrations/{uid}`를 만든다. 가입 시각, 이메일, 이름, provider를 기록하고 운영자 메일로 알림을 보낸다.
+- Firestore 캘린더 데이터 및 공유 컬렉션은 활성 등록 계정만 읽고 쓸 수 있다. Storage 규칙도 Firestore의 `accountAccess` 문서를 확인해 비활성화 즉시 신규 파일 요청을 거부한다.
+- 관리자 전역 대시보드의 회원 탭은 가입 기록을 보여주고 탈퇴 처리를 한다. 탈퇴는 계정 비활성화, refresh token 폐기, 접근 문서 차단으로 수행하며 기록/캘린더 데이터는 보존한다.
+- 신뢰된 CI 운영 스크립트는 `FIREBASE_SERVICE_ACCOUNT`로 Firestore REST에 접근한다. 익명 계정으로 자동화가 규칙을 우회하지 못하도록 workflows의 기존 schedule/trigger는 유지한 채 인증 부트스트랩만 전환했다.
+- Firebase Authentication에서 Email/Password 제공자를 활성화하고 GitHub Pages 도메인을 승인했다. Storage 규칙에서 Firestore 참조를 처음 배포할 때 Firebase CLI/Console이 제품 간 권한 연결을 요청한다.
+- 사진 접근도 인증된 Firebase Storage SDK `getBlob()`으로 바꿨다. DOM의 사진과 Storage URL을 `fetch()`하는 경로 모두 현재 Auth 세션으로 읽으며, 신규 업로드는 장기 다운로드 토큰을 만들지 않는다. service worker 사진 캐시를 제거하고 공유 미리보기/설치 manifest에서 캘린더 이름을 내보내지 않는다.
+- 기존 파일의 다운로드 토큰은 배포 뒤 `node functions/scripts/rotate-storage-download-tokens.js`로 폐기하고 캐시 정책을 `private, no-store`로 바꿔야 한다. `getBlob()`은 브라우저 CORS 설정이 필요하므로 배포 전에 `gsutil cors set storage-cors.json gs://metro-live-2918e.firebasestorage.app`을 적용한다. 이미 누군가 저장한 사진 복사본까지 원격으로 회수할 수는 없다.
 
