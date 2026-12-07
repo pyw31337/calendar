@@ -105,6 +105,11 @@ export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalT
       if (!fb || typeof fb.auth !== 'function') throw new Error('auth sdk unavailable');
       const auth = fb.auth();
       state.auth = auth;
+      // The account-management mails (password reset, verification) render in the SDK's
+      // language, and this app is Korean-only. Without this the mail follows the browser's
+      // Accept-Language, which arrived as English ("Reset your password for ...") on the
+      // owner's phone even though the app itself is Korean.
+      try { auth.languageCode = 'ko'; } catch (_) {}
       // The SDK keeps the anonymous session on this device, so the same user comes back on
       // every visit instead of a new one per page load.
       if (!auth.currentUser) {
