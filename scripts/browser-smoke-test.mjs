@@ -42,7 +42,7 @@ const DEPLOY_SCOPE = process.env.CALENDAR_SMOKE_SCOPE === 'deploy';
 const BLOCK_PRODUCTION_DATA = process.env.CALENDAR_SMOKE_BLOCK_PRODUCTION_DATA !== '0';
 const LOCAL_PORT = process.env.CALENDAR_SMOKE_PORT || '4173';
 const LOCAL_BASE_PATH = `/${String(process.env.CALENDAR_SMOKE_BASE_PATH || '').replace(/^\/+|\/+$/g, '')}`;
-const LOCAL_BASE_URL = `http://127.0.0.1:${LOCAL_PORT}${LOCAL_BASE_PATH === '/' ? '/' : `${LOCAL_BASE_PATH}/`}`;
+const LOCAL_BASE_URL = `http://localhost:${LOCAL_PORT}${LOCAL_BASE_PATH === '/' ? '/' : `${LOCAL_BASE_PATH}/`}`;
 
 const CALENDARS = [
   ['kkot', '꽃잎반'],
