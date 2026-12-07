@@ -8,7 +8,7 @@ const { getStorage } = require('firebase-admin/storage');
 if (!getApps().length) initializeApp();
 
 async function main() {
-  const bucket = getStorage().bucket();
+  const bucket = getStorage().bucket('metro-live-2918e.firebasestorage.app');
   const [files] = await bucket.getFiles({ autoPaginate: true });
   let changed = 0;
   let cursor = 0;
