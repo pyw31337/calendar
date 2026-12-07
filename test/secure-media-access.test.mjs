@@ -78,3 +78,78 @@ test('readSecureStorageBlob fails without a signed-in user token', async () => {
     globalThis.firebase = prevFirebase;
   }
 });
+
+test('readSecureStorageBlob does not force-refresh auth token on 403', async () => {
+  const forceFlags = [];
+  const prevFirebase = globalThis.firebase;
+  globalThis.firebase = {
+    auth: () => ({
+      currentUser: {
+        async getIdToken(forceRefresh) {
+          forceFlags.push(Boolean(forceRefresh));
+          return 'id-tok-1';
+        }
+      }
+    })
+  };
+  media.__resetSecureMediaForTests(async () => ({
+    ok: false,
+    status: 403,
+    headers: { get: () => '0' }
+  }));
+  try {
+    await assert.rejects(
+      () => media.readSecureStorageBlob('https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fjhair%2F403.webp?alt=media'),
+      /storage read failed \(403\)/
+    );
+    assert.deepEqual(forceFlags, [false]);
+  } finally {
+    media.__resetSecureMediaForTests(null);
+    globalThis.firebase = prevFirebase;
+  }
+});
+
+test('concurrent 401 reads share a single forced getIdToken refresh', async () => {
+  let forcedCount = 0;
+  let version = 1;
+  const prevFirebase = globalThis.firebase;
+  globalThis.firebase = {
+    auth: () => ({
+      currentUser: {
+        async getIdToken(forceRefresh) {
+          if (forceRefresh) {
+            forcedCount += 1;
+            await new Promise((r) => setTimeout(r, 15));
+            version = 2;
+          }
+          return `id-tok-${version}`;
+        }
+      }
+    })
+  };
+  media.__resetSecureMediaForTests(async (_url, init) => {
+    if (init?.headers?.Authorization === 'Firebase id-tok-1') {
+      return { ok: false, status: 401, headers: { get: () => '0' } };
+    }
+    return {
+      ok: true,
+      status: 200,
+      headers: { get: () => '2' },
+      async blob() {
+        return new Blob(['ok'], { type: 'image/webp' });
+      }
+    };
+  });
+  try {
+    const blobs = await Promise.all([
+      media.readSecureStorageBlob('https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fjhair%2Fa.webp?alt=media'),
+      media.readSecureStorageBlob('https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fjhair%2Fb.webp?alt=media'),
+      media.readSecureStorageBlob('https://firebasestorage.googleapis.com/v0/b/metro-live-2918e.firebasestorage.app/o/chatImages%2Fjhair%2Fc.webp?alt=media')
+    ]);
+    assert.equal(blobs.length, 3);
+    assert.equal(forcedCount, 1);
+  } finally {
+    media.__resetSecureMediaForTests(null);
+    globalThis.firebase = prevFirebase;
+  }
+});

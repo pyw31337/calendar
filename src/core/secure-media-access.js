@@ -12,6 +12,9 @@ const pendingImages = new WeakMap();
 const objectUrlCache = new Map();
 const inflightBlobs = new Map();
 let rawFetchRef = null;
+let inflightTokenRefresh = null;
+let lastTokenRefreshAt = 0;
+const TOKEN_REFRESH_COOLDOWN_MS = 10_000;
 
 function getRawFetch() {
   if (rawFetchRef) return rawFetchRef;
@@ -60,14 +63,35 @@ export function toAuthenticatedStorageMediaUrl(value) {
 }
 
 async function resolveAuthToken(forceRefresh = false) {
+  if (forceRefresh) {
+    if (inflightTokenRefresh) return inflightTokenRefresh;
+    if (Date.now() - lastTokenRefreshAt < TOKEN_REFRESH_COOLDOWN_MS) {
+      return resolveAuthToken(false);
+    }
+    inflightTokenRefresh = (async () => {
+      try {
+        const currentUser = globalThis.firebase?.auth?.()?.currentUser;
+        if (currentUser && typeof currentUser.getIdToken === 'function') {
+          const token = await currentUser.getIdToken(true);
+          lastTokenRefreshAt = Date.now();
+          if (token) return token;
+        }
+      } catch (_) {}
+      return '';
+    })();
+    try {
+      return await inflightTokenRefresh;
+    } finally {
+      inflightTokenRefresh = null;
+    }
+  }
   try {
     const currentUser = globalThis.firebase?.auth?.()?.currentUser;
     if (currentUser && typeof currentUser.getIdToken === 'function') {
-      const token = await currentUser.getIdToken(forceRefresh);
+      const token = await currentUser.getIdToken(false);
       if (token) return token;
     }
   } catch (_) {}
-  if (forceRefresh) return '';
   return (await getIdTokenSafe()) || '';
 }
 
@@ -106,7 +130,7 @@ export async function readSecureStorageBlob(raw, maxBytes = 32 * 1024 * 1024) {
       method: 'GET',
       headers: { Authorization: `Firebase ${token}` }
     });
-    if (response.status === 401 || response.status === 403) {
+    if (response.status === 401) {
       const refreshed = await resolveAuthToken(true);
       if (refreshed && refreshed !== token) {
         token = refreshed;
@@ -261,6 +285,8 @@ export function installSecureMediaAccess(root = document) {
 // Test-only reset.
 export function __resetSecureMediaForTests(customFetch = null) {
   rawFetchRef = customFetch;
+  inflightTokenRefresh = null;
+  lastTokenRefreshAt = 0;
   inflightBlobs.clear();
   for (const url of objectUrlCache.values()) {
     try { if (typeof URL !== 'undefined' && URL.revokeObjectURL) URL.revokeObjectURL(url); } catch (_) {}
