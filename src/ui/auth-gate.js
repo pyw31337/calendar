@@ -25,8 +25,8 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   if (!root) return;
   root.dataset.booted = '0';
   root.innerHTML = `
-    <main style="min-height:100svh;display:grid;place-items:center;padding:24px;background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
-      <section style="width:min(100%,420px);padding:28px;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
+    <main style="min-height:100svh;display:grid;place-items:center;box-sizing:border-box;width:100%;padding:clamp(12px,4vw,24px);background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
+      <section style="box-sizing:border-box;width:min(100%,420px);min-width:0;padding:clamp(20px,6vw,28px);word-break:keep-all;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
         <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#71809a">LET'S CALENDAR</div>
         <h1 style="margin:10px 0 6px;font-size:25px">로그인하고 시작하기</h1>
         <p style="margin:0 0 22px;color:#657188;line-height:1.55">가입한 계정으로 로그인하면 캘린더와 모임 정보를 볼 수 있습니다.</p>
@@ -38,9 +38,9 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
           <button type="button" data-mode="signup" style="flex:1;height:38px;border:0;border-radius:10px;background:transparent;color:#69758a;font-weight:700;cursor:pointer">회원가입</button>
         </div>
         <form data-auth-form style="display:grid;gap:12px">
-          <label data-name-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">이름<input data-name autocomplete="name" maxlength="80" style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
-          <label style="display:grid;gap:6px;font-size:13px;font-weight:700">이메일<input data-email type="email" autocomplete="email" required style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
-          <label style="display:grid;gap:6px;font-size:13px;font-weight:700">비밀번호<input data-password type="password" autocomplete="current-password" minlength="6" required style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
+          <label data-name-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">이름<input data-name autocomplete="name" maxlength="80" style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
+          <label style="display:grid;gap:6px;font-size:13px;font-weight:700">이메일<input data-email type="email" autocomplete="email" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
+          <label style="display:grid;gap:6px;font-size:13px;font-weight:700">비밀번호<input data-password type="password" autocomplete="current-password" minlength="6" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
           <div data-reset-wrap style="display:flex;justify-content:flex-end;margin-top:-4px"><button type="button" data-reset-password style="border:0;background:transparent;color:#526078;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:2px 0">비밀번호를 잊으셨나요?</button></div>
           <button data-submit type="submit" style="height:48px;margin-top:4px;border:0;border-radius:12px;background:#315bd6;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer">로그인</button>
         </form>
