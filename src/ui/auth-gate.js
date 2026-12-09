@@ -25,14 +25,15 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   if (!root) return;
   root.dataset.booted = '0';
   root.innerHTML = `
-    <main style="min-height:100svh;display:grid;place-items:center;box-sizing:border-box;width:100%;padding:clamp(12px,4vw,24px);background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
+    <style>.lauth-fab{display:none!important}</style>
+    <main data-auth-gate style="min-height:100svh;display:grid;place-items:center;box-sizing:border-box;width:100%;padding:clamp(12px,4vw,24px);background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
       <section style="box-sizing:border-box;width:min(100%,420px);min-width:0;padding:clamp(20px,6vw,28px);word-break:keep-all;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#71809a">렛츠 캘린더</div>
+        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#5a6780">렛츠 캘린더</div>
         <h1 style="margin:10px 0 6px;font-size:25px">로그인하고 시작하기</h1>
         <p style="margin:0 0 22px;color:#657188;line-height:1.55">약속 일정 조율부터 정산, 추억 공유까지 모임 하나를 처음부터 끝까지 한곳에서 관리합니다. 가입한 계정으로 로그인하면 내 캘린더와 모임을 볼 수 있습니다.</p>
         <div data-auth-notice style="margin-bottom:14px;color:#a33b38;font-size:14px" role="status">${status === 'disabled' ? '이 계정은 이용이 중지되었습니다.' : status === 'registration-pending' ? '이 계정은 아직 승인되지 않았습니다. 초대된 계정만 사용할 수 있습니다. 이메일 계정으로 로그인하거나 관리자에게 승인을 요청해 주세요.' : status === 'unavailable' ? '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.' : ''}</div>
         <button type="button" data-google style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d7dce6;border-radius:12px;background:#fff;color:#172033;font:inherit;font-size:15px;font-weight:700;cursor:pointer">${GOOGLE_MARK}<span>Google로 계속하기</span></button>
-        <div style="display:flex;align-items:center;gap:12px;margin:18px 0;color:#98a1b1;font-size:12px"><span style="height:1px;flex:1;background:#e8ebf1"></span><span>또는 이메일로 계속하기</span><span style="height:1px;flex:1;background:#e8ebf1"></span></div>
+        <div style="display:flex;align-items:center;gap:12px;margin:18px 0;color:#5f6b7e;font-size:12px"><span style="height:1px;flex:1;background:#e8ebf1"></span><span>또는 이메일로 계속하기</span><span style="height:1px;flex:1;background:#e8ebf1"></span></div>
         <div data-auth-mode style="display:flex;gap:8px;margin-bottom:16px">
           <button type="button" data-mode="login" style="flex:1;height:44px;border:0;border-radius:10px;background:#edf2ff;color:#3058be;font-weight:700;cursor:pointer">로그인</button>
           <button type="button" data-mode="signup" style="flex:1;height:44px;border:0;border-radius:10px;background:transparent;color:#69758a;font-weight:700;cursor:pointer">회원가입</button>
