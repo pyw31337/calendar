@@ -3,16 +3,16 @@
  "service_id": "calendar",
  "service_name": "모여라달력",
  "repo": "pyw31337/calendar",
- "generated_at": "2026-12-07T05:00:59+00:00",
+ "generated_at": "2026-12-09T03:49:57+00:00",
  "build": {
-  "id": "calendar-20261207T050058Z",
-  "built_at": "2026-12-07T05:00:59+00:00"
+  "id": "calendar-20261209T034956Z",
+  "built_at": "2026-12-09T03:49:57+00:00"
  },
  "overall": {
   "level": "attn",
   "high": 0,
   "medium": 2,
-  "low": 4
+  "low": 5
  },
  "kpis": [
   {
@@ -24,13 +24,13 @@
   {
    "key": "upcoming",
    "label": "앞으로 열리는 일정",
-   "value": 3924,
+   "value": 3847,
    "unit": "건"
   },
   {
    "key": "week",
    "label": "7일 내 종료",
-   "value": 753,
+   "value": 781,
    "unit": "건"
   },
   {
@@ -42,13 +42,13 @@
   {
    "key": "expired",
    "label": "종료 지난 일정",
-   "value": 3401,
+   "value": 3478,
    "unit": "건"
   },
   {
    "key": "quality",
    "label": "분석 경고",
-   "value": 6,
+   "value": 7,
    "unit": "건"
   }
  ],
@@ -62,7 +62,7 @@
    "records": 6919,
    "last_at": "2026-12-07T01:29:44.294Z",
    "stale": null,
-   "expired": 3370,
+   "expired": 3441,
    "undated": 118
   },
   {
@@ -74,7 +74,7 @@
    "records": 59,
    "last_at": "2026-12-07T01:29:44.406Z",
    "stale": null,
-   "expired": 28,
+   "expired": 29,
    "undated": 0
   },
   {
@@ -86,7 +86,7 @@
    "records": 410,
    "last_at": "2026-12-07T01:29:44.426Z",
    "stale": null,
-   "expired": 0,
+   "expired": 5,
    "undated": 0
   },
   {
@@ -119,13 +119,13 @@
    "id": "analyze",
    "label": "분석 단계",
    "ok": true,
-   "detail": "지표 3묶음 · 경고 6건"
+   "detail": "지표 3묶음 · 경고 7건"
   },
   {
    "id": "obs",
    "label": "관측 원장",
    "ok": true,
-   "detail": "run_id=calendar-20261207T050058Z"
+   "detail": "run_id=calendar-20261209T034956Z"
   }
  ],
  "coverage": [],
@@ -140,7 +140,7 @@
     "status": "success",
     "ok": 7509,
     "metrics": 3,
-    "quality_issue_count": 6,
+    "quality_issue_count": 7,
     "detail": "카테고리·지역·중복·만료·원본 대조 분석"
    },
    "quality": {
@@ -152,18 +152,18 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-07T05:00:58.842316+00:00",
-  "observed_at": "2026-12-07T05:00:58.842316+00:00",
-  "run_id": "calendar-20261207T050058Z",
+  "last_success_at": "2026-12-09T03:49:56.804651+00:00",
+  "observed_at": "2026-12-09T03:49:56.804651+00:00",
+  "run_id": "calendar-20261209T034956Z",
   "counts": {
    "records": 7509,
    "increment": 0,
    "previous_records": 7509,
    "calendar_items": 7447,
-   "upcoming": 3924,
-   "expired": 3401,
+   "upcoming": 3847,
+   "expired": 3478,
    "duplicates": 67,
-   "analysis_issues": 6
+   "analysis_issues": 7
   }
  },
  "workflow_filter": "observability",
@@ -172,15 +172,22 @@
    "severity": "low",
    "key": "expired-culture-performances.json",
    "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-   "detail": "3370건 / 앞으로 열리는 3431건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-   "count": 3370
+   "detail": "3441건 / 앞으로 열리는 3360건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+   "count": 3441
   },
   {
    "severity": "low",
    "key": "expired-culture-festivals.json",
    "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-   "detail": "28건 / 앞으로 열리는 31건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-   "count": 28
+   "detail": "29건 / 앞으로 열리는 30건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+   "count": 29
+  },
+  {
+   "severity": "low",
+   "key": "expired-culture-sports.json",
+   "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
+   "detail": "5건 / 앞으로 열리는 405건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+   "count": 5
   },
   {
    "severity": "low",
@@ -225,8 +232,8 @@
  },
  "analysis": {
   "schema": "lets_calendar_analysis_v1",
-  "generated_at": "2026-12-07T05:00:59.076772+00:00",
+  "generated_at": "2026-12-09T03:49:57.137673+00:00",
   "metrics_count": 3,
-  "quality_issue_count": 6
+  "quality_issue_count": 7
  }
 }
