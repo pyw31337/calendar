@@ -2005,7 +2005,12 @@ select.form-select {
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
-  box-sizing: border-box;
+  /* 8px 점 주위에 투명 히트 영역을 24px까지 넓힌다(패딩+음수 마진으로 레이아웃은 그대로).
+     background-clip: content-box라 보이는 점은 8px 그대로다. 패딩이 6px 틈도 덮는다. */
+  padding: 8px !important;
+  margin: -8px !important;
+  background-clip: content-box !important;
+  box-sizing: content-box !important;
   cursor: pointer;
   outline: none;
   overflow: visible !important;
@@ -2034,6 +2039,7 @@ select.form-select {
   bottom: calc(100% + 6px);
   transform: translateX(-50%) translateY(3px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   white-space: nowrap;
   z-index: 9999;
@@ -2045,7 +2051,7 @@ select.form-select {
   font-weight: 700;
   line-height: 1.2;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22);
-  transition: opacity 0.14s ease, transform 0.14s ease;
+  transition: opacity 0.14s ease 0.15s, transform 0.14s ease 0.15s, visibility 0s linear 0.15s;
   letter-spacing: normal;
   text-indent: 0;
   width: auto;
@@ -2063,13 +2069,14 @@ select.form-select {
   bottom: calc(100% + 1px);
   transform: translateX(-50%) translateY(3px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
   z-index: 9999;
   border-left: 5px solid transparent;
   border-right: 5px solid transparent;
   border-top: 5px solid #0F172A;
   border-bottom: 0;
-  transition: opacity 0.14s ease, transform 0.14s ease;
+  transition: opacity 0.14s ease 0.15s, transform 0.14s ease 0.15s, visibility 0s linear 0.15s;
   width: 0;
   height: 0;
 }
@@ -2104,7 +2111,9 @@ select.form-select {
 .bp-p-dot[data-author-name].is-tooltip-open::after,
 .bp-p-dot[data-author-name].is-tooltip-open::before {
   opacity: 1 !important;
+  visibility: visible !important;
   transform: translateX(-50%) translateY(0) !important;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0s;
 }
 
 .participant-add-row,
