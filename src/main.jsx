@@ -522,4 +522,9 @@ if (typeof document !== 'undefined') {
     if (o && o !== d) o.classList.remove('is-tooltip-open');
     if (d) d.classList.toggle('is-tooltip-open');
   }, true);
+  // 다른 점에 마우스를 올리면 래치된 말풍선을 닫는다 — 래치와 호버 말풍선이 동시에 뜨지 않게.
+  document.addEventListener('mouseover', e => {
+    const d = e.target?.closest?.('[data-author-name]'), o = document.querySelector('.is-tooltip-open');
+    if (o && o !== d) o.classList.remove('is-tooltip-open');
+  }, true);
 }
