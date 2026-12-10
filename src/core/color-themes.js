@@ -64,6 +64,8 @@ export function resolveColorThemeId(choice, isDark) {
 // <html data-theme> carries the mode, <html data-accent> the point color (absent = the default).
 export function applyColorThemeAttributes(root, mode, choice) {
   root.setAttribute('data-theme', mode);
+  // 통합 로그인 SDK가 읽는 이름(data-lets-theme)도 함께 맞춰, SDK 쪽 다크 판단과 화면이 갈라지지 않게 한다.
+  root.setAttribute('data-lets-theme', mode);
   const { accent } = parseThemeChoice(choice);
   if (accent) root.setAttribute('data-accent', accent);
   else root.removeAttribute('data-accent');

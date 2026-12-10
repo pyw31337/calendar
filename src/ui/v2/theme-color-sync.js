@@ -18,7 +18,11 @@ export function resolveThemeColor(theme, isHome, accent = '') {
 }
 
 function currentTheme(doc) {
-  return doc.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  // 통합 로그인 SDK(lets-auth)는 data-lets-theme 에 테마를 쓰고, 앱은 data-theme 을 쓴다.
+  // 둘 중 어느 쪽으로 어두워져도 브라우저 상단 색이 어긋나지 않게 함께 본다.
+  const el = doc.documentElement;
+  const mode = el.getAttribute('data-theme') || el.getAttribute('data-lets-theme');
+  return mode === 'dark' ? 'dark' : 'light';
 }
 
 function currentAccent(doc) {
@@ -46,6 +50,6 @@ export function syncThemeColor(isHome, doc = typeof document !== 'undefined' ? d
   apply();
   if (typeof MutationObserver !== 'function') return () => {};
   const observer = new MutationObserver(apply);
-  observer.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-accent'] });
+  observer.observe(doc.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-lets-theme', 'data-accent'] });
   return () => observer.disconnect();
 }

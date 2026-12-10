@@ -2437,11 +2437,11 @@ html:has(.renewal-shell.v2-design) .global-search-count-badge.has-count {
   background-color: var(--brand, #7c2fe5) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .global-search-count-badge.has-count {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .global-search-count-badge.has-count {
   background-color: var(--brand, var(--d-brand, #C9FD58)) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .global-search-count-badge:not(.has-count) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .global-search-count-badge:not(.has-count) {
   background-color: var(--bg-secondary, #2A2836) !important;
   color: var(--text-muted, #94A3B8) !important;
 }
@@ -4328,13 +4328,13 @@ html:has(.renewal-shell.v2-design) .weather-detail-modal-container {
   }
 }
 
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-modal-container {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-modal-container {
   background-color: var(--bg-card, #1E1B2E) !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.6) !important;
 }
 
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-highlight-card > div:first-child > div:first-child {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-highlight-card > div:first-child > div:first-child {
   background-color: transparent !important;
   color: inherit !important;
 }
@@ -4493,7 +4493,7 @@ html:has(.renewal-shell.v2-design) .v2-date-title-md.is-confirmed {
 html:has(.renewal-shell.v2-design) .v2-date-title-md.is-all-available {
   color: var(--status-green, #10B981);
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-date-title-md.is-confirmed {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-date-title-md.is-confirmed {
   color: var(--d-brand, #C9FD58);
 }
 html:has(.renewal-shell.v2-design) .v2-date-title-holiday {
@@ -4510,7 +4510,7 @@ html:has(.renewal-shell.v2-design) .v2-date-title-holiday {
   font-weight: 800;
   line-height: 1.2;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-date-title-holiday {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-date-title-holiday {
   border-color: rgba(239, 68, 68, 0.35);
   background: rgba(239, 68, 68, 0.16);
   color: #FCA5A5;
@@ -5155,23 +5155,23 @@ html:has(.renewal-shell.v2-design) .weather-detail-primary-action {
   }
 }
 
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-modal-container,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-footer {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-modal-container,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-footer {
   background: var(--bg-card, #1e1b2e);
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-day-choice {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-day-choice {
   background: transparent;
   color: var(--v2-ink-2, #c4bdd4);
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-day-choice.is-selected {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-day-choice.is-selected {
   color: var(--on-brand, #111);
   background: var(--v2-primary, var(--a-brand, #7c2fe5));
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-metric,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-close-action {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-metric,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-close-action {
   background: var(--bg-primary, #171426);
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .weather-detail-days-strip {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .weather-detail-days-strip {
   background: transparent;
 }
 
@@ -5836,15 +5836,15 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
     justify-content: center !important;
   }
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary {
   --ann-ink: color-mix(in srgb, var(--ann-c, #6B7280) 55%, var(--text-main));
   --ann-tint: color-mix(in srgb, var(--ann-c, #6B7280) 26%, var(--bg-card));
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary.bp-cat-festival {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary.bp-cat-festival {
   --ann-ink: #FDE047;
   --ann-tint: color-mix(in srgb, #EAB308 26%, var(--bg-card));
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary.bp-cat-other {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary.bp-cat-other {
   --ann-ink: #D1D5DB;
 }
 
@@ -5989,7 +5989,7 @@ html:has(.renewal-shell.v2-design) .history-meetings-grid .memo-capsule-badge.is
  * V2 never had its own dark-mode palette -- .renewal-shell.v2-design's tokens
  * (--brand, --v2-glass-*, --v2-primary, --v2-card-border, the hero gradient)
  * are all defined once, unconditionally, with light-mode literal values, so
- * toggling the app's dark-mode switch (data-theme="dark") left every V2
+ * toggling the app's dark-mode switch (data-theme="dark"], html[data-lets-theme="dark") left every V2
  * surface built on them untouched -- plus two outright bugs: .bp-side-nav-head
  * (the top logo strip) falls back to white when its own --bg-surface variable
  * is unset, and --bg-surface is never defined anywhere in this codebase, so
@@ -6005,15 +6005,15 @@ html:has(.renewal-shell.v2-design) .history-meetings-grid .memo-capsule-badge.is
  * app-anniversary-dates.js) are a separate, functional color language (which
  * category a badge is) and are intentionally left alone.
  *
- * Scoped to html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design only -- V1's own
+ * Scoped to html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design only -- V1's own
  * dark theme (app.css) is untouched. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] body,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-design,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-memo,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-chat,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-places,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] body,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-design,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-memo,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-chat,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-places,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement {
   /* body: modals are portaled to <body>, outside .renewal-shell, and read these tokens too.
      The .v2-* destination roots are generated from reference mocks (reference-*.css) and
      re-declare --brand/--brand-soft/--acc-* locally, so they need the dark values restated. */
@@ -6062,7 +6062,7 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
   --v2-card-shadow: none;
 
   /* --bg-primary/--bg-card/--text-main etc are deliberately NOT redefined here --
-     they already go dark via app.css's own :root[data-theme="dark"] block (V1's
+     they already go dark via app.css's own :root[data-theme="dark"], html[data-lets-theme="dark"] block (V1's
      dark theme), and a V2-local override would violate this repo's established
      "V2 only ever consumes the shared --bg-* and --text-* tokens, never redefines
      them" rule (test/v2-dark-tokens-guard.test.mjs) -- V2 legacy-embedded content
@@ -6078,52 +6078,52 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
    aurora. The aurora is three layered blobs (::before/::after and a .bp-hero-aurora child,
    aurora-theme.css, each with its own !important radial-gradient + mix-blend-mode), so all
    three are switched off rather than re-hued. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone {
   background: var(--brand) !important;
   animation: none !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone::before,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone::after,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone > .bp-hero-aurora {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone::before,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone::after,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone > .bp-hero-aurora {
   background: none !important;
   animation: none !important;
   opacity: 0 !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav-head::after,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-head,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav-head::after,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-head,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand {
   background: var(--bg-card) !important;
   animation: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-compact-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-compact-badge {
   background: var(--accent-orange) !important;
   color: #fff !important;
 }
 
 /* Today's date: solid lime disc with black numerals (was a purple gradient literal). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-day-cell.bp-today .bp-day-num {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-day-cell.bp-today .bp-day-num {
   background: var(--brand) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-day-cell.bp-today .bp-day-num::after {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-day-cell.bp-today .bp-day-num::after {
   border-color: var(--brand) !important;
 }
 
 /* Hardcoded purple/white spots the tokens above don't reach: the active side-nav item is a
    literal rgb(var(--a-brand-rgb, 124 47 229) / ...) in design.css, .btn-action-outline (app.css, shared with V1)
    has no dark variant, and Leaflet's zoom controls are white. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav-item.bp-is-active {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav-item.bp-is-active {
   background: var(--brand-soft) !important;
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .btn-action-outline {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .btn-action-outline {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
   border-color: var(--border-subtle) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .leaflet-control-zoom a,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .leaflet-bar a {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .leaflet-control-zoom a,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .leaflet-bar a {
   background-color: var(--bg-card) !important;
   color: var(--text-main) !important;
   border-color: var(--border-subtle) !important;
@@ -6132,18 +6132,18 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
 /* Hero contents on the solid lime slab, following the reference: text/icons go black; the
    capsule, date chips and expanded meeting card become solid black pills/cards (white text,
    lime/coral accents) instead of translucent glass. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-bento-title,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-bento-title-brand,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-brand-name,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-bento-title-actions,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-plain-icon-btn {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-bento-title,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-bento-title-brand,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-brand-name,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-bento-title-actions,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-plain-icon-btn {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-compact,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-chip,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-icon-btn:not(.bp-hero-plain-icon-btn),
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-renewal-shell-header-icon-btn:not(.bp-hero-plain-icon-btn) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-compact,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-chip,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-icon-btn:not(.bp-hero-plain-icon-btn),
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-renewal-shell-header-icon-btn:not(.bp-hero-plain-icon-btn) {
   background: var(--on-brand) !important;
   border-color: var(--on-brand) !important;
   color: #fff !important;
@@ -6151,100 +6151,100 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-icon-btn:not(.bp-hero-plain-icon-btn),
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-renewal-shell-header-icon-btn:not(.bp-hero-plain-icon-btn) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-icon-btn:not(.bp-hero-plain-icon-btn),
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-renewal-shell-header-icon-btn:not(.bp-hero-plain-icon-btn) {
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-compact::before,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-chip::before {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-compact::before,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-chip::before {
   display: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded-badge {
   background: var(--accent-orange) !important;
   color: #fff !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-pill {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-pill {
   background: var(--brand) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded .bp-dday-collapse-btn,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded-tag,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-participant-memo {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded .bp-dday-collapse-btn,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded-tag,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-participant-memo {
   background: #3A3A3C !important;
   color: #fff !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded .bp-dday-compact-prefix {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-dday-expanded .bp-dday-compact-prefix {
   color: var(--brand) !important;
 }
 
 /* Remaining light literals found by a dark-mode scan of every V2 page (light values untouched):
    dashed empty-state borders mixed against #eceaf5, content category chips and grid toggle
    (#f7f6fa), content/archive tab count pills (#eceaf5), and the OSM map tiles/attribution. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-empty,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-renewal-home-empty,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-places .places-list-body > div > div[style*="text-align"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-empty,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-renewal-home-empty,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-places .places-list-body > div > div[style*="text-align"] {
   border-color: var(--border-hover) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-content .bp-cat-scroll-row > button,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-scroll-row > button,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-content .culture-grid-cols-toggle {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-content .bp-cat-scroll-row > button,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-scroll-row > button,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-content .culture-grid-cols-toggle {
   background: var(--bg-secondary) !important;
   color: var(--text-muted) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-content .bp-cat-scroll-row > button[style*="background: var(--accent-primary)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-content .bp-cat-scroll-row > button[style*="background: var(--accent-primary)"] {
   background: var(--brand) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-content .culture-grid-cols-btn {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-content .culture-grid-cols-btn {
   color: var(--text-muted) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-content .underline-tabs [role="tab"] > .underline-tabs-count,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-archive .underline-tabs [role="tab"] > .underline-tabs-count {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-content .underline-tabs [role="tab"] > .underline-tabs-count,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-archive .underline-tabs [role="tab"] > .underline-tabs-count {
   background: var(--bg-secondary) !important;
   color: var(--text-muted) !important;
 }
 /* Dark map: the raster tiles AND the sharper vector (MapLibre) layer drawn over them. Only the
    tile pane used to be inverted, so on browsers that load the vector layer the map stayed
    light. Inverted to a near-black base with dim gray roads/labels. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-tile-pane,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-gl-layer {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-tile-pane,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-gl-layer {
   filter: invert(1) hue-rotate(180deg) brightness(0.72) contrast(1.08) grayscale(0.85);
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-container {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-container {
   background: #111 !important;
 }
 /* app.css already inverts the raster tiles for the legacy dark theme; stacked under the pane
    invert above they flipped back to mid gray. In V2 the pane does the single inversion. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-control-attribution {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-control-attribution {
   background: rgba(13, 13, 13, 0.72) !important;
   color: var(--text-muted) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-control-attribution a {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-control-attribution a {
   color: var(--text-main) !important;
 }
 /* Integrated search canvas follows the theme token. A fixed #f4f3f8 plate
    stayed light after dark mode, including the shell main the later override missed. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .renewal-shell-main.v2-search,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-destination.v2-search,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .global-search-page,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .global-search-page-card,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .global-search-page-card .modal-body,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .global-search-page-card .modal-body.is-empty {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .renewal-shell-main.v2-search,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-destination.v2-search,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .global-search-page,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .global-search-page-card,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .global-search-page-card .modal-body,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .global-search-page-card .modal-body.is-empty {
   background: var(--bg-primary) !important;
 }
 /* ToggleSwitch (ui-shared.js) paints its off-state track #CBD5E1 inline. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] button[role="switch"][aria-checked="false"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] button[role="switch"][aria-checked="false"] {
   background-color: #48484A !important;
 }
 /* Settlement card status chip ("진행중") sets its purple text inline (ui-event-modals.js). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style^="color: rgb(91, 75, 235)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style*=" color: rgb(91, 75, 235)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style^="color: rgb(91, 75, 235)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style*=" color: rgb(91, 75, 235)"] {
   color: var(--on-brand) !important;
 }
 /* Settlement hero: same solid lime slab as the home hero (start = mid = end, no gradient). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-design,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-design,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement {
   --settlement-hero-start: var(--brand) !important;
   --settlement-hero-mid: var(--brand) !important;
   --settlement-hero-end: var(--brand) !important;
@@ -6255,15 +6255,15 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
 /* Same shape as the light theme's confirmed cell (design.css: pale brand at the top fading to
    the card color by 80%) -- a soft lime wash at the top fading into the black card, instead of
    one flat tint filling the whole cell. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-day-cell.bp-confirmed {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-day-cell.bp-confirmed {
   background: linear-gradient(180deg, rgb(var(--d-brand-rgb, 201 253 88) / 0.32) 0%, var(--bg-card) 80%) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-day-meeting-pill,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-day-meeting-pill *,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav-cal-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-day-meeting-pill,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-day-meeting-pill *,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav-cal-badge {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-place-tag.bp-is-visited {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-place-tag.bp-is-visited {
   background: var(--brand-soft) !important;
   color: var(--brand) !important;
   border-color: var(--border-confirmed-soft) !important;
@@ -6271,21 +6271,21 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
 /* Anything filled with the brand color gets black ink: lime (#C9FD58) with the light theme's
    white text is ~1.2:1. Covers components that set the fill inline (count badges, segmented
    buttons, category chips) and the class-driven ones (FAB, pagination, comment badges). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design [style*="background-color: var(--v2-primary"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design [style*="background: var(--v2-primary"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design [style*="background-color: var(--accent-primary)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design [style*="background: var(--accent-primary)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design [style*="background-color: var(--brand"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design [style*="background: var(--brand"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-fab,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .gallery-pagination-button.is-active,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .memo-card-comment-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design [style*="background-color: var(--v2-primary"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design [style*="background: var(--v2-primary"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design [style*="background-color: var(--accent-primary)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design [style*="background: var(--accent-primary)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design [style*="background-color: var(--brand"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design [style*="background: var(--brand"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-fab,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .gallery-pagination-button.is-active,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .memo-card-comment-badge {
   color: var(--on-brand) !important;
 }
 /* Settlement hero on the solid lime slab: black text, solid black member/total cards. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] body,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] body,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement {
   --status-green: var(--d-brand, #C9FD58);
   --on-status: #0D0D0D;
   --settlement-hero-text: #0D0D0D;
@@ -6299,210 +6299,210 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
   --settlement-person-capsule-bg: var(--bg-secondary);
   --settlement-person-capsule-text: #FFFFFF;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-total-card {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-total-card {
   background: var(--settlement-hero-surface) !important;
   color: var(--settlement-hero-surface-text) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-total-card .settlement-person-amount {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-total-card .settlement-person-amount {
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-transfer-guide {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-transfer-guide {
   background: var(--on-brand) !important;
   border-color: var(--on-brand) !important;
   color: #fff !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-transfer-guide b {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement .settlement-transfer-guide b {
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style^="color: rgb(91, 75, 235)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style*=" color: rgb(91, 75, 235)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style^="color: rgb(91, 75, 235)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .settlement-page-body span[style*=" color: rgb(91, 75, 235)"] {
   background: var(--on-brand) !important;
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-cat-scroll-row > button[style*="background: var(--accent-primary)"] .section-count-badge,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-cat-chip.bp-is-selected .section-count-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-cat-scroll-row > button[style*="background: var(--accent-primary)"] .section-count-badge,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-cat-chip.bp-is-selected .section-count-badge {
   background: var(--on-brand) !important;
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-cat-chip.bp-is-selected {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-cat-chip.bp-is-selected {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-content .v2-content-subcat-slot .bp-cat-chip.bp-is-selected .section-count-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-content .v2-content-subcat-slot .bp-cat-chip.bp-is-selected .section-count-badge {
   background: transparent !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-chip.bp-is-selected .section-count-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-chip.bp-is-selected .section-count-badge {
   background: transparent !important;
   color: var(--on-brand) !important;
 }
 
 /* Mobile hero weather row & today box on the lime slab (Theme 2 dark mode). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-row,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-row {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-row,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-row {
   background: rgba(0, 0, 0, 0.08) !important;
   border-color: rgba(0, 0, 0, 0.15) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.08) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col:hover,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col:hover {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col:hover,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col:hover {
   background: rgba(0, 0, 0, 0.08) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col.is-today,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col.is-today {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col.is-today,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col.is-today {
   background: rgba(0, 0, 0, 0.12) !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-day,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-day {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-day,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-day {
   color: var(--on-brand) !important;
   opacity: 0.85 !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col.is-today .bp-hero-weather-day,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col.is-today .bp-hero-weather-day {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-col.is-today .bp-hero-weather-day,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-col.is-today .bp-hero-weather-day {
   color: var(--on-brand) !important;
   opacity: 1 !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-icon,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-icon {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-icon,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-icon {
   color: var(--on-brand) !important;
   filter: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-icon svg,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-icon svg {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-icon svg,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-icon svg {
   color: var(--on-brand) !important;
   stroke: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-temp,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-temp {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-weather-temp,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-weather-temp {
   color: var(--on-brand) !important;
   text-shadow: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-box,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-box {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-box,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-box {
   background: rgba(0, 0, 0, 0.08) !important;
   border-color: rgba(0, 0, 0, 0.15) !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 14px rgba(0, 0, 0, 0.08) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-box:hover,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-box:hover {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-box:hover,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-box:hover {
   background: rgba(0, 0, 0, 0.14) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-badge,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-badge,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-badge {
   background: var(--on-brand) !important;
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-title,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-title {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-title,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-title {
   color: var(--on-brand) !important;
   text-shadow: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-subtitle,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-subtitle {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-subtitle,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-subtitle {
   color: var(--on-brand) !important;
   opacity: 0.85 !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-arrow,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-arrow {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-hero-zone .bp-hero-today-arrow,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-hero-zone .bp-hero-today-arrow {
   color: var(--on-brand) !important;
 }
 
 /* Mobile bottom nav calendar button in dark mode: lime background with black icon */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-center-circle,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-mobile-bottom-nav-center-circle {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-center-circle,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-mobile-bottom-nav-center-circle {
   background: var(--brand) !important;
   box-shadow: 0 4px 18px rgb(var(--d-brand-rgb, 201 253 88) / 0.4), 0 2px 6px rgba(0, 0, 0, 0.45) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-center-circle::before,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-mobile-bottom-nav-center-circle::before {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-center-circle::before,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-mobile-bottom-nav-center-circle::before {
   display: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-center-circle svg,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-mobile-bottom-nav-center-circle svg {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-center-circle svg,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-mobile-bottom-nav-center-circle svg {
   color: var(--on-brand) !important;
   stroke: var(--on-brand) !important;
   filter: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-item.bp-is-center.bp-is-active .bp-mobile-bottom-nav-center-circle,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-design .bp-mobile-bottom-nav-item.bp-is-center.bp-is-active .bp-mobile-bottom-nav-center-circle {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-mobile-bottom-nav-item.bp-is-center.bp-is-active .bp-mobile-bottom-nav-center-circle,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-design .bp-mobile-bottom-nav-item.bp-is-center.bp-is-active .bp-mobile-bottom-nav-center-circle {
   box-shadow: 0 6px 24px rgb(var(--d-brand-rgb, 201 253 88) / 0.55), 0 2px 8px rgba(0, 0, 0, 0.55) !important;
 }
 
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-fab {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-fab {
   box-shadow: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design > nav.bp-side-nav,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design > nav.bp-side-nav,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav {
   box-shadow: -12px 0 32px rgba(0, 0, 0, 0.55) !important;
 }
 /* Portaled modals/sheets render under <body>, outside .renewal-shell, so Theme 2's modal rules
    are scoped to the page (html:has(.renewal-shell.v2-design)) rather than the shell. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .btn-primary,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .modal-overlay .btn-primary,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .modal-overlay button.btn-primary {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .btn-primary,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay .btn-primary,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay button.btn-primary {
   background: var(--brand) !important;
   border-color: var(--brand) !important;
   color: var(--on-brand) !important;
   box-shadow: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .modal-overlay {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay {
   background-color: rgba(0, 0, 0, 0.62) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .modal-container,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .modal-overlay .modal-container,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .modal-overlay > .modal-container.v2-responsive-modal {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .modal-container,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay .modal-container,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay > .modal-container.v2-responsive-modal {
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6) !important;
 }
 /* Inline-ink overrides below match the color property only: "^=" for a leading declaration,
    " color:" (space after the previous "; ") for later ones. A bare substring match on "color: X" also
    matched background-color/border-color: X, recoloring the text of filled badges (e.g. the
    content poster "행사중/상영중" badge turned lime-on-green). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: rgb(124, 58, 237)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: rgb(124, 58, 237)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: rgb(124, 58, 237)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: rgb(124, 58, 237)"],
 /* Same purple, now written as a color-theme token with its literal fallback (color-themes.css). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: var(--a-brand, #7C3AED)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: var(--a-brand, #7C3AED)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: var(--a-brand, #7C2FE5)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: var(--a-brand, #7C2FE5)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: rgb(124, 47, 229)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: rgb(124, 47, 229)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: rgb(139, 92, 246)"]:not(svg):not(path),
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: rgb(139, 92, 246)"]:not(svg):not(path) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: var(--a-brand, #7C3AED)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: var(--a-brand, #7C3AED)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: var(--a-brand, #7C2FE5)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: var(--a-brand, #7C2FE5)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: rgb(124, 47, 229)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: rgb(124, 47, 229)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: rgb(139, 92, 246)"]:not(svg):not(path),
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: rgb(139, 92, 246)"]:not(svg):not(path) {
   color: var(--brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*="background-color: var(--v2-primary"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*="background: var(--v2-primary"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*="background-color: var(--accent-primary)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*="background: var(--accent-primary)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*="background-color: var(--v2-primary"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*="background: var(--v2-primary"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*="background-color: var(--accent-primary)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*="background: var(--accent-primary)"] {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .url-capsule-badge {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .url-capsule-badge {
   color: var(--text-main) !important;
 }
 /* Light-theme slate ink set inline (#334155/#475569) reads ~2:1 on Theme 2's black cards. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: rgb(71, 85, 105)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: rgb(71, 85, 105)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: rgb(51, 65, 85)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: rgb(51, 65, 85)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: rgb(71, 85, 105)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: rgb(71, 85, 105)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: rgb(51, 65, 85)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: rgb(51, 65, 85)"] {
   color: var(--text-muted) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style^="color: rgb(22, 163, 74)"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*=" color: rgb(22, 163, 74)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style^="color: rgb(22, 163, 74)"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*=" color: rgb(22, 163, 74)"] {
   color: var(--brand) !important;
 }
 /* Map cluster counts (inline #3B82F6 + white ring in ui-places.js): black chip, lime ring/ink. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .place-cluster-icon > div {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .place-cluster-icon > div {
   background: var(--on-brand) !important;
   border-color: var(--brand) !important;
   color: var(--brand) !important;
   box-shadow: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*="background-color: rgb(226, 232, 240)"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] [style*="background-color: rgb(226, 232, 240)"] {
   background-color: #3A3A3C !important;
   color: var(--text-muted) !important;
 }
@@ -6510,7 +6510,7 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] [style*="background-color:
 /* Dark-only status tones. Components that paint a light-theme status color inline write it as
    var(--tone-*, <original literal>); only the dark block defines these, so the light theme
    computes exactly the original literal. Values are tuned for the near-black cards. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] {
   --tone-success-bg: rgba(34, 197, 94, 0.14);
   --tone-success-border: rgba(34, 197, 94, 0.38);
   --tone-danger-bg: rgba(248, 113, 113, 0.14);
@@ -6534,38 +6534,38 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] {
 }
 /* The MapLibre vector layer is mounted inside .leaflet-tile-pane, so inverting both (above)
    flipped it twice and the dark map rendered light gray. The pane does the single inversion. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-tile-pane .leaflet-gl-layer {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-tile-pane .leaflet-gl-layer {
   filter: none;
 }
 /* Raster fallback (Safari/WebKit, no MapLibre): WebKit does not paint the pane-level filter over
    Leaflet's translate3d tile layers, so the dark map stayed light gray there. Filter each tile
    instead (same recipe), and keep any vector layer in that pane inverted once. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-tile-pane:has(> .places-map-raster-fallback) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-tile-pane:has(> .places-map-raster-fallback) {
   filter: none;
   -webkit-filter: none;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .places-map-raster-fallback .leaflet-tile {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .places-map-raster-fallback .leaflet-tile {
   filter: invert(1) hue-rotate(180deg) brightness(0.72) contrast(1.08) grayscale(0.85) !important;
   -webkit-filter: invert(1) hue-rotate(180deg) brightness(0.72) contrast(1.08) grayscale(0.85) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-tile-pane:has(> .places-map-raster-fallback) .leaflet-gl-layer {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-tile-pane:has(> .places-map-raster-fallback) .leaflet-gl-layer {
   filter: invert(1) hue-rotate(180deg) brightness(0.72) contrast(1.08) grayscale(0.85);
 }
 /* Place marker popup: Leaflet's default white bubble with the dark hack's muted inks was gray on
    white. Same card surface as every other dark sheet. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-popup-content-wrapper,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-popup-tip {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-popup-content-wrapper,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-popup-tip {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .leaflet-popup-content-wrapper {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-popup-content-wrapper {
   border: 1px solid var(--border-subtle) !important;
 }
 /* 블랙·핫핑크 paints the D-day badges with its orange second accent (#FF7A1A); white on it is
    2.6:1, so those badges take the black brand ink like every other dark brand fill. */
-html[data-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-dday-compact-badge,
-html[data-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-dday-expanded-badge {
+html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-dday-compact-badge,
+html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-dday-expanded-badge {
   color: var(--on-brand, #0D0D0D) !important;
 }
 
@@ -6732,7 +6732,7 @@ html:has(.renewal-shell.v2-design) .bp-event-sheet .underline-tabs button[aria-s
    lines stayed bright. Each such use is now var(--v2-*, <original hex>) -- the light theme
    never defines these, so it keeps the exact original colour; only V2 dark maps them. Set
    on <html> so portaled modals and sheets inherit them too. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] {
   --v2-ink-1: #F5F5F5;
   --v2-ink-2: #A3A3A3;
   --v2-ink-3: #8A8A8A;
@@ -6742,7 +6742,7 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] {
   --v2-accent: var(--d-brand, #C9FD58);
   --v2-accent-line: var(--d-brand-line, #4A5E1C);
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] {
   --v2-accent-fill: var(--brand);
   --v2-on-accent: var(--on-brand);
 }
@@ -6750,87 +6750,87 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] {
 /* Dark-mode sweep (every page, sheet and modal scanned for purple tints and bright lines). */
 /* 보관함 > 지난모임: upcoming 모임확정 cards are the lime slab (like the home hero cards), not
    the light theme's flat purple; text flips to the on-brand ink. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past) {
   background: var(--brand) !important;
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past)::before {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past)::before {
   display: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past) :is(div, strong, span, small, p, a):not(.memo-capsule-badge):not(.memo-capsule-badge *):not(.dday-badge):not(.dday-badge *):not(.url-capsule-badge):not(.url-capsule-badge *) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past) :is(div, strong, span, small, p, a):not(.memo-capsule-badge):not(.memo-capsule-badge *):not(.dday-badge):not(.dday-badge *):not(.url-capsule-badge):not(.url-capsule-badge *) {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past) svg {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card:not(.is-past) svg {
   color: var(--on-brand) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .history-meetings-grid .date-item-btn.confirmed-meeting-card:not(.is-past) .place-memo-stack {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .history-meetings-grid .date-item-btn.confirmed-meeting-card:not(.is-past) .place-memo-stack {
   background: rgba(13, 13, 13, 0.1) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .history-meetings-grid .date-item-btn.is-past .place-memo-stack {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .history-meetings-grid .date-item-btn.is-past .place-memo-stack {
   background-color: #3A3A3C !important;
 }
 /* Legacy secondary buttons (일정 시트의 "추가" 등) and the unselected 작성자 picker. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .btn.btn-secondary {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .btn.btn-secondary {
   background: #3A3A3C !important;
   border-color: var(--border-subtle) !important;
   color: var(--text-main) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .participant-picker-button:not([style*="--participant"]) {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .participant-picker-button:not([style*="--participant"]) {
   border-color: var(--border-subtle) !important;
 }
 /* Unselected 작성자 picker: the light theme's slate placeholder chip (#94A3B8, inline) is a
    bright block on black; use the dark neutral chip instead. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .participant-picker-button[style*="148, 163, 184"],
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .participant-picker-button[style*="#94A3B8" i] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .participant-picker-button[style*="148, 163, 184"],
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .participant-picker-button[style*="#94A3B8" i] {
   background-color: #48484A !important;
 }
 
 /* ---------- Settlement dark surfaces ---------- */
 /* 정산 수정: selected expense rows, personal totals, auto-derived rows and notes kept their
    light inline fills (white / #F8FAFC / pale blue) in dark mode. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-expense-option.is-checked {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-expense-option.is-checked {
   background: var(--v2-surface-2, #3A3A3C) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-personal-expense-summary {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-personal-expense-summary {
   background: var(--bg-card) !important;
   border-color: var(--v2-line, var(--border-subtle)) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-personal-total-row,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-auto-item {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-personal-total-row,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-auto-item {
   background: var(--v2-surface-2, #3A3A3C) !important;
   border-color: var(--v2-line, var(--border-subtle)) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-personal-total-row strong {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-personal-total-row strong {
   color: #60A5FA !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-auto-item strong {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-auto-item strong {
   color: #F87171 !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-auto-note {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-auto-note {
   background: var(--v2-surface-2, #3A3A3C) !important;
   border-color: var(--v2-line, var(--border-subtle)) !important;
   color: var(--text-muted) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-auto-warn {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-auto-warn {
   background: rgba(248, 113, 113, 0.12) !important;
   border-color: rgba(248, 113, 113, 0.4) !important;
   color: #F87171 !important;
 }
 /* 정산 카드 preview: black page with the lime card (same as the settlement page's top card)
    instead of the light purple-pink gradient. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-card-preview-body {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-card-preview-body {
   background: var(--bg-primary) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-card-preview-hero {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-card-preview-hero {
   background: var(--v2-accent, var(--d-brand, #C9FD58)) !important;
   color: #0A0A0A !important;
   box-shadow: none !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-card-preview-total {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-card-preview-total {
   color: #0A0A0A !important;
 }
 /* Per-day total badge: lime fill in dark mode needs dark text to be readable. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .settlement-day-net.is-positive {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .settlement-day-net.is-positive {
   color: #0A0A0A !important;
 }
 
@@ -6850,7 +6850,7 @@ html:has(.renewal-shell.v2-design) .v2-chat .msg-actions-group > svg {
 
 /* Side menu "사용 설명서" banner: its icon disc was literal white (reference-home.css) on the dark
    lime-tinted banner. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav-manual-banner-icon-wrap {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav-manual-banner-icon-wrap {
   background: var(--bg-primary) !important;
   box-shadow: none !important;
 }
@@ -6859,7 +6859,7 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .
    ui-misc/ui-summary-gallery/ui-overlays/ui-chat-room, and the rules below). Defined only for
    the Theme 2 dark shell and on <html>, so body-level portals (the "새 버전이 있어요" banner,
    modals) inherit it; everywhere else var(--cta-fill, <original purple>) keeps the light look. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] {
   --cta-fill: var(--d-brand, #C9FD58);
   --cta-fill-hover: var(--d-brand-hover, #B8EC47);
   --on-cta: #0D0D0D;
@@ -6867,13 +6867,13 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] {
 
 /* Collapsed rail, dark Theme 2: the brand tile is the lime slab with a black mark (the expanded
    rail keeps the lime glyph on the black rail). */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand {
   background: var(--d-brand, #C9FD58) !important;
   animation: none !important;
   color: #0D0D0D !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand-icon,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand-icon svg {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand-icon,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand-icon svg {
   color: #0D0D0D !important;
   stroke: currentColor !important;
 }
@@ -7150,17 +7150,17 @@ html:has(.renewal-shell.v2-design) .bp-dday-chip-card {
 }
 
 /* Dark mode: search fields and the back control follow the theme, not a light plate. */
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .bp-floating-back-btn,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-page-header .bp-back-btn {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .bp-floating-back-btn,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .v2-page-header .bp-back-btn {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
   border-color: var(--border-subtle) !important;
 }
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .inline-search-bar,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .bp-search-row,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .inline-search-capsule,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .bp-search-input,
-html:has(.renewal-shell.v2-design)[data-theme="dark"] .inline-search-input {
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .inline-search-bar,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .bp-search-row,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .inline-search-capsule,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .bp-search-input,
+html:has(.renewal-shell.v2-design)[data-theme="dark"], html[data-lets-theme="dark"] .inline-search-input {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
   border-color: var(--border-subtle) !important;
@@ -7922,11 +7922,11 @@ html:has(.renewal-shell.v2-design) .weather-hourly-timeline svg,
 html:has(.renewal-shell.v2-design) .weather-hourly-timeline .weather-hourly-col { position: relative; z-index: 1; }
 html:has(.renewal-shell.v2-design) .weather-hourly-col.is-now .weather-hourly-icon { color: var(--a-brand, #7C2FE5); }
 html:has(.renewal-shell.v2-design) .weather-hourly-col.is-now .weather-hourly-icon svg { stroke: currentColor; }
-html[data-theme="dark"]:has(.renewal-shell.v2-design) .weather-hourly-now-band {
+html[data-theme="dark"], html[data-lets-theme="dark"]:has(.renewal-shell.v2-design) .weather-hourly-now-band {
   background: rgb(var(--d-brand-rgb, 201 253 88) / 0.12);
   box-shadow: inset 0 0 0 1px rgb(var(--d-brand-rgb, 201 253 88) / 0.3);
 }
-html[data-theme="dark"]:has(.renewal-shell.v2-design) .weather-hourly-col.is-now .weather-hourly-icon { color: var(--d-brand, #C9FD58); }
+html[data-theme="dark"], html[data-lets-theme="dark"]:has(.renewal-shell.v2-design) .weather-hourly-col.is-now .weather-hourly-icon { color: var(--d-brand, #C9FD58); }
 
 /* Header right-end icons sit closer together on every page: each icon button is 36px wide
    (the height keeps the 44px tap target) with a 2px gap. */

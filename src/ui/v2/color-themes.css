@@ -12,7 +12,7 @@
  * every theme defines the full token set. */
 
 /* ---------- 화이트 · 오렌지 ---------- */
-html[data-accent="orange"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) {
+html[data-accent="orange"]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) {
   /* Solid vivid fill for the big brand surfaces (hero, center button, brand tile). */
   --a-solid: #FF5F0F;
   --a-brand: #EA580C;
@@ -39,7 +39,7 @@ html[data-accent="orange"]:not([data-theme="dark"]):has(.renewal-shell.v2-design
 }
 
 /* ---------- 화이트 · 블루 ---------- */
-html[data-accent="blue"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) {
+html[data-accent="blue"]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) {
   /* Solid vivid fill for the big brand surfaces (hero, center button, brand tile). */
   --a-solid: #1F6BFF;
   --a-brand: #2563EB;
@@ -66,7 +66,7 @@ html[data-accent="blue"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) 
 }
 
 /* ---------- 화이트 · 핫핑크 ---------- */
-html[data-accent="pink"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) {
+html[data-accent="pink"]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) {
   /* Solid vivid fill for the big brand surfaces (hero, center button, brand tile). */
   --a-solid: #FF2D6F;
   --a-brand: #F0386B;
@@ -95,8 +95,8 @@ html[data-accent="pink"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) 
 /* Legacy components embedded in V2 read app.css's own accent tokens, which stay purple, and
    modals are portaled to <body>, outside .renewal-shell where design.css defines --brand
    (the dark block in dest-chrome-late.css lists body for the same reason). */
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design),
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) body {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design),
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) body {
   --brand: var(--a-brand);
   --brand-soft: var(--a-brand-soft);
   --accent-primary: var(--a-brand);
@@ -118,22 +118,22 @@ html[data-accent]:has(.renewal-shell.v2-design) .form-select:focus,
 html[data-accent]:has(.renewal-shell.v2-design) .form-input:focus { box-shadow: 0 0 0 3px rgb(var(--a-brand-rgb, var(--d-brand-rgb)) / 0.15); }
 html[data-accent]:has(.renewal-shell.v2-design) .gallery-comment-heartbeat::before,
 html[data-accent]:has(.renewal-shell.v2-design) .renewal-shell-main.is-calendar .gallery-comment-heartbeat::before { box-shadow: 0 0 0 1px rgb(var(--a-brand-rgb, var(--d-brand-rgb)) / 0.35); }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .chat-search-focused-bubble { background-color: rgb(var(--a-brand-rgb) / 0.06) !important; }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .chat-search-match-bubble {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .chat-search-focused-bubble { background-color: rgb(var(--a-brand-rgb) / 0.06) !important; }
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .chat-search-match-bubble {
   border-color: rgb(var(--a-brand-rgb) / 0.35) !important;
   background-color: rgb(var(--a-brand-rgb) / 0.03) !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .place-card-row.is-focused { background-color: rgb(var(--a-brand-rgb) / 0.08) !important; }
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .place-card-row.is-focused { background-color: rgb(var(--a-brand-rgb) / 0.08) !important; }
 
 /* Center button glow in the point color (the button itself is flat, see the end of this file). */
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-center-circle {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-center-circle {
   box-shadow: 0 6px 20px rgb(var(--a-brand-rgb) / 0.45), 0 2px 8px rgb(var(--a-brand-deep-rgb) / 0.35) !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-item.bp-is-center.bp-is-active .bp-mobile-bottom-nav-center-circle {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-item.bp-is-center.bp-is-active .bp-mobile-bottom-nav-center-circle {
   box-shadow: 0 8px 26px rgb(var(--a-brand-rgb) / 0.55), 0 3px 10px rgb(var(--a-brand-deep-rgb) / 0.4) !important;
 }
 /* ---------- 블랙 · 오렌지 ---------- */
-html[data-theme="dark"][data-accent="orange"]:has(.renewal-shell.v2-design) {
+html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="orange"]:has(.renewal-shell.v2-design) {
   --d-brand: #FF7A1A;
   --d-brand-rgb: 255 122 26;
   --d-brand-hover: #FF9447;
@@ -144,7 +144,7 @@ html[data-theme="dark"][data-accent="orange"]:has(.renewal-shell.v2-design) {
 }
 
 /* ---------- 블랙 · 블루 ---------- */
-html[data-theme="dark"][data-accent="blue"]:has(.renewal-shell.v2-design) {
+html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="blue"]:has(.renewal-shell.v2-design) {
   --d-brand: #4DA3FF;
   --d-brand-rgb: 77 163 255;
   --d-brand-hover: #73B7FF;
@@ -156,12 +156,12 @@ html[data-theme="dark"][data-accent="blue"]:has(.renewal-shell.v2-design) {
 
 /* Expanded D-day chips sit on the hero as a dark glass tinted with the hero ink
    (dest-chrome-late.css keeps the purple literal; test/field-shape.test.mjs pins it). */
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .bp-dday-chip-card {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .bp-dday-chip-card {
   background: linear-gradient(165deg, rgb(var(--a-ink-rgb) / 0.62), rgba(14, 6, 32, 0.74)) !important;
 }
 
 /* ---------- 블랙 · 핫핑크 ---------- */
-html[data-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) {
+html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) {
   --d-brand: #FF4F8B;
   --d-brand-rgb: 255 79 139;
   --d-brand-hover: #FF73A3;
@@ -174,29 +174,29 @@ html[data-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) {
 /* ---------- Light point-color themes are flat ----------
    화이트·보라 keeps its aurora hero; orange / blue / hot pink use one vivid solid color instead
    (no mesh, no blobs, no animated gradient) -- the same idea as the dark themes' solid lime. */
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone {
   background: var(--a-solid) !important;
   background-image: none !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone::before,
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone::after,
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone > .bp-hero-aurora {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone::before,
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone::after,
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-hero-zone > .bp-hero-aurora {
   background: none !important;
   opacity: 0 !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-center-circle {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-center-circle {
   background: var(--a-solid) !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-center-circle::before {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-mobile-bottom-nav-center-circle::before {
   background: var(--a-solid) !important;
   background-image: none !important;
   animation: none !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-head,
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand,
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav-head::after {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-head,
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-brand,
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav-head::after {
   background: var(--a-solid) !important;
 }
-html[data-accent]:not([data-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-dday-compact-badge {
+html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-dday-compact-badge {
   background: var(--a-solid) !important;
 }

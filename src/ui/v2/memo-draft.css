@@ -50,15 +50,15 @@ body:has(.v2-design) .memo-draft-restore-btn.is-primary {
   background: var(--a-brand, #7C2FE5);
   color: #fff;
 }
-html[data-theme="dark"]:has(.renewal-shell.v2-design) .memo-draft-restore {
+html[data-theme="dark"], html[data-lets-theme="dark"]:has(.renewal-shell.v2-design) .memo-draft-restore {
   border-color: rgb(var(--d-brand-rgb, 201 253 88) / 0.32);
   background: rgb(var(--d-brand-rgb, 201 253 88) / 0.08);
 }
-html[data-theme="dark"]:has(.renewal-shell.v2-design) .memo-draft-restore-btn.is-secondary {
+html[data-theme="dark"], html[data-lets-theme="dark"]:has(.renewal-shell.v2-design) .memo-draft-restore-btn.is-secondary {
   border-color: rgb(var(--d-brand-rgb, 201 253 88) / 0.4);
   color: var(--d-brand, #C9FD58);
 }
-html[data-theme="dark"]:has(.renewal-shell.v2-design) .memo-draft-restore-btn.is-primary {
+html[data-theme="dark"], html[data-lets-theme="dark"]:has(.renewal-shell.v2-design) .memo-draft-restore-btn.is-primary {
   background: var(--d-brand, #C9FD58);
   color: #111;
 }

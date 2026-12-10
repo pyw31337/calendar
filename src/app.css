@@ -89,14 +89,14 @@
   --font-size-base: max(12px, 0.85rem);
 }
 
-/* Dark theme: an explicit choice via the header toggle stamps data-theme="dark"/"light" on
+/* Dark theme: an explicit choice via the header toggle stamps data-theme="dark"], html[data-lets-theme="dark"/"light" on
    <html> (see the early inline script in <head>); with no explicit choice, prefers-color-scheme
    decides. Only the token values change here -- every component built on var(--bg-card) etc.
    picks the new palette automatically with no per-component edits needed. Scoped to the main
    user-facing app (header, calendar, modals, forms); the staff-only admin pages style
    themselves with hardcoded colors rather than these tokens and are not part of this pass. */
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="dark"] {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] {
     --bg-primary: #000000;
     --bg-secondary: #2C2C2E;
     --bg-card: #1C1C1E;
@@ -129,59 +129,59 @@
      .btn-secondary/.btn-danger/.form-input alone cover most of the app including admin
      screens (they're shared utility classes), and .day-cell covers the calendar grid,
      the single most central, most-used surface in the app. */
-  :root[data-theme="dark"] .day-cell { background: var(--bg-secondary); }
-  :root[data-theme="dark"] .day-cell:hover { background: #3A3A3C; }
-  :root[data-theme="dark"] .day-cell.today { background: #1F2A0E; }
-  :root[data-theme="dark"] .btn-secondary { background: var(--bg-secondary); color: var(--text-main); }
-  :root[data-theme="dark"] .btn-secondary:hover { background: #3A3A3C; }
-  :root[data-theme="dark"] .form-select,
-  :root[data-theme="dark"] .form-input { background: var(--bg-secondary); }
-  :root[data-theme="dark"] .poll-progress { background: var(--bg-secondary); }
-  :root[data-theme="dark"] .modal-header.is-confirmed-theme,
-  :root[data-theme="dark"] .modal-footer.is-confirmed-theme { background-color: #241B3D; }
-  :root[data-theme="dark"] .modal-header.is-all-available-theme,
-  :root[data-theme="dark"] .modal-footer.is-all-available-theme { background-color: #0F2E22; }
-  :root[data-theme="dark"] .poll-list-row { background-color: var(--bg-secondary); border-color: var(--border-subtle); }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell { background: var(--bg-secondary); }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell:hover { background: #3A3A3C; }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.today { background: #1F2A0E; }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .btn-secondary { background: var(--bg-secondary); color: var(--text-main); }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .btn-secondary:hover { background: #3A3A3C; }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .form-select,
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .form-input { background: var(--bg-secondary); }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .poll-progress { background: var(--bg-secondary); }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .modal-header.is-confirmed-theme,
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .modal-footer.is-confirmed-theme { background-color: #241B3D; }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .modal-header.is-all-available-theme,
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .modal-footer.is-all-available-theme { background-color: #0F2E22; }
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .poll-list-row { background-color: var(--bg-secondary); border-color: var(--border-subtle); }
 }
-:root[data-theme="dark"] .day-cell { background: var(--bg-secondary); }
-:root[data-theme="dark"] .day-cell:hover { background: #3A3A3C; }
-:root[data-theme="dark"] .day-cell.today { background: #1F2A0E; }
-:root[data-theme="dark"] .btn-secondary { background: var(--bg-secondary); color: var(--text-main); }
-:root[data-theme="dark"] .btn-secondary:hover { background: #3A3A3C; }
-:root[data-theme="dark"] .form-select,
-:root[data-theme="dark"] .form-input { background: var(--bg-secondary); }
-:root[data-theme="dark"] .poll-progress { background: var(--bg-secondary); }
-:root[data-theme="dark"] .modal-header.is-confirmed-theme,
-:root[data-theme="dark"] .modal-footer.is-confirmed-theme { background-color: #241B3D; }
-:root[data-theme="dark"] .modal-header.is-all-available-theme,
-:root[data-theme="dark"] .modal-footer.is-all-available-theme { background-color: #0F2E22; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell { background: var(--bg-secondary); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell:hover { background: #3A3A3C; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.today { background: #1F2A0E; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .btn-secondary { background: var(--bg-secondary); color: var(--text-main); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .btn-secondary:hover { background: #3A3A3C; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .form-select,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .form-input { background: var(--bg-secondary); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-progress { background: var(--bg-secondary); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-header.is-confirmed-theme,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-footer.is-confirmed-theme { background-color: #241B3D; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-header.is-all-available-theme,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-footer.is-all-available-theme { background-color: #0F2E22; }
 /* Light-mode base (previously inline styles) -- kept as CSS now that dark-mode variants
    need to target the same classes. */
 .modal-header.is-confirmed-theme, .modal-footer.is-confirmed-theme { background-color: #F3E8FF; }
 .modal-header.is-all-available-theme, .modal-footer.is-all-available-theme { background-color: #D1FAE5; }
 .poll-list-row { background-color: #F8FAFC; border: 1px solid #F1F5F9; }
-:root[data-theme="dark"] .poll-list-row { background-color: var(--bg-secondary); border-color: var(--border-subtle); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-list-row { background-color: var(--bg-secondary); border-color: var(--border-subtle); }
 /* Status/date-count badges (확정/전원/N명 가능 etc.) set pastel light-mode colors inline;
    darkening them in place (rather than threading dark variants through every call site)
    keeps every one of these chips legible without a per-badge color prop. */
-:root[data-theme="dark"] .status-badge { filter: brightness(0.85) saturate(1.15); }
-:root[data-theme="dark"] .date-item-badge { filter: none; }
-:root[data-theme="dark"] .date-item-badge.is-past {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .status-badge { filter: brightness(0.85) saturate(1.15); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge { filter: none; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-past {
   background: var(--bg-secondary) !important;
   color: #CBD5E1 !important;
   border: 1px solid var(--border-hover) !important;
 }
-:root[data-theme="dark"] .date-item-badge.is-confirmed {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-confirmed {
   background: #3B1E69 !important;
   color: #E9D5FF !important;
   border: 1px solid var(--v2-accent, #8B5CF6) !important;
 }
-:root[data-theme="dark"] .date-item-badge.is-available {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-available {
   background: #1D315C !important;
   color: #BFDBFE !important;
   border: 1px solid #3B82F6 !important;
 }
-:root[data-theme="dark"] .date-item-badge.is-all {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-all {
   background: #0F3A2A !important;
   color: #A7F3D0 !important;
   border: 1px solid var(--status-green) !important;
@@ -189,16 +189,16 @@
 /* 컨텐츠 카드 포스터의 "캘린더 등록됨" 뱃지: 라이트에서 쓰는 생생한 보라(#7C3AED)가 다크
    배경 위에서는 튀는 네온 점으로 보여, .date-item-badge.is-confirmed와 같은 톤 다운된
    보라 팔레트로 맞춘다. */
-:root[data-theme="dark"] .culture-registered-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .culture-registered-badge {
   background: var(--cta-fill, #3B1E69) !important;
   color: var(--on-cta, #E9D5FF) !important;
 }
-:root[data-theme="dark"] .culture-registered-badge svg,
-:root[data-theme="dark"] .culture-registered-badge svg * {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .culture-registered-badge svg,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .culture-registered-badge svg * {
   color: var(--on-cta, #E9D5FF) !important;
   stroke: currentColor !important;
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"], html[data-lets-theme="dark"] {
   --status-green: #4ADE80;
   --on-status: #0D0D0D;
   --bg-primary: #000000;
@@ -235,8 +235,8 @@
    into it too, since AdminDashboard renders inside the same document as the main app. Higher
    specificity (root attribute + .admin-scope + target class) wins over the plain
    ":root[data-theme] .foo" rules above regardless of source order. */
-:root[data-theme="dark"] .admin-scope,
-:root[data-theme="dark"] .admin-scope {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope {
   --bg-primary: #F8FAFC;
   --bg-secondary: #FFFFFF;
   --bg-card: #FFFFFF;
@@ -280,31 +280,31 @@
   --shadow-lg: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
   color-scheme: light;
 }
-:root[data-theme="dark"] .admin-scope .day-cell,
-:root[data-theme="dark"] .admin-scope .day-cell { background: #FFFFFF; }
-:root[data-theme="dark"] .admin-scope .day-cell:hover,
-:root[data-theme="dark"] .admin-scope .day-cell:hover { background: #EEF2FF; }
-:root[data-theme="dark"] .admin-scope .day-cell.today,
-:root[data-theme="dark"] .admin-scope .day-cell.today { background: #EEF2FF; }
-:root[data-theme="dark"] .admin-scope .btn-secondary,
-:root[data-theme="dark"] .admin-scope .btn-secondary { background: #F8FAFC; color: var(--text-main); }
-:root[data-theme="dark"] .admin-scope .btn-secondary:hover,
-:root[data-theme="dark"] .admin-scope .btn-secondary:hover { background: #EEF2FF; }
-:root[data-theme="dark"] .admin-scope .status-badge,
-:root[data-theme="dark"] .admin-scope .date-item-badge,
-:root[data-theme="dark"] .admin-scope .status-badge,
-:root[data-theme="dark"] .admin-scope .date-item-badge { filter: none; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .day-cell,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .day-cell { background: #FFFFFF; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .day-cell:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .day-cell:hover { background: #EEF2FF; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .day-cell.today,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .day-cell.today { background: #EEF2FF; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .btn-secondary,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .btn-secondary { background: #F8FAFC; color: var(--text-main); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .btn-secondary:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .btn-secondary:hover { background: #EEF2FF; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .status-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .date-item-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .status-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-scope .date-item-badge { filter: none; }
 /* .admin-scope only resets tokens for its own descendants -- body itself is an ANCESTOR of
    it, so body's background-color: var(--bg-primary) below still reads the dark value from
    :root unless it's told (via :has()) that an .admin-scope is present somewhere inside it. */
-:root[data-theme="dark"] body:has(.admin-scope),
-:root[data-theme="dark"] body:has(.admin-scope) { background-color: #F8FAFC; background-image: none; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] body:has(.admin-scope),
+:root[data-theme="dark"], html[data-lets-theme="dark"] body:has(.admin-scope) { background-color: #F8FAFC; background-image: none; }
 /* The document/viewport scrollbar's color follows the ROOT element's color-scheme, not
-   body's or .admin-scope's -- :root[data-theme="dark"] sets color-scheme: dark above, which
+   body's or .admin-scope's -- :root[data-theme="dark"], html[data-lets-theme="dark"] sets color-scheme: dark above, which
    painted a dark scrollbar (and dark native form-control chrome) across the whole page even
    though .admin-scope's own background was already fixed to light. */
-:root[data-theme="dark"]:has(.admin-scope),
-:root[data-theme="dark"]:has(.admin-scope) { color-scheme: light; }
+:root[data-theme="dark"], html[data-lets-theme="dark"]:has(.admin-scope),
+:root[data-theme="dark"], html[data-lets-theme="dark"]:has(.admin-scope) { color-scheme: light; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -530,13 +530,13 @@ canvas.bp-confetti-layer {
   border: none !important;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .confirmed-meeting-surface .confirmed-meeting-label-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-surface .confirmed-meeting-label-badge {
   background: transparent !important;
   color: #FFFFFF !important;
   border: none !important;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .confirmed-meeting-surface .dday-badge:not(.is-past) {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-surface .dday-badge:not(.is-past) {
   background: rgba(0, 0, 0, 0.8) !important;
   color: #e247a1 !important;
   border: none !important;
@@ -699,13 +699,13 @@ button.confirmed-meeting-icon-btn.confirmed-meeting-surface.is-heartbeat {
   border: none !important;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .confirmed-meeting-banner .confirmed-meeting-label-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-banner .confirmed-meeting-label-badge {
   background: transparent !important;
   color: #FFFFFF !important;
   border: none !important;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .confirmed-meeting-banner .dday-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-banner .dday-badge {
   background: rgba(0, 0, 0, 0.8) !important;
   color: #e247a1 !important;
   border: none !important;
@@ -1292,9 +1292,9 @@ summary.is-pressing,
 .place-memo-stack {
   mix-blend-mode: darken;
 }
-:root[data-theme="dark"] .memo-capsule-badge,
-:root[data-theme="dark"] .url-capsule-badge,
-:root[data-theme="dark"] .place-memo-stack {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .memo-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .url-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .place-memo-stack {
   mix-blend-mode: screen;
 }
 .participant-badge:hover,
@@ -2317,10 +2317,10 @@ select.form-select {
   transform: scale(1);
   opacity: 0;
 }
-:root[data-theme="dark"] .day-cell::before {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell::before {
   background: radial-gradient(circle at var(--mx) var(--my), rgba(99, 102, 241, 0.22), transparent 60%);
 }
-:root[data-theme="dark"] .day-cell-ripple {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell-ripple {
   background: radial-gradient(circle, rgba(99, 102, 241, 0.36) 0%, rgba(99, 102, 241, 0.18) 55%, rgba(99, 102, 241, 0) 75%);
 }
 @media (prefers-reduced-motion: reduce) {
@@ -2473,22 +2473,22 @@ select.form-select {
   0% { border-color: var(--v2-accent, #7C3AED); box-shadow: 0 0 1px rgba(124, 58, 237, 0.12), inset 0 0 3px rgba(124, 58, 237, 0.1); }
   100% { border-color: var(--v2-accent-line, #A78BFA); box-shadow: 0 0 9px rgba(167, 139, 250, 0.42), inset 0 0 6px rgba(167, 139, 250, 0.25); }
 }
-:root[data-theme="dark"] .day-cell.other-month {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.other-month {
   background: rgba(27, 37, 64, 0.34);
   border-color: rgba(71, 85, 105, 0.2);
 }
-:root[data-theme="dark"] .day-cell.other-month.confirmed-meeting,
-:root[data-theme="dark"] .day-cell.other-month.all-available {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.other-month.confirmed-meeting,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.other-month.all-available {
   background: rgba(27, 37, 64, 0.42);
   border-color: rgba(100, 116, 139, 0.25);
 }
-:root[data-theme="dark"] .day-cell.other-month:hover {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.other-month:hover {
   background: rgba(33, 45, 77, 0.52);
   border-color: rgba(100, 116, 139, 0.32);
   box-shadow: none;
 }
-:root[data-theme="dark"] .day-cell.other-month .day-number,
-:root[data-theme="dark"] .day-cell.other-month .day-corner-label {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.other-month .day-number,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .day-cell.other-month .day-corner-label {
   color: #64748B !important;
   opacity: 0.78;
 }
@@ -2674,7 +2674,7 @@ select.form-select {
   background: #F5F3FF;
   box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.08);
 }
-:root[data-theme="dark"] .poll-option-row.is-confirmed-winner {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-option-row.is-confirmed-winner {
   border-color: var(--v2-accent-line, #A78BFA);
   background: rgba(139, 92, 246, 0.16);
   box-shadow: inset 0 0 0 1px rgba(167, 139, 250, 0.12);
@@ -2741,8 +2741,8 @@ select.form-select {
   border-radius: 9999px;
   white-space: nowrap;
 }
-:root[data-theme="dark"] .poll-confirmed-badge,
-:root[data-theme="dark"] .poll-confirmed-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-confirmed-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-confirmed-badge {
   background: #A78BFA;
   color: #111827;
 }
@@ -2876,10 +2876,10 @@ select.form-select {
   cursor: pointer;
 }
 .poll-voter-option:hover, .poll-voter-option:focus-visible { background: #EEF2FF; border-color: var(--accent-primary); }
-:root[data-theme="dark"] .poll-voter-option:hover,
-:root[data-theme="dark"] .poll-voter-option:focus-visible,
-:root[data-theme="dark"] .poll-voter-option:hover,
-:root[data-theme="dark"] .poll-voter-option:focus-visible { background: #3A3A3C; border-color: var(--accent-primary); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-voter-option:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-voter-option:focus-visible,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-voter-option:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-voter-option:focus-visible { background: #3A3A3C; border-color: var(--accent-primary); }
 @media (max-width: 640px) {
   .poll-option-row {
     grid-template-columns: 1fr;
@@ -3358,10 +3358,10 @@ select.form-select {
   }
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="dark"] .sync-status-banner {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .sync-status-banner {
     box-shadow: 0 12px 26px rgba(2, 6, 23, 0.32);
   }
-  :root[data-theme="dark"] .sync-status-banner__dot {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .sync-status-banner__dot {
     box-shadow: 0 0 0 4px rgba(15, 23, 42, 0.55);
   }
 }
@@ -3413,8 +3413,8 @@ select.form-select {
   background: #F1F5F9;
   color: #334155;
 }
-:root[data-theme="dark"] .section-toggle-btn:hover,
-:root[data-theme="dark"] .section-toggle-btn:hover {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .section-toggle-btn:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .section-toggle-btn:hover {
   background: var(--border-subtle);
   color: var(--text-main);
 }
@@ -3813,8 +3813,8 @@ select.form-select {
   background: #F1F5F9;
   flex-shrink: 0;
 }
-:root[data-theme="dark"] .admin-side-menu-setting-icon,
-:root[data-theme="dark"] .admin-side-menu-setting-icon {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-icon,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-icon {
   color: #CBD5E1;
   background: var(--bg-secondary);
 }
@@ -3954,7 +3954,7 @@ select.form-select {
   --settlement-person-capsule-bg: #E2E8F0;
   --settlement-person-capsule-text: #64748B;
 }
-:root[data-theme="dark"] {
+:root[data-theme="dark"], html[data-lets-theme="dark"] {
   /* Same hero gradient as the light theme (the V2 home hero itself has no dark-mode
      variant either -- it's a fixed brand gradient regardless of theme). */
   --settlement-hero-start: #12CDF0;
@@ -4801,7 +4801,7 @@ select.form-select {
   box-shadow: none;
   opacity: 0.92;
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card.is-past {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card.is-past {
   background: var(--bg-secondary) !important;
   border: none !important;
   color: #CBD5E1;
@@ -4822,7 +4822,7 @@ select.form-select {
   color: #475569 !important;
   text-shadow: none;
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card.is-past .confirmed-meeting-date {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card.is-past .confirmed-meeting-date {
   color: #CBD5E1 !important;
 }
 .date-item-btn.confirmed-meeting-card .dday-badge:not(.is-past) {
@@ -4831,7 +4831,7 @@ select.form-select {
   border: none !important;
   box-shadow: none;
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card .dday-badge:not(.is-past) {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card .dday-badge:not(.is-past) {
   background: rgba(0, 0, 0, 0.8) !important;
   color: #e247a1 !important;
   border: none !important;
@@ -4843,7 +4843,7 @@ select.form-select {
   border: none !important;
   box-shadow: none;
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card .dday-badge.is-past {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card .dday-badge.is-past {
   background: var(--bg-secondary) !important;
   color: #CBD5E1 !important;
   border: 1px solid rgba(52, 64, 93, 0.9) !important;
@@ -4868,25 +4868,25 @@ select.form-select {
   mix-blend-mode: normal !important;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card .memo-capsule-badge.is-past,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card .memo-capsule-badge.is-past,
 .date-item-btn.confirmed-meeting-card .memo-capsule-badge.is-past {
   background: transparent !important;
   background-color: transparent !important;
   border-color: currentColor !important;
   box-shadow: none !important;
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card .memo-capsule-badge,
-:root[data-theme="dark"] .confirmed-meeting-surface .memo-capsule-badge,
-:root[data-theme="dark"] .confirmed-meeting-banner .memo-capsule-badge,
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card .url-capsule-badge,
-:root[data-theme="dark"] .confirmed-meeting-surface .url-capsule-badge,
-:root[data-theme="dark"] .confirmed-meeting-banner .url-capsule-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card .memo-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-surface .memo-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-banner .memo-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card .url-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-surface .url-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-banner .url-capsule-badge {
   mix-blend-mode: normal !important;
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.22);
 }
-:root[data-theme="dark"] .date-item-btn.confirmed-meeting-card .place-memo-stack,
-:root[data-theme="dark"] .confirmed-meeting-surface .place-memo-stack,
-:root[data-theme="dark"] .confirmed-meeting-banner .place-memo-stack {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-btn.confirmed-meeting-card .place-memo-stack,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-surface .place-memo-stack,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-banner .place-memo-stack {
   mix-blend-mode: normal !important;
   box-shadow: none !important;
 }
@@ -4934,7 +4934,7 @@ select.form-select {
   border: none;
   box-shadow: none;
 }
-:root[data-theme="dark"] .confirmed-meeting-label-badge {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-label-badge {
   background-color: transparent;
   color: #C4B5FD;
   border: none;
@@ -5007,43 +5007,43 @@ select.form-select {
 .search-result-row:hover {
   background-color: #EEF2FF;
 }
-:root[data-theme="dark"] .search-result-row {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .search-result-row {
   background-color: var(--bg-secondary);
 }
-:root[data-theme="dark"] .search-result-row:hover {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .search-result-row:hover {
   background-color: #3A3A3C;
 }
 @media (prefers-color-scheme: dark) {
-  :root[data-theme="dark"] .date-item-badge.is-past {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-past {
     background: var(--bg-secondary) !important;
     color: #CBD5E1 !important;
     border: 1px solid var(--border-hover) !important;
   }
-  :root[data-theme="dark"] .date-item-badge.is-confirmed {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-confirmed {
     background: #3B1E69 !important;
     color: #E9D5FF !important;
     border: 1px solid var(--v2-accent, #8B5CF6) !important;
   }
-  :root[data-theme="dark"] .date-item-badge.is-available {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-available {
     background: #1D315C !important;
     color: #BFDBFE !important;
     border: 1px solid #3B82F6 !important;
   }
-  :root[data-theme="dark"] .date-item-badge.is-all {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .date-item-badge.is-all {
     background: #0F3A2A !important;
     color: #A7F3D0 !important;
     border: 1px solid var(--status-green) !important;
   }
-  :root[data-theme="dark"] .confirmed-meeting-label-badge {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .confirmed-meeting-label-badge {
     background-color: transparent;
     color: #C4B5FD;
     border: none;
     box-shadow: none;
   }
-  :root[data-theme="dark"] .search-result-row {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .search-result-row {
     background-color: var(--bg-secondary);
   }
-  :root[data-theme="dark"] .search-result-row:hover {
+  :root[data-theme="dark"], html[data-lets-theme="dark"] .search-result-row:hover {
     background-color: #3A3A3C;
   }
 }
@@ -5513,7 +5513,7 @@ html[data-v2-keyboard] .memo-edit-textarea {
   background: #F8FAFC !important;
   color: #0F172A !important;
 }
-:root[data-theme="dark"] .admin-side-menu-weather-settings-btn:hover {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-weather-settings-btn:hover {
   background: rgba(255, 255, 255, 0.06) !important;
   color: #FFFFFF !important;
 }
@@ -5521,12 +5521,12 @@ html[data-v2-keyboard] .memo-edit-textarea {
   background-color: rgba(59, 130, 246, 0.15) !important;
   border-color: rgba(59, 130, 246, 0.28) !important;
 }
-:root[data-theme="dark"] .weather-badge-hover {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .weather-badge-hover {
   color: #60A5FA !important;
   background-color: rgba(96, 165, 250, 0.08) !important;
   border-color: rgba(96, 165, 250, 0.16) !important;
 }
-:root[data-theme="dark"] .weather-badge-hover:hover {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .weather-badge-hover:hover {
   background-color: rgba(96, 165, 250, 0.15) !important;
   border-color: rgba(96, 165, 250, 0.28) !important;
 }
@@ -6165,7 +6165,7 @@ textarea.form-input {
   filter: none;
   -webkit-filter: none;
 }
-:root[data-theme="dark"] .leaflet-tile-pane {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .leaflet-tile-pane {
   filter: grayscale(100%) invert(90%) hue-rotate(180deg) opacity(85%) contrast(90%);
   -webkit-filter: grayscale(100%) invert(90%) hue-rotate(180deg) opacity(85%) contrast(90%);
 }
@@ -6188,7 +6188,7 @@ textarea.form-input {
   filter: grayscale(100%) saturate(0%) contrast(70%) brightness(1.27) opacity(64%);
   -webkit-filter: grayscale(100%) saturate(0%) contrast(70%) brightness(1.27) opacity(64%);
 }
-:root[data-theme="dark"] .places-map-raster-fallback .leaflet-tile {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .places-map-raster-fallback .leaflet-tile {
   filter: grayscale(100%) invert(90%) contrast(62%) brightness(0.72) opacity(65%);
   -webkit-filter: grayscale(100%) invert(90%) contrast(62%) brightness(0.72) opacity(65%);
 }
@@ -6373,53 +6373,53 @@ textarea.form-input {
   }
 }
 
-[data-theme="dark"] .btn-secondary,
-:root[data-theme="dark"] .btn-secondary {
+[data-theme="dark"], html[data-lets-theme="dark"] .btn-secondary,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .btn-secondary {
   background: var(--bg-secondary); color: var(--text-main); border-color: var(--border-subtle);
 }
-[data-theme="dark"] .form-input,
-[data-theme="dark"] input.form-input,
-[data-theme="dark"] textarea.form-input,
-[data-theme="dark"] select.form-input,
-:root[data-theme="dark"] .form-input,
-:root[data-theme="dark"] input.form-input,
-:root[data-theme="dark"] textarea.form-input,
-:root[data-theme="dark"] select.form-input {
+[data-theme="dark"], html[data-lets-theme="dark"] .form-input,
+[data-theme="dark"], html[data-lets-theme="dark"] input.form-input,
+[data-theme="dark"], html[data-lets-theme="dark"] textarea.form-input,
+[data-theme="dark"], html[data-lets-theme="dark"] select.form-input,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .form-input,
+:root[data-theme="dark"], html[data-lets-theme="dark"] input.form-input,
+:root[data-theme="dark"], html[data-lets-theme="dark"] textarea.form-input,
+:root[data-theme="dark"], html[data-lets-theme="dark"] select.form-input {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
   border-color: var(--border-subtle) !important;
 }
-[data-theme="dark"] .form-input::placeholder,
-:root[data-theme="dark"] .form-input::placeholder {
+[data-theme="dark"], html[data-lets-theme="dark"] .form-input::placeholder,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .form-input::placeholder {
   color: var(--text-light) !important;
 }
-[data-theme="dark"] .modal-container,
-[data-theme="dark"] .modal,
-[data-theme="dark"] .bottom-sheet,
-:root[data-theme="dark"] .modal-container,
-:root[data-theme="dark"] .modal,
-:root[data-theme="dark"] .bottom-sheet {
+[data-theme="dark"], html[data-lets-theme="dark"] .modal-container,
+[data-theme="dark"], html[data-lets-theme="dark"] .modal,
+[data-theme="dark"], html[data-lets-theme="dark"] .bottom-sheet,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-container,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .bottom-sheet {
   background: var(--bg-card); color: var(--text-main);
 }
-[data-theme="dark"] .toast,
-:root[data-theme="dark"] .toast {
+[data-theme="dark"], html[data-lets-theme="dark"] .toast,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .toast {
   color: #FFFFFF;
   border-color: rgba(255, 255, 255, 0.12);
 }
 /* Success toasts sit on the dark theme's bright green/lime (--status-green: #4ADE80 in V1 dark,
    #C9FD58 in V2 Theme 2) -- white text there is 1.2-1.8:1 and unreadable, so they take the
    dark ink every other lime fill uses (--on-status, defined with --status-green above). */
-:root[data-theme="dark"] .toast.is-success {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .toast.is-success {
   color: var(--on-status);
   border-color: transparent;
 }
-:root[data-theme="dark"] .toast.is-success .toast-action {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .toast.is-success .toast-action {
   color: #0D0D0D;
   border-color: rgba(0, 0, 0, 0.35);
   background-color: rgba(0, 0, 0, 0.08);
 }
-[data-theme="dark"] .url-capsule-badge,
-:root[data-theme="dark"] .url-capsule-badge {
+[data-theme="dark"], html[data-lets-theme="dark"] .url-capsule-badge,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .url-capsule-badge {
   background: var(--bg-secondary) !important; color: #A5B4FC !important; border-color: #312E81 !important;
 }
 
@@ -6438,48 +6438,48 @@ textarea.form-input {
   font-weight: 800;
   white-space: nowrap;
 }
-:root[data-theme="dark"] .poll-deadline-badge.is-open,
-:root[data-theme="dark"] .poll-deadline-badge.is-open {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-deadline-badge.is-open,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-deadline-badge.is-open {
   background: #1E3A5F; color: #93C5FD;
 }
-:root[data-theme="dark"] .poll-deadline-badge.is-closed,
-:root[data-theme="dark"] .poll-deadline-badge.is-closed {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-deadline-badge.is-closed,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-deadline-badge.is-closed {
   background: #3F1D1D; color: #FCA5A5;
 }
-:root[data-theme="dark"] .admin-side-menu,
-:root[data-theme="dark"] .admin-side-menu {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
   box-shadow: -12px 0 34px rgba(0, 0, 0, 0.45);
 }
-:root[data-theme="dark"] .admin-side-menu-title,
-:root[data-theme="dark"] .admin-side-menu-title { color: var(--text-main) !important; }
-:root[data-theme="dark"] .admin-side-menu-item,
-:root[data-theme="dark"] .admin-side-menu-item { color: var(--text-main); }
-:root[data-theme="dark"] .admin-side-menu-item-desc,
-:root[data-theme="dark"] .admin-side-menu-item-desc { color: var(--text-muted); }
-:root[data-theme="dark"] .admin-side-menu-item:hover,
-:root[data-theme="dark"] .admin-side-menu-item:focus-visible,
-:root[data-theme="dark"] .admin-side-menu-item:hover,
-:root[data-theme="dark"] .admin-side-menu-item:focus-visible { background: var(--bg-secondary); }
-:root[data-theme="dark"] .admin-side-menu-close-btn,
-:root[data-theme="dark"] .admin-side-menu-close-btn { color: var(--text-muted); }
-:root[data-theme="dark"] .admin-side-menu-font-btn,
-:root[data-theme="dark"] .admin-side-menu-font-btn {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-title,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-title { color: var(--text-main) !important; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item { color: var(--text-main); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item-desc,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item-desc { color: var(--text-muted); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:focus-visible,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:hover,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:focus-visible { background: var(--bg-secondary); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-close-btn,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-close-btn { color: var(--text-muted); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-font-btn,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-font-btn {
   background: var(--bg-secondary); color: var(--text-main); border-color: var(--border-subtle);
 }
-:root[data-theme="dark"] .settlement-base-budget-card,
-:root[data-theme="dark"] .settlement-base-budget-card {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .settlement-base-budget-card,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .settlement-base-budget-card {
   background: #0F2E22 !important; border-color: #14532D !important;
 }
-:root[data-theme="dark"] .settlement-base-budget-card strong,
-:root[data-theme="dark"] .settlement-base-budget-card strong { color: var(--status-green) !important; }
-:root[data-theme="dark"] .poll-progress,
-:root[data-theme="dark"] .poll-progress,
-:root[data-theme="dark"] .admin-progress,
-:root[data-theme="dark"] .admin-progress { background: var(--bg-secondary) !important; }
-:root[data-theme="dark"] a.link-preview-card,
-:root[data-theme="dark"] a.link-preview-card {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .settlement-base-budget-card strong,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .settlement-base-budget-card strong { color: var(--status-green) !important; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-progress,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-progress,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-progress,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-progress { background: var(--bg-secondary) !important; }
+:root[data-theme="dark"], html[data-lets-theme="dark"] a.link-preview-card,
+:root[data-theme="dark"], html[data-lets-theme="dark"] a.link-preview-card {
   border-color: var(--border-subtle) !important;
 }
 a.link-preview-card:active,
@@ -6499,28 +6499,28 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
 
 
 /* ===== P6-58 side menu dark + dim + font btn ===== */
-:root[data-theme="dark"] .admin-side-menu-overlay,
-:root[data-theme="dark"] .admin-side-menu-overlay,
-:root[data-theme="dark"] .modal-overlay,
-:root[data-theme="dark"] .modal-overlay,
-:root[data-theme="dark"] .bottom-sheet-overlay,
-:root[data-theme="dark"] .bottom-sheet-overlay {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-overlay,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-overlay,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .modal-overlay,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .bottom-sheet-overlay,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .bottom-sheet-overlay {
   background: #0f172acc !important;
 }
 
-:root[data-theme="dark"] .admin-side-menu-item-icon,
-:root[data-theme="dark"] .admin-side-menu-item-icon {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item-icon,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item-icon {
   background: var(--bg-secondary) !important;
   color: #E2E8F0 !important;
 }
-:root[data-theme="dark"] .admin-side-menu-item:hover .admin-side-menu-item-icon,
-:root[data-theme="dark"] .admin-side-menu-item:focus-visible .admin-side-menu-item-icon,
-:root[data-theme="dark"] .admin-side-menu-item:hover .admin-side-menu-item-icon,
-:root[data-theme="dark"] .admin-side-menu-item:focus-visible .admin-side-menu-item-icon {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:hover .admin-side-menu-item-icon,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:focus-visible .admin-side-menu-item-icon,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:hover .admin-side-menu-item-icon,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-item:focus-visible .admin-side-menu-item-icon {
   background: #243152 !important;
   color: #F8FAFC !important;
 }
-:root[data-theme="dark"] .side-menu-meta-pill {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .side-menu-meta-pill {
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -6528,20 +6528,20 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
   box-shadow: none !important;
 }
 
-:root[data-theme="dark"] .admin-side-menu-setting-row,
-:root[data-theme="dark"] .admin-side-menu-setting-row {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-row,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-row {
   color: #E2E8F0 !important;
 }
-:root[data-theme="dark"] .admin-side-menu-setting-label,
-:root[data-theme="dark"] .admin-side-menu-setting-label {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-label,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-label {
   color: #F1F5F9 !important;
 }
-:root[data-theme="dark"] .admin-side-menu-font-value,
-:root[data-theme="dark"] .admin-side-menu-font-value {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-font-value,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-font-value {
   color: #F1F5F9 !important;
 }
-:root[data-theme="dark"] .admin-side-menu-setting-icon,
-:root[data-theme="dark"] .admin-side-menu-setting-icon {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-icon,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-setting-icon {
   background: var(--bg-secondary) !important;
   color: #E2E8F0 !important;
 }
@@ -6562,25 +6562,25 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
 
 
 /* ===== P6-59 dark dividers ===== */
-:root[data-theme="dark"] .admin-side-menu-list,
-:root[data-theme="dark"] .admin-side-menu-list,
-:root[data-theme="dark"] .admin-side-menu .shared-side-menu-settings,
-:root[data-theme="dark"] .admin-side-menu .shared-side-menu-settings {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-list,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu-list,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu .shared-side-menu-settings,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu .shared-side-menu-settings {
   border-top-color: var(--border-subtle) !important;
   border-bottom-color: var(--border-subtle) !important;
 }
-:root[data-theme="dark"] .admin-side-menu,
-:root[data-theme="dark"] .admin-side-menu {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu {
   --border-subtle: #38383A;
 }
-:root[data-theme="dark"] .summary-section-divider,
-:root[data-theme="dark"] .summary-section-divider,
-:root[data-theme="dark"] .admin-tab-bar,
-:root[data-theme="dark"] .admin-tab-bar {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .summary-section-divider,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .summary-section-divider,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-tab-bar,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-tab-bar {
   border-color: var(--border-subtle) !important;
 }
-:root[data-theme="dark"] .admin-poll-row,
-:root[data-theme="dark"] .admin-poll-row {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-poll-row,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-poll-row {
   border-color: var(--border-subtle) !important;
   background-color: var(--bg-primary) !important;
 }
@@ -6711,13 +6711,13 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
 
 
 /* ===== P6-77 dark residual surfaces ===== */
-:root[data-theme="dark"] .admin-top-bar,
-:root[data-theme="dark"] .admin-side-menu,
-:root[data-theme="dark"] .poll-sortable-row.is-dragging {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-top-bar,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-side-menu,
+:root[data-theme="dark"], html[data-lets-theme="dark"] .poll-sortable-row.is-dragging {
   background: var(--bg-card) !important;
   color: var(--text-main) !important;
 }
-:root[data-theme="dark"] .admin-menu-toggle-btn { color: var(--text-main); }
+:root[data-theme="dark"], html[data-lets-theme="dark"] .admin-menu-toggle-btn { color: var(--text-main); }
 
 
 /* ===== P6-77 user manual mobile ===== */
@@ -7726,6 +7726,16 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
   margin-bottom: 6px !important;
 }
 
+/* 2026-12-11 — 우측 하단의 동그란 '메뉴' 플로팅 버튼을 걷어낸다.
+   메뉴는 모바일 하단탭과 데스크톱 좌측 레일이 이미 맡고 있어, 같은 일을 두 번 하던
+   버튼이 화면만 가렸다. (만들기용 + 버튼은 그대로 둔다 — 그 화면에서 유일한 진입점이다.) */
+.renewal-shell .fab.bp-menu-fab,
+.renewal-shell-main .fab.bp-menu-fab,
+.bp-menu-fab, .bp-home-menu-fab,
+html:has(.renewal-shell.v2-design) .bp-menu-fab,
+html:has(.renewal-shell.v2-design) .bp-home-menu-fab,
+.v2-design .bp-menu-fab, .v2-design .bp-home-menu-fab { display: none !important; }
+
 /* Floating Action Button (FAB) across Memo, Places, Settlement */
 .renewal-shell .fab,
 .renewal-shell-main .fab {
@@ -8625,7 +8635,7 @@ button.toggle-switch[role="switch"] {
 
 /* Error screen reload button: when the whole shell has crashed, .renewal-shell is gone and the
    html:has(.renewal-shell) Theme 2 tokens (--cta-fill) no longer apply -- pin lime/black for dark. */
-:root[data-theme="dark"] .error-fallback-container .error-fallback-reload {
+:root[data-theme="dark"], html[data-lets-theme="dark"] .error-fallback-container .error-fallback-reload {
   background: #C9FD58 !important;
   color: #0D0D0D !important;
 }
