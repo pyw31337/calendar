@@ -1,91 +1,91 @@
 {
  "schema": "lets_calendar_analysis_v1",
- "generated_at": "2026-12-09T03:49:57.137673+00:00",
+ "generated_at": "2026-12-10T07:43:21.115803+00:00",
  "ok": true,
  "metrics_count": 3,
  "sections": {
   "feeds": {
-   "records": 7447,
-   "upcoming": 3847,
-   "expired": 3478,
+   "records": 7328,
+   "upcoming": 4082,
+   "expired": 3126,
    "by_feed": [
     {
      "file": "culture-performances.json",
      "label": "공연·전시",
-     "records": 6919,
-     "generated_at": "2026-12-07T01:29:44.294Z",
-     "declared_count": 6919,
-     "expired": 3441,
-     "ending_today": 51,
-     "ending_within_7d": 742,
-     "undated": 118,
-     "upcoming": 3360,
+     "records": 6816,
+     "generated_at": "2026-12-10T00:23:20.144Z",
+     "declared_count": 6816,
+     "expired": 3100,
+     "ending_today": 76,
+     "ending_within_7d": 808,
+     "undated": 117,
+     "upcoming": 3599,
      "by_genre": [
       {
        "key": "classic_tradition",
-       "count": 2393
+       "count": 2436
       },
       {
        "key": "concert",
-       "count": 1491
+       "count": 1449
       },
       {
        "key": "musical",
-       "count": 1097
+       "count": 1055
       },
       {
        "key": "play",
-       "count": 926
+       "count": 892
       },
       {
        "key": "activity",
-       "count": 601
+       "count": 587
       },
       {
        "key": "exhibition",
-       "count": 325
+       "count": 315
       },
       {
        "key": "museum",
-       "count": 81
+       "count": 79
       },
       {
        "key": "etc",
-       "count": 5
+       "count": 3
       }
      ],
      "by_region": [
       {
        "key": "서울",
-       "count": 3091
+       "count": 3057
       },
       {
        "key": "경기",
-       "count": 950
+       "count": 920
       },
       {
        "key": "부산",
-       "count": 466
+       "count": 453
       },
       {
        "key": "대구",
-       "count": 327
-      },
-      {
-       "key": "인천",
-       "count": 242
+       "count": 333
       },
       {
        "key": "제주",
+       "count": 236
+      },
+      {
+       "key": "인천",
        "count": 234
       },
       {
        "key": "대전",
-       "count": 207
+       "count": 202
       },
       {
        "key": "경남",
-       "count": 201
+       "count": 196
       }
      ],
      "missing_coords": 223,
@@ -95,10 +95,10 @@
     {
      "file": "culture-festivals.json",
      "label": "축제",
-     "records": 59,
-     "generated_at": "2026-12-07T01:29:44.406Z",
-     "declared_count": 59,
-     "expired": 29,
+     "records": 48,
+     "generated_at": "2026-12-10T00:23:20.256Z",
+     "declared_count": 48,
+     "expired": 18,
      "ending_today": 0,
      "ending_within_7d": 3,
      "undated": 0,
@@ -106,41 +106,41 @@
      "by_genre": [
       {
        "key": "exhibition",
-       "count": 59
+       "count": 48
       }
      ],
      "by_region": [
-      {
-       "key": "부산",
-       "count": 9
-      },
       {
        "key": "서울",
        "count": 8
       },
       {
-       "key": "충남",
-       "count": 7
+       "key": "부산",
+       "count": 8
       },
       {
-       "key": "경기",
-       "count": 6
+       "key": "충남",
+       "count": 5
       },
       {
        "key": "강원",
        "count": 5
       },
       {
-       "key": "전남",
+       "key": "경기",
        "count": 5
+      },
+      {
+       "key": "전남",
+       "count": 3
       },
       {
        "key": "경북",
-       "count": 5
+       "count": 3
       },
       {
        "key": "전북",
-       "count": 4
+       "count": 3
       }
      ],
      "missing_coords": 0,
@@ -150,28 +150,28 @@
     {
      "file": "culture-sports.json",
      "label": "스포츠",
-     "records": 410,
-     "generated_at": "2026-12-07T01:29:44.426Z",
-     "declared_count": 410,
-     "expired": 5,
-     "ending_today": 6,
-     "ending_within_7d": 33,
+     "records": 405,
+     "generated_at": "2026-12-10T00:23:20.285Z",
+     "declared_count": 405,
+     "expired": 6,
+     "ending_today": 3,
+     "ending_within_7d": 29,
      "undated": 0,
-     "upcoming": 405,
+     "upcoming": 399,
      "by_genre": [
       {
        "key": "basketball",
-       "count": 248
+       "count": 244
       },
       {
        "key": "volleyball",
-       "count": 162
+       "count": 161
       }
      ],
      "by_region": [
       {
        "key": "경기",
-       "count": 159
+       "count": 156
       },
       {
        "key": "서울",
@@ -183,18 +183,18 @@
       },
       {
        "key": "인천",
-       "count": 26
+       "count": 25
       },
       {
        "key": "대전",
        "count": 25
       },
       {
-       "key": "경남",
-       "count": 19
+       "key": "울산",
+       "count": 18
       },
       {
-       "key": "울산",
+       "key": "경남",
        "count": 18
       },
       {
@@ -210,13 +210,13 @@
      "file": "culture-movies.json",
      "label": "영화",
      "records": 59,
-     "generated_at": "2026-12-07T01:29:44.438Z",
+     "generated_at": "2026-12-10T00:23:20.297Z",
      "declared_count": 59,
-     "expired": 3,
+     "expired": 2,
      "ending_today": 0,
-     "ending_within_7d": 3,
-     "undated": 4,
-     "upcoming": 52,
+     "ending_within_7d": 2,
+     "undated": 3,
+     "upcoming": 54,
      "by_genre": [
       {
        "key": "movie",
@@ -226,73 +226,73 @@
      "by_region": [
       {
        "key": "기타",
-       "count": 25
-      },
-      {
-       "key": "전국",
-       "count": 18
+       "count": 27
       },
       {
        "key": "서울",
-       "count": 16
+       "count": 17
+      },
+      {
+       "key": "전국",
+       "count": 15
       }
      ],
-     "missing_coords": 43,
-     "missing_venue": 25,
+     "missing_coords": 42,
+     "missing_venue": 27,
      "missing_image": 0
     }
    ],
-   "duplicates_same_end": 67,
+   "duplicates_same_end": 68,
    "duplicates_across_feeds": 0,
    "region_total": [
     {
      "key": "서울",
-     "count": 3181
+     "count": 3148
     },
     {
      "key": "경기",
-     "count": 1115
+     "count": 1081
     },
     {
      "key": "부산",
-     "count": 508
+     "count": 494
     },
     {
      "key": "대구",
-     "count": 346
+     "count": 352
     },
     {
      "key": "인천",
-     "count": 268
-    },
-    {
-     "key": "대전",
-     "count": 234
+     "count": 259
     },
     {
      "key": "제주",
-     "count": 234
+     "count": 236
+    },
+    {
+     "key": "대전",
+     "count": 229
     },
     {
      "key": "경남",
-     "count": 224
+     "count": 216
     },
     {
      "key": "경북",
-     "count": 199
+     "count": 193
     },
     {
      "key": "강원",
-     "count": 185
+     "count": 183
     }
    ],
    "owner": {
     "repo": "pyw31337/culture",
-    "version": "1796588805",
-    "item_count": 8405,
-    "generated_at": "2026-12-06T20:26:46.450Z"
+    "version": "933dffcd531b",
+    "item_count": 8622,
+    "generated_at": "2026-12-09T07:06:13.061Z"
    },
-   "owner_vs_local": 958
+   "owner_vs_local": 1294
   },
   "living_outing": {
    "generated_at": "2026-12-03T10:02:09.481579+09:00",
@@ -376,49 +376,49 @@
     "severity": "low",
     "key": "expired-culture-performances.json",
     "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "3441건 / 앞으로 열리는 3360건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 3441
+    "detail": "3100건 / 앞으로 열리는 3599건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 3100
    },
    {
     "severity": "low",
     "key": "expired-culture-festivals.json",
     "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "29건 / 앞으로 열리는 30건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 29
+    "detail": "18건 / 앞으로 열리는 30건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 18
    },
    {
     "severity": "low",
     "key": "expired-culture-sports.json",
     "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "5건 / 앞으로 열리는 405건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 5
+    "detail": "6건 / 앞으로 열리는 399건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 6
    },
    {
     "severity": "low",
     "key": "expired-culture-movies.json",
     "title": "영화: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "3건 / 앞으로 열리는 52건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 3
+    "detail": "2건 / 앞으로 열리는 54건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 2
    },
    {
     "severity": "medium",
     "key": "coords-culture-movies.json",
     "title": "영화: 좌표 없는 항목이 30%를 넘어요",
-    "detail": "43/59",
-    "count": 43
+    "detail": "42/59",
+    "count": 42
    },
    {
     "severity": "medium",
     "key": "dup",
     "title": "같은 제목·같은 종료일 항목이 여러 번 있어요",
-    "detail": "67건(피드 간 중복 0건)",
-    "count": 67
+    "detail": "68건(피드 간 중복 0건)",
+    "count": 68
    },
    {
     "severity": "low",
     "key": "owner-gap",
     "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
-    "detail": "원본 8405건 → 달력 7447건(차이 958) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다.",
+    "detail": "원본 8622건 → 달력 7328건(차이 1294) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다.",
     "count": null
    }
   ]
