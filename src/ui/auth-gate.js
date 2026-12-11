@@ -40,9 +40,16 @@ const SAMPLE_EVENTS = [
   { day: 24, label: '크리스마스 모임' },
 ];
 
-export function renderAuthGate(root, authApi, status = 'signed-out') {
+export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) {
   if (!root) return;
   root.dataset.booted = '0';
+  // 랜딩에서 로그인 화면으로 전환했을 때만 "서비스 소개로 돌아가기" 버튼을
+  // 보여준다. opts.onBack이 없으면 기존 동작과 완전히 동일하다.
+  // (landing.js가 onBack으로 renderLanding을 다시 부른다. 순환 import를
+  // 피하기 위해 auth-gate는 landing을 import하지 않고 콜백만 받는다.)
+  const backButtonHtml = typeof opts?.onBack === 'function'
+    ? `<button type="button" data-auth-back style="align-self:flex-start;min-height:44px;padding:0 12px;margin-bottom:4px;border:0;border-radius:10px;background:transparent;color:#526078;font:inherit;font-size:14px;font-weight:700;cursor:pointer">← 서비스 소개로 돌아가기</button>`
+    : '';
   root.innerHTML = `
     <style>.lauth-fab{display:none!important}
     .cal-info-wrap{position:relative;display:inline-block;vertical-align:middle}
@@ -57,6 +64,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
     .cal-sample-cal .day.has-event::after{content:"";position:absolute;left:50%;bottom:5px;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#3058be}
     </style>
     <main data-auth-gate style="min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:16px;box-sizing:border-box;width:100%;padding:clamp(12px,4vw,24px);background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
+      ${backButtonHtml}
       <section style="box-sizing:border-box;width:min(100%,420px);min-width:0;padding:clamp(20px,6vw,28px);word-break:keep-all;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
         <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#5a6780">렛츠 캘린더</div>
         <h1 style="margin:10px 0 6px;font-size:25px">로그인하고 시작하기</h1>
@@ -106,6 +114,9 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
       </section>
     </main>`;
 
+  if (typeof opts?.onBack === 'function') {
+    root.querySelector('[data-auth-back]')?.addEventListener('click', () => opts.onBack());
+  }
   const notice = root.querySelector('[data-auth-notice]');
   const googleButton = root.querySelector('[data-google]');
   const form = root.querySelector('[data-auth-form]');
