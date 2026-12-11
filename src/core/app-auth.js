@@ -208,6 +208,23 @@ export async function sendPasswordReset(email) {
   await state.auth.sendPasswordResetEmail(trimmed, actionCodeSettings);
 }
 
+/**
+ * "로그인 상태 유지" 체크박스용 세션 지속 방식(auth-gate.js에서 호출).
+ * Firebase 기본값은 local(브라우저를 닫아도 로그인 유지)이므로, 체크 해제는
+ * 로그인/회원가입/Google 팝업 전에 setPersistence('session')으로 명시해야
+ * 한다. compat SDK의 Persistence enum이 있으면 쓰고, 없으면 문자열
+ * ('local'/'session')을 그대로 넘긴다. 이 SDK도 같은 문자열 값을 쓴다.
+ */
+export async function setAuthPersistence(kind = 'local') {
+  if (!state.auth) throw new Error('Firebase Authentication is not ready');
+  if (typeof state.auth.setPersistence !== 'function') return;
+  const Persistence = globalThis.firebase?.auth?.Auth?.Persistence;
+  const value = Persistence
+    ? (kind === 'session' ? Persistence.SESSION : Persistence.LOCAL)
+    : (kind === 'session' ? 'session' : 'local');
+  await state.auth.setPersistence(value);
+}
+
 export async function signInWithGoogle() {
   if (!state.auth) throw new Error('Firebase Authentication is not ready');
   const firebase = globalThis.firebase;
