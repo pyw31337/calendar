@@ -207,6 +207,19 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     if (!React || !ReactDOM?.createRoot) {
       throw new Error('React globals unavailable');
     }
+    // 데모가 재사용하는 실제 컴포넌트(CalendarGrid·DateModal·PhotoGallery)는
+    // window.GATHER_UI_COMPONENTS 네임스페이스에서 아이콘·공유 컴포넌트를
+    // 꺼낸다. 앱에서는 component-aliases.js 지연 로드 브리지가 채우지만
+    // 랜딩은 앱 부트를 타지 않으므로, 소유 모듈을 여기서 직접 import해
+    // 등록 블록을 실행시킨다. 없으면 아이콘이 undefined로 렌더링돼
+    // React error #130이 난다.
+    await Promise.all([
+      import('./ui-icons.js'),
+      import('./ui-shared.js'),
+      import('./ui-memo-view.js'),
+      import('./ui-lightbox.js'),
+      import('./ui-summary-gallery.js'),
+    ]);
     installDemoStubs(demo.expenseCategories);
     const panel = root.querySelector(`[data-lg-demo-panel="${tab}"]`);
     if (!panel) return;
