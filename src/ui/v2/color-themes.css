@@ -9,10 +9,13 @@
  * with the original color as the fallback. A theme only defines the tokens below on <html>;
  * the fallbacks keep everything else (category, participant, weather colors) untouched.
  * test/color-themes.test.mjs checks every token used in the V2 CSS has a fallback and that
- * every theme defines the full token set. */
+ * every theme defines the full token set.
+ *
+ * 통합 로그인 SDK는 data-lets-theme에, 앱은 data-theme에 모드를 적는다(둘 다 같은 값을
+ * 기록하지만, SDK가 먼저/따로 바꿀 수 있다). 그래서 다크 선택자는 두 속성을 모두 받는다. */
 
 /* ---------- 화이트 · 오렌지 ---------- */
-html[data-accent="orange"]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) {
+html[data-accent="orange"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) {
   /* Solid vivid fill for the big brand surfaces (hero, center button, brand tile). */
   --a-solid: #FF5F0F;
   --a-brand: #EA580C;
@@ -39,7 +42,7 @@ html[data-accent="orange"]:not([data-theme="dark"], html[data-lets-theme="dark"]
 }
 
 /* ---------- 화이트 · 블루 ---------- */
-html[data-accent="blue"]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) {
+html[data-accent="blue"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) {
   /* Solid vivid fill for the big brand surfaces (hero, center button, brand tile). */
   --a-solid: #1F6BFF;
   --a-brand: #2563EB;
@@ -66,7 +69,7 @@ html[data-accent="blue"]:not([data-theme="dark"], html[data-lets-theme="dark"]):
 }
 
 /* ---------- 화이트 · 핫핑크 ---------- */
-html[data-accent="pink"]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) {
+html[data-accent="pink"]:not([data-theme="dark"]):has(.renewal-shell.v2-design) {
   /* Solid vivid fill for the big brand surfaces (hero, center button, brand tile). */
   --a-solid: #FF2D6F;
   --a-brand: #F0386B;
@@ -133,7 +136,8 @@ html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.re
   box-shadow: 0 8px 26px rgb(var(--a-brand-rgb) / 0.55), 0 3px 10px rgb(var(--a-brand-deep-rgb) / 0.4) !important;
 }
 /* ---------- 블랙 · 오렌지 ---------- */
-html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="orange"]:has(.renewal-shell.v2-design) {
+html[data-lets-theme="dark"][data-accent="orange"]:has(.renewal-shell.v2-design),
+html[data-theme="dark"][data-accent="orange"]:has(.renewal-shell.v2-design) {
   --d-brand: #FF7A1A;
   --d-brand-rgb: 255 122 26;
   --d-brand-hover: #FF9447;
@@ -144,7 +148,8 @@ html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="orange"]:has(
 }
 
 /* ---------- 블랙 · 블루 ---------- */
-html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="blue"]:has(.renewal-shell.v2-design) {
+html[data-lets-theme="dark"][data-accent="blue"]:has(.renewal-shell.v2-design),
+html[data-theme="dark"][data-accent="blue"]:has(.renewal-shell.v2-design) {
   --d-brand: #4DA3FF;
   --d-brand-rgb: 77 163 255;
   --d-brand-hover: #73B7FF;
@@ -161,7 +166,8 @@ html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.re
 }
 
 /* ---------- 블랙 · 핫핑크 ---------- */
-html[data-theme="dark"], html[data-lets-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) {
+html[data-lets-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design),
+html[data-theme="dark"][data-accent="pink"]:has(.renewal-shell.v2-design) {
   --d-brand: #FF4F8B;
   --d-brand-rgb: 255 79 139;
   --d-brand-hover: #FF73A3;
@@ -199,4 +205,34 @@ html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.re
 }
 html[data-accent]:not([data-theme="dark"], html[data-lets-theme="dark"]):has(.renewal-shell.v2-design) .v2-design .bp-dday-compact-badge {
   background: var(--a-solid) !important;
+}
+
+/* ---------- SDK 다크(data-lets-theme="dark")만 걸린 경우 ----------
+   앱은 data-theme과 data-lets-theme을 함께 쓰지만, 통합 로그인 SDK가 자기 쪽
+   data-lets-theme만 dark로 바꾸면 위 라이트 팔레트 규칙(:not([data-theme="dark"]))도
+   함께 매치된다. 그때 밝은 포인트 색이 검은 화면에 남지 않도록 --a-*를 정의 해제한다
+   (var(--a-brand, #7C2FE5)가 원래의 보라 폴백으로 돌아간다). 다크 팔레트는 위 블랙 블록이 맡는다. */
+html[data-lets-theme="dark"]:has(.renewal-shell.v2-design)[data-accent] {
+  --a-solid: initial;
+  --a-brand: initial;
+  --a-brand-rgb: initial;
+  --a-brand-deep: initial;
+  --a-brand-deep-rgb: initial;
+  --a-brand-2: initial;
+  --a-brand-2-rgb: initial;
+  --a-brand-light: initial;
+  --a-brand-light-rgb: initial;
+  --a-brand-line: initial;
+  --a-brand-soft: initial;
+  --a-brand-soft-rgb: initial;
+  --a-brand-soft-2: initial;
+  --a-ink: initial;
+  --a-ink-rgb: initial;
+  --a-hero-1: initial;
+  --a-hero-1-rgb: initial;
+  --a-hero-2: initial;
+  --a-hero-2-rgb: initial;
+  --a-hero-3: initial;
+  --a-hero-3-rgb: initial;
+  --a-hero-shade-rgb: initial;
 }
