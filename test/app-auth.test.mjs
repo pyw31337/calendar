@@ -163,3 +163,27 @@ test('sendPasswordReset trims email and rejects blank input', async () => {
   assert.equal(settings.handleCodeInApp, false);
   assert.equal(settings.url, 'https://pyw31337.github.io/calendar/?reset=1');
 });
+
+test('setAuthPersistence maps remember-me to Firebase persistence', async () => {
+  auth.__resetAuthStateForTests();
+  const persisted = [];
+  const fakeAuth = {
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
+    async setPersistence(value) { persisted.push(value); }
+  };
+  await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth }) });
+  await auth.setAuthPersistence('session');
+  await auth.setAuthPersistence('local');
+  assert.deepEqual(persisted, ['session', 'local']);
+});
+
+test('setAuthPersistence is a no-op when the SDK has no setPersistence', async () => {
+  auth.__resetAuthStateForTests();
+  const fakeAuth = {
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; }
+  };
+  await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth }) });
+  await auth.setAuthPersistence('session');
+});
