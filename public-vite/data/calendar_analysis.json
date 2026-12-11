@@ -1,13 +1,13 @@
 {
  "schema": "lets_calendar_analysis_v1",
- "generated_at": "2026-12-10T07:43:21.115803+00:00",
+ "generated_at": "2026-12-11T09:18:20.402353+00:00",
  "ok": true,
  "metrics_count": 3,
  "sections": {
   "feeds": {
    "records": 7328,
-   "upcoming": 4082,
-   "expired": 3126,
+   "upcoming": 4003,
+   "expired": 3205,
    "by_feed": [
     {
      "file": "culture-performances.json",
@@ -15,11 +15,11 @@
      "records": 6816,
      "generated_at": "2026-12-10T00:23:20.144Z",
      "declared_count": 6816,
-     "expired": 3100,
-     "ending_today": 76,
-     "ending_within_7d": 808,
+     "expired": 3176,
+     "ending_today": 70,
+     "ending_within_7d": 800,
      "undated": 117,
-     "upcoming": 3599,
+     "upcoming": 3523,
      "by_genre": [
       {
        "key": "classic_tradition",
@@ -153,11 +153,11 @@
      "records": 405,
      "generated_at": "2026-12-10T00:23:20.285Z",
      "declared_count": 405,
-     "expired": 6,
-     "ending_today": 3,
+     "expired": 9,
+     "ending_today": 2,
      "ending_within_7d": 29,
      "undated": 0,
-     "upcoming": 399,
+     "upcoming": 396,
      "by_genre": [
       {
        "key": "basketball",
@@ -214,7 +214,7 @@
      "declared_count": 59,
      "expired": 2,
      "ending_today": 0,
-     "ending_within_7d": 2,
+     "ending_within_7d": 3,
      "undated": 3,
      "upcoming": 54,
      "by_genre": [
@@ -376,8 +376,8 @@
     "severity": "low",
     "key": "expired-culture-performances.json",
     "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "3100건 / 앞으로 열리는 3599건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 3100
+    "detail": "3176건 / 앞으로 열리는 3523건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 3176
    },
    {
     "severity": "low",
@@ -390,8 +390,8 @@
     "severity": "low",
     "key": "expired-culture-sports.json",
     "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "6건 / 앞으로 열리는 399건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 6
+    "detail": "9건 / 앞으로 열리는 396건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 9
    },
    {
     "severity": "low",
