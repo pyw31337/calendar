@@ -328,8 +328,23 @@ async function boot() {
     appAuth.installFirestoreAuthFetch(window);
     const authStatus = await appAuth.startRegisteredAuth({ loadScript: src => loadScriptWithRetry(src, 15000) });
     if (authStatus !== 'authorized') {
-      const { renderAuthGate } = await import('./ui/auth-gate.js');
-      renderAuthGate(document.getElementById('root'), appAuth, authStatus);
+      // 비밀번호 재설정 직후(?reset=1)에는 소개 랜딩이 아니라 로그인 화면으로
+      // 바로 간다. 재설정 완료 안내("비밀번호가 변경되었습니다...")는
+      // auth-gate가 보여주는 기존 동작을 그대로 유지한다.
+      const resetJustDone = (() => {
+        try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (_) { return false; }
+      })();
+      if (resetJustDone) {
+        const { renderAuthGate } = await import('./ui/auth-gate.js');
+        renderAuthGate(document.getElementById('root'), appAuth, authStatus);
+      } else {
+        // 비로그인 진입 화면: 서비스 소개 랜딩. 랜딩 안의 로그인 버튼이
+        // 기존 auth-gate로 전환하고, 로그인 성공 시 auth-gate가
+        // location.reload()로 boot를 처음부터 다시 돌려 앱으로 직행한다.
+        // 로그인한 사용자는 이 분기에 들어오지 않으므로 기존 직행 흐름은 그대로이다.
+        const { renderLanding } = await import('./ui/landing.js');
+        renderLanding(document.getElementById('root'), appAuth, authStatus);
+      }
       const root = document.getElementById('root');
       if (root) root.dataset.booted = '1';
       window.__GATHER_BOOT_READY__ = true;
