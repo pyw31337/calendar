@@ -46,8 +46,9 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   root.innerHTML = `
     <style>.lauth-fab{display:none!important}
     .cal-info-wrap{position:relative;display:inline-block;vertical-align:middle}
-    .cal-info{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #b9c2d4;border-radius:50%;background:#fff;color:#526078;font:inherit;font-size:11px;font-weight:800;line-height:1;cursor:pointer;padding:0}
-    .cal-info-pop{display:none;position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:30;width:max-content;max-width:240px;padding:10px 12px;border:1px solid #e6e9f0;border-radius:10px;background:#172033;color:#fff;font-size:12px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 30px #1b2c4833;white-space:normal}
+    .cal-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #b9c2d4;border-radius:50%;background:#fff;color:#526078;font:inherit;font-size:11px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+    .cal-info::before{content:"";position:absolute;inset:-13px} /* 320px P1-2: 보이는 18px 유지, 터치 영역 44px */
+    .cal-info-pop{display:none;position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:30;width:max-content;max-width:min(240px,calc(100vw - 16px));padding:10px 12px;border:1px solid #e6e9f0;border-radius:10px;background:#172033;color:#fff;font-size:12px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 30px #1b2c4833;white-space:normal}
     .cal-info-wrap:hover .cal-info-pop,.cal-info-wrap:focus-within .cal-info-pop,.cal-info-wrap.open .cal-info-pop{display:block}
     .cal-sample-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:12px;text-align:center}
     .cal-sample-cal .dow{color:#8a94a8;font-weight:700;padding:4px 0}
@@ -71,8 +72,8 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
           <form data-auth-form novalidate style="display:grid;gap:12px">
             <label data-name-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">이름<input data-name autocomplete="name" maxlength="80" style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
             <label style="display:grid;gap:6px;font-size:13px;font-weight:700">이메일<input data-email type="email" autocomplete="email" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
-            <label style="display:grid;gap:6px;font-size:13px;font-weight:700"><span>비밀번호 <span class="cal-info-wrap"><button type="button" class="cal-info" aria-label="비밀번호 규칙 보기" aria-expanded="false">i</button><span class="cal-info-pop" role="tooltip">비밀번호는 6자 이상으로 정해 주세요.</span></span></span><span style="position:relative;display:block"><input data-password type="password" autocomplete="current-password" minlength="6" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 44px 0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"><button type="button" data-toggle-password aria-label="비밀번호 보기" aria-pressed="false" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#69758a;cursor:pointer">${EYE_ON}</button></span></label>
-            <label data-confirm-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">비밀번호 확인<span style="position:relative;display:block"><input data-password-confirm type="password" autocomplete="new-password" minlength="6" style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 44px 0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"><button type="button" data-toggle-password aria-label="비밀번호 보기" aria-pressed="false" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#69758a;cursor:pointer">${EYE_ON}</button></span></label>
+            <label style="display:grid;gap:6px;font-size:13px;font-weight:700"><span>비밀번호 <span class="cal-info-wrap"><button type="button" class="cal-info" aria-label="비밀번호 규칙 보기" aria-expanded="false">i</button><span class="cal-info-pop" role="tooltip">비밀번호는 6자 이상으로 정해 주세요.</span></span></span><span style="position:relative;display:block"><input data-password type="password" autocomplete="current-password" minlength="6" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 52px 0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"><button type="button" data-toggle-password aria-label="비밀번호 보기" aria-pressed="false" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#69758a;cursor:pointer">${EYE_ON}</button></span></label>
+            <label data-confirm-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">비밀번호 확인<span style="position:relative;display:block"><input data-password-confirm type="password" autocomplete="new-password" minlength="6" style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 52px 0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"><button type="button" data-toggle-password aria-label="비밀번호 보기" aria-pressed="false" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#69758a;cursor:pointer">${EYE_ON}</button></span></label>
             <label data-remember-wrap style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#526078;cursor:pointer"><input data-remember type="checkbox" checked style="width:16px;height:16px;accent-color:#315bd6"> 로그인 상태 유지 <span class="cal-info-wrap"><button type="button" class="cal-info" aria-label="로그인 상태 유지 안내 보기" aria-expanded="false">i</button><span class="cal-info-pop" role="tooltip">이 기기에서 로그인 상태를 유지합니다. 체크를 해제하면 브라우저를 닫을 때 로그아웃됩니다.</span></span></label>
             <div data-reset-wrap style="display:flex;justify-content:flex-end;margin:-10px 0 -8px"><button type="button" data-reset-password style="border:0;background:transparent;color:#526078;font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:0;min-height:44px">비밀번호를 잊으셨나요?</button></div>
             <button data-submit type="submit" style="height:48px;margin-top:4px;border:0;border-radius:12px;background:#315bd6;color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer">로그인</button>
@@ -91,7 +92,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
       <section data-sample-preview aria-label="샘플 미리보기" style="box-sizing:border-box;width:min(100%,420px);min-width:0;padding:clamp(20px,6vw,28px);word-break:keep-all;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
           <h2 style="margin:0;font-size:16px">샘플 미리보기</h2>
-          <span style="font-size:11px;font-weight:800;color:#3058be;background:#edf2ff;border-radius:999px;padding:3px 8px">샘플 화면입니다</span>
+          <span style="font-size:12px;font-weight:800;color:#3058be;background:#edf2ff;border-radius:999px;padding:3px 8px">샘플 화면입니다</span>
           <span class="cal-info-wrap"><button type="button" class="cal-info" aria-label="샘플 미리보기 안내 보기" aria-expanded="false">i</button><span class="cal-info-pop" role="tooltip">샘플 일정입니다. 실제 데이터가 아니며, 로그인하면 내 캘린더와 모임이 보입니다.</span></span>
         </div>
         <div data-sample-month-title style="margin:14px 0 6px;font-size:14px;font-weight:800">2026년 12월</div>
@@ -181,9 +182,31 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   }
   // (i) 정보 마크: 호버·포커스는 CSS(:hover/:focus-within)로, 클릭·터치는
   // 아래 토글로 연다. 바깥 클릭·Escape으로 닫는다.
+  // 320px P1-1: 툴팁이 뷰포트를 벗어나지 않게 클릭으로 열 때 위치를 클램프하고,
+  // 화면 아래로 넘치면 위로 뒤집는다. (호버·포커스 경로에는 적용되지 않음 — 320px 터치 경로는 클릭 토글이다.)
+  const clampInfoPop = (wrap) => {
+    const pop = wrap.querySelector('.cal-info-pop');
+    if (!pop) return;
+    pop.style.left = '50%';
+    pop.style.transform = 'translateX(-50%)';
+    pop.style.top = '24px';
+    pop.style.bottom = '';
+    const margin = 8;
+    const rect = pop.getBoundingClientRect();
+    let dx = 0;
+    if (rect.left < margin) dx = margin - rect.left;
+    else if (rect.right > window.innerWidth - margin) dx = window.innerWidth - margin - rect.right;
+    if (dx) pop.style.left = `calc(50% + ${dx}px)`;
+    if (pop.getBoundingClientRect().bottom > window.innerHeight - margin) {
+      pop.style.top = 'auto';
+      pop.style.bottom = '24px';
+    }
+  };
   const closeInfoPops = () => root.querySelectorAll('.cal-info-wrap.open').forEach(wrap => {
     wrap.classList.remove('open');
     wrap.querySelector('.cal-info')?.setAttribute('aria-expanded', 'false');
+    const pop = wrap.querySelector('.cal-info-pop');
+    if (pop) pop.style.cssText = '';
   });
   root.querySelectorAll('.cal-info').forEach(button => {
     button.addEventListener('click', event => {
@@ -194,9 +217,11 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
       if (wrap && !wasOpen) {
         wrap.classList.add('open');
         button.setAttribute('aria-expanded', 'true');
+        clampInfoPop(wrap);
       }
     });
   });
+  window.addEventListener('resize', () => root.querySelectorAll('.cal-info-wrap.open').forEach(clampInfoPop));
   document.addEventListener('click', closeInfoPops);
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeInfoPops(); });
   // 비밀번호 보기(눈) 토글. 입력란 옆 버튼이 같은 래퍼 안의 input을 찾는다.
@@ -328,7 +353,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
       const retry = document.createElement('button');
       retry.type = 'button';
       retry.textContent = '다시 확인';
-      retry.style.cssText = 'flex:1;height:42px;border:1px solid #d7dce6;border-radius:10px;background:#fff;font:inherit;font-weight:700;cursor:pointer';
+      retry.style.cssText = 'flex:1;box-sizing:border-box;min-height:44px;height:auto;padding:6px 8px;line-height:1.35;font-size:14px;border:1px solid #d7dce6;border-radius:10px;background:#fff;font-weight:700;cursor:pointer';
       retry.addEventListener('click', () => window.location.reload());
       actions.appendChild(retry);
     }
@@ -336,7 +361,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
       const signOutBtn = document.createElement('button');
       signOutBtn.type = 'button';
       signOutBtn.textContent = '다른 계정으로 로그인';
-      signOutBtn.style.cssText = 'flex:1;height:42px;border:1px solid #d7dce6;border-radius:10px;background:#fff;color:#526078;font:inherit;font-weight:700;cursor:pointer';
+      signOutBtn.style.cssText = 'flex:1;box-sizing:border-box;min-height:44px;height:auto;padding:6px 8px;line-height:1.35;font-size:14px;border:1px solid #d7dce6;border-radius:10px;background:#fff;color:#526078;font-weight:700;cursor:pointer';
       signOutBtn.addEventListener('click', async () => {
         await authApi.signOutRegisteredUser();
         window.location.reload();
