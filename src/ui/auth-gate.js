@@ -46,7 +46,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out') {
   root.innerHTML = `
     <style>.lauth-fab{display:none!important}
     .cal-info-wrap{position:relative;display:inline-block;vertical-align:middle}
-    .cal-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #b9c2d4;border-radius:50%;background:#fff;color:#526078;font:inherit;font-size:11px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+    .cal-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #b9c2d4;border-radius:50%;background:#fff;color:#526078;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;padding:0}
     .cal-info::before{content:"";position:absolute;inset:-13px} /* 320px P1-2: 보이는 18px 유지, 터치 영역 44px */
     .cal-info-pop{display:none;position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:30;width:max-content;max-width:min(240px,calc(100vw - 16px));padding:10px 12px;border:1px solid #e6e9f0;border-radius:10px;background:#172033;color:#fff;font-size:12px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 30px #1b2c4833;white-space:normal}
     .cal-info-wrap:hover .cal-info-pop,.cal-info-wrap:focus-within .cal-info-pop,.cal-info-wrap.open .cal-info-pop{display:block}
