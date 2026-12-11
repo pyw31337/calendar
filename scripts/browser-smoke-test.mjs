@@ -330,7 +330,7 @@ async function checkLanding(browser, baseUrl) {
     const page = await context.newPage();
     try {
       await gotoBootReady(page, `${baseUrl}?id=cw`);
-      await page.locator('[data-landing]').waitFor({ state: 'visible', timeout: 10000 });
+      await page.locator('main[data-landing]').waitFor({ state: 'visible', timeout: 10000 });
       if ((await page.locator('.renewal-shell').count()) > 0) {
         throw new Error('비로그인 상태에서 캘린더 셸이 렌더링됨');
       }
@@ -343,7 +343,7 @@ async function checkLanding(browser, baseUrl) {
       await page.locator('[data-lg-login]').first().click();
       await page.locator('[data-auth-gate="1"]').waitFor({ state: 'visible', timeout: 10000 });
       await page.locator('[data-auth-back]').click();
-      await page.locator('[data-landing]').waitFor({ state: 'visible', timeout: 10000 });
+      await page.locator('main[data-landing]').waitFor({ state: 'visible', timeout: 10000 });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 2) throw new Error(`가로 스크롤 ${overflow}px`);
       pass(label);
