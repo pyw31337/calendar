@@ -5584,7 +5584,7 @@ html:has(.renewal-shell.v2-design) .festival-bar-desktop .bp-day-anniversary-lab
   html:has(.renewal-shell.v2-design) .bp-day-bar-stack .bp-day-anniversary .bp-day-anniversary-label {
     display: block !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
@@ -5737,7 +5737,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
   html:has(.renewal-shell.v2-design) .bp-ann-range.bp-has-label .bp-day-anniversary-label {
     display: block !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
@@ -5788,7 +5788,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
     max-width: 100% !important;
     padding: 0 !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: 12px !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     text-align: center !important;
@@ -5858,7 +5858,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .b
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-bar-label,
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary > .bp-day-anniversary-label,
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-ann-range.bp-has-label > .bp-day-anniversary-label {
-  font-size: 11px !important;
+  font-size: 12px !important;
 }
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell {
   min-height: 0 !important;
@@ -7466,7 +7466,7 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
     font-size: 0.6rem !important;
   }
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-head-row > span {
-    font-size: 10px !important;
+    font-size: 12px !important;
   }
   html:has(.renewal-shell.v2-design) .bp-dday-strip button > span {
     font-weight: 700 !important;
