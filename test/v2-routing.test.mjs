@@ -186,7 +186,7 @@ test('V2 PC polish keeps wider rail, fluid content, 12-photo home gallery pages,
   assert.match(design, /grid-template-columns:\s*repeat\(3, 1fr\)/);
   assert.match(design, /bp-day-cell\.bp-today \.bp-day-num/);
   assert.match(design, /bp-day-bar-stack/);
-  assert.match(design, /\.bp-p-dot::after[\s\S]*font-size:\s*(?:max\(12px,\s*)?0\.75rem/);
+  assert.match(design, /\.bp-p-dot::after[\s\S]*font-size:\s*(?:(?:max\(12px,\s*)?0\.75rem|var\(--lds-fs-caption,\s*12px\))/);
   assert.match(design, /\.festival-bar-desktop \.bp-day-anniversary-label/);
   assert.match(design, /--v2-fs-base:\s*0\.94rem/);
   assert.match(design, /--v2-fs-md:\s*0\.90rem/);
