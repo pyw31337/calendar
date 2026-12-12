@@ -22,7 +22,7 @@ function ok(msg) {
   console.log('[check-design-rules] OK:', msg);
 }
 
-if (!/font-size:\s*(0\.88rem|1rem|16px)/.test(css)) {
+if (!/font-size:\s*(0\.88rem|1rem|16px|max\(16px|var\(--lds-(input-fs|fs-lg))/.test(css)) {
   fail('expected input font-size rule in CSS');
 } else ok('input font-size guard present in CSS');
 

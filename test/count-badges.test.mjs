@@ -81,7 +81,7 @@ test('CSS enforces 1:1 circle for single-digit and capsule (9999px) for multi-di
     'Single digit count badges must have 1:1 aspect-ratio for perfect circle'
   );
   assert.ok(
-    destChrome.includes('padding: 0 7px !important;'),
+    (destChrome.includes('padding: 0 7px !important;') || destChrome.includes('padding: 0 var(--lds-sp-2, 8px) !important;')),
     'Multi-digit count badges must have horizontal padding for capsule expansion'
   );
   assert.ok(

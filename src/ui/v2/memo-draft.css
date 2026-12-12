@@ -3,14 +3,14 @@ body:has(.v2-design) .memo-draft-restore {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  margin: 0 0 10px;
-  padding: 10px 12px;
-  border-radius: 14px;
+  gap: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
+  margin: 0 0 var(--lds-sp-3, 12px);
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-3, 12px);
+  border-radius: var(--lds-r-lg, 16px);
   border: 1px solid rgb(var(--a-brand-rgb, 124 47 229) / 0.28);
   background: rgb(var(--a-brand-rgb, 124 47 229) / 0.08);
   color: var(--text-main);
-  font-size: 0.9rem;
+  font-size: var(--lds-fs-body, 15px);
   line-height: 1.4;
   word-break: keep-all;
 }
@@ -22,21 +22,21 @@ body:has(.v2-design) .memo-draft-restore-text {
 body:has(.v2-design) .memo-draft-restore-meta {
   display: block;
   margin-top: 2px;
-  font-size: 0.78rem;
+  font-size: var(--lds-fs-sm, 13px);
   font-weight: 500;
   color: var(--text-muted);
 }
 body:has(.v2-design) .memo-draft-restore-actions {
   display: flex;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   margin-left: auto;
 }
 body:has(.v2-design) .memo-draft-restore-btn {
   min-height: 36px;
-  padding: 0 14px;
-  border-radius: 999px;
+  padding: 0 var(--lds-sp-4, 16px);
+  border-radius: var(--lds-r-full, 999px);
   border: 1px solid transparent;
-  font-size: 0.86rem;
+  font-size: var(--lds-fs-body, 15px);
   font-weight: 800;
   cursor: pointer;
   white-space: nowrap;

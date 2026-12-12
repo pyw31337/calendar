@@ -15,7 +15,7 @@ const BUDGETS = [
   { pattern: /^ui-admin-.*\.js$/, maxBytes: 200_000 },
   { pattern: /^ui-lightbox-.*\.js$/, maxBytes: 80_000 },
   { pattern: /^vendor-react-dom-.*\.js$/, maxBytes: 180_000 },
-  { pattern: /^index-.*\.css$/, maxBytes: 240_000 }
+  { pattern: /^index-.*\.css$/, maxBytes: 250_000 } // 디자인시스템 토큰 var() 표기로 CSS가 245,295바이트로 증가
 ];
 
 // Chunks matching these patterns are loaded lazily/on-demand only -- never part of the

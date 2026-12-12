@@ -9,11 +9,11 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto 16px;
   align-items: center;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   width: calc(100% + 12px);
   min-height: 40px;
   margin: 2px -6px 0;
-  padding: 4px 6px;
+  padding: var(--lds-sp-1, 4px) var(--lds-sp-2, 8px);
   border: 0;
   border-radius: var(--radius-md, 10px);
   background: transparent;
@@ -75,7 +75,7 @@
 .v2-design .settle-cat-overview {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
 }
 /* 전체 요약은 총 지출·건수 두 칸 (항목 수 칸은 뺐다). */
 .v2-design .settle-cat-overview > .settlement-metric-grid {
@@ -111,8 +111,8 @@
 .v2-design .settle-cat-breakdown {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px;
+  gap: var(--lds-sp-3, 12px);
+  padding: var(--lds-sp-4, 16px);
   border: 1px solid var(--v2-card-border, var(--border-subtle));
   border-radius: var(--radius-lg, 16px);
   background: var(--bg-card);
@@ -121,12 +121,12 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--lds-sp-3, 12px);
   color: var(--text-main);
 }
 .v2-design .settle-cat-breakdown-head strong {
   font-size: var(--font-size-sm, 0.8125rem);
-  font-weight: 900;
+  font-weight: 800;
 }
 .v2-design .settle-cat-breakdown-head span {
   color: var(--text-muted);
@@ -151,7 +151,7 @@
 .v2-design .settle-cat-legend {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 172px), 1fr));
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
 }
 .v2-design .settle-cat-legend-item {
   -webkit-appearance: none;
@@ -162,10 +162,10 @@
     'dot name count'
     'dot detail detail';
   align-items: center;
-  column-gap: 7px;
-  row-gap: 5px;
+  column-gap: var(--lds-sp-2, 8px);
+  row-gap: var(--lds-sp-1, 4px);
   min-height: 66px;
-  padding: 10px 11px;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-3, 12px);
   border: 1px solid color-mix(in srgb, var(--settle-cat-color) 18%, var(--v2-card-border, var(--border-subtle)));
   border-radius: var(--radius-md, 12px);
   background: color-mix(in srgb, var(--settle-cat-color) 5%, var(--bg-card));
@@ -201,7 +201,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   min-width: 0;
 }
 .v2-design .settle-cat-legend-pct {
@@ -218,7 +218,7 @@
 
 @media (max-width: 480px) {
   .v2-design .settle-cat-breakdown {
-    padding: 12px;
+    padding: var(--lds-sp-3, 12px);
   }
   .v2-design .settle-cat-legend {
     grid-template-columns: 1fr;
@@ -232,16 +232,16 @@
 .v2-design .settle-cat-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
 }
 .v2-design .settle-cat-list-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
-  margin: 4px 2px 0;
-  font-size: 0.92rem;
-  font-weight: 900;
+  gap: var(--lds-sp-2, 8px);
+  margin: var(--lds-sp-1, 4px) 2px 0;
+  font-size: var(--lds-fs-body, 15px);
+  font-weight: 800;
   color: var(--text-main);
 }
 .v2-design .settle-cat-list-head span {
@@ -250,7 +250,7 @@
   color: var(--text-light);
 }
 .v2-design .settle-cat-empty {
-  padding: 30px 12px;
+  padding: var(--lds-sp-8, 32px) var(--lds-sp-3, 12px);
   color: var(--text-light);
   font-size: var(--font-size-base);
   text-align: center;

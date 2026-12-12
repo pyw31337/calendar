@@ -91,6 +91,6 @@ test('confirmed hero columns use the meeting place resolver, and log filters sit
   assert.match(admin, /className: "admin-log-category-tabs"/);
   assert.match(admin, /activeTab === 'logs' && UnderlineTabs &&/);
   assert.doesNotMatch(admin, /margin: '0 -16px'/);
-  assert.match(chrome, /\.admin-log-category-tabs\.underline-tabs--flush > button \{\s*padding: 0 4px !important;/);
+  assert.match(chrome, /\.admin-log-category-tabs\.underline-tabs--flush > button \{\s*padding: 0 (?:4px|var\(--lds-sp-1, 4px\)) !important;/);
   assert.match(chrome, /\.admin-log-category-tabs\.underline-tabs--flush \{[\s\S]*width: 100% !important;/);
 });

@@ -68,10 +68,10 @@ test('weather detail uses the V2 planning layout with an explicit forecast regio
   assert.doesNotMatch(weatherJs, /weather-detail-location-copy/, 'the header no longer carries the location copy');
   assert.match(css, /\.weather-scene\s*\{[\s\S]*?overflow:\s*visible;/, 'scene objects are not clipped by the scene box');
   assert.match(css, /\.weather-highlight-card\s*\{[\s\S]*?overflow:\s*visible;/, 'the highlight card does not crop the scene');
-  assert.match(css, /\.bp-dot-row \+ \.bp-day-bar-stack\s*\{[\s\S]*?margin-top:\s*10px/, 'participant dots sit clear of the anniversary badge');
+  assert.match(css, /\.bp-dot-row \+ \.bp-day-bar-stack\s*\{[\s\S]*?margin-top:\s*(?:10px|var\(--lds-sp-3,\s*12px\))/, 'participant dots sit clear of the anniversary badge');
   assert.match(css, /\.v2-header-search\.is-open\s*\{[\s\S]*?grid-template-rows:\s*1fr;/, 'header search opens with a height transition');
   assert.match(css, /\.weather-scene\b/, 'CSS includes the animated weather scene');
-  assert.match(css, /\.weather-highlight-card\s*\{[\s\S]*?border-radius:\s*(?:20|28)px;/, 'weather highlight card stays a rounded card');
+  assert.match(css, /\.weather-highlight-card\s*\{[\s\S]*?border-radius:\s*(?:(?:20|28)px|var\(--lds-r-xl,\s*24px\));/, 'weather highlight card stays a rounded card');
 
   // Days strip border removal & radius 0
   assert.match(weatherJs, /borderRadius:\s*0/, 'days strip has inline borderRadius 0');

@@ -35,7 +35,7 @@ test('memory detail header stacks a wrapping title over an unbreakable date', ()
   assert.match(block, /\.archive-memory-detail-date \{[\s\S]*?white-space:\s*nowrap !important;/);
   assert.match(block, /\.archive-memory-detail-date \{[\s\S]*?min-width:\s*max-content !important;/);
   assert.match(block, /\.archive-memory-detail-date \{[\s\S]*?text-overflow:\s*clip !important;/);
-  assert.match(block, /\.archive-memory-detail-date-row \{[\s\S]*?padding-left:\s*40px !important;/);
+  assert.match(block, /\.archive-memory-detail-date-row \{[\s\S]*?padding-left:\s*(?:40px|var\(--lds-sp-10,\s*40px\)) !important;/);
   assert.doesNotMatch(
     block.slice(0, block.indexOf('.archive-detail-title {')),
     /\.archive-memory-detail-title,\s*\.archive-memory-detail-date/
