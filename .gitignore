@@ -30,6 +30,8 @@ ops-backups/
 !history/*.png
 !icons/*.png
 !og-1200x630.png
+# 랜딩 히어로 이미지(서비스 소개 페이지)는 화면 자산이므로 저장소에 둔다.
+!public-vite/hero-gathering.png
 scripts/data/*
 !scripts/data/culture-poster-cache.json
 

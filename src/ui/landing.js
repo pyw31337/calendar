@@ -6,6 +6,10 @@
 //
 // 로그인 성공 후 auth-gate는 location.reload()로 boot를 처음부터 다시 돌리므로,
 // 랜딩에서 별도의 로그인 후 리다이렉트 상태는 필요 없다.
+//
+// 상단 바는 서비스가 그리는 브랜드 한 줄뿐이고, 검색·로그인은 index.html이 로드하는
+// 공통 SDK(lets-auth.js)가 이 행의 오른쪽 슬롯에 붙인다. 예전에는 랜딩이 자기 머리말에
+// '렛츠 캘린더 + 로그인'을 직접 그려서 SDK의 검색·로그인과 겹쳐 두 줄처럼 보였다.
 
 import { buildDemoData } from './landing-demo-data.js';
 import { installDemoStubs } from './landing-demo-stubs.js';
@@ -18,6 +22,11 @@ const STATUS_NOTICE = {
 
 const DEMO_TOAST = '데모에서는 저장할 수 없어요. 로그인하면 내 모임에서 쓸 수 있습니다.';
 
+// 히어로 이미지는 public-vite/에서 dist/ 루트로 복사된다. 배포 base(/calendar/)와
+// PR 프리뷰 base(/calendar/pr-preview/pr-<n>/)가 모두 다르므로 BASE_URL로만 참조한다.
+const HERO_PNG = `${import.meta.env.BASE_URL}hero-gathering.png`;
+const HERO_WEBP = `${import.meta.env.BASE_URL}hero-gathering.webp`;
+
 export function renderLanding(root, authApi, status = 'signed-out') {
   if (!root) return;
   root.dataset.booted = '0';
@@ -27,16 +36,89 @@ export function renderLanding(root, authApi, status = 'signed-out') {
 
   root.innerHTML = `
     <style>
-    [data-landing] .lg-info-wrap{position:relative;display:inline-block;vertical-align:middle}
-    [data-landing] .lg-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #b9c2d4;border-radius:50%;background:#fff;color:#526078;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;padding:0}
-    [data-landing] .lg-info::before{content:"";position:absolute;inset:-13px}
-    [data-landing] .lg-info-pop{display:none;position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:30;width:max-content;max-width:min(260px,calc(100vw - 16px));padding:10px 12px;border:1px solid #e6e9f0;border-radius:10px;background:#172033;color:#fff;font-size:12px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 30px #1b2c4833;white-space:normal}
-    [data-landing] .lg-info-wrap:hover .lg-info-pop,[data-landing] .lg-info-wrap:focus-within .lg-info-pop,[data-landing] .lg-info-wrap.open .lg-info-pop{display:block}
-    [data-landing] .lg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;box-sizing:border-box}
-    [data-landing] .lg-btn-primary{border:0;background:#315bd6;color:#fff}
-    [data-landing] .lg-btn-ghost{border:1px solid #d7dce6;background:#fff;color:#172033}
-    [data-landing] .lg-tab{min-height:44px;padding:0 16px;border:1px solid #d7dce6;border-radius:999px;background:#fff;color:#526078;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
+    [data-landing]{--lg-ink:#172033;--lg-ink-soft:#3c4a63;--lg-sub:#5d6a85;--lg-line:#e4e8f0;--lg-blue:#315bd6;--lg-band:#f6f7fb;
+      display:block;width:100%;min-height:100svh;box-sizing:border-box;background:var(--lg-band);color:var(--lg-ink);
+      font-family:'Pretendard Variable',Pretendard,system-ui,-apple-system,'Malgun Gothic',sans-serif;font-weight:400;
+      -webkit-font-smoothing:antialiased;word-break:keep-all}
+    [data-landing] *{box-sizing:border-box}
+    [data-landing] h1,[data-landing] h2,[data-landing] h3,[data-landing] p,[data-landing] ol,[data-landing] ul{margin:0}
+    [data-landing] img{max-width:100%;height:auto}
+    [data-landing] a:focus-visible,[data-landing] button:focus-visible{outline:2px solid var(--lg-blue);outline-offset:3px}
+    [data-landing] .lg-wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,32px)}
+    [data-landing] .lg-band{background:var(--lg-band)}
+    [data-landing] .lg-band--white{background:#fff}
+    [data-landing] .lg-section{padding:clamp(48px,7vw,96px) 0}
+
+    /* ── 상단 바 ───────────────────────────────────────────── */
+    [data-landing] .lg-top{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--lg-line)}
+    [data-landing] .lg-top-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+    [data-landing] .lg-brand{display:inline-flex;align-items:center;gap:9px;color:inherit;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1}
+    [data-landing] .lg-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(150deg,#3f6ae4,#24479f);box-shadow:0 6px 14px -6px rgba(49,91,214,.7);flex:none}
+    [data-landing] .lg-brand-mark svg{display:block}
+
+    /* ── 히어로 ───────────────────────────────────────────── */
+    [data-landing] .lg-hero-band{position:relative;overflow:hidden;background:var(--lg-band)}
+    [data-landing] .lg-hero{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:clamp(28px,4vw,64px);padding:clamp(34px,5vw,72px) clamp(18px,4vw,32px) clamp(38px,6vw,84px)}
+    [data-landing] .lg-eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--lg-blue)}
+    [data-landing] .lg-h1{margin:14px 0 0;font-size:clamp(32px,4.3vw,58px);line-height:1.13;font-weight:800;letter-spacing:-.035em}
+    [data-landing] .lg-lede{margin:18px 0 0;max-width:33em;color:var(--lg-sub);font-size:clamp(15px,1.15vw,17px);line-height:1.72}
+    [data-landing] .lg-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,3vw,32px)}
+    [data-landing] .lg-points{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:clamp(18px,2.4vw,26px);padding:0;list-style:none}
+    [data-landing] .lg-points li{position:relative;padding-left:16px;color:var(--lg-ink-soft);font-size:13px;font-weight:600;line-height:1.5}
+    [data-landing] .lg-points li::before{content:"";position:absolute;left:0;top:5px;width:9px;height:5px;border-left:1.6px solid var(--lg-blue);border-bottom:1.6px solid var(--lg-blue);transform:rotate(-45deg)}
+    [data-landing] .lg-hero-visual{position:relative;width:100%;border-radius:clamp(20px,2.4vw,30px);background:#f5f6fa;border:1px solid rgba(23,32,51,.05);
+      box-shadow:0 40px 80px -52px rgba(23,32,51,.6),0 2px 10px rgba(23,32,51,.05);overflow:hidden}
+    [data-landing] .lg-hero-visual img{display:block;width:100%;height:auto}
+
+    /* ── 공통 버튼 ────────────────────────────────────────── */
+    [data-landing] .lg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:12px;
+      font:inherit;font-size:15px;font-weight:800;cursor:pointer;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
+    [data-landing] .lg-btn:active{transform:translateY(1px)}
+    [data-landing] .lg-btn-primary{background:var(--lg-blue);color:#fff;box-shadow:0 12px 26px -14px rgba(49,91,214,.95)}
+    [data-landing] .lg-btn-primary:hover{background:#2a50c4}
+    [data-landing] .lg-btn-ghost{border:1px solid #d7dce6;background:#fff;color:var(--lg-ink)}
+    [data-landing] .lg-btn-ghost:hover{border-color:#b9c3d6}
+    [data-landing] .lg-btn-lg{min-height:54px;padding:0 26px;font-size:16px}
+    [data-landing] .lg-btn-white{background:#fff;color:#172033}
+    [data-landing] .lg-btn-quiet{border:1px solid rgba(255,255,255,.3);background:transparent;color:#ccd6e8}
+    [data-landing] .lg-btn-quiet:hover{border-color:rgba(255,255,255,.55)}
+
+    /* ── 섹션 머리 ────────────────────────────────────────── */
+    [data-landing] .lg-head{max-width:640px;margin-bottom:clamp(28px,4vw,52px)}
+    [data-landing] .lg-head h2{margin:10px 0 12px;font-size:clamp(24px,3.1vw,38px);line-height:1.22;font-weight:800;letter-spacing:-.03em}
+    [data-landing] .lg-head-sub{color:var(--lg-sub);font-size:clamp(14.5px,1.1vw,15.5px);line-height:1.75}
+
+    /* ── 핵심 가치 3 ─────────────────────────────────────── */
+    [data-landing] .lg-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3.4vw,48px)}
+    [data-landing] .lg-value{padding-top:18px;border-top:2px solid var(--lg-ink)}
+    [data-landing] .lg-value-icon{display:block;margin-bottom:14px;color:var(--lg-blue)}
+    [data-landing] .lg-value-kicker{margin-bottom:10px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--lg-blue)}
+    [data-landing] .lg-value h3{font-size:20px;font-weight:800;letter-spacing:-.02em}
+    [data-landing] .lg-value p{margin-top:8px;color:var(--lg-sub);font-size:14.5px;line-height:1.72}
+    [data-landing] .lg-value ul{display:grid;gap:6px;margin-top:14px;padding:0;list-style:none}
+    [data-landing] .lg-value li{position:relative;padding-left:14px;color:var(--lg-ink-soft);font-size:13.5px;line-height:1.6}
+    [data-landing] .lg-value li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:#b7c3dc}
+
+    /* ── 4단계 흐름 ──────────────────────────────────────── */
+    [data-landing] .lg-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);padding:0;list-style:none}
+    [data-landing] .lg-step{padding-top:16px;border-top:1px solid #cfd7e6}
+    [data-landing] .lg-step-n{font-size:12px;font-weight:800;letter-spacing:.1em;color:#8b97ae}
+    [data-landing] .lg-step b{display:block;margin:8px 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.01em}
+    [data-landing] .lg-step p{color:var(--lg-sub);font-size:14px;line-height:1.65}
+
+    /* ── 데모 ────────────────────────────────────────────── */
+    [data-landing] .lg-demo-badges{display:flex;align-items:center;gap:8px;margin-top:16px}
+    [data-landing] .lg-demo-badge{padding:4px 9px;border-radius:999px;background:#edf2ff;color:#2a50c4;font-size:12px;font-weight:800}
+    [data-landing] .lg-tabs{display:flex;gap:8px;margin-bottom:14px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none}
+    [data-landing] .lg-tabs::-webkit-scrollbar{display:none}
+    [data-landing] .lg-tab{min-height:44px;padding:0 18px;border:1px solid #d7dce6;border-radius:999px;background:#fff;color:#526078;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease,border-color .16s ease}
+    [data-landing] .lg-tab:hover{border-color:#b9c3d6}
     [data-landing] .lg-tab[aria-selected="true"]{background:#172033;border-color:#172033;color:#fff}
+    [data-landing] .lg-demo-panelbox{padding:clamp(12px,2.4vw,24px);border:1px solid var(--lg-line);border-radius:22px;background:#fff}
+    [data-landing] .lg-demo-panelbox .v2-settlement{margin:0}
+    /* V2 셸은 1200px 이상에서 PC 사이드 레일(280px)을 padding-left로 비워 둔다. 랜딩 데모에는
+       레일이 없으므로 그 자리를 비우면 패널 안에 빈 회색 기둥만 남는다. 데모 패널에서는 끈다. */
+    @media (min-width:1200px){ [data-landing] .lg-demo-panelbox .v2-design{padding-left:0 !important} }
     [data-landing] .lg-demo-tabpanel{min-height:320px}
     /* 데모 패널은 실제 화면 컴포넌트를 그대로 그린다. 정산 화면 CSS는 .v2-design 스코프
        아래에서만 매칭되므로(design.css·screens.css) 정산 패널이 그 스코프를 스스로 갖는다.
@@ -50,85 +132,204 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     html:has([data-landing]) .lg-demo-tabpanel .v2-page-header,
     html:has([data-landing]) .lg-demo-tabpanel .v2-dest-page > .bp-app-shell > .v2-page-header{position:static !important;top:auto !important}
     html:has([data-landing]),html:has([data-landing]) body,html:has([data-landing]) #root{height:auto !important;max-height:none !important;overflow:visible !important;overscroll-behavior:auto !important}
-    @media (max-width: 420px) {
-      [data-landing] .lg-hero h1{font-size:26px !important}
-      [data-landing] .lg-grid-3{grid-template-columns:1fr !important}
-      [data-landing] .lg-steps{grid-template-columns:1fr 1fr !important}
+    html:has([data-landing]){scroll-behavior:smooth;scroll-padding-top:76px}
+    @media (prefers-reduced-motion: reduce) { html:has([data-landing]){scroll-behavior:auto} }
+
+    /* ── (i) 안내 말풍선 ─────────────────────────────────── */
+    [data-landing] .lg-info-wrap{position:relative;display:inline-block;vertical-align:middle}
+    [data-landing] .lg-info{position:relative;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1px solid #b9c2d4;border-radius:50%;background:#fff;color:#526078;font:inherit;font-size:12px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+    [data-landing] .lg-info::before{content:"";position:absolute;inset:-13px}
+    [data-landing] .lg-info-pop{display:none;position:absolute;left:50%;top:24px;transform:translateX(-50%);z-index:30;width:max-content;max-width:min(260px,calc(100vw - 16px));padding:10px 12px;border:1px solid #e6e9f0;border-radius:10px;background:#172033;color:#fff;font-size:12px;font-weight:500;line-height:1.55;text-align:left;box-shadow:0 10px 30px #1b2c4833;white-space:normal}
+    [data-landing] .lg-info-wrap:hover .lg-info-pop,[data-landing] .lg-info-wrap:focus-within .lg-info-pop,[data-landing] .lg-info-wrap.open .lg-info-pop{display:block}
+
+    /* ── 마지막 CTA ──────────────────────────────────────── */
+    [data-landing] .lg-final-card{display:flex;align-items:center;justify-content:space-between;gap:clamp(22px,4vw,56px);flex-wrap:wrap;
+      padding:clamp(26px,4.5vw,56px);border-radius:clamp(20px,3vw,30px);
+      background:radial-gradient(125% 150% at 88% -20%,#2b3b69 0%,#172033 58%);color:#fff}
+    [data-landing] .lg-final-card h2{margin:10px 0 10px;font-size:clamp(22px,2.7vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.24}
+    [data-landing] .lg-final-card p{max-width:30em;color:#c3cede;font-size:14.5px;line-height:1.7}
+    [data-landing] .lg-final-card .lg-eyebrow{color:#8fa9ef}
+    [data-landing] .lg-final-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+    /* ── 푸터 ────────────────────────────────────────────── */
+    [data-landing] .lg-foot{border-top:1px solid var(--lg-line);background:var(--lg-band)}
+    [data-landing] .lg-foot-in{display:flex;align-items:flex-start;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:26px;padding-bottom:34px}
+    [data-landing] .lg-foot-brand{font-size:13.5px;font-weight:800;letter-spacing:.01em}
+    [data-landing] .lg-foot-note{max-width:44em;color:#8a94a8;font-size:12px;line-height:1.65}
+
+    /* ── 반응형 ──────────────────────────────────────────── */
+    @media (max-width:1023px){
+      [data-landing] .lg-hero{grid-template-columns:minmax(0,1fr);gap:clamp(26px,5vw,44px)}
+      [data-landing] .lg-hero-visual{width:100%;max-width:540px;margin:0 auto}
+      [data-landing] .lg-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:860px){
+      [data-landing] .lg-values{grid-template-columns:minmax(0,1fr);gap:26px}
+    }
+    @media (max-width:600px){
+      [data-landing] .lg-top-in{min-height:56px}
+      [data-landing] .lg-h1{font-size:clamp(30px,8.4vw,40px)}
+      [data-landing] .lg-cta .lg-btn{flex:1 1 auto}
+      [data-landing] .lg-steps{grid-template-columns:minmax(0,1fr);gap:20px}
+      [data-landing] .lg-final-actions .lg-btn{flex:1 1 auto}
+      [data-landing] .lg-demo-badges{margin-top:14px}
     }
     </style>
-    <main data-landing style="min-height:100svh;box-sizing:border-box;width:100%;background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
-      <header style="position:sticky;top:0;z-index:20;background:#f6f7fbe6;backdrop-filter:blur(8px);border-bottom:1px solid #e6e9f0">
-        <div style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,24px);height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px">
-          <span style="font-size:15px;font-weight:800;letter-spacing:.02em">렛츠 캘린더</span>
-          <button type="button" data-lg-login style="min-height:44px;padding:0 16px;border:0;border-radius:999px;background:#172033;color:#fff;font:inherit;font-size:14px;font-weight:800;cursor:pointer">로그인</button>
+    <main data-landing class="lg-page">
+    <span id="top"></span>
+    <header class="lg-top" role="banner">
+      <div class="lg-wrap lg-top-in">
+        <a class="lg-brand" href="#top" aria-label="렛츠 캘린더 처음으로">
+          <span class="lg-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true" focusable="false">
+              <rect x="3" y="5.5" width="18" height="15" rx="4" fill="#ffffff" fill-opacity="0.96"></rect>
+              <path d="M3.4 10.4h17.2" stroke="#2b52c0" stroke-width="1.7" stroke-linecap="round"></path>
+              <path d="M8 3.4v3.4M16 3.4v3.4" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round"></path>
+              <circle cx="8.4" cy="14.6" r="1.25" fill="#2b52c0"></circle>
+              <circle cx="12" cy="14.6" r="1.25" fill="#6f8ce0"></circle>
+            </svg>
+          </span>
+          <span class="lg-brand-name">렛츠 캘린더</span>
+        </a>
+        <!-- 검색·로그인은 공통 SDK(lets-auth.js)가 이 행 오른쪽에 붙인다. -->
+      </div>
+    </header>
+
+    ${notice ? `<div class="lg-wrap" role="status" style="padding-top:12px;color:#a33b38;font-size:14px">${notice}</div>` : ''}
+
+    <section class="lg-hero-band" aria-label="서비스 소개">
+      <div class="lg-wrap lg-hero">
+        <div class="lg-hero-copy">
+          <p class="lg-eyebrow">모임의 처음부터 끝까지</p>
+          <h1 class="lg-h1">모임 하나를<br>처음부터 끝까지,<br>한곳에서</h1>
+          <p class="lg-lede">약속 날짜를 모아 정하고, 밥값을 1/N로 나누고, 그날의 사진을 다시 꺼내 봅니다. 모임마다 흩어져 있던 일을 렛츠 캘린더 한 곳에서 끝냅니다.</p>
+          <div class="lg-cta">
+            <a class="lg-btn lg-btn-primary lg-btn-lg" href="#lg-demo">데모로 둘러보기</a>
+            <button type="button" class="lg-btn lg-btn-ghost lg-btn-lg" data-lg-login>로그인하고 시작하기</button>
+          </div>
+          <ul class="lg-points">
+            <li>설치 없이 웹에서 바로</li>
+            <li>데모는 로그인 없이 체험</li>
+            <li>모임마다 따로 관리</li>
+          </ul>
         </div>
-      </header>
-
-      ${notice ? `<div role="status" style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:12px clamp(16px,4vw,24px) 0;color:#a33b38;font-size:14px">${notice}</div>` : ''}
-
-      <section class="lg-hero" style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:clamp(36px,8vw,72px) clamp(16px,4vw,24px) clamp(28px,5vw,48px);word-break:keep-all">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#5a6780">렛츠 캘린더</div>
-        <h1 style="margin:12px 0 10px;font-size:clamp(28px,6vw,44px);line-height:1.2;letter-spacing:-.02em">모임 하나를<br>처음부터 끝까지, 한곳에서</h1>
-        <p style="margin:0 0 24px;max-width:560px;color:#657188;font-size:16px;line-height:1.65">약속 날짜 조율부터 정산, 추억 공유까지. 모임의 처음부터 끝까지 한곳에서 관리합니다. 로그인하지 않고 데모로 먼저 둘러볼 수 있어요.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:10px">
-          <a class="lg-btn lg-btn-primary" href="#lg-demo">데모로 둘러보기</a>
-          <button type="button" class="lg-btn lg-btn-ghost" data-lg-login>로그인하고 시작하기</button>
+        <div class="lg-hero-visual">
+          <picture>
+            <source srcset="${HERO_WEBP}" type="image/webp">
+            <img src="${HERO_PNG}" width="1400" height="1120" alt="렛츠 캘린더를 표현한 3D 일러스트. 일정 핀이 꽂힌 투명한 달력, 반으로 나뉜 정산 동전, 모임 사진 폴라로이드가 함께 놓여 있습니다." fetchpriority="high" decoding="async">
+          </picture>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section aria-label="주요 기능" style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,24px) clamp(28px,5vw,48px)">
-        <div class="lg-grid-3" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
-          <article style="box-sizing:border-box;min-width:0;padding:20px;border:1px solid #e6e9f0;border-radius:20px;background:#fff;word-break:keep-all">
-            <h2 style="margin:0 0 6px;font-size:17px">일정 조율</h2>
-            <p style="margin:0;color:#657188;font-size:14px;line-height:1.6">멤버들의 가능한 날짜를 모아 한눈에 봅니다. 날짜를 누르면 참석, 장소, 정산을 바로 확인할 수 있어요.</p>
+    <section class="lg-band lg-band--white" aria-labelledby="lg-values-title">
+      <div class="lg-wrap lg-section">
+        <div class="lg-head">
+          <p class="lg-eyebrow">왜 렛츠 캘린더</p>
+          <h2 id="lg-values-title">날짜를 잡는 일부터<br>사진을 모으는 일까지</h2>
+          <p class="lg-head-sub">모임은 약속이 잡히는 순간 끝나지 않습니다. 그날의 지출과 사진, 다음 모임의 후기까지 이어지죠. 렛츠 캘린더는 그 흐름을 한 줄로 이어 붙입니다.</p>
+        </div>
+        <div class="lg-values">
+          <article class="lg-value">
+            <svg class="lg-value-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3.5"></rect><path d="M8 3v4M16 3v4M3 10.5h18"></path><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"></circle></svg>
+            <p class="lg-value-kicker">01 일정 조율</p>
+            <h3>누가 언제 되는지,<br>한눈에</h3>
+            <p>멤버들이 표시한 가능한 날짜를 한 달력에 모읍니다. 모두가 되는 날이 어디인지 바로 보입니다.</p>
+            <ul>
+              <li>가능한 날짜 모아 보기</li>
+              <li>날짜를 누르면 참석·장소·정산까지</li>
+              <li>기념일은 매년 달력에 표시</li>
+            </ul>
           </article>
-          <article style="box-sizing:border-box;min-width:0;padding:20px;border:1px solid #e6e9f0;border-radius:20px;background:#fff;word-break:keep-all">
-            <h2 style="margin:0 0 6px;font-size:17px">정산</h2>
-            <p style="margin:0;color:#657188;font-size:14px;line-height:1.6">지출을 기록하면 1/N으로 나눠 누가 얼마를 내고 받을지 자동으로 계산합니다. 송금 안내까지 한 번에 보여요.</p>
+          <article class="lg-value">
+            <svg class="lg-value-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"></circle><path d="M12 3.6v16.8"></path><path d="M12 12h8.4"></path></svg>
+            <p class="lg-value-kicker">02 1/N 정산</p>
+            <h3>지출만 적으면<br>정산은 끝</h3>
+            <p>누가 얼마를 냈는지 기록하면 1/N로 나눠 누가 누구에게 얼마를 보낼지 계산합니다. 송금 안내까지 함께 보여요.</p>
+            <ul>
+              <li>지출 기록 → 자동 분배 계산</li>
+              <li>월별·연도별 정산 요약</li>
+              <li>모임 카드별로 따로 관리</li>
+            </ul>
           </article>
-          <article style="box-sizing:border-box;min-width:0;padding:20px;border:1px solid #e6e9f0;border-radius:20px;background:#fff;word-break:keep-all">
-            <h2 style="margin:0 0 6px;font-size:17px">추억 공유</h2>
-            <p style="margin:0;color:#657188;font-size:14px;line-height:1.6">모임 사진과 기념일을 모아 추억으로 정리합니다. 다녀온 날들이 날짜별로 다시 모여요.</p>
+          <article class="lg-value">
+            <svg class="lg-value-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5"></rect><circle cx="9" cy="10" r="1.5"></circle><path d="M3.8 17.2 9 13l3.6 2.8L16 13l4.2 3.4"></path></svg>
+            <p class="lg-value-kicker">03 추억 공유</p>
+            <h3>다녀온 날들이<br>다시 모입니다</h3>
+            <p>모임 사진과 기념일이 날짜별로 쌓이고, 보관함에서 여행·모임 단위로 다시 펼쳐집니다.</p>
+            <ul>
+              <li>날짜·모임별 사진 정리</li>
+              <li>기념일과 여행 기록</li>
+              <li>필요할 때 다시 꺼내 보기</li>
+            </ul>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section aria-label="사용 방법" style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,24px) clamp(28px,5vw,48px)">
-        <h2 style="margin:0 0 14px;font-size:20px">이렇게 사용합니다</h2>
-        <ol class="lg-steps" style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
-          <li style="box-sizing:border-box;min-width:0;padding:16px;border:1px solid #e6e9f0;border-radius:16px;background:#fff;word-break:keep-all"><b style="display:block;font-size:13px;color:#3058be;margin-bottom:4px">1 · 모임 만들기</b><span style="font-size:14px;line-height:1.55;color:#3c4a63">모임을 만들고 멤버를 초대하세요.</span></li>
-          <li style="box-sizing:border-box;min-width:0;padding:16px;border:1px solid #e6e9f0;border-radius:16px;background:#fff;word-break:keep-all"><b style="display:block;font-size:13px;color:#3058be;margin-bottom:4px">2 · 날짜 정하기</b><span style="font-size:14px;line-height:1.55;color:#3c4a63">가능한 날짜를 표시하면 모임 날짜가 정해집니다.</span></li>
-          <li style="box-sizing:border-box;min-width:0;padding:16px;border:1px solid #e6e9f0;border-radius:16px;background:#fff;word-break:keep-all"><b style="display:block;font-size:13px;color:#3058be;margin-bottom:4px">3 · 정산하기</b><span style="font-size:14px;line-height:1.55;color:#3c4a63">지출을 기록하면 1/N으로 나눠 정산합니다.</span></li>
-          <li style="box-sizing:border-box;min-width:0;padding:16px;border:1px solid #e6e9f0;border-radius:16px;background:#fff;word-break:keep-all"><b style="display:block;font-size:13px;color:#3058be;margin-bottom:4px">4 · 추억 남기기</b><span style="font-size:14px;line-height:1.55;color:#3c4a63">사진과 기념일을 모아 다시 봅니다.</span></li>
+    <section class="lg-band" aria-labelledby="lg-steps-title">
+      <div class="lg-wrap lg-section">
+        <div class="lg-head">
+          <p class="lg-eyebrow">이용 흐름</p>
+          <h2 id="lg-steps-title">네 단계면 모임이 끝까지 갑니다</h2>
+          <p class="lg-head-sub">모임을 만들고, 날짜를 정하고, 정산하고, 추억을 남기는 순서 그대로 화면이 이어집니다.</p>
+        </div>
+        <ol class="lg-steps">
+          <li class="lg-step"><span class="lg-step-n">STEP 01</span><b>모임 만들기</b><p>모임 이름을 정하고 멤버를 초대합니다. 모임마다 달력이 하나씩 생깁니다.</p></li>
+          <li class="lg-step"><span class="lg-step-n">STEP 02</span><b>날짜 정하기</b><p>가능한 날짜를 표시하면 모두가 되는 날이 보입니다. 날짜를 눌러 일정을 확정합니다.</p></li>
+          <li class="lg-step"><span class="lg-step-n">STEP 03</span><b>정산하기</b><p>지출을 기록하면 1/N로 나눠 누가 얼마를 보낼지 자동으로 계산됩니다.</p></li>
+          <li class="lg-step"><span class="lg-step-n">STEP 04</span><b>추억 남기기</b><p>사진과 기념일을 모아 두고, 보관함에서 다시 꺼내 봅니다.</p></li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <section id="lg-demo" aria-label="데모로 체험하기" style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,24px) clamp(28px,5vw,48px);scroll-margin-top:72px">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-          <h2 style="margin:0;font-size:20px">데모로 체험하기</h2>
-          <span style="font-size:12px;font-weight:800;color:#3058be;background:#edf2ff;border-radius:999px;padding:3px 8px">데모 화면입니다</span>
-          <span class="lg-info-wrap"><button type="button" class="lg-info" aria-label="데모 안내 보기" aria-expanded="false">i</button><span class="lg-info-pop" role="tooltip">가상의 모임 데이터로 실제 화면을 체험하는 데모입니다. 저장되지 않으며, 실제 모임 데이터가 아닙니다.</span></span>
+    <section id="lg-demo" class="lg-band lg-band--white" aria-labelledby="lg-demo-title" style="scroll-margin-top:76px">
+      <div class="lg-wrap lg-section">
+        <div class="lg-head" style="margin-bottom:clamp(20px,3vw,32px)">
+          <p class="lg-eyebrow">직접 눌러보세요</p>
+          <h2 id="lg-demo-title">데모로 먼저 둘러보기</h2>
+          <p class="lg-head-sub">달을 넘기고, 날짜를 눌러 일정을 열고, 정산과 사진까지 확인해 보세요. 가상의 모임 데이터로 실제 화면을 그대로 체험합니다.</p>
+          <div class="lg-demo-badges">
+            <span class="lg-demo-badge">데모 화면입니다</span>
+            <span class="lg-info-wrap"><button type="button" class="lg-info" aria-label="데모 안내 보기" aria-expanded="false">i</button><span class="lg-info-pop" role="tooltip">가상의 모임 데이터로 실제 화면을 체험하는 데모입니다. 저장되지 않으며, 실제 모임 데이터가 아닙니다.</span></span>
+          </div>
         </div>
-        <p style="margin:8px 0 16px;color:#657188;font-size:14px;line-height:1.6">달을 넘기고, 날짜를 눌러 일정을 보고, 정산과 사진을 확인해 보세요. 데모에서는 저장할 수 없습니다.</p>
-        <div role="tablist" aria-label="데모 화면 선택" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px">
+        <div role="tablist" aria-label="데모 화면 선택" class="lg-tabs">
           <button type="button" class="lg-tab" role="tab" data-lg-demo-tab="calendar" aria-selected="true">달력</button>
           <button type="button" class="lg-tab" role="tab" data-lg-demo-tab="settlement" aria-selected="false">정산</button>
           <button type="button" class="lg-tab" role="tab" data-lg-demo-tab="memories" aria-selected="false">추억</button>
         </div>
-        <div data-lg-demo-panel="calendar" class="lg-demo-tabpanel" role="tabpanel" style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
-        <div data-lg-demo-panel="settlement" class="lg-demo-tabpanel v2-design" role="tabpanel" hidden style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
-        <div data-lg-demo-panel="memories" class="lg-demo-tabpanel" role="tabpanel" hidden style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
-        <div data-lg-demo-toast role="status" style="min-height:20px;margin-top:10px;color:#526078;font-size:13px"></div>
-      </section>
-
-      <section aria-label="로그인" style="box-sizing:border-box;max-width:960px;margin:0 auto;padding:0 clamp(16px,4vw,24px) clamp(40px,6vw,64px)">
-        <div style="box-sizing:border-box;padding:clamp(20px,5vw,28px);border:1px solid #e6e9f0;border-radius:24px;background:#172033;color:#fff;word-break:keep-all">
-          <h2 style="margin:0 0 6px;font-size:20px">로그인하고 내 모임 보기</h2>
-          <p style="margin:0 0 18px;color:#c3cede;font-size:14px;line-height:1.6">가입한 계정으로 로그인하면 내 캘린더와 모임이 보입니다. Google 계정 또는 이메일로 계속할 수 있어요.</p>
-          <button type="button" class="lg-btn lg-btn-primary" data-lg-login style="background:#fff;color:#172033">로그인 화면으로 이동</button>
+        <div class="lg-demo-panelbox">
+          <div data-lg-demo-panel="calendar" class="lg-demo-tabpanel" role="tabpanel"></div>
+          <div data-lg-demo-panel="settlement" class="lg-demo-tabpanel v2-design" role="tabpanel" hidden></div>
+          <div data-lg-demo-panel="memories" class="lg-demo-tabpanel" role="tabpanel" hidden></div>
         </div>
-        <p style="margin:16px 0 0;color:#8a94a8;font-size:12px;line-height:1.6">데모 화면의 모임, 멤버, 사진은 가상의 샘플입니다. 실제 데이터가 아닙니다.</p>
-      </section>
+        <div data-lg-demo-toast role="status" style="min-height:20px;margin-top:10px;color:#526078;font-size:13px"></div>
+      </div>
+    </section>
+
+    <section class="lg-band" aria-label="시작하기">
+      <div class="lg-wrap lg-section">
+        <div class="lg-final-card">
+          <div>
+            <p class="lg-eyebrow">시작하기</p>
+            <h2>다음 모임은<br>렛츠 캘린더에서 준비하세요</h2>
+            <p>Google 계정 또는 이메일로 로그인하면 내 모임과 달력이 바로 열립니다. 아직 둘러보는 중이라면 위 데모부터 확인해 보세요.</p>
+          </div>
+          <div class="lg-final-actions">
+            <button type="button" class="lg-btn lg-btn-white lg-btn-lg" data-lg-login>로그인하고 시작하기</button>
+            <a class="lg-btn lg-btn-quiet lg-btn-lg" href="#lg-demo">데모 먼저 보기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="lg-foot">
+      <div class="lg-wrap lg-foot-in">
+        <p class="lg-foot-brand">렛츠 캘린더</p>
+        <p class="lg-foot-note">데모 화면의 모임·멤버·사진은 모두 가상의 샘플이며 실제 데이터가 아닙니다. 데모에서는 어떤 내용도 저장되지 않습니다.</p>
+      </div>
+    </footer>
     </main>`;
 
   // --- (i) 정보 마크: 호버·포커스는 CSS로, 클릭·터치는 토글로 연다. 바깥 클릭·Escape으로 닫는다.
