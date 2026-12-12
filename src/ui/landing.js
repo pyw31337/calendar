@@ -38,6 +38,18 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     [data-landing] .lg-tab{min-height:44px;padding:0 16px;border:1px solid #d7dce6;border-radius:999px;background:#fff;color:#526078;font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
     [data-landing] .lg-tab[aria-selected="true"]{background:#172033;border-color:#172033;color:#fff}
     [data-landing] .lg-demo-tabpanel{min-height:320px}
+    /* 데모 패널은 실제 화면 컴포넌트를 그대로 그린다. 정산 화면 CSS는 .v2-design 스코프
+       아래에서만 매칭되므로(design.css·screens.css) 정산 패널이 그 스코프를 스스로 갖는다.
+       다만 그 클래스가 걸리면 html/body/#root가 100%·overflow:hidden이 되어 랜딩 페이지가
+       스크롤되지 않으므로, 랜딩이 떠 있는 동안만 그 전역 고정을 되돌린다.
+       데모에 딸려오는 앱 셸 요소(메뉴 FAB)는 숨기고, 상단 바는 페이지 헤더가 아니라 패널 안의
+       미리보기이므로 sticky를 풀어 랜딩 헤더 밑에 겹쳐 뜨지 않게 한다. */
+    [data-landing] .lg-demo-tabpanel .bp-fab,
+    [data-landing] .lg-demo-tabpanel .bp-menu-fab,[data-landing] .lg-demo-tabpanel .bp-home-menu-fab{display:none !important}
+    html:has([data-landing]) .lg-demo-tabpanel .bp-header,
+    html:has([data-landing]) .lg-demo-tabpanel .v2-page-header,
+    html:has([data-landing]) .lg-demo-tabpanel .v2-dest-page > .bp-app-shell > .v2-page-header{position:static !important;top:auto !important}
+    html:has([data-landing]),html:has([data-landing]) body,html:has([data-landing]) #root{height:auto !important;max-height:none !important;overflow:visible !important;overscroll-behavior:auto !important}
     @media (max-width: 420px) {
       [data-landing] .lg-hero h1{font-size:26px !important}
       [data-landing] .lg-grid-3{grid-template-columns:1fr !important}
@@ -104,7 +116,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
           <button type="button" class="lg-tab" role="tab" data-lg-demo-tab="memories" aria-selected="false">추억</button>
         </div>
         <div data-lg-demo-panel="calendar" class="lg-demo-tabpanel" role="tabpanel" style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
-        <div data-lg-demo-panel="settlement" class="lg-demo-tabpanel" role="tabpanel" hidden style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
+        <div data-lg-demo-panel="settlement" class="lg-demo-tabpanel v2-design" role="tabpanel" hidden style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
         <div data-lg-demo-panel="memories" class="lg-demo-tabpanel" role="tabpanel" hidden style="box-sizing:border-box;border:1px solid #e6e9f0;border-radius:20px;background:#fff;padding:clamp(14px,3vw,20px)"></div>
         <div data-lg-demo-toast role="status" style="min-height:20px;margin-top:10px;color:#526078;font-size:13px"></div>
       </section>
