@@ -241,7 +241,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
           window.addEventListener('landing:demo-select-month', onSelectMonth);
           return () => window.removeEventListener('landing:demo-select-month', onSelectMonth);
         }, []);
-        const blocked = () => showDemoToast(DEMO_TOAST);
+        const blocked = () => { showDemoToast(DEMO_TOAST); return false; }; // false를 반환해야 컴포넌트가 성공 토스트로 데모 안내를 덮지 않는다.
         return React.createElement(React.Fragment, null,
           React.createElement(CalendarGrid, {
             monthDate,
@@ -277,7 +277,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     }
     if (tab === 'settlement') {
       const [{ SettlementScreen }] = await Promise.all([
-        import('./v2/screens.js'),
+        import('./v2/screens.js'), import('./v2/reference-settlement.css'), // 정산 전용 CSS는 renderSettlementScreen 경유가 아니면 로드되지 않는다.
       ]);
       const DemoSettlement = () => {
         const [ym, setYm] = React.useState({ year: demo.year, month: demo.month });
