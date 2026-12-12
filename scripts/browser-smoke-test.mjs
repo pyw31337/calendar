@@ -339,7 +339,7 @@ async function checkLanding(browser, baseUrl) {
         await page.locator('[data-lg-demo-panel="settlement"]:has-text("156,000")').waitFor({ state: 'visible', timeout: 30000 });
       } catch (err) {
         const panelText = await page.locator('[data-lg-demo-panel="settlement"]').innerText().catch(() => '');
-        throw new Error(`${err.message} | settlement panel: ${panelText.slice(0, 300) || '(empty)'}`);
+        throw new Error(`${err.message} | settlement panel: ${panelText.slice(0, 300) || '(empty)'}`, { cause: err });
       }
       await page.locator('[data-lg-demo-tab="memories"]').click();
       await page.locator('[data-lg-demo-panel="memories"] img').first().waitFor({ state: 'visible', timeout: 10000 });
