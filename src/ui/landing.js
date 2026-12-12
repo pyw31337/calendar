@@ -193,7 +193,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
       mountDemoTab(tab).catch((err) => {
         console.warn('[landing] demo mount failed:', tab, err);
         const panel = root.querySelector(`[data-lg-demo-panel="${tab}"]`);
-        if (panel) panel.innerHTML = '<p style="color:#a33b38;font-size:14px">데모를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.</p>';
+        if (panel) panel.innerHTML = `<p style="color:#a33b38;font-size:14px">데모를 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요. (${err?.message || err})</p>`;
       });
     }
   };
