@@ -132,7 +132,7 @@
 }
 .v2-design .v2-gallery .gallery-page-scroll,
 .v2-design .v2-records-media .gallery-page-scroll {
-  padding: 12px 16px 88px !important;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) 88px !important;
   box-sizing: border-box !important;
 }
 
@@ -178,7 +178,7 @@
      bottom hairline with no breathing room. A small top gap, same idea as the gallery page's
      own padding-top under its tabs (screens.css), without reopening the "absolute header"
      double-spacing this rule was originally added to kill. */
-  padding-top: 12px !important;
+  padding-top: var(--lds-sp-3, 12px) !important;
   margin-top: 0 !important;
 }
 .v2-design .v2-archive .history-bento-grid {
@@ -195,7 +195,7 @@
   display: flex !important;
   align-items: center !important;
   width: 100% !important;
-  padding: 8px 20px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-5, 20px) !important;
   margin: 0 !important;
   background: var(--bg-card) !important;
   border-bottom: 1px solid var(--v2-card-border, #eceaf5) !important;
@@ -206,7 +206,7 @@
   align-items: center !important;
   width: 100% !important;
   padding: 0 !important;
-  gap: 4px !important;
+  gap: var(--lds-sp-1, 4px) !important;
   overflow-x: auto !important;
   scrollbar-width: none !important;
 }
@@ -217,29 +217,29 @@
   flex: 0 0 auto !important;
   height: 32px !important;
   min-height: 32px !important;
-  padding: 0 12px !important;
+  padding: 0 var(--lds-sp-3, 12px) !important;
   margin: 0 !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   background: #f3f1f7 !important;
   color: var(--v2-ink-2, #6b6580) !important;
-  font-size: 0.8rem !important;
+  font-size: var(--lds-fs-sm, 13px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   box-shadow: none !important;
   white-space: nowrap;
 }
 .v2-design .v2-content .region-filter-trigger-row {
-  padding: 10px 20px 12px 20px !important;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px) var(--lds-sp-3, 12px) var(--lds-sp-5, 20px) !important;
   margin: 0 !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
   background: var(--bg-card) !important;
   border-top: none !important;
   border-bottom: 1px solid var(--v2-card-border, #eceaf5) !important;
   box-sizing: border-box !important;
 }
 .v2-design .v2-content .culture-items-grid {
-  padding: 16px 20px 96px 20px !important;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px) 96px var(--lds-sp-5, 20px) !important;
 }
 
 .v2-design .v2-home-memo-bubble,
@@ -282,7 +282,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   position: relative !important;
   display: grid !important;
   place-items: center !important;
-  margin: 4px auto 2px !important;
+  margin: var(--lds-sp-1, 4px) auto 2px !important;
   width: 48px !important;
   height: 18px !important;
   opacity: 1 !important;
@@ -292,7 +292,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
 
 .v2-design .v2-chat .chat-messages-scroll,
 .v2-design .v2-chat-scroll {
-  padding-top: 12px !important;
+  padding-top: var(--lds-sp-3, 12px) !important;
 }
 
 .v2-design .v2-chat .chat-keyboard-reopen-btn {
@@ -311,7 +311,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
 /* Dest header right-end icons: tight cluster, same gap on every page. */
 @media (max-width: 767px) {
   .v2-design .v2-page-header .bp-header-actions {
-    gap: 4px !important;
+    gap: var(--lds-sp-1, 4px) !important;
     padding-right: 0 !important;
     min-width: 0 !important;
   }
@@ -334,9 +334,9 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   height: 28px !important;
   min-width: 28px !important;
   min-height: 28px !important;
-  padding: 4px !important;
+  padding: var(--lds-sp-1, 4px) !important;
   box-sizing: border-box !important;
-  font-size:0.75rem !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
   line-height: 1 !important;
 }
 @media (min-width: 768px) {
@@ -345,8 +345,8 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
     height: 32px !important;
     min-width: 32px !important;
     min-height: 32px !important;
-    padding: 5px !important;
-    font-size:0.75rem !important;
+    padding: var(--lds-sp-1, 4px) !important;
+    font-size:var(--lds-fs-caption, 12px) !important;
   }
 }
 @media (min-width: 1200px) {
@@ -355,8 +355,8 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
     height: 36px !important;
     min-width: 36px !important;
     min-height: 36px !important;
-    padding: 6px !important;
-    font-size: 0.78rem !important;
+    padding: var(--lds-sp-2, 8px) !important;
+    font-size: var(--lds-fs-sm, 13px) !important;
   }
 }
 
@@ -406,8 +406,8 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   .renewal-shell.v2-design .bp-hero-zone,
   .v2-design .bp-hero-zone,
   .renewal-shell.v2-design .bp-app-shell.is-bento-home .bp-hero-zone {
-    margin: 0 0 16px !important;
-    border-radius: 20px !important;
+    margin: 0 0 var(--lds-sp-4, 16px) !important;
+    border-radius: var(--lds-r-xl, 24px) !important;
   }
 }
 @media (max-width: 1199px) {
@@ -416,16 +416,16 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   .renewal-shell.v2-design .bp-app-shell.is-bento-home .bp-hero-zone {
     margin: 0 !important;
     border-radius: 0 !important;
-    padding: 10px !important;
+    padding: var(--lds-sp-3, 12px) !important;
   }
 }
 
 .v2-design .v2-home-chat-row {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   width: 100%;
-  margin: 0 0 14px;
+  margin: 0 0 var(--lds-sp-4, 16px);
   padding: 0;
   border: 0;
   background: none;
@@ -441,7 +441,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   /* Same name badge as the V2 chat room (screens.css, .msg-row-hover > span:first-child). */
   font-size: var(--font-size-2xs, 0.75rem);
   font-weight: 800;
-  padding: 2px 6px;
+  padding: 2px var(--lds-sp-2, 8px);
   margin-top: 1px;
 }
 .v2-design .v2-home-chat-row:last-child { margin-bottom: 0; }
@@ -458,9 +458,9 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   z-index: 1;
   background: var(--bg-card);
   border: 1px solid var(--v2-card-border, #eceaf5);
-  border-radius: 0 12px 12px 12px;
-  padding: 8px 11px;
-  font-size: 0.8rem;
+  border-radius: 0 var(--lds-r-lg, 16px) var(--lds-r-lg, 16px) var(--lds-r-lg, 16px);
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
+  font-size: var(--lds-fs-sm, 13px);
   line-height: 1.45;
   color: var(--text-main, #1e1b2e);
   word-break: keep-all;
@@ -474,8 +474,8 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   width: 92px;
   height: 130px;
   object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 6px;
+  border-radius: var(--lds-r-md, 10px);
+  margin-bottom: var(--lds-sp-2, 8px);
   background: var(--v2-surface-2, #e9e5f7);
   cursor: zoom-in;
 }
@@ -490,7 +490,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   justify-content: flex-end;
   align-items: flex-start;
   align-self: stretch;
-  margin-left: 6px;
+  margin-left: var(--lds-sp-2, 8px);
   flex-shrink: 0;
   min-width: 32px;
   padding: 2px 0;
@@ -517,12 +517,12 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   justify-content: center;
   min-width: 18px;
   height: 18px;
-  padding: 0 5px;
-  margin-left: 4px;
-  border-radius: 999px;
+  padding: 0 var(--lds-sp-1, 4px);
+  margin-left: var(--lds-sp-1, 4px);
+  border-radius: var(--lds-r-full, 999px);
   background: #2563EB;
   color: #fff;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 800;
   line-height: 18px;
   box-sizing: border-box;
@@ -539,7 +539,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
 .v2-design .v2-dest-page .v2-page-header .bp-back-btn,
 .v2-design .v2-dest-page .v2-page-header .bp-icon-btn {
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
   width: 44px !important;
   height: 44px !important;
   padding: 0 !important;
@@ -549,7 +549,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   width: 44px !important;
   height: 44px !important;
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
 }
 /* Standardized V2 header is 56px tall across all destinations.
  * Floating back btn (position:fixed) must mirror the header back btn's y-position:
@@ -561,7 +561,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
 
 /* Meeting cards place box in history-meetings-grid (both confirmed & past) */
 .v2-design .history-meetings-grid .date-item-btn .place-memo-stack {
-  border-radius: 10px !important;
+  border-radius: var(--lds-r-md, 10px) !important;
   border-top: none !important;
 }
 .v2-design .history-meetings-grid .date-item-btn.is-past .place-memo-stack {
@@ -574,7 +574,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   width: 44px !important;
   height: 44px !important;
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
 }
 
 /* Lightbox close / prev / next. */
@@ -583,7 +583,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   width: 44px !important;
   height: 44px !important;
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
 }
 
 /* Date modal: +기념일 / close. */
@@ -592,7 +592,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
 .v2-design .bp-event-sheet button[title="닫기"],
 .v2-design .bp-event-sheet button[title="이 날짜로 기념일 등록"] {
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
   box-sizing: border-box !important;
 }
 .v2-design .bp-event-sheet .bp-sheet-close {
@@ -601,7 +601,7 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   border-radius: 50% !important;
   position: static !important;
   background: var(--bg-primary) !important;
-  font-size: 1.1rem !important;
+  font-size: var(--lds-fs-lg, 17px) !important;
 }
 
 /* More-modals / overlay close buttons. */
@@ -609,25 +609,25 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
 .v2-design .admin-side-menu-close-btn,
 .v2-design .bp-side-nav-close-btn {
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
 }
 
 /* Mobile drawer: show the tab-specific menu (공지사항, 업로드, 장소 등록…). */
 @media (max-width: 1199px) {
   .v2-design .bp-side-nav.bp-is-open .bp-side-nav-group.bp-is-tab-menu {
     display: block !important;
-    margin: 8px 10px 4px !important;
-    padding: 6px !important;
-    border-radius: 14px;
+    margin: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) var(--lds-sp-1, 4px) !important;
+    padding: var(--lds-sp-2, 8px) !important;
+    border-radius: var(--lds-r-lg, 16px);
     background: var(--bg-primary, rgb(var(--a-brand-rgb, 124 47 229) / 0.06));
     border-top: none !important;
   }
   .v2-design .bp-side-nav.bp-is-open .bp-side-nav-group.bp-is-tab-menu .bp-side-nav-item {
-    min-height: 44px !important;
+    min-height: var(--lds-hit, 44px) !important;
     margin: 2px 0 !important;
   }
   .v2-design .bp-side-nav.bp-is-open .bp-side-nav-item {
-    min-height: 44px !important;
+    min-height: var(--lds-hit, 44px) !important;
   }
 }
 
@@ -638,17 +638,17 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  margin: 12px 0 4px;
-  padding: 28px 16px !important;
+  gap: var(--lds-sp-2, 8px);
+  margin: var(--lds-sp-3, 12px) 0 var(--lds-sp-1, 4px);
+  padding: var(--lds-sp-6, 24px) var(--lds-sp-4, 16px) !important;
   text-align: center;
   color: var(--text-muted, #6b6580) !important;
-  font-size: 0.88rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
   font-weight: 600;
   line-height: 1.45;
   background: color-mix(in srgb, var(--brand, #7C2FE5) 4%, var(--bg-card));
   border: 1px dashed color-mix(in srgb, var(--brand, #7C2FE5) 18%, var(--v2-line, #eceaf5));
-  border-radius: 16px;
+  border-radius: var(--lds-r-lg, 16px);
   box-sizing: border-box;
 }
 .v2-design .v2-empty-copy {
@@ -657,27 +657,27 @@ body:has(.v2-design) > .bottom-sheet-overlay.emoji-sheet-overlay {
   font: inherit;
 }
 .v2-design .bp-renewal-home-empty {
-  padding: 20px 14px !important;
-  font-size: 0.8rem !important;
+  padding: var(--lds-sp-5, 20px) var(--lds-sp-4, 16px) !important;
+  font-size: var(--lds-fs-sm, 13px) !important;
   background: color-mix(in srgb, var(--brand, #7C2FE5) 5%, var(--bg-card));
 }
 .v2-design .v2-places .places-list-body > div > div[style*="text-align"] {
-  padding: 36px 16px !important;
+  padding: var(--lds-sp-8, 32px) var(--lds-sp-4, 16px) !important;
   color: var(--text-muted, #6b6580) !important;
-  font-size: 0.88rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
   font-weight: 600;
   background: color-mix(in srgb, var(--brand, #7C2FE5) 4%, var(--bg-card));
   border: 1px dashed color-mix(in srgb, var(--brand, #7C2FE5) 18%, var(--v2-line, #eceaf5));
-  border-radius: 16px;
+  border-radius: var(--lds-r-lg, 16px);
 }
 
 /* Places layout and card standardization */
 .v2-design .v2-places .place-card-row {
-  padding: 20px 20px 10px 20px !important;
-  margin-bottom: 8px !important;
+  padding: var(--lds-sp-5, 20px) var(--lds-sp-5, 20px) var(--lds-sp-3, 12px) var(--lds-sp-5, 20px) !important;
+  margin-bottom: var(--lds-sp-2, 8px) !important;
 }
 .v2-design .v2-places .place-memo-stack > button {
-  margin-top: 4px !important;
+  margin-top: var(--lds-sp-1, 4px) !important;
 }
 .v2-design .v2-places .places-list-body {
   padding-top: 0px !important;
@@ -750,7 +750,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .v2-records-media .g
 /* Places: the 전체/방문/예정 filter row already has its own padding; the list body's full 40px
    top pad on top of it left a large empty band before the first place card. */
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .v2-places .places-list-body {
-  padding-top: 12px !important;
+  padding-top: var(--lds-sp-3, 12px) !important;
 }
 /* Places desktop: the sticky container's own bottom border doubled the tab row's hairline
    (2px line). The tab row keeps the single line (the active underline sits on it); mobile's
@@ -782,7 +782,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .date-item-btn.confi
   margin-top: 0 !important;
 }
 .v2-design .v2-settlement .settlement-person-card {
-  padding: 10px !important;
+  padding: var(--lds-sp-3, 12px) !important;
 }
 
 .v2-design .v2-chat-scroll-wrap {
@@ -823,7 +823,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .date-item-btn.confi
   .v2-design .bp-event-sheet.modal-container,
   .v2-design .bp-event-sheet {
     width: min(560px, calc(100vw - 32px)) !important;
-    border-radius: 20px !important;
+    border-radius: var(--lds-r-xl, 24px) !important;
     bottom: 24px !important;
   }
 }
@@ -854,7 +854,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .date-item-btn.confi
 .v2-design .v2-archive .v2-page-header .bp-header-row {
   min-height: 56px !important;
   height: 56px !important;
-  padding: 0 16px !important;
+  padding: 0 var(--lds-sp-4, 16px) !important;
   background-color: var(--bg-card) !important;
   border-bottom: 1px solid var(--v2-card-border, #eceaf5) !important;
   box-sizing: border-box !important;
@@ -911,14 +911,14 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .date-item-btn.confi
   line-height: 1 !important;
   font-size: var(--v2-badge-fs) !important;
   font-weight: 800 !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   vertical-align: middle;
   text-align: center;
 }
 
 /* ==========================================================================
    Numeric Count Badges: Single-digit Circle (1:1) / Multi-digit Capsule (Pill)
-   Strictly prevents any ellipse distortion by enforcing border-radius: 9999px
+   Strictly prevents any ellipse distortion by enforcing border-radius: var(--lds-r-full, 999px)
    ========================================================================== */
 .v2-design :is(
   .section-count-badge,
@@ -950,7 +950,7 @@ html:has(.renewal-shell.v2-design) :is(
   box-sizing: border-box !important;
   height: var(--v2-badge-h, 20px) !important;
   min-height: var(--v2-badge-h, 20px) !important;
-  border-radius: 9999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   line-height: 1 !important;
   font-size: var(--v2-badge-fs, 0.75rem) !important;
   font-weight: 800 !important;
@@ -989,7 +989,7 @@ html:has(.renewal-shell.v2-design) :is(
   min-width: var(--v2-badge-h, 20px) !important;
   padding: 0 !important;
   aspect-ratio: 1 / 1 !important;
-  border-radius: 9999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
 }
 
 /* Multi-digit (10+, 100+): expands to a smooth horizontal capsule/pill with semi-circular caps */
@@ -1019,10 +1019,10 @@ html:has(.renewal-shell.v2-design) :is(
 ):is([data-digits="multi"], .is-multi-digit) {
   width: auto !important;
   min-width: calc(var(--v2-badge-h, 20px) + 8px) !important;
-  padding: 0 7px !important;
+  padding: 0 var(--lds-sp-2, 8px) !important;
   aspect-ratio: auto !important;
   flex: 0 0 auto !important;
-  border-radius: 9999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
 }
 
 /* Calendar's only live rail status: a nearest confirmed-meeting D-day.  It intentionally
@@ -1145,11 +1145,11 @@ html:has(.renewal-shell.v2-design) :is(
   pointer-events: none !important;
   white-space: nowrap !important;
   z-index: 9999 !important;
-  padding: 5px 8px !important;
-  border-radius: 6px !important;
+  padding: var(--lds-sp-1, 4px) var(--lds-sp-2, 8px) !important;
+  border-radius: var(--lds-r-sm, 6px) !important;
   background: #0F172A !important;
   color: #FFFFFF !important;
-  font-size:0.75rem !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
   font-weight: 700 !important;
   line-height: 1.2 !important;
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.22) !important;
@@ -1229,18 +1229,18 @@ html:has(.renewal-shell.v2-design) :is(
   flex: 1 1 0 !important;
   height: 48px !important;
   min-width: 0 !important;
-  padding: 0 8px !important;
+  padding: 0 var(--lds-sp-2, 8px) !important;
   margin: 0 !important;
   border: 0 !important;
   background: none !important;
   color: var(--v2-ink-2, #6b6580) !important;
-  font-size: 0.9rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 .v2-design .v2-content .underline-tabs [role="tab"][aria-selected="true"],
 .v2-design .v2-archive .underline-tabs [role="tab"][aria-selected="true"],
@@ -1271,7 +1271,7 @@ html:has(.renewal-shell.v2-design) :is(
   display: flex !important;
   align-items: center !important;
   min-height: 0 !important;
-  padding: 8px 16px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px) !important;
   margin: 0 !important;
   background: var(--bg-card) !important;
   border-bottom: 1px solid var(--v2-card-border, #eceaf5) !important;
@@ -1288,23 +1288,23 @@ html:has(.renewal-shell.v2-design) :is(
   width: 100% !important;
   padding: 0 !important;
   margin: 0 !important;
-  gap: 6px !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 .v2-design .v2-content .v2-content-subcat-slot .bp-cat-chip,
 .v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-chip {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 4px !important;
+  gap: var(--lds-sp-1, 4px) !important;
   height: var(--v2-chip-h) !important;
   min-height: var(--v2-chip-h) !important;
-  padding: 0 12px !important;
+  padding: 0 var(--lds-sp-3, 12px) !important;
   margin: 0 !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   background: #f3f1f7 !important;
   color: var(--v2-ink-2, #6b6580) !important;
-  font-size: 0.8rem !important;
+  font-size: var(--lds-fs-sm, 13px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   box-shadow: none !important;
@@ -1319,7 +1319,7 @@ html:has(.renewal-shell.v2-design) :is(
 }
 .v2-design .v2-content .v2-content-subcat-slot .bp-cat-chip,
 .v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-chip {
-  gap: 6px !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 .v2-design .v2-content .v2-content-subcat-slot .bp-cat-chip .section-count-badge,
 .v2-design .v2-settlement .v2-settlement-subcat-slot .bp-cat-chip .section-count-badge {
@@ -1330,7 +1330,7 @@ html:has(.renewal-shell.v2-design) :is(
   margin-left: 2px !important;
   background: transparent !important;
   color: inherit !important;
-  font-size:0.75rem !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
   opacity: 0.88;
@@ -1340,8 +1340,8 @@ html:has(.renewal-shell.v2-design) :is(
 .v2-design .v2-content .region-filter-trigger-row {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
-  padding: 8px 16px 10px !important;
+  gap: var(--lds-sp-2, 8px) !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px) var(--lds-sp-3, 12px) !important;
   margin: 0 !important;
   background: var(--bg-card) !important;
   border-bottom: 1px solid var(--v2-card-border, #eceaf5);
@@ -1349,7 +1349,7 @@ html:has(.renewal-shell.v2-design) :is(
 .v2-design .v2-content .current-location-btn {
   width: 40px !important;
   height: 40px !important;
-  border-radius: 12px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   background: var(--brand-soft, var(--a-brand-soft, #f3eeff)) !important;
   color: var(--brand, #7C2FE5) !important;
   border: 1px solid color-mix(in srgb, var(--brand, #7C2FE5) 18%, var(--v2-line, #eceaf5)) !important;
@@ -1357,8 +1357,8 @@ html:has(.renewal-shell.v2-design) :is(
 .v2-design .v2-content .region-filter-trigger {
   height: 40px !important;
   min-height: 40px !important;
-  padding: 0 12px !important;
-  border-radius: 12px !important;
+  padding: 0 var(--lds-sp-3, 12px) !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   background: var(--bg-card) !important;
   color: var(--text-main, #1e1b2e) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
@@ -1367,7 +1367,7 @@ html:has(.renewal-shell.v2-design) :is(
 .v2-design .v2-content .culture-grid-cols-toggle {
   height: 40px !important;
   padding: 3px !important;
-  border-radius: 12px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
   background: var(--bg-card) !important;
   overflow: hidden;
@@ -1375,7 +1375,7 @@ html:has(.renewal-shell.v2-design) :is(
 .v2-design .v2-content .culture-grid-cols-btn {
   width: 34px !important;
   height: 100% !important;
-  border-radius: 9px !important;
+  border-radius: var(--lds-r-md, 10px) !important;
   background: transparent !important;
   color: var(--v2-ink-2, #6b6580) !important;
 }
@@ -1396,14 +1396,14 @@ html:has(.renewal-shell.v2-design) :is(
 .v2-design .v2-archive .v2-archive-people-detail,
 .v2-design .v2-archive .v2-archive-places-stack,
 .v2-design .v2-archive .v2-archive-places-detail {
-  padding-top: 4px !important;
-  padding-bottom: 4px !important;
-  gap: 8px !important;
+  padding-top: var(--lds-sp-1, 4px) !important;
+  padding-bottom: var(--lds-sp-1, 4px) !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 
 /* 추억: same 12px gap under the 전체/일자 pill as the gallery page (was flush against the grid). */
 .v2-design .v2-archive .history-bento-grid {
-  margin-top: 12px !important;
+  margin-top: var(--lds-sp-3, 12px) !important;
 }
 
 /* ---- Backdrop popups: glass card, content-centered (not right-docked) ----
@@ -1417,7 +1417,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay) {
   background: rgba(30, 27, 46, 0.48) !important;
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  padding: 24px !important;
+  padding: var(--lds-sp-6, 24px) !important;
   box-sizing: border-box !important;
 }
 html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay) > .modal-container,
@@ -1434,7 +1434,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .bp-event-sheet {
   width: min(520px, calc(100vw - 48px)) !important;
   max-width: 520px !important;
   max-height: min(86dvh, var(--gather-vv-modal-max, 860px)) !important;
-  border-radius: 20px !important;
+  border-radius: var(--lds-r-xl, 24px) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
   background: var(--bg-card) !important;
   box-shadow: 0 24px 64px rgba(30, 27, 46, 0.22) !important;
@@ -1444,7 +1444,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .bp-event-sheet {
 }
 html:has(.renewal-shell.v2-design) .modal-overlay .modal-header,
 html:has(.renewal-shell.v2-design) .bottom-sheet-header {
-  padding: 14px 18px !important;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px) !important;
   border-bottom: none !important;
   background: var(--bg-card) !important;
   display: flex !important;
@@ -1474,17 +1474,17 @@ html:has(.renewal-shell.v2-design) .modal-overlay .modal-header h2,
 html:has(.renewal-shell.v2-design) .modal-overlay .modal-header > span:first-child,
 html:has(.renewal-shell.v2-design) .modal-overlay .modal-header > div:first-child,
 html:has(.renewal-shell.v2-design) .bottom-sheet-header h4 {
-  font-size: 1.05rem !important;
+  font-size: var(--lds-fs-lg, 17px) !important;
   font-weight: 800 !important;
   color: var(--text-main) !important;
   line-height: 1.2 !important;
   margin: 0 !important;
   display: flex !important;
   align-items: center !important;
-  gap: 6px !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 html:has(.renewal-shell.v2-design) .modal-overlay .modal-body {
-  padding: 16px !important;
+  padding: var(--lds-sp-4, 16px) !important;
   box-sizing: border-box !important;
 }
 html:has(.renewal-shell.v2-design) .modal-overlay .btn-primary,
@@ -1492,8 +1492,8 @@ html:has(.renewal-shell.v2-design) .modal-overlay button.btn-primary {
   background: var(--cta-fill, var(--a-brand, #7C2FE5)) !important;
   border-color: var(--cta-fill, var(--v2-accent, var(--a-brand, #7C2FE5))) !important;
   color: var(--on-cta, white) !important;
-  min-height: 44px !important;
-  border-radius: 12px !important;
+  min-height: var(--lds-hit, 44px) !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   font-weight: 800 !important;
 }
 /* Modularized close button across all V2 backdrop popups (matching Image 1) */
@@ -1507,17 +1507,17 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-header button:last-child {
   min-height: 32px !important;
   max-width: 32px !important;
   max-height: 32px !important;
-  padding: 4px !important;
+  padding: var(--lds-sp-1, 4px) !important;
   margin: 0 !important;
   border: none !important;
-  border-radius: 8px !important;
+  border-radius: var(--lds-r-md, 10px) !important;
   background: transparent !important;
   color: var(--text-muted, #64748B) !important;
   cursor: pointer !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  font-size: 1.2rem !important;
+  font-size: var(--lds-fs-h3, 20px) !important;
   line-height: 1 !important;
   box-shadow: none !important;
   transition: background-color 0.15s ease, color 0.15s ease !important;
@@ -1554,11 +1554,11 @@ html:has(.renewal-shell.v2-design) .admin-settings-modal > div:has(> button:nth-
   border-bottom: 1px solid var(--v2-card-border, #eceaf5) !important;
 }
 html:has(.renewal-shell.v2-design) .admin-settings-modal > div:has(> button:nth-child(4)) button {
-  font-size: 0.92rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
   font-weight: 800 !important;
   color: var(--text-muted, #64748b) !important;
   border-bottom: 2px solid transparent !important;
-  padding: 10px 8px !important;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-2, 8px) !important;
   transition: color 0.15s ease, border-color 0.15s ease !important;
 }
 html:has(.renewal-shell.v2-design) .admin-settings-modal > div:has(> button:nth-child(4)) button[aria-selected="true"] {
@@ -1594,7 +1594,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .admin-settings-modal > .admin
   box-sizing: border-box !important;
 }
 html:has(.renewal-shell.v2-design) .modal-overlay .admin-settings-modal > .admin-log-category-tabs.underline-tabs--flush > button {
-  padding: 0 4px !important;
+  padding: 0 var(--lds-sp-1, 4px) !important;
   align-items: center !important;
   justify-content: center !important;
 }
@@ -1609,7 +1609,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay):not
 }
 html:has(.renewal-shell.v2-design) .v2-settings-modal .modal-body {
   max-height: calc(92dvh - 120px) !important;
-  padding: 14px 16px 28px !important;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) var(--lds-sp-6, 24px) !important;
 }
 /* Popups center on the screen at every width, side-nav open or collapsed (no 280px
    side-nav offset: the blurred overlay already covers the nav). */
@@ -1632,7 +1632,7 @@ html:has(.renewal-shell.v2-design) .v2-settings-modal .modal-body {
   html:has(.renewal-shell.v2-design) .modal-overlay .bp-event-sheet {
     width: 100% !important;
     max-width: none !important;
-    border-radius: 20px 20px 0 0 !important;
+    border-radius: var(--lds-r-xl, 24px) var(--lds-r-xl, 24px) 0 0 !important;
   }
 }
 
@@ -1652,13 +1652,13 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overla
 @media (min-width: 768px) {
   html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overlay) {
     align-items: center !important;
-    padding: 24px !important;
+    padding: var(--lds-sp-6, 24px) !important;
     box-sizing: border-box !important;
   }
   html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overlay) > .bottom-sheet {
     width: min(440px, calc(100vw - 48px)) !important;
     max-width: 440px !important;
-    border-radius: 20px !important;
+    border-radius: var(--lds-r-xl, 24px) !important;
     border: 1px solid var(--v2-card-border, #eceaf5) !important;
     box-shadow: 0 24px 64px rgba(30, 27, 46, 0.22) !important;
   }
@@ -1674,7 +1674,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-header {
   background: var(--bg-card) !important;
 }
 html:has(.renewal-shell.v2-design) .bottom-sheet-header h4 {
-  font-size: 1.05rem !important;
+  font-size: var(--lds-fs-lg, 17px) !important;
   font-weight: 800 !important;
   color: var(--text-main) !important;
 }
@@ -1691,7 +1691,7 @@ html:has(.renewal-shell.v2-design) .bp-month-picker-close {
   border-radius: var(--radius-full);
   background: transparent;
   color: var(--text-muted);
-  font-size: 1.15rem;
+  font-size: var(--lds-fs-lg, 17px);
   cursor: pointer;
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-close:hover,
@@ -1701,7 +1701,7 @@ html:has(.renewal-shell.v2-design) .bp-month-picker-close:focus-visible {
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-field {
   display: grid;
-  gap: 10px;
+  gap: var(--lds-sp-3, 12px);
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-label {
   color: var(--text-muted);
@@ -1712,23 +1712,23 @@ html:has(.renewal-shell.v2-design) .bp-month-picker-year {
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr) 40px;
   align-items: center;
-  gap: 10px;
+  gap: var(--lds-sp-3, 12px);
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-year strong {
   color: var(--text-main);
-  font-size: 1.15rem;
+  font-size: var(--lds-fs-lg, 17px);
   text-align: center;
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-year .btn {
   min-height: 36px;
   padding: 0;
-  font-size: 1.5rem;
+  font-size: var(--lds-fs-h2, 24px);
   line-height: 1;
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-months {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-months button {
   min-height: 40px;
@@ -1753,7 +1753,7 @@ html:has(.renewal-shell.v2-design) .bp-month-picker-months button.is-selected {
 }
 html:has(.renewal-shell.v2-design) .bp-month-picker-apply {
   width: 100%;
-  margin-top: 4px;
+  margin-top: var(--lds-sp-1, 4px);
 }
 
 /* Extra labelled pills that share the same 22px geometry. */
@@ -1778,7 +1778,7 @@ html:has(.renewal-shell.v2-design) .bp-month-picker-apply {
   line-height: 1 !important;
   font-size: var(--v2-badge-fs, 0.75rem) !important;
   font-weight: 800 !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   text-align: center;
   vertical-align: middle;
 }
@@ -1787,9 +1787,9 @@ html:has(.renewal-shell.v2-design) .bp-month-picker-apply {
   display: inline-block !important;
   height: auto !important;
   min-height: auto !important;
-  padding: 6px 14px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-4, 16px) !important;
   line-height: 130% !important;
-  border-radius: 10px !important;
+  border-radius: var(--lds-r-md, 10px) !important;
   font-size: var(--v2-badge-fs, 0.75rem) !important;
   font-weight: 800 !important;
   text-align: left !important;
@@ -1831,13 +1831,13 @@ html:has(.renewal-shell.v2-design) .modal-overlay input.form-input {
   min-height: var(--field-single-line-height) !important;
   border-radius: var(--field-radius-single-line) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
-  padding: 0 16px !important;
+  padding: 0 var(--lds-sp-4, 16px) !important;
   box-sizing: border-box !important;
 }
 html:has(.renewal-shell.v2-design) .modal-overlay input.form-input:is([type="date"], [type="time"], [type="datetime-local"]) {
   height: auto !important;
   min-height: var(--field-single-line-height) !important;
-  padding: 8px 12px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) !important;
   line-height: 1.2 !important;
 }
 html:has(.renewal-shell.v2-design) .modal-overlay textarea.form-input {
@@ -1845,7 +1845,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay textarea.form-input {
   min-height: max(44px, var(--field-min-h, 44px)) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
   border-radius: var(--field-radius-multiline) !important;
-  padding: 11px 16px !important;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) !important;
   line-height: 20px !important;
   box-sizing: border-box !important;
 }
@@ -2021,7 +2021,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
     height: var(--v2-side-head-h) !important;
     min-height: var(--v2-side-head-h) !important;
     max-height: var(--v2-side-head-h) !important;
-    padding: 12px !important;
+    padding: var(--lds-sp-3, 12px) !important;
     box-sizing: border-box !important;
     overflow: hidden !important;
     display: flex !important;
@@ -2093,11 +2093,11 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
     max-height: var(--v2-side-search-h) !important;
     margin-top: var(--v2-side-search-my) !important;
     margin-bottom: var(--v2-side-search-my) !important;
-    margin-left: 12px !important;
-    margin-right: 12px !important;
+    margin-left: var(--lds-sp-3, 12px) !important;
+    margin-right: var(--lds-sp-3, 12px) !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
-    padding-left: 9px !important;
+    padding-left: var(--lds-sp-2, 8px) !important;
     box-sizing: border-box !important;
     line-height: 0 !important;
     transform: none !important;
@@ -2106,9 +2106,9 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
   }
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-global-search {
     width: calc(100% - 24px) !important;
-    padding-right: 14px !important;
-    gap: 10px !important;
-    border-radius: 999px !important;
+    padding-right: var(--lds-sp-4, 16px) !important;
+    gap: var(--lds-sp-3, 12px) !important;
+    border-radius: var(--lds-r-full, 999px) !important;
   }
   .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-global-search {
     width: var(--v2-side-search-h) !important;
@@ -2179,23 +2179,23 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
     display: flex !important;
     flex-direction: column !important;
     gap: var(--v2-side-item-gap) !important;
-    padding-top: 4px !important;
-    padding-bottom: 4px !important;
+    padding-top: var(--lds-sp-1, 4px) !important;
+    padding-bottom: var(--lds-sp-1, 4px) !important;
     transform: none !important;
   }
   .renewal-shell.v2-design .bp-side-nav-group.bp-is-main,
   .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-group.bp-is-main,
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-group.bp-is-main {
     padding-top: 0 !important;
-    padding-bottom: 4px !important;
+    padding-bottom: var(--lds-sp-1, 4px) !important;
   }
   .renewal-shell.v2-design .bp-side-nav-group.bp-is-tab-menu,
   .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-group.bp-is-tab-menu,
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-group.bp-is-tab-menu {
     display: flex !important;
     flex-direction: column !important;
-    margin: 8px 10px !important;
-    padding: 6px 0 !important;
+    margin: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) !important;
+    padding: var(--lds-sp-2, 8px) 0 !important;
     transform: none !important;
   }
 
@@ -2226,12 +2226,12 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-item,
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-group.bp-is-tab-menu .bp-side-nav-item,
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-footer .bp-side-nav-item {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
+    padding-left: var(--lds-sp-3, 12px) !important;
+    padding-right: var(--lds-sp-3, 12px) !important;
     justify-content: flex-start !important;
-    gap: 12px !important;
-    margin-left: 10px !important;
-    margin-right: 10px !important;
+    gap: var(--lds-sp-3, 12px) !important;
+    margin-left: var(--lds-sp-3, 12px) !important;
+    margin-right: var(--lds-sp-3, 12px) !important;
     width: calc(100% - 20px) !important;
   }
   .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-item,
@@ -2278,7 +2278,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
     display: flex !important;
     flex-direction: column !important;
     gap: var(--v2-side-item-gap) !important;
-    padding: 8px 8px 16px !important;
+    padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px) var(--lds-sp-4, 16px) !important;
     transform: none !important;
   }
   .renewal-shell.v2-design .bp-side-nav-collapse-btn,
@@ -2287,7 +2287,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
     height: 36px !important;
     min-height: 36px !important;
     max-height: 36px !important;
-    margin-top: 8px !important;
+    margin-top: var(--lds-sp-2, 8px) !important;
     margin-bottom: 0 !important;
     box-sizing: border-box !important;
     display: flex !important;
@@ -2297,9 +2297,9 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
   .renewal-shell.v2-design .bp-side-nav:not(.bp-is-collapsed) .bp-side-nav-collapse-btn {
     width: calc(100% - 8px) !important;
     justify-content: center !important;
-    padding: 0 12px !important;
-    margin-left: 4px !important;
-    margin-right: 4px !important;
+    padding: 0 var(--lds-sp-3, 12px) !important;
+    margin-left: var(--lds-sp-1, 4px) !important;
+    margin-right: var(--lds-sp-1, 4px) !important;
   }
   .renewal-shell.v2-design .bp-side-nav.bp-is-collapsed .bp-side-nav-collapse-btn {
     width: 36px !important;
@@ -2355,8 +2355,8 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
   height: 64px !important;
   min-height: 64px !important;
   max-height: 64px !important;
-  gap: 10px !important;
-  padding: 0 20px !important;
+  gap: var(--lds-sp-3, 12px) !important;
+  padding: 0 var(--lds-sp-5, 20px) !important;
   margin: 0 !important;
   border-bottom: 1px solid var(--border-subtle, #ebe8f3) !important;
   background: var(--bg-card) !important;
@@ -2365,9 +2365,9 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
 .renewal-shell.v2-design .global-search-page-card .global-search-header h3 {
   display: flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
   margin: 0 !important;
-  font-size: 1rem !important;
+  font-size: var(--lds-fs-lg, 17px) !important;
   font-weight: 800 !important;
   line-height: 1 !important;
 }
@@ -2380,11 +2380,11 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
   flex: 1 1 auto !important;
   min-width: 0 !important;
   height: 40px !important;
-  padding: 0 4px !important;
+  padding: 0 var(--lds-sp-1, 4px) !important;
   border: 0 !important;
   outline: 0 !important;
   background: transparent !important;
-  font-size: 0.92rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
 }
 .renewal-shell.v2-design .global-search-page-card .global-search-header > button {
   flex: 0 0 44px !important;
@@ -2406,7 +2406,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
 .renewal-shell.v2-design .global-search-page-card .global-search-tabs button,
 .renewal-shell.v2-design .global-search-page-card > .underline-tabs button {
   min-height: 48px !important;
-  font-size: 0.78rem !important;
+  font-size: var(--lds-fs-sm, 13px) !important;
 }
 .renewal-shell.v2-design .global-search-page-card .global-search-category-wrap {
   width: 100% !important;
@@ -2415,7 +2415,7 @@ html:has(.renewal-shell.v2-design) .modal-overlay .settlement-participant-list {
 }
 @media (max-width: 767px) {
   .renewal-shell.v2-design .global-search-page-card .global-search-category-wrap {
-    padding: 16px 16px 0 !important;
+    padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) 0 !important;
   }
 }
 html:has(.renewal-shell.v2-design) .global-search-count-badge {
@@ -2425,8 +2425,8 @@ html:has(.renewal-shell.v2-design) .global-search-count-badge {
   min-width: 20px !important;
   height: 18px !important;
   border-radius: var(--radius-full, 9999px) !important;
-  padding: 0 6px !important;
-  margin-left: 4px !important;
+  padding: 0 var(--lds-sp-2, 8px) !important;
+  margin-left: var(--lds-sp-1, 4px) !important;
   font-size: var(--font-size-sm, 0.78rem) !important;
   font-weight: 700 !important;
   background-color: var(--bg-secondary, #e2e8f0) !important;
@@ -2467,18 +2467,18 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .global-search-count-badge
   margin: 0 !important;
   background: transparent !important;
   color: var(--text-muted, #8a8798) !important;
-  font-size: 0.92rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
   text-align: center !important;
   box-shadow: none !important;
 }
 .renewal-shell.v2-design .global-search-result-list {
   display: flex !important;
   flex-direction: column !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 .renewal-shell.v2-design .global-search-result {
-  padding: 14px 16px !important;
-  border-radius: 14px !important;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   background: var(--bg-card) !important;
   border: 1px solid var(--border-subtle, #ebe8f3) !important;
 }
@@ -2487,7 +2487,7 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .global-search-count-badge
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 0 8px !important;
+  padding: 0 var(--lds-sp-2, 8px) !important;
   line-height: 1 !important;
 }
 .renewal-shell.v2-design .global-search-result-title,
@@ -2519,12 +2519,12 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .global-search-count-badge
     min-height: 56px !important;
     max-height: 56px !important;
     flex-basis: 56px !important;
-    padding: 0 16px !important;
+    padding: 0 var(--lds-sp-4, 16px) !important;
   }
 }
 @media (max-width: 767px) {
   .renewal-shell.v2-design .global-search-page-card .modal-body {
-    padding: 12px 16px 28px !important;
+    padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) var(--lds-sp-6, 24px) !important;
   }
   .renewal-shell.v2-design .global-search-page-card .modal-body.is-empty {
     padding: max(88px, 12vh) 16px 64px !important;
@@ -2588,7 +2588,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .v2-memo .v2-memo-ca
   border: 2px solid var(--v2-accent, var(--a-brand, #7C2FE5)) !important;
   background: var(--brand-soft, var(--a-brand-soft, #F3EEFF)) !important;
   box-shadow: 0 0 0 4px rgb(var(--a-brand-rgb, 124 47 229) / 0.18) !important;
-  border-radius: 14px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -2622,7 +2622,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overla
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay),
   html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overlay) {
     align-items: center !important;
-    padding: 24px !important;
+    padding: var(--lds-sp-6, 24px) !important;
   }
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay) > .modal-container,
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay) > .v2-responsive-modal,
@@ -2639,7 +2639,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overla
     max-width: 520px !important;
     max-height: 86dvh !important;
     margin: 0 !important;
-    border-radius: 20px !important;
+    border-radius: var(--lds-r-xl, 24px) !important;
   }
 }
 
@@ -2649,7 +2649,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overla
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay),
   html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overlay) {
     align-items: center !important;
-    padding: 16px !important;
+    padding: var(--lds-sp-4, 16px) !important;
   }
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay) > .modal-container,
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay) > .v2-responsive-modal,
@@ -2666,7 +2666,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overla
     max-width: 520px !important;
     max-height: min(88dvh, calc(var(--app-vv-height, 100dvh) - 32px)) !important;
     margin: 0 auto !important;
-    border-radius: 20px !important;
+    border-radius: var(--lds-r-xl, 24px) !important;
   }
 }
 
@@ -2705,7 +2705,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overla
     max-width: none !important;
     max-height: 92dvh !important;
     margin: 0 !important;
-    border-radius: 20px 20px 0 0 !important;
+    border-radius: var(--lds-r-xl, 24px) var(--lds-r-xl, 24px) 0 0 !important;
   }
 }
 
@@ -2781,7 +2781,7 @@ html:has(.renewal-shell.v2-design) .v2-modal-drag-handle::before {
   content: "" !important;
   width: 40px !important;
   height: 4px !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   background: #d4d0de !important;
 }
 /* Forms that are still the dialog shell (can't be a Resizable div) still show the gray bar. */
@@ -2790,8 +2790,8 @@ html:has(.renewal-shell.v2-design) .modal-overlay > form.modal-container:not(:ha
   display: block;
   width: 40px;
   height: 4px;
-  margin: 10px auto 8px;
-  border-radius: 999px;
+  margin: var(--lds-sp-3, 12px) auto var(--lds-sp-2, 8px);
+  border-radius: var(--lds-r-full, 999px);
   background: #d4d0de;
   flex-shrink: 0;
 }
@@ -2828,7 +2828,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay.emoji-sheet-overlay {
   height: auto !important;
   max-width: none !important;
   margin: 0 !important;
-  padding: 24px 16px 12px !important;
+  padding: var(--lds-sp-6, 24px) var(--lds-sp-4, 16px) var(--lds-sp-3, 12px) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -2849,7 +2849,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay.emoji-sheet-overlay > .
   max-width: 560px !important;
   max-height: min(520px, 100%) !important;
   margin: 0 !important;
-  border-radius: 24px !important;
+  border-radius: var(--lds-r-xl, 24px) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
   background: var(--bg-card) !important;
   box-shadow: none !important;
@@ -2874,7 +2874,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-overlay.emoji-sheet-overlay > .
     width: 100% !important;
     max-width: none !important;
     max-height: 100% !important;
-    border-radius: 24px 24px 0 0 !important;
+    border-radius: var(--lds-r-xl, 24px) var(--lds-r-xl, 24px) 0 0 !important;
     border-left: none !important;
     border-right: none !important;
     border-bottom: none !important;
@@ -2905,7 +2905,7 @@ html:has(.renewal-shell.v2-design) .v2-page-header {
 html:has(.renewal-shell.v2-design) .v2-page-header > .bp-header-row {
   width: 100% !important;
   box-sizing: border-box !important;
-  padding: 0 16px !important;
+  padding: 0 var(--lds-sp-4, 16px) !important;
   min-height: 56px !important;
   height: 56px !important;
   max-height: 56px !important;
@@ -3061,7 +3061,7 @@ html:has(.renewal-shell.v2-design) {
   padding-bottom: env(safe-area-inset-bottom, 0px) !important;
   background: var(--bg-card) !important;
   border-top: none !important;
-  border-radius: 24px 24px 0 0 !important;
+  border-radius: var(--lds-r-xl, 24px) var(--lds-r-xl, 24px) 0 0 !important;
   box-shadow: 0 -4px 24px rgba(30, 27, 46, 0.08) !important;
   display: flex !important;
   align-items: stretch !important;
@@ -3112,7 +3112,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 6px 4px 5px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-1, 4px) var(--lds-sp-1, 4px) !important;
   margin: 0 !important;
   background: transparent !important;
   border: none !important;
@@ -3219,7 +3219,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
   right: 20% !important;
   height: 3px !important;
   background: var(--brand) !important;
-  border-radius: 0 0 3px 3px !important;
+  border-radius: 0 0 var(--lds-r-sm, 6px) var(--lds-r-sm, 6px) !important;
   opacity: 0 !important;
   transform: scaleX(0.5) !important;
   transition: opacity 0.2s ease, transform 0.2s ease !important;
@@ -3249,7 +3249,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
 }
 
 .v2-design .bp-mobile-bottom-nav-label {
-  font-size:12px !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
   line-height: 1.2 !important;
   font-weight: 500 !important;
   letter-spacing: -0.2px !important;
@@ -3376,10 +3376,10 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
     height: 36px !important;
     min-height: 36px !important;
     max-height: 36px !important;
-    margin: 8px 4px 0 !important;
-    padding: 0 12px !important;
+    margin: var(--lds-sp-2, 8px) var(--lds-sp-1, 4px) 0 !important;
+    padding: 0 var(--lds-sp-3, 12px) !important;
     box-sizing: border-box !important;
-    border-radius: 999px !important;
+    border-radius: var(--lds-r-full, 999px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-side-nav-collapse-label,
   html:has(.renewal-shell.v2-design) .bp-side-nav.bp-is-collapsed .bp-side-nav-collapse-label {
@@ -3390,7 +3390,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
     height: var(--v2-side-head-h) !important;
     min-height: var(--v2-side-head-h) !important;
     max-height: var(--v2-side-head-h) !important;
-    padding: 12px !important;
+    padding: var(--lds-sp-3, 12px) !important;
     box-sizing: border-box !important;
     display: flex !important;
     align-items: center !important;
@@ -3400,7 +3400,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
   html:has(.renewal-shell.v2-design) .bp-side-nav-brand {
     height: 40px !important;
     min-height: 40px !important;
-    gap: 8px !important;
+    gap: var(--lds-sp-2, 8px) !important;
     align-items: center !important;
     justify-content: flex-start !important;
   }
@@ -3444,9 +3444,9 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
     height: var(--v2-side-search-h) !important;
     min-height: var(--v2-side-search-h) !important;
     margin: var(--v2-side-search-my) 12px !important;
-    padding: 0 14px 0 9px !important;
-    gap: 10px !important;
-    border-radius: 999px !important;
+    padding: 0 var(--lds-sp-4, 16px) 0 var(--lds-sp-2, 8px) !important;
+    gap: var(--lds-sp-3, 12px) !important;
+    border-radius: var(--lds-r-full, 999px) !important;
     box-sizing: border-box !important;
   }
   html:has(.renewal-shell.v2-design) .bp-side-nav-global-search-icon,
@@ -3468,9 +3468,9 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
     min-height: var(--v2-side-item-h) !important;
     max-height: var(--v2-side-item-h) !important;
     width: calc(100% - 20px) !important;
-    margin: 0 10px !important;
-    padding: 0 12px !important;
-    gap: 12px !important;
+    margin: 0 var(--lds-sp-3, 12px) !important;
+    padding: 0 var(--lds-sp-3, 12px) !important;
+    gap: var(--lds-sp-3, 12px) !important;
     justify-content: flex-start !important;
     box-sizing: border-box !important;
     display: flex !important;
@@ -3488,7 +3488,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
     flex-direction: column !important;
     gap: var(--v2-side-item-gap) !important;
     margin-top: auto !important;
-    padding: 8px 8px 16px !important;
+    padding: var(--lds-sp-2, 8px) var(--lds-sp-2, 8px) var(--lds-sp-4, 16px) !important;
   }
 }
 
@@ -3501,7 +3501,7 @@ html:has(.renewal-shell.v2-design .v2-chat)[data-v2-keyboard] .bp-mobile-bottom-
 @media (max-width: 1199px) {
   html:has(.renewal-shell.v2-design) .modal-overlay:not(.meme-preview-overlay),
   html:has(.renewal-shell.v2-design) .bottom-sheet-overlay:not(.emoji-sheet-overlay) {
-    --v2-sheet-top-gap: 12px;
+    --v2-sheet-top-gap: var(--lds-sp-3, 12px);
     height: var(--app-vv-height, 100dvh) !important;
     min-height: var(--app-vv-height, 100dvh) !important;
     max-height: var(--app-vv-height, 100dvh) !important;
@@ -3589,10 +3589,10 @@ html:has(.renewal-shell.v2-design) .v2-chat-jump-row .v2-chat-scroll-bottom-btn 
   pointer-events: auto !important;
   z-index: 9 !important;
 }
-/* Same X as the header back button (.bp-header-row padding-left: 16px).
+/* Same X as the header back button (.bp-header-row padding-left: var(--lds-sp-4, 16px)).
    The right inset of the jump-to-latest button matches that left inset. */
 html:has(.renewal-shell.v2-design) .v2-chat-jump-row .v2-chat-keyboard-btn {
-  left: 16px !important;
+  left: var(--lds-sp-4, 16px) !important;
   right: auto !important;
 }
 html:has(.renewal-shell.v2-design) .v2-chat-jump-row .v2-chat-scroll-bottom-btn {
@@ -3769,7 +3769,7 @@ html:has(.renewal-shell.v2-design) .v2-chat-composer-reopen-btn:focus-visible {
 /* Header action icons sit close together on every page (mobile used to force 12px). */
 html:has(.renewal-shell.v2-design) .v2-page-header .bp-header-actions,
 html:has(.renewal-shell.v2-design) .bp-header.v2-page-header .bp-header-actions {
-  gap: 4px !important;
+  gap: var(--lds-sp-1, 4px) !important;
   min-width: 0 !important;
 }
 
@@ -3801,8 +3801,8 @@ html:has(.renewal-shell.v2-design) .v2-page-header > .bp-header-row {
   max-width: none !important;
   margin-left: 0 !important;
   margin-right: 0 !important;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
+  padding-left: var(--lds-sp-4, 16px) !important;
+  padding-right: var(--lds-sp-4, 16px) !important;
   box-sizing: border-box !important;
   border-bottom: 1px solid var(--v2-card-border, #eceaf5) !important;
 }
@@ -3843,10 +3843,10 @@ html:has(.renewal-shell.v2-design) .global-search-page-card > .underline-tabs {
     --v2-side-nav-width: 280px;
   }
   /* The pane's margin-left below is the only inset. design.css's collapsed
-     `padding-left: 64px` outranked the viewport pin's `padding: 0` and stacked
-     on top of it, leaving a 64px blank strip beside the collapsed rail. */
+     `padding-left: var(--lds-sp-16, 64px)` outranked the viewport pin's `padding: 0` and stacked
+     on top of it, leaving a var(--lds-sp-16, 64px) blank strip beside the collapsed rail. */
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design.is-side-collapsed {
-    --v2-side-nav-width: 64px;
+    --v2-side-nav-width: var(--lds-sp-16, 64px);
     padding-left: 0 !important;
   }
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design > .renewal-shell-main,
@@ -3911,8 +3911,8 @@ html:has(.renewal-shell.v2-design) .admin-settings-modal .recent-log-action-badg
   box-sizing: border-box !important;
   min-height: 22px !important;
   height: auto !important;
-  padding: 2px 8px !important;
-  border-radius: 999px !important;
+  padding: 2px var(--lds-sp-2, 8px) !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   font-weight: 800 !important;
   line-height: 1.2 !important;
   white-space: nowrap !important;
@@ -3960,12 +3960,12 @@ html:has(.renewal-shell.v2-design) .admin-settings-modal .recent-log-left > .par
 }
 html:has(.renewal-shell.v2-design) .region-filter-sheet .modal-body.region-filter-body {
   overflow-y: auto !important;
-  padding: 14px 18px 8px !important;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px) var(--lds-sp-2, 8px) !important;
   flex: 1 1 auto !important;
   min-height: 0 !important;
 }
 html:has(.renewal-shell.v2-design) .region-filter-sheet .modal-footer.region-filter-footer {
-  padding: 12px 18px 16px !important;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-5, 20px) var(--lds-sp-4, 16px) !important;
   border-top: 1px solid var(--v2-card-border, #eceaf5) !important;
 }
 
@@ -4042,7 +4042,7 @@ html:has(.renewal-shell.v2-design) .bp-floating-back-btn {
   width: 44px !important;
   height: 44px !important;
   min-width: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
   margin: 0 !important;
   padding: 0 !important;
   align-items: center !important;
@@ -4135,7 +4135,7 @@ html:has(.renewal-shell.v2-design) .v2-chat .msg-row-hover:not([style*="flex-end
   flex: 0 0 auto !important;
   width: auto !important;
   max-width: none !important;
-  margin: 0 0 0 6px !important;
+  margin: 0 0 0 var(--lds-sp-2, 8px) !important;
   padding: 0 !important;
 }
 html:has(.renewal-shell.v2-design) .v2-chat .msg-row-hover[style*="flex-end"] > div:first-child {
@@ -4147,7 +4147,7 @@ html:has(.renewal-shell.v2-design) .v2-chat .msg-row-hover[style*="flex-end"] > 
   flex: 0 0 auto !important;
   width: auto !important;
   max-width: none !important;
-  margin: 0 6px 0 0 !important;
+  margin: 0 var(--lds-sp-2, 8px) 0 0 !important;
   padding: 0 !important;
 }
 
@@ -4160,8 +4160,8 @@ html:has(.renewal-shell.v2-design) .bp-event-sheet:not(:has(> .bp-sheet-handle))
   display: block !important;
   width: 40px !important;
   height: 4px !important;
-  margin: 10px auto 8px !important;
-  border-radius: 999px !important;
+  margin: var(--lds-sp-3, 12px) auto var(--lds-sp-2, 8px) !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   background: #d4d0de !important;
   flex: 0 0 4px !important;
   align-self: center !important;
@@ -4173,7 +4173,7 @@ html:has(.renewal-shell.v2-design) .v2-chat .msg-actions-group {
   background-color: transparent !important;
   border: 1px solid var(--border-subtle, #d9d4e6) !important;
   box-shadow: none !important;
-  border-radius: 6px !important;
+  border-radius: var(--lds-r-sm, 6px) !important;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -4191,7 +4191,7 @@ html:has(.renewal-shell.v2-design) .v2-chat .msg-row-hover[style*="flex-end"] > 
   align-items: center !important;
   align-self: flex-end !important;
   justify-content: flex-start !important;
-  gap: 4px !important;
+  gap: var(--lds-sp-1, 4px) !important;
 }
 html:has(.renewal-shell.v2-design) .v2-chat .msg-row-hover[style*="flex-end"] > div:first-child {
   justify-content: flex-end !important;
@@ -4222,7 +4222,7 @@ html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-today-box,
 html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-weather-row {
   width: calc(100% - 28px) !important;
   max-width: none !important;
-  margin: 0 14px 8px !important;
+  margin: 0 var(--lds-sp-4, 16px) var(--lds-sp-2, 8px) !important;
   box-sizing: border-box !important;
   container-type: inline-size;
   container-name: weather-row;
@@ -4232,7 +4232,7 @@ html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-weather-row {
   html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-today-box,
   html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-weather-row {
     width: calc(100% - 40px) !important;
-    margin: 0 20px 8px !important;
+    margin: 0 var(--lds-sp-5, 20px) var(--lds-sp-2, 8px) !important;
   }
 }
 
@@ -4240,7 +4240,7 @@ html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-weather-row {
   html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-today-box,
   html:has(.renewal-shell.v2-design) .bp-hero-zone .bp-hero-weather-row {
     width: calc(100% - 16px) !important;
-    margin: 0 8px 8px !important;
+    margin: 0 var(--lds-sp-2, 8px) var(--lds-sp-2, 8px) !important;
   }
 }
 
@@ -4359,7 +4359,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-modal-container {
 html:has(.renewal-shell.v2-design) .weather-detail-modal-container > .v2-modal-drag-handle {
   width: 36px;
   height: 4px;
-  margin: 8px auto 4px;
+  margin: var(--lds-sp-2, 8px) auto var(--lds-sp-1, 4px);
   border-radius: var(--radius-full, 999px);
   background: var(--v2-line-strong, #d9d3e7);
 }
@@ -4368,7 +4368,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   padding: 6px var(--weather-detail-space) 10px;
   border-bottom: 1px solid var(--v2-line, #f0eef5);
   flex: 0 0 auto;
@@ -4384,7 +4384,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-place {
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 7px;
+  gap: var(--lds-sp-2, 8px);
   color: var(--v2-ink, var(--text-main, #171426));
 }
 
@@ -4427,7 +4427,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-footer-actions {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
 }
 
 html:has(.renewal-shell.v2-design) .weather-detail-icon-button {
@@ -4466,13 +4466,13 @@ html:has(.renewal-shell.v2-design) .weather-detail-date-line {
 html:has(.renewal-shell.v2-design) .v2-date-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   min-width: 0;
   white-space: nowrap;
 }
 html:has(.renewal-shell.v2-design) .v2-date-title-rel {
   flex: 0 0 auto;
-  padding: 3px 7px;
+  padding: 3px var(--lds-sp-2, 8px);
   color: var(--v2-primary, var(--a-brand, #7C2FE5));
   border-radius: var(--radius-full, 999px);
   background: var(--v2-glass-purple-fill, rgb(var(--a-brand-rgb, 124 47 229) / 0.1));
@@ -4501,7 +4501,7 @@ html:has(.renewal-shell.v2-design) .v2-date-title-holiday {
   flex: 0 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 3px 8px;
+  padding: 3px var(--lds-sp-2, 8px);
   border: 1px solid #FEE2E2;
   border-radius: var(--radius-sm, 8px);
   background: #FEF2F2;
@@ -4516,8 +4516,8 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"] .v2-date-title-holiday, ht
   color: #FCA5A5;
 }
 @media (max-width: 374px) {
-  html:has(.renewal-shell.v2-design) .v2-date-title-date { font-size: 1.08rem; }
-  html:has(.renewal-shell.v2-design) .v2-date-title { gap: 6px; }
+  html:has(.renewal-shell.v2-design) .v2-date-title-date { font-size: var(--lds-fs-lg, 17px); }
+  html:has(.renewal-shell.v2-design) .v2-date-title { gap: var(--lds-sp-2, 8px); }
 }
 
 html:has(.renewal-shell.v2-design) .weather-detail-days-strip {
@@ -4545,10 +4545,10 @@ html:has(.renewal-shell.v2-design) .weather-detail-days-strip {
 }
 
 html:has(.renewal-shell.v2-design) .region-setting-current-location {
-  font-size: 0.78rem !important;
+  font-size: var(--lds-fs-sm, 13px) !important;
   font-weight: 600 !important;
   color: var(--v2-primary, var(--a-brand, #7c2fe5)) !important;
-  margin-left: 8px !important;
+  margin-left: var(--lds-sp-2, 8px) !important;
 }
 
 html:has(.renewal-shell.v2-design) .weather-detail-days-strip:active { cursor: grabbing; }
@@ -4557,10 +4557,10 @@ html:has(.renewal-shell.v2-design) .weather-detail-days-strip::-webkit-scrollbar
 html:has(.renewal-shell.v2-design) .weather-detail-day-choice {
   flex: 0 0 auto;
   min-height: 32px;
-  padding: 0 11px;
+  padding: 0 var(--lds-sp-3, 12px);
   color: var(--v2-ink-2, #8b849c);
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--lds-r-full, 999px);
   background: transparent;
   box-shadow: none;
   font: inherit;
@@ -4594,12 +4594,12 @@ html:has(.renewal-shell.v2-design) .weather-highlight-card {
   flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   overflow: visible;
   min-height: 156px;
-  padding: 20px 8px 18px 22px;
+  padding: var(--lds-sp-5, 20px) var(--lds-sp-2, 8px) var(--lds-sp-5, 20px) var(--lds-sp-6, 24px);
   border: 0;
-  border-radius: 28px;
+  border-radius: var(--lds-r-xl, 24px);
   color: #fff;
   background: linear-gradient(115deg, #1d4ed8 0%, #0ea5e9 46%, #22d3ee 100%);
   isolation: isolate;
@@ -4648,14 +4648,14 @@ html:has(.renewal-shell.v2-design) .weather-highlight-copy {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   min-width: 0;
   max-width: none;
   color: #fff;
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-condition {
   color: rgba(255, 255, 255, 0.92);
-  font-size: 0.95rem;
+  font-size: var(--lds-fs-body, 15px);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -4666,38 +4666,38 @@ html:has(.renewal-shell.v2-design) .weather-highlight-main {
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-temp-big {
   color: #fff;
-  font-size: 4.35rem;
+  font-size: var(--lds-fs-display, clamp(32px, 5vw, 48px));
   font-weight: 700;
   line-height: 0.86;
   letter-spacing: -0.06em;
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-degree {
   align-self: flex-start;
-  margin-top: 8px;
-  margin-right: 10px;
+  margin-top: var(--lds-sp-2, 8px);
+  margin-right: var(--lds-sp-3, 12px);
   color: rgba(255, 255, 255, 0.92);
-  font-size: 1.7rem;
+  font-size: var(--lds-fs-h2, 24px);
   font-weight: 600;
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-side {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--lds-sp-1, 4px);
   min-width: 0;
-  padding-left: 12px;
+  padding-left: var(--lds-sp-3, 12px);
   border-left: 1px solid rgba(255, 255, 255, 0.55);
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-date,
 html:has(.renewal-shell.v2-design) .weather-highlight-place {
   color: rgba(255, 255, 255, 0.95);
-  font-size: 0.84rem;
+  font-size: var(--lds-fs-sm, 13px);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-place {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--lds-sp-1, 4px);
   max-width: 148px;
   overflow: hidden;
   font-weight: 600;
@@ -4705,12 +4705,12 @@ html:has(.renewal-shell.v2-design) .weather-highlight-place {
   white-space: nowrap;
 }
 @media (max-width: 420px) {
-  html:has(.renewal-shell.v2-design) .weather-highlight-temp-big { font-size: 3.4rem; }
-  html:has(.renewal-shell.v2-design) .weather-highlight-card { min-height: 132px; padding: 16px 4px 14px 16px; }
+  html:has(.renewal-shell.v2-design) .weather-highlight-temp-big { font-size: var(--lds-fs-display, clamp(32px, 5vw, 48px)); }
+  html:has(.renewal-shell.v2-design) .weather-highlight-card { min-height: 132px; padding: var(--lds-sp-4, 16px) var(--lds-sp-1, 4px) var(--lds-sp-4, 16px) var(--lds-sp-4, 16px); }
 }
 html:has(.renewal-shell.v2-design) .weather-highlight-range {
   color: rgba(255, 255, 255, 0.86);
-  font-size: 0.75rem;
+  font-size: var(--lds-fs-caption, 12px);
   font-weight: 600;
 }
 /* Bottom row across the whole card: region icon + 설정위치 on one line; the row is the button
@@ -4721,17 +4721,17 @@ html:has(.renewal-shell.v2-design) .weather-highlight-setting {
   display: flex;
   flex: 1 0 100%;
   align-items: center;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   min-width: 0;
   max-width: 100%;
-  margin: 2px 14px 0 0;
-  padding: 7px 10px;
+  margin: 2px var(--lds-sp-4, 16px) 0 0;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--lds-r-lg, 16px);
   color: rgba(255, 255, 255, 0.96);
   background: rgba(255, 255, 255, 0.16);
   font: inherit;
-  font-size: 0.78rem;
+  font-size: var(--lds-fs-sm, 13px);
   font-weight: 600;
   line-height: 1.3;
   text-align: left;
@@ -4791,8 +4791,8 @@ html:has(.renewal-shell.v2-design) .weather-hourly-tabs .weather-hourly-tab-btn 
 /* 320-374px: the scene shrinks so 체감/최고/최저 stays inside the card. */
 @media (max-width: 374px) {
   html:has(.renewal-shell.v2-design) .weather-scene { flex-basis: 96px; width: 96px; height: 96px; transform: scale(0.74); transform-origin: right center; }
-  html:has(.renewal-shell.v2-design) .weather-highlight-temp-big { font-size: 2.9rem; }
-  html:has(.renewal-shell.v2-design) .weather-highlight-card { padding: 14px 4px 12px 14px; }
+  html:has(.renewal-shell.v2-design) .weather-highlight-temp-big { font-size: var(--lds-fs-display, clamp(32px, 5vw, 48px)); }
+  html:has(.renewal-shell.v2-design) .weather-highlight-card { padding: var(--lds-sp-4, 16px) var(--lds-sp-1, 4px) var(--lds-sp-3, 12px) var(--lds-sp-4, 16px); }
 }
 html:has(.renewal-shell.v2-design) .weather-sun-rays {
   position: absolute;
@@ -4881,7 +4881,7 @@ html:has(.renewal-shell.v2-design) .weather-drop {
   left: calc(28px + (var(--i) * 13px));
   width: 3px;
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--lds-r-sm, 6px);
   background: linear-gradient(#fff, rgba(255, 255, 255, 0.15));
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.65);
   animation: bp-weather-rain-fall 0.85s linear infinite;
@@ -4989,7 +4989,7 @@ html:has(.renewal-shell.v2-design) .weather-highlight-temperature {
   display: flex;
   align-items: baseline;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--lds-sp-1, 4px);
 }
 
 html:has(.renewal-shell.v2-design) .weather-highlight-temperature-label {
@@ -4998,7 +4998,7 @@ html:has(.renewal-shell.v2-design) .weather-highlight-temperature-label {
 }
 
 html:has(.renewal-shell.v2-design) .weather-highlight-temperature-value {
-  font-size: 1.25rem;
+  font-size: var(--lds-fs-h3, 20px);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -5010,23 +5010,23 @@ html:has(.renewal-shell.v2-design) .weather-highlight-temperature-low { color: v
 html:has(.renewal-shell.v2-design) .weather-detail-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
 }
 
 html:has(.renewal-shell.v2-design) .weather-detail-metric {
   display: grid;
   min-width: 0;
-  gap: 6px;
-  padding: 12px;
+  gap: var(--lds-sp-2, 8px);
+  padding: var(--lds-sp-3, 12px);
   border: 1px solid var(--v2-card-border, #eceaf5);
-  border-radius: 14px;
+  border-radius: var(--lds-r-lg, 16px);
   background: var(--bg-primary, #faf9fd);
 }
 
 html:has(.renewal-shell.v2-design) .weather-detail-metric-label {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   color: var(--v2-ink-3, var(--text-muted, #756d84));
   font-size: var(--v2-fs-xs, 0.75rem);
   font-weight: 700;
@@ -5049,7 +5049,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-metric-value-row {
   display: flex;
   min-width: 0;
   align-items: baseline;
-  gap: 5px;
+  gap: var(--lds-sp-1, 4px);
 }
 
 html:has(.renewal-shell.v2-design) .weather-detail-metric-value {
@@ -5103,7 +5103,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-footer {
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
   padding: 12px var(--weather-detail-space) calc(12px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--v2-line, #f0eef5);
   background: var(--bg-card);
@@ -5113,8 +5113,8 @@ html:has(.renewal-shell.v2-design) .weather-detail-secondary-action,
 html:has(.renewal-shell.v2-design) .weather-detail-close-action,
 html:has(.renewal-shell.v2-design) .weather-detail-primary-action {
   min-height: 36px;
-  padding: 0 12px;
-  border-radius: 10px;
+  padding: 0 var(--lds-sp-3, 12px);
+  border-radius: var(--lds-r-md, 10px);
   font: inherit;
   font-size: var(--v2-fs-xs, 0.75rem);
   font-weight: 800;
@@ -5148,7 +5148,7 @@ html:has(.renewal-shell.v2-design) .weather-detail-primary-action {
   html:has(.renewal-shell.v2-design) .weather-detail-modal-container {
     width: 100vw;
     max-height: min(84dvh, var(--gather-vv-modal-max, 860px));
-    border-radius: 20px 20px 0 0;
+    border-radius: var(--lds-r-xl, 24px) var(--lds-r-xl, 24px) 0 0;
   }
   html:has(.renewal-shell.v2-design) .weather-detail-footer {
     padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
@@ -5198,12 +5198,12 @@ html:has(.renewal-shell.v2-design) .bp-dday-chip-card {
   width: auto !important;
   min-width: 0 !important;
   max-width: none !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
   position: relative !important;
   overflow: hidden !important;
   background: rgba(255, 255, 255, 0.16) !important;
   border: 1px solid rgba(255, 255, 255, 0.52) !important;
-  border-radius: 18px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   /* Inset highlight only. A clip-path on this same element blanks the
      backdrop-filter in WebKit; border-radius and overflow clip the glass. */
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58) !important;
@@ -5246,12 +5246,12 @@ html:has(.renewal-shell.v2-design) .bp-dday-chip-stack {
   min-width: 0 !important;
 }
 html:has(.renewal-shell.v2-design) .bp-dday-chip-card {
-  margin: 0 14px 10px !important;
+  margin: 0 var(--lds-sp-4, 16px) var(--lds-sp-3, 12px) !important;
 }
 html:has(.renewal-shell.v2-design) .bp-dday-expanded-head {
   display: flex !important;
   align-items: flex-start !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
   width: 100% !important;
   min-width: 0 !important;
 }
@@ -5261,7 +5261,7 @@ html:has(.renewal-shell.v2-design) .bp-dday-expanded-open {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  gap: 4px !important;
+  gap: var(--lds-sp-1, 4px) !important;
   margin: 0 !important;
   padding: 0 !important;
   border: 0 !important;
@@ -5270,7 +5270,7 @@ html:has(.renewal-shell.v2-design) .bp-dday-expanded-open {
   text-align: left !important;
   cursor: pointer !important;
   font-family: inherit !important;
-  font-size: 0.92rem !important;
+  font-size: var(--lds-fs-body, 15px) !important;
   line-height: 1.35 !important;
   font-weight: 800 !important;
 }
@@ -5286,7 +5286,7 @@ html:has(.renewal-shell.v2-design) .bp-dday-expanded-date-row {
   display: flex !important;
   align-items: center !important;
   flex-wrap: wrap !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
 }
 html:has(.renewal-shell.v2-design) .bp-dday-expanded .bp-dday-collapse-btn {
   flex: 0 0 auto !important;
@@ -5300,7 +5300,7 @@ html:has(.renewal-shell.v2-design) .bp-dday-expanded .bp-dday-weather {
   gap: 3px;
   height: 20px;
   color: #fff;
-  font-size: 0.78rem;
+  font-size: var(--lds-fs-sm, 13px);
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -5323,9 +5323,9 @@ html:has(.renewal-shell.v2-design) .bp-dday-participant-memo {
   white-space: normal !important;
   overflow: visible !important;
   text-overflow: unset !important;
-  border-radius: 14px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   max-width: 100% !important;
-  padding: 3px 12px 3px 3px !important;
+  padding: 3px var(--lds-sp-3, 12px) 3px 3px !important;
 }
 html:has(.renewal-shell.v2-design) .bp-dday-participant-memo-text {
   flex: 1 1 8em !important;
@@ -5368,8 +5368,8 @@ html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-thumb {
 }
 html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-renewal-home-summary-heading {
   box-sizing: border-box !important;
-  padding-left: 14px !important;
-  padding-right: 14px !important;
+  padding-left: var(--lds-sp-4, 16px) !important;
+  padding-right: var(--lds-sp-4, 16px) !important;
 }
 html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-renewal-home-photo-strip,
 html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-thumb-grid {
@@ -5383,8 +5383,8 @@ html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-thumb-grid {
 }
 @media (max-width: 359px) {
   html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-renewal-home-summary-heading {
-    padding-left: 10px !important;
-    padding-right: 10px !important;
+    padding-left: var(--lds-sp-3, 12px) !important;
+    padding-right: var(--lds-sp-3, 12px) !important;
   }
 }
 /* Home gallery: 12 photos per page (HOME_GALLERY_PAGE_SIZE in ui-app-shell-v2.js),
@@ -5407,24 +5407,24 @@ html:has(.renewal-shell.v2-design) .bp-renewal-home-photo-strip.bp-thumb-grid {
 
 @media (min-width: 460px) {
   html:has(.renewal-shell.v2-design) .bp-bento-card.bp-gallery-bleed {
-    padding-bottom: 28px !important;
+    padding-bottom: var(--lds-sp-6, 24px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-thumb {
-    border-radius: 12px !important;
+    border-radius: var(--lds-r-lg, 16px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-renewal-home-photo-strip,
   html:has(.renewal-shell.v2-design) .bp-gallery-bleed .bp-thumb-grid {
-    gap: 8px !important;
+    gap: var(--lds-sp-2, 8px) !important;
   }
 }
 @media (min-width: 768px) {
   html:has(.renewal-shell.v2-design) .bp-bento-card.bp-gallery-bleed {
-    padding-bottom: 18px !important;
+    padding-bottom: var(--lds-sp-5, 20px) !important;
   }
 }
 @media (min-width: 1200px) {
   html:has(.renewal-shell.v2-design) .bp-bento-card.bp-gallery-bleed {
-    padding-bottom: 24px !important;
+    padding-bottom: var(--lds-sp-6, 24px) !important;
   }
 }
 
@@ -5494,9 +5494,9 @@ html:has(.renewal-shell.v2-design) .festival-bar-mobile > .bp-day-anniversary {
   max-height: var(--ann-bar-h) !important;
   margin-top: 0 !important;
   margin-bottom: calc(var(--ann-level, 0) * (var(--ann-bar-h) + var(--ann-bar-gap))) !important;
-  padding: 0 4px !important;
+  padding: 0 var(--lds-sp-1, 4px) !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   background: var(--ann-c, var(--ann-birthday)) !important;
   color: #fff !important;
   box-sizing: border-box !important;
@@ -5537,8 +5537,8 @@ html:has(.renewal-shell.v2-design) .festival-bar-desktop .bp-day-anniversary-lab
   html:has(.renewal-shell.v2-design) .bp-day-bar-stack .bp-day-anniversary,
   html:has(.renewal-shell.v2-design) .festival-bar-desktop .bp-day-anniversary {
     /* Capsule, same as the thin phone bars. */
-    border-radius: 999px !important;
-    padding: 0 6px !important;
+    border-radius: var(--lds-r-full, 999px) !important;
+    padding: 0 var(--lds-sp-2, 8px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-day-bar-stack .bp-day-anniversary.bp-cat-birthday,
   html:has(.renewal-shell.v2-design) .festival-bar-desktop .bp-day-anniversary.bp-cat-birthday {
@@ -5584,7 +5584,7 @@ html:has(.renewal-shell.v2-design) .festival-bar-desktop .bp-day-anniversary-lab
   html:has(.renewal-shell.v2-design) .bp-day-bar-stack .bp-day-anniversary .bp-day-anniversary-label {
     display: block !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: var(--lds-fs-caption, 12px) !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
@@ -5610,7 +5610,7 @@ html:has(.renewal-shell.v2-design) .bp-dday-participant-memo-name {
   justify-content: center !important;
   height: auto !important;
   min-height: 100% !important;
-  padding: 0 10px !important;
+  padding: 0 var(--lds-sp-3, 12px) !important;
   line-height: 1 !important;
   box-sizing: border-box !important;
   /* Same shape rule as inputs: one line is a capsule, two or more is a rounded box.
@@ -5648,7 +5648,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range {
   max-height: var(--ann-bar-h) !important;
   bottom: calc(var(--ann-level, 0) * (var(--ann-bar-h) + var(--ann-bar-gap)) + 3px) !important;
   margin: 0 !important;
-  padding: 0 4px !important;
+  padding: 0 var(--lds-sp-1, 4px) !important;
   display: flex !important;
   align-items: center !important;
   justify-content: flex-start !important;
@@ -5674,17 +5674,17 @@ html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-draggable:active {
 html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-single {
   left: 3px !important;
   right: 3px !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
 }
 html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-start {
   left: 3px !important;
   right: -1px !important;
-  border-radius: 999px 0 0 999px !important;
+  border-radius: var(--lds-r-full, 999px) 0 0 var(--lds-r-full, 999px) !important;
 }
 html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-end {
   left: -1px !important;
   right: 3px !important;
-  border-radius: 0 999px 999px 0 !important;
+  border-radius: 0 var(--lds-r-full, 999px) var(--lds-r-full, 999px) 0 !important;
 }
 html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-mid {
   left: -1px !important;
@@ -5696,13 +5696,13 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
 }
 @media (min-width: 460px) {
   html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-single {
-    border-radius: 999px !important;
+    border-radius: var(--lds-r-full, 999px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-start {
-    border-radius: 999px 0 0 999px !important;
+    border-radius: var(--lds-r-full, 999px) 0 0 var(--lds-r-full, 999px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-ann-range.bp-is-end {
-    border-radius: 0 999px 999px 0 !important;
+    border-radius: 0 var(--lds-r-full, 999px) var(--lds-r-full, 999px) 0 !important;
   }
   html:has(.renewal-shell.v2-design) .bp-ann-range.bp-cat-birthday {
     background: color-mix(in srgb, var(--ann-birthday) 22%, var(--bg-card)) !important;
@@ -5737,7 +5737,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
   html:has(.renewal-shell.v2-design) .bp-ann-range.bp-has-label .bp-day-anniversary-label {
     display: block !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: var(--lds-fs-caption, 12px) !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     white-space: nowrap !important;
@@ -5766,7 +5766,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
     height: var(--ann-bar-h) !important;
     min-height: var(--ann-bar-h) !important;
     max-height: var(--ann-bar-h) !important;
-    padding: 0 6px !important;
+    padding: 0 var(--lds-sp-2, 8px) !important;
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
@@ -5788,7 +5788,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
     max-width: 100% !important;
     padding: 0 !important;
     color: inherit !important;
-    font-size: 11px !important;
+    font-size: var(--lds-fs-caption, 12px) !important;
     font-weight: 700 !important;
     line-height: 1 !important;
     text-align: center !important;
@@ -5829,7 +5829,7 @@ html:has(.renewal-shell.v2-design) .bp-ann-range .bp-day-anniversary-label {
     height: 100% !important;
     width: calc(var(--ann-span, 1) * (100% + var(--ann-l, 3px) - 1px) - var(--ann-l, 3px) - var(--ann-rend, 3px)) !important;
     max-width: none !important;
-    padding: 0 6px !important;
+    padding: 0 var(--lds-sp-2, 8px) !important;
     box-sizing: border-box !important;
     display: flex !important;
     align-items: center !important;
@@ -5858,7 +5858,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .b
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-bar-label,
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary > .bp-day-anniversary-label,
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-ann-range.bp-has-label > .bp-day-anniversary-label {
-  font-size: 11px !important;
+  font-size: var(--lds-fs-caption, 12px) !important;
 }
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell {
   min-height: 0 !important;
@@ -5882,7 +5882,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .b
   gap: 2px !important;
 }
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-dot-row + .bp-day-bar-stack {
-  margin-top: 10px !important;
+  margin-top: var(--lds-sp-3, 12px) !important;
 }
 
 html:has(.renewal-shell.v2-design) .culture-items-grid > button > div:first-child {
@@ -6600,12 +6600,12 @@ html:has(.renewal-shell.v2-design)[data-theme="dark"][data-accent="pink"]:has(.r
 @media (min-width: 1200px) {
   .renewal-shell.v2-design > .bp-app-shell.is-bento-home,
   .renewal-shell.v2-design .bp-app-shell.is-bento-home {
-    padding: 40px !important;
+    padding: var(--lds-sp-10, 40px) !important;
     box-sizing: border-box !important;
   }
   .renewal-shell.v2-design .bp-app-shell.is-bento-home .bp-hero-zone {
-    margin: 0 0 16px !important;
-    border-radius: 20px !important;
+    margin: 0 0 var(--lds-sp-4, 16px) !important;
+    border-radius: var(--lds-r-xl, 24px) !important;
   }
 }
 
@@ -7033,7 +7033,7 @@ html:has(.renewal-shell.v2-design) .v2-places .v2-page-header .inline-search-bar
   bottom: auto !important;
   width: 100% !important;
   max-width: none !important;
-  margin: 8px 0 0 !important;
+  margin: var(--lds-sp-2, 8px) 0 0 !important;
   transform: none !important;
   z-index: 2 !important;
   box-sizing: border-box !important;
@@ -7056,7 +7056,7 @@ html:has(.renewal-shell.v2-design) .v2-page-header .v2-header-search-inner {
 }
 html:has(.renewal-shell.v2-design) .v2-page-header .inline-search-bar,
 html:has(.renewal-shell.v2-design) .v2-page-header .inline-search-bar.is-fixed {
-  margin: 8px 0 0 !important;
+  margin: var(--lds-sp-2, 8px) 0 0 !important;
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.renewal-shell.v2-design) .v2-page-header .v2-header-search {
@@ -7106,7 +7106,7 @@ html:has(.renewal-shell.v2-design) .v2-memo .gallery-pagination {
   display: flex !important;
   justify-content: center !important;
   width: 100% !important;
-  margin: 4px 0 28px !important;
+  margin: var(--lds-sp-1, 4px) 0 var(--lds-sp-6, 24px) !important;
   background: transparent !important;
   border: 0 !important;
   box-shadow: none !important;
@@ -7148,7 +7148,7 @@ html:has(.renewal-shell.v2-design) :is(
   .modal-overlay,
   .bottom-sheet-overlay
 ) input[type="datetime-local"] {
-  border-radius: 12px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   padding-inline-end: 6px !important;
   min-width: 0 !important;
   max-width: 100% !important;
@@ -7353,49 +7353,49 @@ html:has(.renewal-shell.v2-design) .bp-skel-page,
 html:has(.renewal-shell.v2-design) .renewal-shell-placeholder.is-loading {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 18px 16px 28px;
+  gap: var(--lds-sp-3, 12px);
+  padding: var(--lds-sp-5, 20px) var(--lds-sp-4, 16px) var(--lds-sp-6, 24px);
   min-height: 240px;
 }
 html:has(.renewal-shell.v2-design) :is(.bp-skel-block, .bp-skel-line, .bp-skel-avatar, .bp-skel-bubble, .bp-cal-skel-nav, .bp-cal-skel-cell, .bp-skel-thumb, .bp-skel-fill) {
   display: block;
-  border-radius: 10px;
+  border-radius: var(--lds-r-md, 10px);
   background: linear-gradient(90deg, var(--v2-surface-2, #eceaf2) 0%, var(--bg-card, #f7f6fb) 48%, var(--v2-surface-2, #eceaf2) 100%);
   background-size: 200% 100%;
   animation: bp-skel-shimmer 1.15s ease-in-out infinite;
 }
 html:has(.renewal-shell.v2-design) .bp-skel-block.is-title { height: 22px; width: 42%; }
-html:has(.renewal-shell.v2-design) .bp-skel-block.is-card { height: 108px; width: 100%; border-radius: 18px; }
-html:has(.renewal-shell.v2-design) .bp-skel-block.is-search { height: 40px; width: 100%; border-radius: 999px; }
-html:has(.renewal-shell.v2-design) .bp-skel-block.is-tabs { height: 36px; width: 70%; border-radius: 999px; }
-html:has(.renewal-shell.v2-design) .bp-skel-block.is-hero { height: 132px; width: 100%; border-radius: 22px; }
-html:has(.renewal-shell.v2-design) .bp-skel-list { display: flex; flex-direction: column; gap: 10px; }
-html:has(.renewal-shell.v2-design) .bp-skel-row { display: flex; align-items: center; gap: 10px; min-height: 52px; }
+html:has(.renewal-shell.v2-design) .bp-skel-block.is-card { height: 108px; width: 100%; border-radius: var(--lds-r-lg, 16px); }
+html:has(.renewal-shell.v2-design) .bp-skel-block.is-search { height: 40px; width: 100%; border-radius: var(--lds-r-full, 999px); }
+html:has(.renewal-shell.v2-design) .bp-skel-block.is-tabs { height: 36px; width: 70%; border-radius: var(--lds-r-full, 999px); }
+html:has(.renewal-shell.v2-design) .bp-skel-block.is-hero { height: 132px; width: 100%; border-radius: var(--lds-r-xl, 24px); }
+html:has(.renewal-shell.v2-design) .bp-skel-list { display: flex; flex-direction: column; gap: var(--lds-sp-3, 12px); }
+html:has(.renewal-shell.v2-design) .bp-skel-row { display: flex; align-items: center; gap: var(--lds-sp-3, 12px); min-height: 52px; }
 html:has(.renewal-shell.v2-design) .bp-skel-avatar { width: 36px; height: 36px; border-radius: 50%; flex: 0 0 auto; }
-html:has(.renewal-shell.v2-design) .bp-skel-copy { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+html:has(.renewal-shell.v2-design) .bp-skel-copy { display: flex; flex-direction: column; gap: var(--lds-sp-2, 8px); flex: 1; }
 html:has(.renewal-shell.v2-design) .bp-skel-line { height: 10px; width: 72%; }
 html:has(.renewal-shell.v2-design) .bp-skel-line.is-short { width: 40%; }
 html:has(.renewal-shell.v2-design) .bp-skel-bubble {
   height: 46px;
-  border-radius: 16px;
+  border-radius: var(--lds-r-lg, 16px);
   width: 68%;
 }
-html:has(.renewal-shell.v2-design) .bp-skel-bubble.is-self { margin-left: auto; width: 52%; border-radius: 16px 16px 4px 16px; }
-html:has(.renewal-shell.v2-design) .bp-skel-bubble.is-other { border-radius: 16px 16px 16px 4px; }
+html:has(.renewal-shell.v2-design) .bp-skel-bubble.is-self { margin-left: auto; width: 52%; border-radius: var(--lds-r-lg, 16px) var(--lds-r-lg, 16px) var(--lds-r-sm, 6px) var(--lds-r-lg, 16px); }
+html:has(.renewal-shell.v2-design) .bp-skel-bubble.is-other { border-radius: var(--lds-r-lg, 16px) var(--lds-r-lg, 16px) var(--lds-r-lg, 16px) var(--lds-r-sm, 6px); }
 html:has(.renewal-shell.v2-design) .bp-skel-photo-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 8px 0 16px;
+  gap: var(--lds-sp-2, 8px);
+  padding: var(--lds-sp-2, 8px) 0 var(--lds-sp-4, 16px);
 }
-html:has(.renewal-shell.v2-design) .bp-skel-thumb { aspect-ratio: 1; border-radius: 12px; }
+html:has(.renewal-shell.v2-design) .bp-skel-thumb { aspect-ratio: 1; border-radius: var(--lds-r-lg, 16px); }
 html:has(.renewal-shell.v2-design) .calendar-loading-overlay.bp-cal-skel {
   align-items: stretch;
   justify-content: flex-start;
   width: 100%;
   height: 100%;
   box-sizing: border-box;
-  padding: 14px 12px 16px;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
   background: var(--bg-card);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -7403,19 +7403,19 @@ html:has(.renewal-shell.v2-design) .calendar-loading-overlay.bp-cal-skel {
 html:has(.renewal-shell.v2-design) .bp-cal-skel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--lds-sp-3, 12px);
 }
 html:has(.renewal-shell.v2-design) .bp-cal-skel-nav { height: 28px; width: 38%; }
 html:has(.renewal-shell.v2-design) .bp-cal-skel-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   flex: 1;
 }
-html:has(.renewal-shell.v2-design) .bp-cal-skel-cell { height: 42px; border-radius: 10px; }
+html:has(.renewal-shell.v2-design) .bp-cal-skel-cell { height: 42px; border-radius: var(--lds-r-md, 10px); }
 html:has(.renewal-shell.v2-design) .bp-skel-fill { width: 100%; height: 100%; border-radius: 0; }
-html:has(.renewal-shell.v2-design) .bp-skel-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-html:has(.renewal-shell.v2-design) .bp-skel-metrics .bp-skel-block { height: 64px; border-radius: 14px; }
+html:has(.renewal-shell.v2-design) .bp-skel-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--lds-sp-2, 8px); }
+html:has(.renewal-shell.v2-design) .bp-skel-metrics .bp-skel-block { height: 64px; border-radius: var(--lds-r-lg, 16px); }
 
 @media (prefers-reduced-motion: reduce) {
   html:has(.renewal-shell.v2-design) :is(button, [role="button"], [role="tab"]):active { scale: 1; }
@@ -7484,20 +7484,20 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
 @media (max-width: 1199px) {
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid button.bp-day-cell .bp-day-corner-label.bp-is-holiday,
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid button.bp-day-cell .bp-day-corner-label {
-    font-size: 0.6rem !important;
+    font-size: var(--lds-fs-caption, 12px) !important;
   }
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-anniversary > .bp-day-anniversary-label,
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-ann-range.bp-has-label > .bp-day-anniversary-label {
-    font-size: 0.6rem !important;
+    font-size: var(--lds-fs-caption, 12px) !important;
   }
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell .bp-day-head-row > span {
-    font-size: 10px !important;
+    font-size: var(--lds-fs-caption, 12px) !important;
   }
   html:has(.renewal-shell.v2-design) .bp-dday-strip button > span {
     font-weight: 700 !important;
   }
   html:has(.renewal-shell.v2-design) .bp-renewal-home-summary.bp-bento-grid > :first-child {
-    padding-top: 30px !important;
+    padding-top: var(--lds-sp-8, 32px) !important;
     padding-bottom: 0 !important;
   }
   html:has(.renewal-shell.v2-design) main.bp-app-shell > footer {
@@ -7518,7 +7518,7 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   align-items: stretch !important;
   width: 100% !important;
   min-width: 0;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
 }
 .renewal-shell.v2-design .archive-memory-detail-title-row,
 .renewal-shell.v2-design .archive-memory-detail-date-row {
@@ -7533,7 +7533,7 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   box-sizing: border-box !important;
 }
 .renewal-shell.v2-design .archive-memory-detail-date-row {
-  padding-left: 40px !important;
+  padding-left: var(--lds-sp-10, 40px) !important;
 }
 .renewal-shell.v2-design .archive-memory-detail-title {
   flex: 1 1 auto !important;
@@ -7577,14 +7577,14 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   .renewal-shell.v2-design .v2-photo-bulk-bar {
     max-height: min(72dvh, 560px);
     overflow: auto;
-    padding: 14px 12px 16px !important;
-    gap: 14px !important;
-    border-radius: 16px !important;
+    padding: var(--lds-sp-4, 16px) var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) !important;
+    gap: var(--lds-sp-4, 16px) !important;
+    border-radius: var(--lds-r-lg, 16px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-top {
     flex-direction: column !important;
     align-items: stretch !important;
-    gap: 10px !important;
+    gap: var(--lds-sp-3, 12px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-count {
     flex-wrap: wrap !important;
@@ -7596,10 +7596,10 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-select-all {
     flex: 1 1 100%;
-    min-height: 44px !important;
-    border-radius: 999px !important;
-    padding: 0 14px !important;
-    font-size: 0.95rem !important;
+    min-height: var(--lds-hit, 44px) !important;
+    border-radius: var(--lds-r-full, 999px) !important;
+    padding: 0 var(--lds-sp-4, 16px) !important;
+    font-size: var(--lds-fs-body, 15px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-kbd-hint {
     display: none !important;
@@ -7607,7 +7607,7 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-actions {
     display: grid !important;
     grid-template-columns: 1fr 1fr;
-    gap: 8px !important;
+    gap: var(--lds-sp-2, 8px) !important;
     width: 100%;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-actions > button,
@@ -7615,25 +7615,25 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-tag-input,
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-add,
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-apply {
-    min-height: 44px !important;
+    min-height: var(--lds-hit, 44px) !important;
     height: auto !important;
     box-sizing: border-box;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-actions > button {
     width: 100%;
     justify-content: center;
-    border-radius: 999px !important;
-    padding: 0 12px !important;
+    border-radius: var(--lds-r-full, 999px) !important;
+    padding: 0 var(--lds-sp-3, 12px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-chip-row {
     max-height: none !important;
     overflow: visible !important;
-    gap: 8px !important;
+    gap: var(--lds-sp-2, 8px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-chip {
-    padding: 0 14px !important;
-    border-radius: 999px !important;
-    font-size: 0.95rem !important;
+    padding: 0 var(--lds-sp-4, 16px) !important;
+    border-radius: var(--lds-r-full, 999px) !important;
+    font-size: var(--lds-fs-body, 15px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-input-row {
     flex-direction: column !important;
@@ -7646,20 +7646,20 @@ html:has(.renewal-shell.v2-design) .v2-archive.v2-has-page-header > .places-view
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-tag-input,
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-add,
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-apply {
-    border-radius: 999px !important;
+    border-radius: var(--lds-r-full, 999px) !important;
   }
   .renewal-shell.v2-design .v2-photo-bulk-bar .bulk-apply {
     width: 100%;
     margin-left: 0 !important;
     white-space: normal !important;
     line-height: 1.3;
-    padding: 10px 16px !important;
+    padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) !important;
   }
   .renewal-shell.v2-design .gallery-bulk-tag-panel button,
   .renewal-shell.v2-design .gallery-bulk-tag-panel .form-input,
   .renewal-shell.v2-design .v2-archive-place-assign-bar button {
-    min-height: 44px !important;
-    border-radius: 999px !important;
+    min-height: var(--lds-hit, 44px) !important;
+    border-radius: var(--lds-r-full, 999px) !important;
   }
   .renewal-shell.v2-design .gallery-bulk-tag-panel strong {
     white-space: nowrap;
@@ -7676,14 +7676,14 @@ html:has(.renewal-shell.v2-design) .v2-more .v2-more-list {
   padding: var(--v2-dest-content-pad-y, 12px) var(--v2-dest-content-pad-x, 14px) 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--lds-sp-2, 8px);
 }
 html:has(.renewal-shell.v2-design) .v2-more .v2-more-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 14px;
+  gap: var(--lds-sp-3, 12px);
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
   border-radius: var(--radius-md, 12px);
   background: var(--v2-glass-light-fill, rgba(255,255,255,0.88));
   border: 1px solid var(--v2-glass-light-border, #eceaf5);
@@ -7719,7 +7719,7 @@ html:has(.renewal-shell.v2-design) .v2-more .v2-more-item-label { flex: 1; }
 html:has(.renewal-shell.v2-design) .v2-more .v2-more-item-chevron { color: var(--text-light, #83798f); flex-shrink: 0; }
 html:has(.renewal-shell.v2-design) .v2-more .v2-more-note {
   text-align: center;
-  padding: 4px 20px 20px;
+  padding: var(--lds-sp-1, 4px) var(--lds-sp-5, 20px) var(--lds-sp-5, 20px);
   font-size: var(--v2-fs-xs);
   color: var(--text-muted, #6b6580);
 }
@@ -7749,7 +7749,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-cal-days-grid {
     padding: 0 !important;
     gap: 0 !important;
     border: none !important;
-    border-radius: 8px !important;
+    border-radius: var(--lds-r-md, 10px) !important;
     background: transparent !important;
     display: flex !important;
     align-items: center !important;
@@ -7775,8 +7775,8 @@ html:has(.renewal-shell.v2-design) .gather-like-btn {
   background: transparent;
   color: var(--text-muted, #94A3B8);
   cursor: pointer;
-  padding: 6px;
-  border-radius: 999px;
+  padding: var(--lds-sp-2, 8px);
+  border-radius: var(--lds-r-full, 999px);
   line-height: 0;
   transition: color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
   -webkit-tap-highlight-color: transparent;
@@ -7837,17 +7837,17 @@ html:has(.renewal-shell.v2-design) .memo-card-action-group {
   right: auto !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
   height: 28px !important;
 }
 html:has(.renewal-shell.v2-design) .memo-card-header-row {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
-  gap: 8px !important;
+  gap: var(--lds-sp-2, 8px) !important;
   width: 100% !important;
   min-width: 0 !important;
-  margin-bottom: 8px !important;
+  margin-bottom: var(--lds-sp-2, 8px) !important;
 }
 html:has(.renewal-shell.v2-design) .memo-card-header-row.is-page-layout { margin-bottom: 3px !important; }
 html:has(.renewal-shell.v2-design) .memo-card-header-row .v2-memo-card-title {
@@ -7880,7 +7880,7 @@ html:has(.renewal-shell.v2-design) .memo-card-action-group .memo-card-pin-btn sv
 }
 /* Gallery 링크/파일 cards: room for the top-right heart so it never covers the title. */
 html:has(.renewal-shell.v2-design) .gallery-link-grid .gallery-like-card > :first-child,
-html:has(.renewal-shell.v2-design) .gallery-file-grid .gallery-like-card > :first-child { padding-right: 34px !important; box-sizing: border-box; }
+html:has(.renewal-shell.v2-design) .gallery-file-grid .gallery-like-card > :first-child { padding-right: var(--lds-sp-8, 32px) !important; box-sizing: border-box; }
 html:has(.renewal-shell.v2-design) .gather-like-btn.place-card-like-btn:not(.is-liked) { color: var(--text-light, #94A3B8); }
 
 /* Side menu head: calendar name, then the participant chosen on this device in their own color
@@ -7893,7 +7893,7 @@ html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav-head .b
   font-family: inherit;
   -webkit-appearance: none;
   appearance: none;
-  margin-left: 8px !important;
+  margin-left: var(--lds-sp-2, 8px) !important;
   margin-right: auto;
 }
 html:has(.renewal-shell.v2-design) .renewal-shell.v2-design .bp-side-nav-head .bp-side-nav-brand {
@@ -7923,13 +7923,13 @@ html:has(.renewal-shell.v2-design) .v2-design .bp-hero-zone .bp-dday-toggle-wrap
   padding-bottom: 0 !important;
 }
 html:has(.renewal-shell.v2-design) .v2-design .bp-hero-zone .bp-dday-toggle-wrap:last-child {
-  padding-bottom: 18px !important;
+  padding-bottom: var(--lds-sp-5, 20px) !important;
 }
 html:has(.renewal-shell.v2-design) .v2-design .bp-hero-zone .bp-dday-strip {
-  padding-top: 8px !important;
+  padding-top: var(--lds-sp-2, 8px) !important;
 }
 @media (max-width: 359px) {
-  html:has(.renewal-shell.v2-design) .v2-design .bp-hero-zone .bp-dday-toggle-wrap:last-child { padding-bottom: 10px !important; }
+  html:has(.renewal-shell.v2-design) .v2-design .bp-hero-zone .bp-dday-toggle-wrap:last-child { padding-bottom: var(--lds-sp-3, 12px) !important; }
 }
 
 /* Hourly forecast: today's current hour gets a brand band and brand-coloured icon/labels. */
@@ -7938,7 +7938,7 @@ html:has(.renewal-shell.v2-design) .weather-hourly-now-band {
   top: 0;
   bottom: 0;
   z-index: 0;
-  border-radius: 14px;
+  border-radius: var(--lds-r-lg, 16px);
   background: rgb(var(--a-brand-rgb, 124 47 229) / 0.1);
   box-shadow: inset 0 0 0 1px rgb(var(--a-brand-rgb, 124 47 229) / 0.25);
   pointer-events: none;
@@ -8013,23 +8013,23 @@ html:has(.renewal-shell.v2-design) .bp-mobile-bottom-nav-sender-dot {
    the 40px/20px destination padding on top of its own 12px header padding (52px / 32px). */
 html:has(.renewal-shell.v2-design) .renewal-shell.renewal-shell.v2-design .v2-gallery .gallery-page-scroll,
 html:has(.renewal-shell.v2-design) .renewal-shell.renewal-shell.v2-design .v2-records-media .gallery-page-scroll {
-  padding-top: 4px !important;
+  padding-top: var(--lds-sp-1, 4px) !important;
 }
 /* The gallery's first-load placeholder (before its screen code arrives) takes the page's own
    geometry: toolbar-sized bar 16px under the tabs, then thumbnails with the real grid gap. */
 html:has(.renewal-shell.v2-design) .bp-skel-page.is-gallery {
   padding: 16px var(--v2-dest-content-pad-x, 20px) 28px;
-  gap: 16px;
+  gap: var(--lds-sp-4, 16px);
 }
 html:has(.renewal-shell.v2-design) .bp-skel-page.is-gallery .bp-skel-block.is-tabs { width: 104px; height: 44px; border-radius: var(--radius-md, 12px); }
 html:has(.renewal-shell.v2-design) .bp-skel-page.is-gallery .bp-skel-photo-grid {
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   padding: 0;
 }
-html:has(.renewal-shell.v2-design) .bp-skel-page.is-gallery .bp-skel-thumb { border-radius: 8px; }
+html:has(.renewal-shell.v2-design) .bp-skel-page.is-gallery .bp-skel-thumb { border-radius: var(--lds-r-md, 10px); }
 /* 좋아요 tab: its 내|모두 toggle sits 16px under the tabs like every other gallery toolbar. */
-html:has(.renewal-shell.v2-design) .visit-filter-toggle-mobile.gallery-likes-scope { margin-top: 12px; }
+html:has(.renewal-shell.v2-design) .visit-filter-toggle-mobile.gallery-likes-scope { margin-top: var(--lds-sp-3, 12px); }
 
 
 /* --------------------------------------------------------------------------
@@ -8046,17 +8046,17 @@ html:has(.renewal-shell.v2-design) .admin-settings-modal .admin-settings-save-fo
   z-index: 12 !important;
   background: var(--bg-card) !important;
   border-top: 1px solid var(--v2-card-border, #eceaf5) !important;
-  padding: 12px 16px !important;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px) !important;
   padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)) !important;
   box-sizing: border-box !important;
 }
 html:has(.renewal-shell.v2-design)[data-v2-keyboard] .admin-settings-modal .admin-settings-save-footer {
-  padding-bottom: 12px !important;
+  padding-bottom: var(--lds-sp-3, 12px) !important;
 }
 html:has(.renewal-shell.v2-design) .admin-settings-modal .admin-settings-save-btn {
   width: 100% !important;
   height: 44px !important;
-  min-height: 44px !important;
+  min-height: var(--lds-hit, 44px) !important;
   font-weight: 700 !important;
 }
 
@@ -8068,8 +8068,8 @@ html:has(.renewal-shell.v2-design)[data-v2-keyboard] .date-modal-field-with-acti
   bottom: 0 !important;
   z-index: 6 !important;
   background: var(--bg-card) !important;
-  padding-top: 6px !important;
-  padding-bottom: 6px !important;
+  padding-top: var(--lds-sp-2, 8px) !important;
+  padding-bottom: var(--lds-sp-2, 8px) !important;
   margin-bottom: 0 !important;
   box-shadow: 0 -6px 12px color-mix(in srgb, var(--bg-card) 88%, transparent) !important;
 }
@@ -8103,7 +8103,7 @@ html:has(.renewal-shell.v2-design) .expense-row-delete-btn::before {
   width: 40px !important;
   height: 40px !important;
   transform: translate(-50%, -50%) !important;
-  border-radius: 999px !important;
+  border-radius: var(--lds-r-full, 999px) !important;
   /* Hit area only — no paint change */
   background: transparent !important;
 }
@@ -8143,7 +8143,7 @@ html:has(.renewal-shell.v2-design) .memo-card-share-btn::before,
 html:has(.renewal-shell.v2-design) .memo-card-pin-btn::before,
 html:has(.renewal-shell.v2-design) .gather-like-btn.memo-card-like-btn::before {
   width: 22px !important;
-  border-radius: 8px !important;
+  border-radius: var(--lds-r-md, 10px) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -8450,7 +8450,7 @@ html:has(.renewal-shell.v2-design) .v2-memo-card-wrap .link-preview-card > img {
 }
 html:has(.renewal-shell.v2-design) .v2-memo .link-preview-card > div,
 html:has(.renewal-shell.v2-design) .v2-memo-card-wrap .link-preview-card > div {
-  padding: 8px 10px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) !important;
   max-width: none !important;
   width: 100% !important;
   min-height: 0 !important;

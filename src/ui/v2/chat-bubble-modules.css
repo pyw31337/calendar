@@ -10,7 +10,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--lds-sp-1, 4px);
   width: 100%;
   min-width: 0;
   text-align: left;
@@ -23,11 +23,11 @@
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 800;
   color: #fff;
-  padding: 2px 8px;
-  border-radius: 999px;
+  padding: 2px var(--lds-sp-2, 8px);
+  border-radius: var(--lds-r-full, 999px);
   line-height: 1.35;
   max-width: 100%;
   overflow: hidden;
@@ -40,10 +40,10 @@
 .v2-memo .v2-bubble-surface,
 .v2-design .v2-home-memo-module .v2-bubble-surface {
   background: var(--bg-card);
-  border-radius: 14px;
+  border-radius: var(--lds-r-lg, 16px);
   border: 1px solid var(--v2-card-border, #eceaf5);
   box-shadow: var(--v2-card-shadow, 0 1px 3px rgba(30,27,46,0.04), 0 4px 12px rgba(30,27,46,0.03));
-  padding: 12px 14px;
+  padding: var(--lds-sp-3, 12px) var(--lds-sp-4, 16px);
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
@@ -76,9 +76,9 @@
   gap: 1px;
   border-left: 2.5px solid var(--brand, #7C2FE5);
   background: var(--brand-soft, var(--a-brand-soft, #F3EEFF));
-  border-radius: 0 8px 8px 0;
-  padding: 6px 10px;
-  margin-bottom: 8px;
+  border-radius: 0 var(--lds-r-md, 10px) var(--lds-r-md, 10px) 0;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
+  margin-bottom: var(--lds-sp-2, 8px);
   max-width: 100%;
   cursor: pointer;
   box-sizing: border-box;
@@ -88,7 +88,7 @@
 .v2-chat .v2-reply-quote-author,
 .v2-memo .v2-reply-quote-author,
 .v2-design .v2-home-memo-module .v2-reply-quote-author {
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 800;
   color: var(--brand, #7C2FE5);
 }
@@ -97,7 +97,7 @@
 .v2-chat .v2-reply-quote-text,
 .v2-memo .v2-reply-quote-text,
 .v2-design .v2-home-memo-module .v2-reply-quote-text {
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   color: var(--text-muted, #6B7280);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -108,7 +108,7 @@
 .v2-chat .v2-bubble-meta,
 .v2-memo .v2-bubble-meta,
 .v2-design .v2-home-memo-module .v2-bubble-meta {
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 600;
   color: var(--text-light, #9CA3AF);
   line-height: 1.3;
@@ -119,7 +119,7 @@
 .v2-design .v2-bubble-memo-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--lds-sp-3, 12px);
 }
 
 .v2-design .v2-bubble-memo-list > .v2-bubble-frame {
@@ -129,18 +129,18 @@
 .v2-design .v2-home-memo-bubble .v2-bubble-title {
   display: block;
   font-weight: 800;
-  font-size: 1rem;
+  font-size: var(--lds-fs-lg, 17px);
   line-height: 1.25;
   color: var(--text-main);
-  margin-bottom: 4px;
+  margin-bottom: var(--lds-sp-1, 4px);
 }
 .v2-design .v2-home-memo-bubble > .v2-name-pill { display: none; }
 .v2-design .v2-home-memo-bubble > .v2-bubble-meta { display: none; }
 .v2-design .v2-home-memo-bubble .v2-bubble-surface {
   border: 1px solid var(--v2-card-border, #eceaf5);
-  border-radius: 14px;
+  border-radius: var(--lds-r-lg, 16px);
   box-shadow: var(--v2-card-shadow, 0 1px 3px rgba(30,27,46,0.04), 0 4px 12px rgba(30,27,46,0.03));
-  padding: 14px 16px;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px);
 }
 .v2-design .v2-home-memo-bubble .v2-memo-card-meta {
   display: none;
@@ -148,10 +148,10 @@
 
 .v2-design .v2-home-memo-bubble .v2-bubble-summary {
   display: block;
-  font-size: 0.76rem;
+  font-size: var(--lds-fs-sm, 13px);
   color: var(--text-muted);
   line-height: 1.5;
-  margin-bottom: 10px;
+  margin-bottom: var(--lds-sp-3, 12px);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
@@ -159,25 +159,25 @@
 
 .v2-design .v2-home-memo-bubble .v2-bubble-preview {
   display: flex;
-  gap: 10px;
+  gap: var(--lds-sp-3, 12px);
   background: var(--bg-primary);
-  border-radius: 10px;
-  padding: 10px;
-  margin-bottom: 8px;
+  border-radius: var(--lds-r-md, 10px);
+  padding: var(--lds-sp-3, 12px);
+  margin-bottom: var(--lds-sp-2, 8px);
 }
 
 .v2-design .v2-home-memo-bubble .v2-bubble-preview img {
   width: 52px;
   height: 52px;
-  border-radius: 8px;
+  border-radius: var(--lds-r-md, 10px);
   object-fit: cover;
   flex-shrink: 0;
 }
 .v2-design .v2-home-memo-bubble .v2-bubble-preview-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
+  gap: var(--lds-sp-2, 8px);
+  margin-bottom: var(--lds-sp-2, 8px);
 }
 .v2-design .v2-home-memo-bubble .v2-memo-video-toggle {
   display: inline-flex;
@@ -185,13 +185,13 @@
   justify-content: center;
   width: 100%;
   min-height: 30px;
-  padding: 6px 12px;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--lds-r-md, 10px);
   background: var(--bg-primary);
   color: var(--brand);
   font: inherit;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 700;
   cursor: pointer;
 }
@@ -199,15 +199,15 @@
 .v2-design .v2-home-memo-bubble .v2-bubble-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--lds-sp-1, 4px);
   align-items: center;
-  margin-top: 4px;
+  margin-top: var(--lds-sp-1, 4px);
 }
 
 .v2-design .v2-home-memo-bubble .v2-bubble-tag {
   color: var(--brand);
   font-weight: 700;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-style: normal;
 }
 
@@ -216,24 +216,24 @@
 .v2-design .v2-home-memo-bubble .v2-bubble-comment-preview {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   margin-top: 0;
-  padding: 7px 10px;
-  border-radius: 10px;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px);
+  border-radius: var(--lds-r-md, 10px);
   background: var(--brand-soft, var(--a-brand-soft, #F3EEFF));
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
 }
 .v2-design .v2-home-memo-bubble .v2-bubble-comment-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin-top: 8px;
+  gap: var(--lds-sp-1, 4px);
+  margin-top: var(--lds-sp-2, 8px);
 }
 .v2-design .v2-home-memo-bubble .v2-bubble-comment-list > .v2-bubble-comment-count {
   align-self: flex-start;
   padding-left: 2px;
   color: #8a8798;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 600;
 }
 .v2-design .v2-home-memo-bubble .v2-bubble-comment-author {
@@ -242,7 +242,7 @@
   height: 8px;
   border-radius: 50%;
   display: inline-block;
-  margin-top: 4px;
+  margin-top: var(--lds-sp-1, 4px);
 }
 .v2-design .v2-home-memo-bubble .v2-bubble-comment-text {
   flex: 1;
@@ -257,7 +257,7 @@
   flex-shrink: 0;
   font-style: normal;
   font-weight: 700;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   color: var(--brand);
 }
 
@@ -265,14 +265,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin: 8px 2px 0;
+  gap: var(--lds-sp-2, 8px);
+  margin: var(--lds-sp-2, 8px) 2px 0;
   min-height: 24px;
 }
 .v2-design .v2-home-memo-bubble .v2-bubble-comment-footer > .v2-bubble-comment-count {
   margin-right: auto;
   color: var(--v2-ink-3, #9793a3);
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 500;
 }
 .v2-design .v2-memo .memo-card-comment-count,
@@ -286,7 +286,7 @@
   background: transparent;
   color: var(--brand);
   font: inherit;
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 700;
   padding: 3px 2px;
   cursor: pointer;
@@ -301,10 +301,10 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--lds-sp-2, 8px);
+  margin-top: var(--lds-sp-2, 8px);
   color: var(--v2-ink-3, #9793a3);
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 500;
 }
 .v2-design .v2-memo .memo-card-comment-count,
@@ -323,16 +323,16 @@
   margin-left: 0;
   padding: 3px 2px;
   color: var(--brand);
-  font-size:0.75rem;
+  font-size:var(--lds-fs-caption, 12px);
   font-weight: 700;
 }
 .v2-design .v2-home-memo-bubble .comment-composer .participant-picker-button {
   height: auto !important;
-  padding: 6px 10px !important;
-  font-size:0.75rem !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
 }
 .v2-design .v2-home-memo-bubble .comment-composer-buttons button {
-  font-size:0.75rem !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
 }
 
 /* Memo screen cards wrapped as chat bubbles */
@@ -340,7 +340,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
+  gap: var(--lds-sp-1, 4px);
 }
 
 .v2-memo .v2-memo-card-wrap .v2-bubble-surface, .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-bubble-surface {
@@ -354,7 +354,7 @@
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-bubble-surface > .memo-card-hover,
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-bubble-surface > [class*="memo-card"] {
   box-shadow: var(--v2-card-shadow, 0 1px 3px rgba(30,27,46,0.04), 0 4px 12px rgba(30,27,46,0.03)) !important;
-  border-radius: 14px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   border-left: none !important;
 }
 
@@ -369,15 +369,15 @@
   background: var(--bg-card) !important;
   border: 1px solid var(--v2-card-border, #eceaf5) !important;
   border-left: 1px solid var(--v2-card-border, #eceaf5) !important;
-  border-radius: 14px !important;
+  border-radius: var(--lds-r-lg, 16px) !important;
   box-shadow: var(--v2-card-shadow, 0 1px 3px rgba(30,27,46,0.04), 0 4px 12px rgba(30,27,46,0.03)) !important;
-  padding: 14px 16px !important;
+  padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) !important;
 }
 .v2-memo .v2-memo-card-wrap .v2-memo-card-title,
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-memo-card-title,
 .v2-chat .chat-memo-share-card .v2-memo-card-title,
 .v2-design .chat-memo-share-card .v2-memo-card-title {
-  font-size: 1rem !important;
+  font-size: var(--lds-fs-lg, 17px) !important;
   line-height: 1.25 !important;
   margin-bottom: 0 !important;
   padding-right: 0 !important;
@@ -392,22 +392,22 @@
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-memo-card-body,
 .v2-chat .chat-memo-share-card .v2-memo-card-body,
 .v2-design .chat-memo-share-card .v2-memo-card-body {
-  font-size: .76rem !important;
+  font-size: var(--lds-fs-sm, 13px) !important;
   color: var(--v2-ink-2, #6b6580) !important;
   line-height: 1.5 !important;
-  margin-bottom: 10px !important;
+  margin-bottom: var(--lds-sp-3, 12px) !important;
 }
 .v2-memo .v2-memo-card-wrap .v2-memo-card-tags,
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-memo-card-tags,
 .v2-chat .chat-memo-share-card .v2-memo-card-tags,
 .v2-design .chat-memo-share-card .v2-memo-card-tags {
-  gap: 5px !important;
-  margin-top: 4px !important;
+  gap: var(--lds-sp-1, 4px) !important;
+  margin-top: var(--lds-sp-1, 4px) !important;
 }
 .v2-design .v2-memo .bp-memo-grid {
   padding: var(--v2-dest-content-pad-y, 8px) var(--v2-dest-content-pad-x, 16px) 96px !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 16px !important;
+  gap: var(--lds-sp-4, 16px) !important;
 }
 .v2-memo .v2-memo-card-wrap .v2-memo-card-tags > .memo-card-comment-toggle,
 .v2-design .date-modal-memo-list .v2-memo-card-tags > .memo-card-comment-toggle,
@@ -431,23 +431,23 @@
 .v2-chat .chat-memo-share-card .comment-composer .participant-picker-button,
 .v2-design .chat-memo-share-card .comment-composer .participant-picker-button {
   height: auto !important;
-  padding: 6px 10px !important;
-  font-size:0.75rem !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
 }
 .v2-design .v2-memo .comment-composer-buttons button,
 .v2-design .v2-home-memo-module .comment-composer-buttons button,
 .v2-chat .chat-memo-share-card .comment-composer-buttons button,
 .v2-design .chat-memo-share-card .comment-composer-buttons button {
-  font-size:0.75rem !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
 }
 .v2-memo .v2-memo-card-wrap .v2-memo-card-tags > button:not(.memo-card-comment-toggle),
 .v2-design .date-modal-memo-list .v2-memo-card-tags > button:not(.memo-card-comment-toggle),
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-memo-card-tags > button:not(.memo-card-comment-toggle) {
-  border-radius: 999px;
+  border-radius: var(--lds-r-full, 999px);
   background: var(--brand-soft, var(--a-brand-soft, #f3eeff)) !important;
   color: var(--brand, #7c2fe5) !important;
-  padding: 3px 8px !important;
-  font-size:0.75rem !important;
+  padding: 3px var(--lds-sp-2, 8px) !important;
+  font-size:var(--lds-fs-caption, 12px) !important;
   font-weight: 700 !important;
 }
 .v2-memo .v2-memo-card-wrap .v2-memo-author-pill,
@@ -476,7 +476,7 @@
 .v2-memo .v2-memo-card-wrap .v2-memo-card-comments,
 .v2-design .date-modal-memo-list .v2-memo-card-comments,
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-memo-card-comments {
-  margin-top: 8px !important;
+  margin-top: var(--lds-sp-2, 8px) !important;
   padding-top: 0 !important;
   border-top: 0 !important;
 }
@@ -484,9 +484,9 @@
 .v2-design .date-modal-memo-list .v2-memo-card-comments > div,
 .v2-design .v2-home-memo-module .v2-memo-card-wrap .v2-memo-card-comments > div {
   background: var(--brand-soft, var(--a-brand-soft, #f3eeff));
-  border-radius: 10px !important;
+  border-radius: var(--lds-r-md, 10px) !important;
   border-top: 0 !important;
-  padding: 7px 10px !important;
+  padding: var(--lds-sp-2, 8px) var(--lds-sp-3, 12px) !important;
 }
 @media (max-width: 1240px) {
   .v2-design .v2-memo .bp-memo-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
@@ -504,5 +504,5 @@
 .v2-memo .bp-memo-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: var(--lds-sp-4, 16px);
 }

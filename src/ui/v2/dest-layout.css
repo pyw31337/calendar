@@ -123,7 +123,7 @@
 .v2-design .v2-dest-controls {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--lds-sp-2, 8px);
   overflow-x: auto;
   padding: var(--v2-dest-content-pad-y) var(--v2-dest-content-pad-x) 10px !important;
   box-sizing: border-box;
