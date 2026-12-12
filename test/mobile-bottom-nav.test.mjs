@@ -35,7 +35,7 @@ test('mobile bottom nav css contracts in dest-chrome-late.css', () => {
   assert.match(css, /padding-bottom:\s*env\(safe-area-inset-bottom,\s*0px\)\s*!important;/);
   assert.match(css, /background:\s*var\(--bg-card\)\s*!important;/);
   assert.match(css, /border-top:\s*none\s*!important;/);
-  assert.match(css, /border-radius:\s*24px 24px 0 0\s*!important;/);
+  assert.match(css, /border-radius:\s*(?:24px 24px|var\(--lds-r-xl,\s*24px\) var\(--lds-r-xl,\s*24px\)) 0 0\s*!important;/);
 
   // 3. Desktop hides bottom nav
   assert.match(css, /@media \(min-width: 1200px\) \{[\s\S]*\.v2-design \.bp-mobile-bottom-nav \{\s*display:\s*none\s*!important;\s*\}\s*\}/);
