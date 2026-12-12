@@ -1,7 +1,7 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "calendar-20261211T091820Z",
-  "observed_at": "2026-12-11T09:18:20.080987+00:00",
+  "run_id": "calendar-20261212T094712Z",
+  "observed_at": "2026-12-12T09:47:12.560713+00:00",
   "service_id": "calendar",
   "source": "persisted_calendar_data+analysis",
   "stages": {
@@ -31,8 +31,8 @@
     "increment": 0,
     "previous_records": 7390,
     "calendar_items": 7328,
-    "upcoming": 4003,
-    "expired": 3205,
+    "upcoming": 3931,
+    "expired": 3277,
     "duplicates": 68,
     "analysis_issues": 7
   },
@@ -41,7 +41,7 @@
   },
   "analysis": {
     "schema": "lets_calendar_analysis_v1",
-    "generated_at": "2026-12-11T09:18:20.402353+00:00",
+    "generated_at": "2026-12-12T09:47:12.793922+00:00",
     "metrics_count": 3,
     "quality": {
       "issue_count": 7,
@@ -50,8 +50,8 @@
           "severity": "low",
           "key": "expired-culture-performances.json",
           "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-          "detail": "3176건 / 앞으로 열리는 3523건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-          "count": 3176
+          "detail": "3246건 / 앞으로 열리는 3453건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+          "count": 3246
         },
         {
           "severity": "low",
@@ -64,8 +64,8 @@
           "severity": "low",
           "key": "expired-culture-sports.json",
           "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-          "detail": "9건 / 앞으로 열리는 396건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-          "count": 9
+          "detail": "11건 / 앞으로 열리는 394건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+          "count": 11
         },
         {
           "severity": "low",
@@ -100,8 +100,8 @@
     "sections": {
       "feeds": {
         "records": 7328,
-        "upcoming": 4003,
-        "expired": 3205,
+        "upcoming": 3931,
+        "expired": 3277,
         "by_feed": [
           {
             "file": "culture-performances.json",
@@ -109,11 +109,11 @@
             "records": 6816,
             "generated_at": "2026-12-10T00:23:20.144Z",
             "declared_count": 6816,
-            "expired": 3176,
-            "ending_today": 70,
-            "ending_within_7d": 800,
+            "expired": 3246,
+            "ending_today": 235,
+            "ending_within_7d": 952,
             "undated": 117,
-            "upcoming": 3523,
+            "upcoming": 3453,
             "by_genre": [
               {
                 "key": "classic_tradition",
@@ -193,7 +193,7 @@
             "generated_at": "2026-12-10T00:23:20.256Z",
             "declared_count": 48,
             "expired": 18,
-            "ending_today": 0,
+            "ending_today": 2,
             "ending_within_7d": 3,
             "undated": 0,
             "upcoming": 30,
@@ -247,11 +247,11 @@
             "records": 405,
             "generated_at": "2026-12-10T00:23:20.285Z",
             "declared_count": 405,
-            "expired": 9,
-            "ending_today": 2,
-            "ending_within_7d": 29,
+            "expired": 11,
+            "ending_today": 5,
+            "ending_within_7d": 32,
             "undated": 0,
-            "upcoming": 396,
+            "upcoming": 394,
             "by_genre": [
               {
                 "key": "basketball",
