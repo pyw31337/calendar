@@ -256,8 +256,8 @@ counts['generator mapping'] += 1
 p.write_text(s)
 
 exact(E / 'scripts/check-design-rules.mjs', [
-    (r"if (!/font-size:\\s*(0\\.88rem|1rem|16px)/.test(css)) {",
-     r"if (!/font-size:\\s*(0\\.88rem|1rem|16px|max\\(16px|var\\(--lds-(input-fs|fs-lg))/.test(css)) {", 1),
+    (r"if (!/font-size:\s*(0\.88rem|1rem|16px)/.test(css)) {",
+     r"if (!/font-size:\s*(0\.88rem|1rem|16px|max\(16px|var\(--lds-(input-fs|fs-lg))/.test(css)) {", 1),
 ], 'design guard token form')
 
 for k in sorted(counts):
