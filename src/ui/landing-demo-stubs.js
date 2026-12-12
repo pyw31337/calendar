@@ -104,8 +104,8 @@ export function DemoLightboxStub() {
 // categories: 데모 지출 카테고리 배열 (buildDemoData().expenseCategories).
 export function installDemoStubs(categories = []) {
   const deps = (window.GATHER_UI_DEPS = window.GATHER_UI_DEPS || {});
-  const utils = (window.GATHER_APP_UTILS = window.GATHER_APP_UTILS || {});
-  const put = (obj, key, fn) => { if (typeof obj[key] !== 'function') obj[key] = fn; };
+  const utils = window.GATHER_APP_UTILS || {}; // GATHER_APP_UTILS는 Object.freeze된 객체라 없는 키를 추가하면 던진다. 없을 때 window에 빈 객체를 만들면 모듈이 캡처해 실제 utils를 놓칠 수 있어 만들지 않는다.
+  const put = (obj, key, fn) => { if (typeof obj[key] !== 'function' && Object.isExtensible(obj)) obj[key] = fn; }; // 데모 컴포넌트는 GATHER_UI_DEPS를 호출 시점에 읽으므로 스텁은 deps에만 채우면 되고, utils는 확장 가능할 때만 채운다.
 
   // 달력/날짜 모달이 찾는 브리지 (ui-calendar-core.js, ui-date-modal.js)
   put(deps, 'getActiveParticipants', demoGetActiveParticipants);
@@ -140,5 +140,5 @@ export function installDemoStubs(categories = []) {
 
   // 라이트박스 스텁 (없으면 PhotoGallery 클릭 시 크래시 가능)
   const comps = (window.GATHER_UI_COMPONENTS = window.GATHER_UI_COMPONENTS || {});
-  if (typeof comps.Lightbox !== 'function') comps.Lightbox = DemoLightboxStub;
+  if (typeof comps.Lightbox !== 'function' && Object.isExtensible(comps)) comps.Lightbox = DemoLightboxStub;
 }
