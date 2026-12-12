@@ -71,15 +71,15 @@ for (const [name, scope, output] of [
     if (decl.prop === 'font-size') {
       decl.value = decl.value.replace(/([0-9]*\.[0-9]+|[0-9]+)rem\b/g, (m, v) =>
         FS_REM[v] ? `var(--lds-${FS_NAME[FS_REM[v]]}, ${FS_REM[v]}px)` : m);
-      decl.value = decl.value.replace(/(?<![0-9.\-])(10|11|12|12\.5|13|13\.5|14|14\.5|15|15\.5|16|16\.5|17|18|19|20|21|22|24|28|32)px\b/g,
+      decl.value = decl.value.replace(/(?<![0-9.-])(10|11|12|12\.5|13|13\.5|14|14\.5|15|15\.5|16|16\.5|17|18|19|20|21|22|24|28|32)px\b/g,
         (m, v) => { const px = { 10: 12, 11: 12, 12: 12, '12.5': 12, 13: 13, '13.5': 13, 14: 15, '14.5': 15, 15: 15, '15.5': 15,
           16: 17, '16.5': 17, 17: 17, 18: 17, 19: 20, 20: 20, 21: 20, 22: 24, 24: 24, 28: 32, 32: 32 }[v];
           const name = px === 32 ? 'fs-h1' : FS_NAME[px]; return `var(--lds-${name}, ${px}px)`; });
     } else if (/^(margin|padding)(-|$)|^(row-|column-)?gap$/.test(decl.prop)) {
-      decl.value = decl.value.replace(/(?<![0-9.\-])([0-9]+(?:\.[0-9]+)?)px\b/g, (m, v) =>
+      decl.value = decl.value.replace(/(?<![0-9.-])([0-9]+(?:\.[0-9]+)?)px\b/g, (m, v) =>
         SP[v] ? `var(--lds-${SP_NAME[SP[v]]}, ${SP[v]}px)` : m);
     } else if (decl.prop === 'border-radius') {
-      decl.value = decl.value.replace(/(?<![0-9.\-])([0-9]+(?:\.[0-9]+)?)px\b/g, (m, v) =>
+      decl.value = decl.value.replace(/(?<![0-9.-])([0-9]+(?:\.[0-9]+)?)px\b/g, (m, v) =>
         RADIUS[v] ? `var(--lds-${R_NAME[RADIUS[v]]}, ${RADIUS[v]}px)` : m);
     } else if (decl.prop === 'font-weight' && decl.value.trim() === '900') {
       decl.value = decl.value.replace('900', '800');
