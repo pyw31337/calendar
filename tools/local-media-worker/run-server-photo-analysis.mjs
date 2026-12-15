@@ -87,65 +87,30 @@ async function timedRequest(url, options = {}, label = 'Network request', consum
   }
 }
 
-function decodeFirestoreValue(value) {
-  if (!value || typeof value !== 'object') return null;
-  if ('stringValue' in value) return String(value.stringValue || '');
-  if ('integerValue' in value) return Number(value.integerValue) || 0;
-  if ('doubleValue' in value) return Number(value.doubleValue) || 0;
-  if ('booleanValue' in value) return Boolean(value.booleanValue);
-  if ('nullValue' in value) return null;
-  if ('timestampValue' in value) return String(value.timestampValue || '');
-  if ('arrayValue' in value) return (value.arrayValue?.values || []).map(decodeFirestoreValue);
-  if ('mapValue' in value) return Object.fromEntries(Object.entries(value.mapValue?.fields || {}).map(([key, child]) => [key, decodeFirestoreValue(child)]));
-  return null;
-}
-
-function decodeDocument(document) {
-  return Object.fromEntries(Object.entries(document?.fields || {}).map(([key, value]) => [key, decodeFirestoreValue(value)]));
-}
-
-async function firestoreGet(url) {
-  return timedRequest(url, { headers: { Accept: 'application/json' } }, 'Firestore read', async response => {
-    if (response.status === 404) return null;
-    if (!response.ok) throw new Error(`Firestore request failed: ${response.status}`);
-    return response.json();
-  });
-}
-
-function firestoreRunQueryUrl(project, calendar) {
-  return `https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/calendars/cal_${calendar}:runQuery`;
-}
-
-async function fetchRevision(args) {
-  const doc = await firestoreGet(`https://firestore.googleapis.com/v1/projects/${args.project}/databases/(default)/documents/calendars/cal_${args.calendar}/photoIndexMeta/summary`);
-  const fields = decodeDocument(doc);
-  return String(fields.revision || '');
-}
-
-async function fetchCalendar(args) {
-  const doc = await firestoreGet(`https://firestore.googleapis.com/v1/projects/${args.project}/databases/(default)/documents/calendars/cal_${args.calendar}`);
-  const calendar = decodeDocument(doc)?.calendar || {};
-  // Places moved to a canonical subcollection. The root's legacy copy alone misses new names
-  // and aliases. Read only small identity/GPS fields, never the places' photo arrays.
-  const result = await timedRequest(firestoreRunQueryUrl(args.project, args.calendar), {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: {
-      from: [{ collectionId: 'places' }],
-      select: { fields: ['name', 'title', 'alias', 'aliases', 'lat', 'lng', 'latitude', 'longitude', 'updatedAt', 'deletedAt', 'removedAt', 'isDeleted'].map(fieldPath => ({ fieldPath })) },
-      limit: 501
-    } })
-  }, 'Place identity query', async response => {
-    if (!response.ok) throw new Error(`Place identity query failed: ${response.status}`);
-    return response.json();
-  });
-  const documents = (Array.isArray(result) ? result : []).filter(row => row.document).map(row => row.document);
-  if (documents.length > 500) throw new Error('Place identity context exceeds bounded analysis limit');
-  const places = new Map((Array.isArray(calendar.places) ? calendar.places : Object.values(calendar.places || {}))
-    .filter(Boolean).map((place, index) => [place.id || `legacy_${index}`, place]));
-  documents.forEach(document => {
-    const place = { ...decodeDocument(document), id: document.name.split('/').pop() };
-    places.set(place.id, place);
-  });
-  return { ...calendar, places: [...places.values()].filter(place => !place.deletedAt && !place.removedAt && !place.isDeleted) };
+// The canonical photo index is no longer readable with an unauthenticated Firestore call: the
+// production rules answer 403 to anything that is not a signed-in calendar member, and the launchd
+// worker is not one. The worker therefore reads its bounded page, revision and calendar context
+// from listMediaAnalysisCandidates, which is guarded by the same worker token the upload uses.
+async function fetchCandidatePage(args, token, cursor) {
+  const { response, payload } = await timedRequest(workerFunctionUrl(args, 'listMediaAnalysisCandidates'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+    body: JSON.stringify({
+      calendarId: args.calendar,
+      limit: args.max,
+      cursor: cursor?.id ? { updatedAt: Number(cursor.updatedAt) || 0, id: String(cursor.id) } : null
+    })
+  }, 'Candidate fetch', async response => ({ response, payload: await response.json().catch(() => null) }));
+  if (!response.ok || !payload?.ok) throw new Error(payload?.message || `Candidate fetch failed: ${response.status}`);
+  const rows = Array.isArray(payload.rows) ? payload.rows : [];
+  // A row without an id cannot be paged on, so drop it rather than pin the cursor to it forever.
+  return {
+    revision: String(payload.revision || ''),
+    calendar: payload.context && typeof payload.context === 'object' ? payload.context : {},
+    rows: rows.filter(row => row && typeof row.id === 'string' && row.data && typeof row.data === 'object')
+      .map(row => ({ name: row.id, data: row.data })),
+    hasMore: payload.hasMore === true
+  };
 }
 
 function workerFunctionUrl(args, functionName) {
@@ -204,36 +169,6 @@ function calibratedTags(insight, calibration) {
     }
   }
   return Array.from(candidates.entries()).sort((left, right) => right[1] - left[1]).map(([tag]) => tag).slice(0, 5);
-}
-
-async function fetchPhotoRows(args, cursor) {
-  const query = {
-    from: [{ collectionId: 'photoIndex' }],
-    orderBy: [
-      { field: { fieldPath: 'updatedAt' }, direction: 'ASCENDING' },
-      { field: { fieldPath: '__name__' }, direction: 'ASCENDING' }
-    ],
-    limit: args.max
-  };
-  if (cursor?.updatedAt && cursor?.name) {
-    query.startAt = {
-      values: [{ integerValue: String(cursor.updatedAt) }, { referenceValue: cursor.name }],
-      before: false
-    };
-  }
-  const rows = await timedRequest(firestoreRunQueryUrl(args.project, args.calendar), {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ structuredQuery: query })
-  }, 'Firestore photo-index query', async response => {
-    if (!response.ok) {
-      const detail = (await response.text().catch(() => '')).trim().replace(/\s+/g, ' ').slice(0, 240);
-      throw new Error(`Photo index query failed: ${response.status}${detail ? ` ${detail}` : ''}`);
-    }
-    return response.json();
-  });
-  return (Array.isArray(rows) ? rows : []).filter(row => row?.document).map(row => ({
-    name: row.document.name,
-    data: decodeDocument(row.document)
-  }));
 }
 
 function shell(command, args) {
@@ -371,7 +306,16 @@ async function main() {
   const cumulative = current.analysisStats && typeof current.analysisStats === 'object' ? current.analysisStats : {};
   const legacyLookHashes = Object.keys(assetVersions).length ? null : (current.lookHashes && typeof current.lookHashes === 'object' ? current.lookHashes : null);
   const baselineLedgerSize = Math.max(Object.keys(assetVersions).length, Number(cumulative.ledgerSize) || 0, legacyLookHashes ? Object.keys(legacyLookHashes).length : 0);
-  const [revision, token] = await Promise.all([fetchRevision(args), readWorkerToken(args.tokenService, args.tokenAccount)]);
+  const token = await readWorkerToken(args.tokenService, args.tokenAccount);
+  // A cursor written by the Firestore-era worker holds the full resource name; accept both shapes
+  // so a Mac that already has progress does not restart the whole index after this upgrade.
+  const savedCursorId = String(current.cursor?.id || String(current.cursor?.name || '').split('/').pop() || '')
+    .replace(/[^A-Za-z0-9_-]/g, '');
+  const cursor = savedCursorId && Number.isFinite(Number(current.cursor?.updatedAt))
+    ? { updatedAt: Number(current.cursor.updatedAt), id: savedCursorId } : null;
+  // One authenticated call carries the revision, the bounded photo page and the calendar context.
+  const page = await fetchCandidatePage(args, token, cursor);
+  const revision = page.revision;
   const now = Date.now();
   const runId = `macos_${args.calendar}_${kstDateStamp(new Date(now))}`;
   // A completed revision can skip image downloads, but it must still heartbeat the server.  This
@@ -400,14 +344,14 @@ async function main() {
     await writeFile(outputPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
     return;
   }
-  const [calendar, rows, calibrationSignals] = await Promise.all([
-    fetchCalendar(args),
-    fetchPhotoRows(args, current.cursor),
+  const [calendar, calibrationSignals] = await Promise.all([
+    Promise.resolve(page.calendar),
     fetchCalibration(args, token).catch(error => {
       console.warn('Calibration unavailable; using base Vision suggestions:', String(error?.message || error));
       return [];
     })
   ]);
+  const rows = page.rows;
   const calibration = buildCalibration(calibrationSignals);
   const tempRoot = join(tmpdir(), `moyeora-analysis-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   await mkdir(tempRoot, { recursive: true });
@@ -498,7 +442,7 @@ async function main() {
     stats: analysisStats
   });
   const last = rows.at(-1);
-  const pageMayHaveMore = rows.length === args.max;
+  const pageMayHaveMore = page.hasMore || rows.length === args.max;
   const mustRetrySamePage = retryableFailure;
   state.calendars = {
     ...(state.calendars || {}),
@@ -508,8 +452,8 @@ async function main() {
       revision: (pageMayHaveMore || mustRetrySamePage) ? (current.revision || '') : revision,
       pendingRevision: (pageMayHaveMore || mustRetrySamePage) ? revision : '',
       cursor: mustRetrySamePage
-        ? (current.cursor || null)
-        : (last ? { updatedAt: Number(last.data.updatedAt) || 0, name: last.name } : current.cursor || null),
+        ? cursor
+        : (last ? { updatedAt: Number(last.data.updatedAt) || 0, id: String(last.name) } : current.cursor || null),
       failures: nextFailures,
       lookHashes,
       assetVersions,
