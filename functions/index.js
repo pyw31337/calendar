@@ -14,7 +14,7 @@ const seoulTriggerFunctions = seoulFunctions;
 const { defineString, defineSecret } = require('firebase-functions/params');
 const { initializeApp } = require('firebase-admin/app');
 const { getAuth } = require('firebase-admin/auth');
-const { getFirestore, FieldValue } = require('firebase-admin/firestore');
+const { getFirestore, FieldValue, FieldPath } = require('firebase-admin/firestore');
 const { getStorage } = require('firebase-admin/storage');
 const photoCommentItems = require('./photo-comment-items');
 const crypto = require('crypto');
@@ -29,6 +29,7 @@ const photoTombstones = require('./photo-tombstones');
 const { buildKakaoLocationTags, appendLocationTags } = require('./photo-location-tags');
 const { completeAnalysisLocationTags, completeAnalysisFaceTags } = require('./media-auto-tags');
 const { MAX_BATCH_ITEMS, MAX_TAGS, faceName, sanitizeAnalysisItem, sanitizeFaceItem, sanitizeSimilarGroups, stableAnalysisId, summarize } = require('./media-analysis');
+const { buildCalendarContext } = require('./media-analysis-candidates');
 const { buildBrief, isEmailDeliveryConfigured, isNaverSmtpConfigured } = require('./media-analysis-brief');
 const { collectMediaBriefCalendars } = require('./media-analysis-brief-data');
 const { activityWindow, findLastSentBriefDateKey, collectDailyActivity } = require('./daily-activity-digest');
@@ -3259,6 +3260,72 @@ exports.recordFaceFeedback = seoulFunctions().runWith({
 
 // The local Mac receives only compact, user-reviewed calibration signals. The same worker secret
 // used for ingestion is required; no browser can enumerate this private feedback collection.
+// The local Mac worker used to read the canonical photo index straight from Firestore with an
+// unauthenticated REST call. That stopped working when production rules began requiring a signed
+// in calendar member (the worker runs outside Firebase Auth), so the migration to letscalendar-app
+// left the analysis pipeline unable to read its own input. This endpoint gives the worker the same
+// bounded page plus the small calendar context its classifier needs, behind the worker token it
+// already holds. It never returns photo bytes (the worker downloads those from Storage) and it
+// cannot write anything: the only writer stays ingestMediaAnalysis.
+const MEDIA_WORKER_CONTEXT_PLACES_LIMIT = 501;
+const MEDIA_WORKER_CONTEXT_MEETINGS_LIMIT = 501;
+const MEDIA_WORKER_CANDIDATE_LIMIT = 100;
+
+exports.listMediaAnalysisCandidates = seoulFunctions().runWith({
+  timeoutSeconds: 60,
+  memory: '256MB',
+  secrets: [MEDIA_WORKER_TOKEN]
+}).https.onRequest(async (req, res) => {
+  setAdminCorsHeaders(res);
+  if (req.method === 'OPTIONS') { res.status(204).send(''); return; }
+  if (req.method !== 'POST') { res.status(405).json({ ok: false, message: 'Method not allowed' }); return; }
+  if (!hasValidMediaWorkerToken(req)) { res.status(401).json({ ok: false, message: 'Worker authorization failed' }); return; }
+  const calendarId = String(req.body?.calendarId || '');
+  if (!CALENDAR_ID_RE.test(calendarId)) { res.status(400).json({ ok: false, message: 'Invalid calendar' }); return; }
+  const limit = Math.max(1, Math.min(MEDIA_WORKER_CANDIDATE_LIMIT, Math.round(Number(req.body?.limit) || MEDIA_WORKER_CANDIDATE_LIMIT)));
+  const cursor = req.body?.cursor && typeof req.body.cursor === 'object' ? req.body.cursor : null;
+  const cursorUpdatedAt = Number(cursor?.updatedAt);
+  const cursorId = String(cursor?.id || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200);
+  if (!(await checkProxyRateLimit('mediaAnalysisCandidates', req.ip, 60 * 1000, 120))) {
+    res.status(429).json({ ok: false, message: 'Too many candidate requests' });
+    return;
+  }
+  try {
+    const db = getFirestore();
+    const calendarRef = db.collection('calendars').doc(`cal_${calendarId}`);
+    const [calendarSnap, placesSnap, meetingsSnap, revisionSnap] = await Promise.all([
+      calendarRef.get(),
+      calendarRef.collection('places').limit(MEDIA_WORKER_CONTEXT_PLACES_LIMIT).get(),
+      calendarRef.collection('confirmedMeetings').orderBy(FieldPath.documentName(), 'desc').limit(MEDIA_WORKER_CONTEXT_MEETINGS_LIMIT).get(),
+      calendarRef.collection('photoIndexMeta').doc('summary').get()
+    ]);
+    if (!calendarSnap.exists) { res.status(404).json({ ok: false, message: 'Calendar not found' }); return; }
+    const calendar = calendarSnap.data()?.calendar || {};
+    const photoIndex = calendarRef.collection('photoIndex');
+    // Same order the worker used directly: oldest change first, document id as the tie-break so a
+    // page boundary can never skip or repeat a row.
+    let query = photoIndex.orderBy('updatedAt', 'asc').orderBy(FieldPath.documentName(), 'asc').limit(limit + 1);
+    if (cursorId && Number.isFinite(cursorUpdatedAt)) query = query.startAfter(cursorUpdatedAt, photoIndex.doc(cursorId));
+    const rowsSnap = await query.get();
+    const hasMore = rowsSnap.docs.length > limit;
+    const rows = rowsSnap.docs.slice(0, limit).map(doc => ({ id: doc.id, data: doc.data() || {} }));
+    const places = placesSnap.docs.map(doc => ({ ...(doc.data() || {}), id: doc.id }));
+    const meetings = meetingsSnap.docs.map(doc => ({ ...(doc.data() || {}), date: doc.id, id: doc.id }));
+    res.status(200).json({
+      ok: true,
+      calendarId,
+      revision: String(revisionSnap.data()?.revision || ''),
+      hasMore,
+      context: buildCalendarContext({ calendar: { ...calendar, id: calendar.id || calendarId }, places, meetings }),
+      rows,
+      generatedAt: Date.now()
+    });
+  } catch (error) {
+    console.error('listMediaAnalysisCandidates failed:', error);
+    res.status(500).json({ ok: false, message: 'Candidate read failed' });
+  }
+});
+
 exports.getMediaAnalysisCalibration = seoulFunctions().runWith({
   timeoutSeconds: 30,
   memory: '256MB',

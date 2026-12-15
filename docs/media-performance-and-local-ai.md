@@ -74,6 +74,25 @@ Cloud Run/Ollama 같은 외부 또는 네트워크 모델은 한국어 설명 �
 - 서버로 전송하는 것은 자산 키와 분석 결과 메타데이터뿐이다. 사진 바이트는 Storage에 이미 있는
   원본을 그대로 참조한다.
 
+### 읽기 경로 (2026-12-15 수정)
+
+워커는 한동안 Firestore REST로 `photoIndex`를 직접 읽었다. 그 읽기는 인증이 없어서,
+캘린더 읽기를 로그인한 구성원으로 제한한 운영 규칙(`firestore.rules`의 `isCalendarDoc`) 아래에서는
+403이 된다. `letscalendar-app` 이관 뒤 워커가 조용히 멈춘 이유가 이것이었다.
+
+이제 읽기는 `ingestMediaAnalysis`와 같은 워커 토큰으로 보호되는
+`listMediaAnalysisCandidates` (asia-northeast3)가 담당한다. 한 번의 호출로 다음을 돌려준다.
+
+- `photoIndexMeta/summary`의 `revision` (변경 없음 판정용)
+- `updatedAt`·문서 ID 순으로 자른 `photoIndex` 한 페이지(최대 100건)와 `hasMore`
+- 분류기가 실제로 쓰는 캘린더 문맥만: 참여자 이름, 인물 태그, 장소 이름·좌표, 일정 제목·날짜
+  (`functions/media-analysis-candidates.js`). 사진 배열·메모·가용 날짜·활동 로그는 보내지 않는다.
+
+이 엔드포인트는 읽기 전용이며 사진 바이트를 돌려주지 않는다. 쓰기는 계속 `ingestMediaAnalysis`
+하나뿐이다. `functions:secrets:set MOYEORA_MEDIA_WORKER_TOKEN`으로 토큰을 새로 넣은 뒤에는
+`firebase deploy --only functions:ingestMediaAnalysis,functions:listMediaAnalysisCandidates`로
+두 함수를 함께 배포해야 새 토큰 버전이 두 경로에 동시에 붙는다.
+
 ### 실제 설치
 
 ```bash
