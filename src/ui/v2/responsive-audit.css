@@ -981,25 +981,25 @@ html:has(.renewal-shell.v2-design) .modal-overlay .confirm-dialog-actions {
  * surface; destination pages get theirs from --v2-dest-content-pad-x
  * (24px / 48px) in dest-layout.css. */
 @media (max-width: 767px) {
-  .renewal-shell-main.is-calendar > .calendar-card,
-  .renewal-shell-main.is-calendar .renewal-home-summary-section:not(.is-gallery),
-  .renewal-shell-main.is-calendar .bento-card:not(.gallery-bleed),
-  .renewal-home-hero .dday-toggle-wrap,
-  .renewal-home-hero .dday-strip,
-  .renewal-shell-main.is-calendar .bento-card.gallery-bleed .bento-card-head,
-  .renewal-shell-main.is-calendar .renewal-home-summary-section.is-gallery .renewal-home-summary-heading,
-  .renewal-home-footer {
+  .v2-design .renewal-shell-main.is-calendar > .calendar-card,
+  .v2-design .renewal-shell-main.is-calendar .renewal-home-summary-section:not(.is-gallery),
+  .v2-design .renewal-shell-main.is-calendar .bento-card:not(.gallery-bleed),
+  .v2-design .renewal-home-hero .dday-toggle-wrap,
+  .v2-design .renewal-home-hero .dday-strip,
+  .v2-design .renewal-shell-main.is-calendar .bento-card.gallery-bleed .bento-card-head,
+  .v2-design .renewal-shell-main.is-calendar .renewal-home-summary-section.is-gallery .renewal-home-summary-heading,
+  .v2-design .renewal-home-footer {
     padding-left: var(--lds-sp-5, 20px) !important;
     padding-right: var(--lds-sp-5, 20px) !important;
   }
 }
 @media (min-width: 1200px) {
-  .renewal-shell-main.is-calendar > .renewal-home-summary {
+  .v2-design .renewal-shell-main.is-calendar > .renewal-home-summary {
     box-sizing: border-box !important;
     padding-left: var(--lds-sp-6, 24px) !important;
     padding-right: var(--lds-sp-6, 24px) !important;
   }
-  .renewal-shell-main.is-calendar > .renewal-home-hero {
+  .v2-design .renewal-shell-main.is-calendar > .renewal-home-hero {
     max-width: min(1180px, calc(100% - 48px)) !important;
   }
 }
