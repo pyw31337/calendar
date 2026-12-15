@@ -1475,6 +1475,11 @@ body:has(.v2-design) .v2-avail-drag-ghost {
     padding: var(--lds-sp-4, 16px) var(--lds-sp-4, 16px) !important;
     border-radius: var(--lds-r-lg, 16px) !important;
   }
+  /* reference-home.css gives the gallery card 24px at >=1200px, which is more specific than the
+     16px above and pushed its title 8px lower than the chat/memo/places cards in the same row. */
+  .v2-design .bp-bento-card.bp-gallery-bleed {
+    padding: var(--lds-sp-4, 16px) !important;
+  }
   .v2-design .bp-bento-card-title {
     font-size:var(--lds-fs-caption, 12px);
     letter-spacing: 0.06em;
