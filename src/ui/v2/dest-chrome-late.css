@@ -3841,6 +3841,12 @@ html:has(.renewal-shell.v2-design) .global-search-page-card > .underline-tabs {
 @media (min-width: 1200px) {
   html:has(.renewal-shell.v2-design) .renewal-shell.v2-design {
     --v2-side-nav-width: 280px;
+    /* The pane's margin-left below is the ONLY inset. viewport-shell.css (`padding: 0 !important`)
+       and design.css (`padding-left: var(--v2-side-nav-width) !important`) have identical
+       specificity, so which one won depended on CSS chunk load order; when design.css won the
+       280px padding stacked on the 280px margin and the whole page sat ~560px from the left edge.
+       This selector is more specific, so the order no longer matters. */
+    padding-left: 0 !important;
   }
   /* The pane's margin-left below is the only inset. design.css's collapsed
      `padding-left: var(--lds-sp-16, 64px)` outranked the viewport pin's `padding: 0` and stacked
