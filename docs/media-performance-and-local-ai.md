@@ -89,9 +89,17 @@ Cloud Run/Ollama 같은 외부 또는 네트워크 모델은 한국어 설명 �
   (`functions/media-analysis-candidates.js`). 사진 배열·메모·가용 날짜·활동 로그는 보내지 않는다.
 
 이 엔드포인트는 읽기 전용이며 사진 바이트를 돌려주지 않는다. 쓰기는 계속 `ingestMediaAnalysis`
-하나뿐이다. `functions:secrets:set MOYEORA_MEDIA_WORKER_TOKEN`으로 토큰을 새로 넣은 뒤에는
-`firebase deploy --only functions:ingestMediaAnalysis,functions:listMediaAnalysisCandidates`로
-두 함수를 함께 배포해야 새 토큰 버전이 두 경로에 동시에 붙는다.
+하나뿐이다.
+
+`functions:secrets:set MOYEORA_MEDIA_WORKER_TOKEN`은 새 버전을 만들 뿐이고, 이미 배포된 함수는
+배포 시점에 고정된 버전을 계속 쓴다. 그래서 토큰을 새로 넣은 뒤에는 **함수를 다시 배포**해야
+새 토큰이 붙는다. 이 비밀을 쓰는 함수가 셋이므로 하나라도 빠지면 그 경로만 401이 된다.
+
+- `ingestMediaAnalysis` — 분석 결과 업로드
+- `listMediaAnalysisCandidates` — 사진 원장 읽기
+- `macWorkerSync` — `run-media-worker.sh`가 매 회차 부르는 맥 생존 신호(맥 백업 확인 포함)
+
+수동 워크플로 `deploy-firebase-backend.yml`의 `targets=functions`(전체)로 세 함수를 함께 배포한다.
 
 ### 실제 설치
 
