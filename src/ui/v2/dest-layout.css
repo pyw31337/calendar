@@ -15,13 +15,13 @@
   /* Optional inner content column pad (messages / lists / grids). 14px read as content sitting
    * flush against the device edge on real phones — widened so every dest page keeps genuine
    * breathing room on all four sides without giving back the flush shell/header baseline above. */
-  --v2-dest-content-pad-x: 20px;
+  --v2-dest-content-pad-x: 24px;
   --v2-dest-content-pad-y: 20px;
 }
 
 @media (min-width: 768px) {
   .v2-design {
-    --v2-dest-content-pad-x: 40px;
+    --v2-dest-content-pad-x: 48px;
     --v2-dest-content-pad-y: 40px;
   }
 }
@@ -154,7 +154,7 @@
 }
 
 /* Places keeps its own toolbar and category strip outside the list body. They are body
-   controls too, so they must use the same 40 / 20 gutter instead of legacy 12px padding. */
+   controls too, so they must use the same 48 / 24 gutter instead of legacy 12px padding. */
 .v2-design .v2-wrap-legacy .places-list-toolbar,
 .v2-design .v2-wrap-legacy .places-category-sticky-tabs {
   padding-left: var(--v2-dest-content-pad-x) !important;
