@@ -16,3 +16,9 @@ test('gallery bento card keeps the same desktop padding as its sibling cards', (
   const design = readFileSync(new URL('../src/ui/v2/design.css', import.meta.url), 'utf8');
   assert.match(design, /\.v2-design \.bp-bento-card\.bp-gallery-bleed \{\s*padding: var\(--lds-sp-4, 16px\) !important;/);
 });
+
+test('signed-out admin URLs open the login gate, not the marketing landing', () => {
+  const main = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
+  assert.match(main, /const adminEntry = /);
+  assert.match(main, /if \(resetJustDone \|\| adminEntry\) \{\s*const \{ renderAuthGate \}/);
+});

@@ -334,7 +334,17 @@ async function boot() {
       const resetJustDone = (() => {
         try { return new URLSearchParams(window.location.search).get('reset') === '1'; } catch (_) { return false; }
       })();
-      if (resetJustDone) {
+      // 관리자 URL(/admin, /app/<id>/admin, ?admin=1)로 들어온 비로그인 방문자에게 서비스 소개
+      // 랜딩을 보여 주면 "관리자 페이지가 안 열린다"로 보인다. 곧바로 로그인 화면을 띄운다
+      // (로그인 성공 시 auth-gate가 reload 하므로 같은 관리자 URL로 돌아온다).
+      const adminEntry = (() => {
+        try {
+          const q = new URLSearchParams(window.location.search);
+          return /(?:^|\/)admin(?:\/|$)/.test(window.location.pathname)
+            || q.get('admin') === '1' || q.get('mode') === 'admin';
+        } catch (_) { return false; }
+      })();
+      if (resetJustDone || adminEntry) {
         const { renderAuthGate } = await import('./ui/auth-gate.js');
         renderAuthGate(document.getElementById('root'), appAuth, authStatus);
       } else {
