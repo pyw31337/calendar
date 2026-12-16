@@ -22,3 +22,8 @@ test('signed-out admin URLs open the login gate, not the marketing landing', () 
   assert.match(main, /const adminEntry = /);
   assert.match(main, /if \(resetJustDone \|\| adminEntry\) \{\s*const \{ renderAuthGate \}/);
 });
+
+test('service worker hands redirected navigations back to the browser instead of failing them', () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  assert.match(sw, /response\.type === 'opaqueredirect'\) return response;/);
+});
