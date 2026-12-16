@@ -56,7 +56,7 @@ test('calendar summaries skip test calendars, bad ids and calendars without part
   assert.equal(server.summarizeCalendarDoc('cal_a', { calendar: { id: 'a', title: 't', participants: [] } }), null);
   assert.equal(server.summarizeCalendarDoc('cal_a', {}), null);
   assert.deepEqual(server.summarizeCalendarDoc('cal_cw', { calendar: { id: 'cw', title: '모아엘가', participants: [{ name: '송은혜' }] } }),
-    { id: 'cw', title: '모아엘가', participants: [{ name: '송은혜' }] });
+    { id: 'cw', docId: 'cal_cw', title: '모아엘가', participants: [{ name: '송은혜' }] });
 });
 
 test('the matcher caches calendar reads between keystrokes', async () => {
@@ -129,21 +129,23 @@ function buildFunctions(db, { getUser } = {}) {
 
 const newUser = overrides => ({ uid: 'u1', email: 'someone@example.com', displayName: '송은혜', providerData: [{ providerId: 'password' }], ...overrides });
 
-test('a sign-up whose name matches a participant is activated and records the matched calendar', async () => {
+test('a sign-up whose name matches a participant is activated and assigned only that calendar', async () => {
   const db = fakeFirestore();
   const { trigger } = buildFunctions(db);
   await trigger()(newUser({ displayName: '은혜' }));
   assert.equal(db.docs.get('accountAccess/u1').active, true);
   assert.equal(db.docs.get('accountAccess/u1').reason, undefined);
+  assert.equal(db.docs.get('accountAccess/u1').calendarDocIds.length, 1);
+  assert.match(db.docs.get('accountAccess/u1').calendarDocIds[0], /^cal_/);
   assert.deepEqual(db.docs.get('userRegistrations/u1').matchedCalendars, ['모아엘가']);
 });
 
-test('a sign-up whose name matches nobody is created inactive with a reason', async () => {
+test('a sign-up whose name matches nobody is active (no approval) but gets no calendar', async () => {
   const db = fakeFirestore();
   const { trigger } = buildFunctions(db);
   await trigger()(newUser({ uid: 'u2', displayName: '아무개' }));
-  assert.equal(db.docs.get('accountAccess/u2').active, false);
-  assert.equal(db.docs.get('accountAccess/u2').reason, 'name-unmatched');
+  assert.equal(db.docs.get('accountAccess/u2').active, true);
+  assert.deepEqual(db.docs.get('accountAccess/u2').calendarDocIds, []);
 });
 
 test('administrator accounts are active even though no participant matches', async () => {
@@ -151,18 +153,19 @@ test('administrator accounts are active even though no participant matches', asy
   const { trigger } = buildFunctions(db);
   await trigger()(newUser({ uid: 'a1', email: 'ADMIN@example.com', displayName: '' }));
   assert.equal(db.docs.get('accountAccess/a1').active, true);
+  assert.equal('calendarDocIds' in db.docs.get('accountAccess/a1'), false);
   await trigger()(newUser({ uid: 'a2', email: 'pyw31337@gmail.com', displayName: '' }));
   assert.equal(db.docs.get('accountAccess/a2').active, true);
 });
 
-test('if the participant lookup fails the account is held, not opened', async () => {
+test('if the participant lookup fails the account gets no calendar until an administrator assigns one', async () => {
   const db = fakeFirestore();
   const baseCollection = db.collection.bind(db);
   db.collection = col => ({ ...baseCollection(col), get: async () => { throw new Error('boom'); } });
   const { trigger } = buildFunctions(db);
   await trigger()(newUser({ uid: 'u3' }));
-  assert.equal(db.docs.get('accountAccess/u3').active, false);
-  assert.equal(db.docs.get('accountAccess/u3').reason, 'name-unverified');
+  assert.equal(db.docs.get('accountAccess/u3').active, true);
+  assert.deepEqual(db.docs.get('accountAccess/u3').calendarDocIds, []);
 });
 
 function fakeRes() {

@@ -13,10 +13,22 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data.active == true;
     }
 
+    // 캘린더 배정. accountAccess/{uid}.calendarDocIds (예: ['cal_cw'])가 있으면 그 캘린더만 열 수 있다.
+    // 필드가 없는 계정(배정 제도 이전에 가입한 기존 계정, 관리자 계정)은 이전과 같이 전체 접근이다.
+    // 새 가입 계정에는 서버(onRegisteredAccountCreate)가 항상 이 필드를 만들어 둔다. 비어 있으면
+    // 어느 캘린더도 열 수 없다. 배정은 관리자만(Admin SDK 경유) 바꾼다.
+    function canAccessCalendarDoc(calendarDocId) {
+      return isRegisteredUser()
+        && (
+          !('calendarDocIds' in get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data)
+          || calendarDocId in get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data.calendarDocIds
+        );
+    }
+
     function isCalendarDoc(calendarDocId) {
       return calendarDocId is string
         && calendarDocId.matches('^cal_[A-Za-z0-9_-]{1,64}$')
-        && isRegisteredUser();
+        && canAccessCalendarDoc(calendarDocId);
     }
 
     function hasValidCalendarShell(calendarDocId) {

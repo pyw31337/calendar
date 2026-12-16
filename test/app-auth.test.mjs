@@ -258,10 +258,10 @@ test('lookupCalendarsByName posts only the name to the Seoul function', async ()
   assert.deepEqual(JSON.parse(seen.init.body), { name: '송은혜' });
 });
 
-test('an account held for an unmatched name reports name-unmatched, other inactive accounts stay disabled', async () => {
+test('an active account with an empty calendar assignment reports no-calendar; inactive stays disabled', async () => {
   for (const [data, expected] of [
-    [{ active: false, reason: 'name-unmatched' }, 'name-unmatched'],
-    [{ active: false, reason: 'name-unverified' }, 'name-unmatched'],
+    [{ active: true, calendarDocIds: [] }, 'no-calendar'],
+    [{ active: true, calendarDocIds: ['cal_a'] }, 'authorized'],
     [{ active: false }, 'disabled'],
     [{ active: true }, 'authorized']
   ]) {

@@ -1,38 +1,31 @@
-# 가입 실명 확인 (이름 → 캘린더 매칭)
+# 가입 이름 확인과 캘린더 배정
 
-## 동작
+## 동작 (정책: 승인 없이 가입, 캘린더는 이름으로 배정)
 
-1. **회원가입 화면**(이메일 가입)의 이름 칸은 필수다. 입력하는 동안 서버 함수 `lookupCalendarsByName`이
-   그 이름이 어느 캘린더의 참여자와 맞는지 **캘린더 제목만** 돌려준다.
-   - 맞으면: 빨간 경고가 사라지고 이름 칸 오른쪽에 `모아엘가` 같은 캘린더 칩이 뜬다.
-   - 맞는 캘린더가 없으면: 작은 빨간 글씨 "실명이 아닌 이름으로는 서비스를 이용할 수 없습니다."
-     이 상태로 제출하면 계정을 만들기 전에 막힌다.
-   - 서버가 응답하지 못하면(함수 미배포·장애): 회색 안내만 보이고 가입은 막지 않는다. 가입 뒤 서버가 확인한다.
-2. **가입 직후 서버 트리거** `onRegisteredAccountCreate`가 같은 규칙으로 한 번 더 확인한다.
-   - 맞는 참여자가 있으면 `accountAccess.active = true` (바로 이용 가능).
-   - 없으면 `active = false`, `reason = "name-unmatched"` (이용 보류). 관리자 계정은 예외.
-   - 확인 중 오류면 `reason = "name-unverified"`로 보류한다 (열어 주지 않는다).
-3. **로그인 후**: 내 이름과 맞는 캘린더가 정확히 하나면 선택 화면 없이 그 캘린더로 바로 들어간다
-   (`src/core/calendar-access-resolver.js` → `src/main.jsx`). 둘 이상이면 맞는 캘린더만 고르는 화면이 뜬다.
+1. 가입 화면은 이름을 필수로 받는다. 입력하는 동안 `lookupCalendarsByName`(로그인 전 호출 가능, 캘린더 **제목**만 반환,
+   IP당 10분 60회)으로 참여자 명단과 대조해, 맞으면 이름칸 오른쪽에 캘린더 칩(모아엘가·제이헤어 …)을 보여주고,
+   맞지 않으면 작은 빨간 글씨 "실명이 아닌 이름으로는 서비스를 이용할 수 없습니다."를 보여준다. (가입 자체는 막지 않는다.)
+2. 가입 즉시 `accountAccess/{uid}.active = true` (승인 불필요). Auth onCreate 트리거(`onRegisteredAccountCreate`)가
+   이름이 맞는 캘린더의 문서 ID를 `accountAccess/{uid}.calendarDocIds` (예: `["cal_cw"]`)에 기록한다.
+3. 이름이 어느 참여자와도 안 맞으면 `calendarDocIds = []` → **어느 캘린더도 열 수 없다.** 사용자에게는
+   "이용할 수 있는 캘린더가 아직 없습니다" 화면(다시 확인 / 다른 계정으로 로그인)이 나오고,
+   관리자(MEDIA_BRIEF_RECIPIENT)에게 제목 `[배정 필요] 렛츠 캘린더 신규 가입` 메일이 간다.
+4. 접근 제한은 화면이 아니라 보안 규칙이다: `firestore.rules`의 `isCalendarDoc`, `storage.rules`의 `isCalendarId`가
+   `calendarDocIds`에 없는 캘린더를 거부한다.
+5. **`calendarDocIds` 필드가 없는 계정(기존 가입자·관리자)은 예전처럼 전체 접근**이다.
 
-## 이름 매칭 규칙
+## 관리자가 배정하는 법
 
-`송은혜`와 `은혜`는 같은 사람으로 본다 (참여자 이름이 한글 3~4자이고 입력이 그 이름의 뒤 2글자일 때).
-공백·점·하이픈은 무시하고 대소문자는 구분하지 않는다. 참여자의 이름·짧은 이름·별명을 모두 비교하고,
-삭제된 참여자는 제외한다. 서버(`functions/calendar-name-match.js`)와 화면(`src/core/calendar-access-resolver.js`)
-규칙은 `test/calendar-name-match.test.mjs`가 같은 입력으로 비교해 어긋나지 않게 지킨다.
-참여자 이름이 괄호 꼬리표("박영우 (제이헤어)")처럼 저장돼 있으면 "박영우"로는 맞지 않는다.
+- 관리자 > 회원 탭 > "캘린더 배정" 열에서 `배정 필요 (접속 불가)`를 펼쳐 캘린더를 체크 → `배정 저장`
+  (`adminSetAccountCalendars`). 사용자는 "다시 확인"을 누르면 바로 들어온다.
+- 대안(콘솔): Firebase 콘솔 > Firestore > `accountAccess/{uid}` > `calendarDocIds` 를 문자열 배열로 수정 (`cal_` + 캘린더 ID).
 
-## 알아 둘 점
+## 배포 순서 (중요)
 
-- 조회 함수는 로그인 전에 누구나 부를 수 있다. 응답은 캘린더 **제목**뿐이고, 한 글자 이름은 조회하지 않으며,
-  IP당 10분에 60회로 제한한다. 그래도 "이 이름이 우리 모임 명단에 있는가"는 추측해 볼 수 있다.
-- Firestore 규칙(`isCalendarDoc`)은 아직 "활성 계정이면 모든 캘린더 읽기 허용"이다. 이 기능은 **가입 단계의 문**을
-  지키는 것이고, 한 번 활성화된 계정이 다른 캘린더를 직접 읽는 것은 막지 않는다 (캘린더별 멤버십 규칙은 별도 작업).
-- 기존 계정은 영향이 없다. 새 가입만 확인한다.
+Cloud Function 과 규칙을 **함께** 배포한다: Actions > "Deploy Firebase backend (manual)" > `functions,firestore:rules,storage`.
+규칙만 먼저 나가면 새 가입자가 필드 없이 만들어져 전체 접근이 된다.
 
-## 보류된 계정을 승인하는 법
+## 테스트
 
-가입 알림 메일에 `매칭 캘린더: 없음 — 이용 불가 처리됨`과 계정 ID가 나온다.
-Firebase 콘솔 → Firestore Database → `accountAccess` → 해당 계정 ID 문서에서 `active`를 `true`로 바꾸고
-`reason` 필드를 지운다. 그 뒤 사용자가 다시 로그인하면 들어갈 수 있다.
+- `functions/test/rules-calendar-assignment.emulator.test.js` (에뮬레이터: 기존/배정/빈 목록, 쓰기·자기 수정 차단, 스토리지)
+- `test/calendar-name-match.test.mjs`, `test/app-auth.test.mjs`

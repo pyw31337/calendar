@@ -1,6 +1,6 @@
 'use strict';
 
-const { createCalendarNameMatcher, isLookupableName } = require('./calendar-name-match');
+const { createCalendarNameMatcher, isLookupableName, summarizeCalendarDoc } = require('./calendar-name-match');
 
 // 관리자 계정은 참여자 명단과 무관하게 항상 이용할 수 있다 (src/core/calendar-access-resolver.js 와 동일).
 const EXTRA_ADMIN_EMAILS = ['pyw31337@gmail.com'];
@@ -144,8 +144,9 @@ function createUserRegistrationFunctions({
       }
     }
 
-    // 실명 확인: 가입 이름(또는 이메일)이 어느 캘린더의 참여자와 맞아야 이용할 수 있다.
-    // 관리자 계정은 예외. 확인 중 오류가 나면 통과시키지 않고 보류한다(관리자가 승인).
+    // 가입은 승인 없이 바로 이용 가능하다. 다만 열 수 있는 캘린더는 "이름이 참여자와 맞는 캘린더"로
+    // 제한한다(accountAccess.calendarDocIds). 맞는 캘린더가 없으면 빈 목록 = 어느 캘린더도 못 연다.
+    // 관리자 계정은 필드를 두지 않아(= 전체 접근) 기존과 같다. 확인 중 오류가 나도 빈 목록으로 둔다.
     let calendarMatches = [];
     let nameCheckFailed = false;
     const adminAccount = isAdminEmail(user.email);
@@ -157,8 +158,9 @@ function createUserRegistrationFunctions({
         console.error('name match failed:', error);
       }
     }
-    const nameMatched = adminAccount || calendarMatches.length > 0;
+    const needsAssignment = !adminAccount && calendarMatches.length === 0;
     const matchedTitles = [...new Set(calendarMatches.map(item => item.title).filter(Boolean))];
+    const calendarDocIds = [...new Set(calendarMatches.map(item => item.docId || `cal_${item.id}`))];
 
     const db = getFirestore();
     const accessRef = db.collection('accountAccess').doc(user.uid);
@@ -174,8 +176,8 @@ function createUserRegistrationFunctions({
         email: String(user.email || '').slice(0, 320),
         displayName: String(user.displayName || '').slice(0, 120),
         providerIds,
-        active: nameMatched,
-        ...(nameMatched ? {} : { reason: nameCheckFailed ? 'name-unverified' : 'name-unmatched' }),
+        active: true,
+        ...(adminAccount ? {} : { calendarDocIds }),
         createdAt: now,
         updatedAt: now
       };
@@ -197,27 +199,33 @@ function createUserRegistrationFunctions({
     }).format(new Date(now));
     const displayName = String(user.displayName || '').slice(0, 120);
     const email = String(user.email || '').slice(0, 320);
+    const assignedLabel = adminAccount ? '(관리자 계정 — 전체)' : (matchedTitles.join(', ') || '없음');
+    const subject = needsAssignment ? '[배정 필요] 렛츠 캘린더 신규 가입' : '렛츠 캘린더 신규 가입 알림';
     const text = [
       '렛츠 캘린더 신규 가입 알림',
       `가입 시각: ${dateLabel} (KST)`,
       `이름: ${displayName || '(미입력)'}`,
-      `매칭 캘린더: ${nameMatched ? (matchedTitles.join(', ') || '(관리자 계정)') : '없음 — 이용 불가 처리됨 (Firestore accountAccess/' + user.uid + ' 의 active 를 true 로 바꾸면 승인)'}`,
+      `배정된 캘린더: ${assignedLabel}`,
+      ...(needsAssignment ? [
+        nameCheckFailed ? '※ 이름 확인 중 오류가 나 배정하지 못했습니다.' : '※ 이름이 어느 캘린더 참여자와도 맞지 않아 지금은 어느 캘린더도 열 수 없습니다.',
+        '관리자 > 회원 목록에서 이 가입자에게 캘린더를 배정해 주세요.'
+      ] : []),
       `이메일: ${email || '(미제공)'}`,
       `가입 방식: ${providerIds.join(', ')}`,
       `계정 ID: ${user.uid}`
     ].join('\n');
-    const html = `<h2>렛츠 캘린더 신규 가입</h2><p>가입 시각: ${dateLabel} (KST)</p><p>이름: ${escapeHtml(displayName || '(미입력)')}</p><p>매칭 캘린더: ${escapeHtml(nameMatched ? (matchedTitles.join(', ') || '(관리자 계정)') : '없음 — 이용 불가 처리됨')}</p><p>이메일: ${escapeHtml(email || '(미제공)')}</p><p>가입 방식: ${escapeHtml(providerIds.join(', '))}</p><p>계정 ID: ${escapeHtml(user.uid)}</p>`;
+    const html = `<h2>렛츠 캘린더 신규 가입</h2><p>가입 시각: ${dateLabel} (KST)</p><p>이름: ${escapeHtml(displayName || '(미입력)')}</p><p>배정된 캘린더: ${escapeHtml(assignedLabel)}</p>${needsAssignment ? '<p><b>어느 캘린더도 배정되지 않았습니다. 관리자 &gt; 회원 목록에서 캘린더를 배정해 주세요.</b></p>' : ''}<p>이메일: ${escapeHtml(email || '(미제공)')}</p><p>가입 방식: ${escapeHtml(providerIds.join(', '))}</p><p>계정 ID: ${escapeHtml(user.uid)}</p>`;
     try {
       let providerMessageId = '';
       if (isEmailDeliveryConfigured({ apiKey, from })) {
         providerMessageId = await sendResendMail({
-          apiKey, from, subject: '렛츠 캘린더 신규 가입 알림', html, text,
+          apiKey, from, subject, html, text,
           idempotencyKey: `moyeora-registration-${user.uid}`
         });
       } else if (isNaverSmtpConfigured({ account: NAVER_SMTP_ACCOUNT, appPassword: smtpPassword })) {
         providerMessageId = await sendNaverSmtpMail({
           account: NAVER_SMTP_ACCOUNT, appPassword: smtpPassword,
-          subject: '렛츠 캘린더 신규 가입 알림', html, text, dateKey: `signup-${user.uid}`, messageIdKey: `registration-${user.uid}`
+          subject, html, text, dateKey: `signup-${user.uid}`, messageIdKey: `registration-${user.uid}`
         });
       } else {
         await registrationRef.set({ emailStatus: 'not-configured', emailCheckedAt: Date.now() }, { merge: true });
@@ -243,8 +251,18 @@ function createUserRegistrationFunctions({
         for (const user of page.users) users.set(user.uid, user);
         pageToken = page.pageToken;
       } while (pageToken);
+      const accessRefs = registrations.map(row => getFirestore().collection('accountAccess').doc(row.uid));
+      const accessDocs = accessRefs.length ? await getFirestore().getAll(...accessRefs) : [];
+      const accessByUid = new Map(accessDocs.map(doc => [doc.id, doc.exists ? doc.data() : null]));
+      const calendarsSnap = await getFirestore().collection('calendars').get();
+      const calendars = [];
+      calendarsSnap.forEach(doc => {
+        const summary = summarizeCalendarDoc(doc.id, doc.data());
+        if (summary) calendars.push({ docId: summary.docId, title: summary.title });
+      });
       const rows = registrations.map(row => {
         const user = users.get(row.uid);
+        const access = accessByUid.get(row.uid);
         return {
           uid: row.uid,
           email: row.email || user?.email || '',
@@ -254,10 +272,12 @@ function createUserRegistrationFunctions({
           lastSignInAt: Date.parse(user?.metadata?.lastSignInTime || '') || 0,
           active: row.disabled !== true && row.active !== false && user?.disabled !== true,
           emailStatus: row.emailStatus || 'unknown',
-          emailError: row.emailError || ''
+          emailError: row.emailError || '',
+          // null = 제한 없음(기존·관리자 계정), 배열 = 배정된 캘린더 문서 ID
+          calendarDocIds: access && Array.isArray(access.calendarDocIds) ? access.calendarDocIds : null
         };
       });
-      res.status(200).json({ ok: true, users: rows });
+      res.status(200).json({ ok: true, users: rows, calendars });
     } catch (error) {
       console.error('listRegisteredUsers failed:', error);
       res.status(500).json({ ok: false, message: '가입 이력을 불러오지 못했습니다.' });
@@ -289,7 +309,38 @@ function createUserRegistrationFunctions({
     }
   });
 
+  // 관리자가 가입자에게 열 수 있는 캘린더를 배정한다. 빈 배열 = 어느 캘린더도 못 연다.
+  const adminSetAccountCalendars = seoulFunctions().https.onRequest(async (req, res) => {
+    if (!(await verifyAdminMemberRequest(req, res))) return;
+    const { uid, calendarDocIds } = req.body || {};
+    if (typeof uid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
+      res.status(400).json({ ok: false, message: 'uid is required' });
+      return;
+    }
+    if (!Array.isArray(calendarDocIds) || calendarDocIds.length > 200
+      || !calendarDocIds.every(id => typeof id === 'string' && /^cal_[A-Za-z0-9_-]{1,64}$/.test(id))) {
+      res.status(400).json({ ok: false, message: 'calendarDocIds must be an array of cal_ ids' });
+      return;
+    }
+    try {
+      const ids = [...new Set(calendarDocIds)];
+      const now = Date.now();
+      const ref = getFirestore().collection('accountAccess').doc(uid);
+      if (!(await ref.get()).exists) {
+        res.status(404).json({ ok: false, message: '가입 정보를 찾을 수 없습니다.' });
+        return;
+      }
+      await ref.set({ calendarDocIds: ids, updatedAt: now }, { merge: true });
+      await getFirestore().collection('userRegistrations').doc(uid).set({ calendarDocIds: ids, assignedAt: now }, { merge: true });
+      res.status(200).json({ ok: true, uid, calendarDocIds: ids });
+    } catch (error) {
+      console.error('adminSetAccountCalendars failed:', error);
+      res.status(500).json({ ok: false, message: '캘린더를 배정하지 못했습니다.' });
+    }
+  });
+
   return {
+    adminSetAccountCalendars,
     lookupCalendarsByName,
     onRegisteredAccountCreate,
     listRegisteredUsers,

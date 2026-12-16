@@ -151,9 +151,12 @@ async function waitForActiveAccount(firebase, user) {
       const snapshot = await db.collection('accountAccess').doc(user.uid).get();
       if (snapshot.exists) {
         const data = snapshot.data() || {};
-        if (data.active === true) return 'authorized';
-        // 가입 이름이 어느 캘린더 참여자와도 맞지 않아 서버가 이용을 보류한 계정.
-        return /^name-/.test(String(data.reason || '')) ? 'name-unmatched' : 'disabled';
+        if (data.active === true) {
+          // 가입은 승인 없이 바로 활성화된다. 다만 calendarDocIds 가 빈 배열이면(이름이 어느 캘린더
+          // 참여자와도 맞지 않은 새 가입자) 관리자가 배정할 때까지 열 수 있는 캘린더가 없다.
+          return Array.isArray(data.calendarDocIds) && data.calendarDocIds.length === 0 ? 'no-calendar' : 'authorized';
+        }
+        return 'disabled';
       }
     } catch (_) {
       return 'unavailable';
