@@ -12,7 +12,7 @@
 // assets resolve instantly/offline without touching the freshness of the app itself.
 // Replaced at build time by scripts/copy-static-to-dist.mjs. A commit-scoped cache
 // prevents an older PWA shell from surviving a deployment.
-const BUILD_SHA = '30d8a23b6a619088472add9eb189622ff35ac2f8';
+const BUILD_SHA = '9210b3ef00797a8d9d298ad1a78aa78b9915e461';
 const STATIC_CACHE = `moyeora-static-${BUILD_SHA}`;
 // Private media is never cached by the service worker. Images are fetched through the Firebase
 // SDK under the current account's Storage rules and held only as in-memory object URLs.
@@ -150,6 +150,13 @@ async function fetchFreshDocument(req) {
   try {
     const response = await fetch(req, { cache: 'no-store' });
     if (response && response.ok) return response;
+    // GitHub Pages answers /calendar/admin (no trailing slash) with a 301 to /calendar/admin/.
+    // A navigation request is fetched with redirect:'manual', so that arrives here as an
+    // `opaqueredirect` response -- never `ok`. Treating it as a failure fell through to
+    // Response.error() (ERR_FAILED) or, for /app/<id>/<page>, to the root-page fallback served
+    // under the wrong path (every relative asset 404'd and Firebase Auth never loaded). Hand the
+    // redirect back untouched so the browser follows it itself.
+    if (response && response.type === 'opaqueredirect') return response;
 
     const url = new URL(req.url);
     // Dynamic share link (e.g. /share/cw/memo/memo_123/): redirect to canonical SPA route
