@@ -525,7 +525,7 @@ export function AdminDashboard({ initialCalendars }) {
   const [memePoolAdmin, setMemePoolAdmin] = React.useState([]);
   const memePoolFetchedRef = React.useRef(false);
   React.useEffect(() => {
-    if ((activeTab !== 'meme' && activeTab !== 'datapool') || memePoolFetchedRef.current) return;
+    if (activeTab !== 'meme' || memePoolFetchedRef.current) return;
     memePoolFetchedRef.current = true;
     fetchMemePoolRest().then(list => setMemePoolAdmin(list)).catch(() => {});
   }, [activeTab]);
@@ -671,13 +671,12 @@ export function AdminDashboard({ initialCalendars }) {
   // 데이터풀 탭의 카테고리 선택 (사진/파일/링크/기타) + "미태그만 보기" -- 태그 기반으로 관리하는
   // 공유 데이터 어디서나 재사용할 수 있도록 category-agnostic 하게 둔다.
   const [dataPoolCategory, setDataPoolCategory] = React.useState('photo');
-  const [dataPoolUntaggedOnly, setDataPoolUntaggedOnly] = React.useState(false);
   // 데이터풀 그리드는 항목이 많아지면(특히 사진) 한 번에 다 그리기 버겁기 때문에 100개 단위로
   // 페이지네이션한다. 카테고리를 바꾸거나 "미태그만 보기"를 토글하면 목록 자체가 바뀌므로 첫
   // 페이지로 되돌린다.
   const DATA_POOL_PAGE_SIZE = 100;
   const [dataPoolPage, setDataPoolPage] = React.useState(0);
-  React.useEffect(() => { setDataPoolPage(0); }, [dataPoolCategory, dataPoolUntaggedOnly]);
+  React.useEffect(() => { setDataPoolPage(0); }, [dataPoolCategory]);
 
   // 파일/링크 "공용데이터": sharedFiles/linkPreviews 문서 중 2개 이상의 캘린더가 공통으로 쓴
   // 것만 골라 보여준다 (calendarCount는 functions/index.js의 onSharedFileWrite/
@@ -2414,14 +2413,14 @@ export function AdminDashboard({ initialCalendars }) {
                   /*#__PURE__*/React.createElement("div", { style: { color: 'var(--text-muted)', marginTop: '3px' } }, user.email || '(이메일 미제공)')),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, (user.providerIds || []).map(provider => provider === 'google.com' ? 'Google' : provider === 'password' ? '이메일' : provider).join(', ') || '—'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.createdAt ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' }).format(new Date(user.createdAt)) : '—'),
-                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', minWidth: '170px' } }, user.calendarDocIds == null
-                  ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "제한 없음 (기존·관리자)")
-                  : /*#__PURE__*/React.createElement("details", { open: user.calendarDocIds.length === 0 },
-                    /*#__PURE__*/React.createElement("summary", { style: { cursor: 'pointer', color: user.calendarDocIds.length === 0 ? '#b42318' : 'inherit', fontWeight: 600 } },
-                      user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)' : `${user.calendarDocIds.length}개 배정됨`),
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', minWidth: '170px' } }, user.email?.toLowerCase() === 'pyw213@naver.com'
+                  ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "관리자 (전체)")
+                  : /*#__PURE__*/React.createElement("details", { open: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 },
+                    /*#__PURE__*/React.createElement("summary", { style: { cursor: 'pointer', color: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 ? '#b42318' : 'inherit', fontWeight: 600 } },
+                      user.calendarDocIds == null ? '제한 없음 (전체 접근)' : user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)' : `${user.calendarDocIds.length}개 배정됨`),
                     assignableCalendars.map(cal => /*#__PURE__*/React.createElement("label", { key: cal.docId, style: { display: 'flex', gap: '6px', alignItems: 'center', marginTop: '6px' } },
                       /*#__PURE__*/React.createElement("input", {
-                        type: 'checkbox', checked: (assignDrafts[user.uid] || user.calendarDocIds).includes(cal.docId),
+                        type: 'checkbox', checked: (assignDrafts[user.uid] || user.calendarDocIds || []).includes(cal.docId),
                         onChange: () => toggleAssignDraft(user, cal.docId)
                       }), cal.title)),
                     /*#__PURE__*/React.createElement("button", {
@@ -2460,10 +2459,10 @@ export function AdminDashboard({ initialCalendars }) {
     // 곳. 지금 이 앱에 실제로 존재하는 전역 공유 데이터는 밈키보드의 사진 풀(memePool)뿐이라,
     // 파일/링크/기타는 아직 실제 기능이 없다는 걸 숨기지 않고 빈 상태로 정직하게 보여준다 --
     // 나중에 그런 공유 데이터 종류가 생기면 이 자리에 채워 넣으면 된다. "미태그만 보기"는 태그
-    // 기반으로 관리하는 데이터라면 어디서든 재사용할 수 있게 dataPoolUntaggedOnly로 분리해뒀다.
+    // 기반으로 관리하는 데이터라면 어디서든 재사용할 수 있다.
     activeTab === 'datapool' && (() => {
       const categories = [
-        { id: 'photo', label: '사진', icon: null, count: memePoolAdmin.length },
+        { id: 'photo', label: '사진', icon: null, count: untaggedPhotosFetched ? untaggedPhotos.length : null },
         { id: 'file', label: '파일', icon: null, count: sharedFilePool.length },
         { id: 'link', label: '링크', icon: null, count: sharedLinkPool.length },
         { id: 'etc', label: '기타', icon: null, count: 0 }
@@ -2478,11 +2477,6 @@ export function AdminDashboard({ initialCalendars }) {
         if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)}KB`;
         return `${(n / (1024 * 1024)).toFixed(1)}MB`;
       };
-      const untaggedPhotoCount = memePoolAdmin.filter(p => !(p.hashtags || []).length).length;
-      const visiblePhotos = dataPoolUntaggedOnly ? memePoolAdmin.filter(p => !(p.hashtags || []).length) : memePoolAdmin;
-      const photoPageCount = Math.max(1, Math.ceil(visiblePhotos.length / DATA_POOL_PAGE_SIZE));
-      const clampedPhotoPage = Math.min(dataPoolPage, photoPageCount - 1);
-      const pagedPhotos = visiblePhotos.slice(clampedPhotoPage * DATA_POOL_PAGE_SIZE, (clampedPhotoPage + 1) * DATA_POOL_PAGE_SIZE);
       const categoryButtonHeight = '36px';
       return /*#__PURE__*/React.createElement("section", { style: styles.card },
         /*#__PURE__*/React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap', marginBottom: '16px' } },
@@ -2497,48 +2491,10 @@ export function AdminDashboard({ initialCalendars }) {
                 color: dataPoolCategory === c.id ? '#fff' : 'var(--text-main)',
                 fontWeight: 700, fontSize: 'var(--font-size-sm)', cursor: 'pointer'
               }
-            }, `${c.label} (${c.count})`))
-          ),
-          dataPoolCategory === 'photo' && /*#__PURE__*/React.createElement("button", {
-            type: "button", className: "btn btn-secondary",
-            onClick: () => setDataPoolUntaggedOnly(v => !v),
-            style: { height: categoryButtonHeight, padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
-          }, dataPoolUntaggedOnly ? "전체 보기" : "미태그만 보기")
+            }, c.count == null ? c.label : `${c.label} (${c.count})`))
+          )
         ),
         dataPoolCategory === 'photo' ? /*#__PURE__*/React.createElement(React.Fragment, null,
-          /*#__PURE__*/React.createElement("p", { style: { margin: '0 0 10px', fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)' } }, `밈키보드 이미지 풀 (${memePoolAdmin.length}장, 미태그 ${untaggedPhotoCount}장) -- 업로드·태그 편집은 "밈키보드" 탭에서 합니다.`),
-          visiblePhotos.length === 0
-            ? /*#__PURE__*/React.createElement("div", { style: { padding: '30px', color: 'var(--text-muted)', fontSize: 'var(--font-size-md)', textAlign: 'center' } }, "표시할 이미지가 없습니다.")
-            : /*#__PURE__*/React.createElement(React.Fragment, null,
-                /*#__PURE__*/React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: '6px' } },
-                  pagedPhotos.map(item => /*#__PURE__*/React.createElement("div", {
-                    key: item.id,
-                    style: { position: 'relative', borderRadius: 'var(--radius-sm)', overflow: 'hidden', aspectRatio: '1 / 1', backgroundColor: 'var(--bg-primary)' }
-                  },
-                    /*#__PURE__*/React.createElement("img", {
-                      src: item.thumbUrl || item.fullUrl, alt: item.fileName || '', loading: "lazy",
-                      style: { width: '100%', height: '100%', objectFit: 'cover' }
-                    }),
-                    !(item.hashtags || []).length && /*#__PURE__*/React.createElement("span", {
-                      "aria-hidden": true,
-                      style: { position: 'absolute', top: '4px', left: '4px', padding: '1px 6px', borderRadius: 'var(--radius-full)', backgroundColor: 'rgba(220,38,38,0.9)', color: '#fff', fontSize: 'var(--font-size-2xs)', fontWeight: 800 }
-                    }, "미태그")
-                  ))
-                ),
-                photoPageCount > 1 && /*#__PURE__*/React.createElement("div", { style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '12px' } },
-                  /*#__PURE__*/React.createElement("button", {
-                    type: "button", className: "btn btn-secondary", disabled: clampedPhotoPage === 0,
-                    onClick: () => setDataPoolPage(p => Math.max(0, p - 1)),
-                    style: { height: '32px', padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
-                  }, "이전"),
-                  /*#__PURE__*/React.createElement("span", { style: { fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)' } }, `${clampedPhotoPage + 1} / ${photoPageCount}`),
-                  /*#__PURE__*/React.createElement("button", {
-                    type: "button", className: "btn btn-secondary", disabled: clampedPhotoPage >= photoPageCount - 1,
-                    onClick: () => setDataPoolPage(p => Math.min(photoPageCount - 1, p + 1)),
-                    style: { height: '32px', padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
-                  }, "다음")
-                )
-              ),
           /*#__PURE__*/React.createElement("div", { style: { marginTop: '24px', paddingTop: '20px', borderTop: '1px solid var(--border-subtle)' } },
             /*#__PURE__*/React.createElement("div", { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' } },
               /*#__PURE__*/React.createElement("div", null,

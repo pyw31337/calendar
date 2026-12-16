@@ -323,6 +323,11 @@ function createUserRegistrationFunctions({
       return;
     }
     try {
+      const target = await getAuth().getUser(uid);
+      if (isAdminEmail(target.email)) {
+        res.status(403).json({ ok: false, message: '관리자 계정은 캘린더를 제한할 수 없습니다.' });
+        return;
+      }
       const ids = [...new Set(calendarDocIds)];
       const now = Date.now();
       const ref = getFirestore().collection('accountAccess').doc(uid);
