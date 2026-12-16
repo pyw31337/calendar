@@ -150,6 +150,13 @@ async function fetchFreshDocument(req) {
   try {
     const response = await fetch(req, { cache: 'no-store' });
     if (response && response.ok) return response;
+    // GitHub Pages answers /calendar/admin (no trailing slash) with a 301 to /calendar/admin/.
+    // A navigation request is fetched with redirect:'manual', so that arrives here as an
+    // `opaqueredirect` response -- never `ok`. Treating it as a failure fell through to
+    // Response.error() (ERR_FAILED) or, for /app/<id>/<page>, to the root-page fallback served
+    // under the wrong path (every relative asset 404'd and Firebase Auth never loaded). Hand the
+    // redirect back untouched so the browser follows it itself.
+    if (response && response.type === 'opaqueredirect') return response;
 
     const url = new URL(req.url);
     // Dynamic share link (e.g. /share/cw/memo/memo_123/): redirect to canonical SPA route
