@@ -424,6 +424,21 @@
 <meta name="twitter:description" content="약속 일정 조율부터 정산, 추억 공유까지. 모임 하나를 처음부터 끝까지 한 번에.">
 <meta name="twitter:image" content="https://pyw31337.github.io/calendar/og-1200x630.png">
 <!-- /brand:brand-2026-12-08 -->
+    <script>
+      /* 서비스워커 등록 — 베이스(/calendar/ 또는 app/<id>/ 의 <base href="../../">) 기준.
+         이전에는 번들(app-domain-helpers)의 호출에만 의존해 런타임 등록이 0건이었다(2026-12-17). */
+      (function () {
+        try {
+          if (!('serviceWorker' in navigator)) return;
+          var base = document.baseURI || location.href;
+          var script = new URL('sw.js', base).href;
+          var scope = new URL('./', base).href;
+          var go = function () { navigator.serviceWorker.register(script, { scope: scope }).catch(function () {}); };
+          if (document.readyState === 'complete') go();
+          else window.addEventListener('load', go);
+        } catch (_) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="app-splash" class="app-splash" aria-hidden="true">

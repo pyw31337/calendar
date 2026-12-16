@@ -44,7 +44,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(names => Promise.all(names.filter(name => name !== STATIC_CACHE).map(name => caches.delete(name))))
+      .then(names => Promise.all(names.filter(name => name.startsWith('moyeora-static-') && name !== STATIC_CACHE).map(name => caches.delete(name))))
       .then(() => self.clients.claim())
   );
 });
