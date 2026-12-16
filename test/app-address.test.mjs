@@ -153,11 +153,12 @@ test('isAdminDashboardRoute recognizes /calendar/admin, /admin, and admin query 
 test('admin global tabs stay on one row and call the Mac backup tab 백업', () => {
   const dashboard = readFileSync(new URL('../src/ui/ui-admin-dashboard.js', import.meta.url), 'utf8');
   const css = readFileSync(new URL('../src/app.css', import.meta.url), 'utf8');
-  assert.match(dashboard, /gridTemplateColumns: `repeat\(\$\{adminViewMode === 'global' \? 4 : 3\}/);
+  assert.match(dashboard, /gridTemplateColumns: `repeat\(\$\{adminViewMode === 'global' \? 5 : 3\}/);
   assert.match(dashboard, /"통계"/);
   assert.match(dashboard, /"밈키보드"/);
   assert.match(dashboard, /"데이터풀"/);
   assert.match(dashboard, /"백업"/);
+  assert.match(dashboard, /"회원"/);
   assert.doesNotMatch(dashboard, /"맥 백업"/);
   const backupPanel = readFileSync(new URL('../src/ui/ui-mac-backup-admin.js', import.meta.url), 'utf8');
   assert.match(backupPanel, /h\('h4',[\s\S]*'백업'/);
