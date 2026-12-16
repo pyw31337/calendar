@@ -1012,7 +1012,6 @@ html:has(.renewal-shell.v2-design) .modal-overlay .confirm-dialog-actions {
 .bp-home-calendar .bp-day-cell,
 .bp-cal-days-grid .bp-day-cell {
   min-width: 0;
-  min-height: 0;
   overflow: hidden;
   overflow-x: visible;
   overflow-y: clip;
