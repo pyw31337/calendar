@@ -16,7 +16,8 @@ import { installDemoStubs } from './landing-demo-stubs.js';
 
 const STATUS_NOTICE = {
   disabled: '이 계정은 이용이 중지되었습니다.',
-  'registration-pending': '이 계정은 아직 승인되지 않았습니다. 초대된 계정만 사용할 수 있습니다. 이메일 계정으로 로그인하거나 관리자에게 승인을 요청해 주세요.',
+  'no-calendar': '이용할 수 있는 캘린더가 아직 없습니다. 관리자가 확인 후 캘린더를 배정하면 이용할 수 있습니다.',
+  'registration-pending': '가입 확인 중입니다. 잠시 후 다시 불러와 주세요. 계속 같으면 관리자에게 문의해 주세요.',
   unavailable: '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.',
 };
 

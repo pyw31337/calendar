@@ -20,7 +20,8 @@ test('gallery bento card keeps the same desktop padding as its sibling cards', (
 test('signed-out admin URLs open the login gate, not the marketing landing', () => {
   const main = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
   assert.match(main, /const adminEntry = /);
-  assert.match(main, /if \(resetJustDone \|\| adminEntry\) \{\s*const \{ renderAuthGate \}/);
+  assert.match(main, /if \(resetJustDone \|\| adminEntry \|\| accountStatusGate\) \{\s*const \{ renderAuthGate \}/);
+  assert.match(main, /const accountStatusGate = authStatus === 'no-calendar' \|\| authStatus === 'disabled' \|\| authStatus === 'registration-pending'/);
 });
 
 test('service worker hands redirected navigations back to the browser instead of failing them', () => {

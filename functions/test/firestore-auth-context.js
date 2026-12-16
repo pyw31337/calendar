@@ -7,7 +7,7 @@ const documents = `http://${host}/v1/projects/${project}/databases/(default)/doc
 const uid = 'registered-rules-test-user';
 
 const b64url = value => Buffer.from(JSON.stringify(value)).toString('base64url');
-function mockRegisteredIdToken(userId = uid) {
+function mockRegisteredIdToken(userId = uid, email = '') {
   const now = Math.floor(Date.now() / 1000);
   const header = b64url({ alg: 'none', typ: 'JWT' });
   const claims = b64url({
@@ -18,7 +18,8 @@ function mockRegisteredIdToken(userId = uid) {
     sub: userId,
     iat: now,
     exp: now + 3600,
-    firebase: { sign_in_provider: 'password', identities: { email: [] } }
+    ...(email ? { email, email_verified: true } : {}),
+    firebase: { sign_in_provider: 'password', identities: { email: email ? [email] : [] } }
   });
   return `${header}.${claims}.`;
 }
@@ -32,9 +33,9 @@ async function ensureActiveTestAccount(userId = uid) {
   if (!response.ok) throw new Error(`Could not seed active emulator test account (${response.status}).`);
 }
 
-function authenticatedFetch(input, init = {}, userId = uid) {
+function authenticatedFetch(input, init = {}, userId = uid, { email = '' } = {}) {
   const headers = new Headers(init.headers || {});
-  headers.set('Authorization', `Bearer ${mockRegisteredIdToken(userId)}`);
+  headers.set('Authorization', `Bearer ${mockRegisteredIdToken(userId, email)}`);
   return fetch(input, { ...init, headers });
 }
 

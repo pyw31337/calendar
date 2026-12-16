@@ -245,6 +245,7 @@ test('lookupCalendarsByName reports matched calendar titles, no match, short and
   assert.deepEqual(await run(async () => { throw new Error('offline'); }), { status: 'unavailable', titles: [] });
   let called = false;
   assert.deepEqual(await run(async () => { called = true; }, '김'), { status: 'short', titles: [] });
+  assert.deepEqual(await run(async () => { called = true; }, '유리'), { status: 'short', titles: [] });
   assert.equal(called, false);
 });
 
@@ -271,5 +272,7 @@ test('an active account with an empty calendar assignment reports no-calendar; i
     const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => data }) }) }) };
     const status = await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth, firestore: () => db }) });
     assert.equal(status, expected, JSON.stringify(data));
+    assert.deepEqual(auth.getAccountAccess() || null, data, 'accountAccess snapshot is kept for the calendar gate');
   }
+  auth.__resetAuthStateForTests();
 });

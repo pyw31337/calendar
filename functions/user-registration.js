@@ -144,9 +144,10 @@ function createUserRegistrationFunctions({
       }
     }
 
-    // 가입은 승인 없이 바로 이용 가능하다. 다만 열 수 있는 캘린더는 "이름이 참여자와 맞는 캘린더"로
-    // 제한한다(accountAccess.calendarDocIds). 맞는 캘린더가 없으면 빈 목록 = 어느 캘린더도 못 연다.
-    // 관리자 계정은 필드를 두지 않아(= 전체 접근) 기존과 같다. 확인 중 오류가 나도 빈 목록으로 둔다.
+    // 가입은 승인 없이 바로 이용 가능하다. 다만 열 수 있는 캘린더는 "정규화한 전체 이름이 참여자와
+    // 정확히 같고 3자 이상인 캘린더"로 제한한다(accountAccess.calendarDocIds). 두 글자 이름·부분
+    // 이름은 자동 배정하지 않는다(성만 빼고 이름 두 글자로 남의 캘린더가 열리던 문제). 맞는
+    // 캘린더가 없으면 빈 목록 = 어느 캘린더도 못 열고 관리자 배정 대기. 확인 중 오류가 나도 빈 목록.
     let calendarMatches = [];
     let nameCheckFailed = false;
     const adminAccount = isAdminEmail(user.email);
@@ -271,13 +272,20 @@ function createUserRegistrationFunctions({
           createdAt: Number(row.createdAt) || Date.parse(user?.metadata?.creationTime || '') || 0,
           lastSignInAt: Date.parse(user?.metadata?.lastSignInTime || '') || 0,
           active: row.disabled !== true && row.active !== false && user?.disabled !== true,
+          // 관리자 판정은 서버의 단일 목록(MEDIA_BRIEF_RECIPIENT + EXTRA_ADMIN_EMAILS)으로 내려준다.
+          isAdmin: isAdminEmail(row.email || user?.email || ''),
           emailStatus: row.emailStatus || 'unknown',
           emailError: row.emailError || '',
           // null = 제한 없음(기존·관리자 계정), 배열 = 배정된 캘린더 문서 ID
           calendarDocIds: access && Array.isArray(access.calendarDocIds) ? access.calendarDocIds : null
         };
       });
-      res.status(200).json({ ok: true, users: rows, calendars });
+      res.status(200).json({
+        ok: true,
+        users: rows,
+        calendars,
+        notifyEmail: String(MEDIA_BRIEF_RECIPIENT || '')
+      });
     } catch (error) {
       console.error('listRegisteredUsers failed:', error);
       res.status(500).json({ ok: false, message: '가입 이력을 불러오지 못했습니다.' });
@@ -293,8 +301,8 @@ function createUserRegistrationFunctions({
     }
     try {
       const user = await getAuth().getUser(uid);
-      if (String(user.email || '').toLowerCase() === MEDIA_BRIEF_RECIPIENT.toLowerCase()) {
-        res.status(403).json({ ok: false, message: '관리자 알림 계정은 이 화면에서 탈퇴 처리할 수 없습니다.' });
+      if (isAdminEmail(user.email)) {
+        res.status(403).json({ ok: false, message: '관리자 계정은 이 화면에서 탈퇴 처리할 수 없습니다.' });
         return;
       }
       const now = Date.now();

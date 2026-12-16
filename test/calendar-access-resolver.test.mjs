@@ -54,19 +54,81 @@ test('resolveCalendarLanding auto-selects single calendar matching user displayN
   assert.equal(result.matched.length, 1);
 });
 
-test('resolveCalendarLanding matches given-name pair and parenthetical Google profile names', () => {
+test('resolveCalendarLanding matches exact full names and parenthetical Google profile names only', () => {
   assert.equal(
-    resolver.doesUserMatchParticipant({ userName: '영우' }, { id: 'p1', name: '박영우' }),
+    resolver.doesUserMatchParticipant({ userName: '박영우' }, { id: 'p1', name: '박영우' }),
     true
   );
   assert.equal(
     resolver.doesUserMatchParticipant({ userName: '박영우 (가족)' }, { id: 'p1', name: '박영우' }),
     true
   );
+  // 보안: 두 글자 부분 이름(성 제외)이나 한 글자로는 같은 사람으로 보지 않는다.
+  assert.equal(
+    resolver.doesUserMatchParticipant({ userName: '영우' }, { id: 'p1', name: '박영우' }),
+    false
+  );
+  assert.equal(
+    resolver.doesUserMatchParticipant({ userName: '유리' }, { id: 'p2', name: '김유리' }),
+    false
+  );
   assert.equal(
     resolver.doesUserMatchParticipant({ userName: '우' }, { id: 'p1', name: '박영우' }),
     false
   );
+  // 이메일이 정확히 같으면 이름과 무관하게 같은 사람으로 본다.
+  assert.equal(
+    resolver.doesUserMatchParticipant({ userName: '유리', userEmail: 'YURI@example.com' }, { id: 'p2', name: '김유리', email: 'yuri@example.com' }),
+    true
+  );
+});
+
+test('calendar assignment filters which calendars an account may open', () => {
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], undefined), ['kkot', 'cw', 'jhair']);
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], null), ['kkot', 'cw', 'jhair']);
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], ['cal_cw']), ['cw']);
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], []), []);
+  assert.equal(resolver.isCalendarAllowedForAccount('cw', ['cal_cw']), true);
+  assert.equal(resolver.isCalendarAllowedForAccount('cb', ['cal_cw']), false);
+  assert.equal(resolver.isCalendarAllowedForAccount('cw', undefined), true);
+});
+
+test('resolveCalendarLanding hides calendars that are not assigned to the account', async () => {
+  resolver.__resetCalendarResolverForTests();
+  const db = fakeDb({
+    kkot: { id: 'kkot', title: '꽃잎반 캘린더', participants: [{ id: 'p1', name: '김유리' }] },
+    cw: { id: 'cw', title: '모아엘가 캘린더', participants: [{ id: 'p2', name: '김유리' }] },
+    jhair: { id: 'jhair', title: '제이헤어', participants: [{ id: 'p3', name: '김유리' }] }
+  });
+  const restricted = await resolver.resolveCalendarLanding({
+    user: { displayName: '김유리' },
+    db,
+    calendarIds: ['kkot', 'cw', 'jhair'],
+    calendarDocIds: ['cal_cw']
+  });
+  assert.deepEqual(restricted.all.map(c => c.id), ['cw']);
+  assert.deepEqual(restricted.matched.map(c => c.id), ['cw']);
+  assert.equal(restricted.autoSelectCalId, 'cw');
+
+  const none = await resolver.resolveCalendarLanding({
+    user: { displayName: '김유리' },
+    db,
+    calendarIds: ['kkot', 'cw', 'jhair'],
+    calendarDocIds: []
+  });
+  assert.deepEqual(none.all, []);
+  assert.equal(none.autoSelectCalId, null);
+
+  // 이름이 참여자와 맞지 않아도 배정된 캘린더가 하나뿐이면 바로 그 캘린더로 들어간다.
+  const onlyOne = await resolver.resolveCalendarLanding({
+    user: { displayName: '아무개' },
+    db,
+    calendarIds: ['kkot', 'cw', 'jhair'],
+    calendarDocIds: ['cal_jhair']
+  });
+  assert.deepEqual(onlyOne.all.map(c => c.id), ['jhair']);
+  assert.equal(onlyOne.matched.length, 0);
+  assert.equal(onlyOne.autoSelectCalId, 'jhair');
 });
 
 test('resolveCalendarLanding returns chooser state when multiple or zero calendars match', async () => {

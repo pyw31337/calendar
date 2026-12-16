@@ -133,3 +133,81 @@ export function renderCalendarChooser(root, {
   });
   root.dataset.calendarChooser = '1';
 }
+
+/**
+ * 계정에 배정되지 않은 캘린더 주소(?id=cw 등)로 들어왔을 때 보여 주는 안내 화면.
+ * 빈 화면·권한 오류 대신 사유를 알리고, 열 수 있는(배정된) 캘린더로 바로 이동할 수 있게 한다.
+ */
+export function renderCalendarAccessNotice(root, {
+  requestedCalendarId = '',
+  landing = { all: [] },
+  user = null,
+  onSelectCalendar,
+  onSignOut
+} = {}) {
+  if (!root) return;
+  const allowedCalendars = Array.isArray(landing?.all) ? landing.all : [];
+  const userName = String(user?.displayName || '').trim();
+  const userEmail = String(user?.email || '').trim();
+  const requestedLabel = requestedCalendarId ? ` (id: ${esc(requestedCalendarId)})` : '';
+  const message = allowedCalendars.length
+    ? '요청하신 캘린더는 이 계정에 배정되어 있지 않습니다. 아래에서 열 수 있는 캘린더를 선택해 주세요.'
+    : '요청하신 캘린더는 이 계정에 배정되어 있지 않습니다. 관리자에게 캘린더 배정을 요청해 주세요.';
+
+  root.dataset.booted = '0';
+  root.innerHTML = `
+    <main style="min-height:100svh;display:grid;place-items:center;padding:24px;background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
+      <section style="width:min(100%,460px);padding:28px;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
+        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#71809a">LET'S CALENDAR</div>
+        <h1 style="margin:10px 0 6px;font-size:24px">이 캘린더는 열 수 없습니다</h1>
+        <p style="margin:0 0 18px;color:#657188;line-height:1.55;font-size:14px">${esc(requestedLabel)}${esc(message)}</p>
+        <div data-allowed-list style="display:grid;gap:10px"></div>
+        <div style="height:1px;background:#e8ebf1;margin:18px 0"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#657188">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(userEmail || userName || '')}</span>
+          <button type="button" data-signout style="flex-shrink:0;border:0;background:transparent;color:#3058be;font:inherit;font-weight:700;cursor:pointer;padding:6px 4px">로그아웃</button>
+        </div>
+      </section>
+    </main>
+  `;
+
+  const listEl = root.querySelector('[data-allowed-list]');
+  const signOutBtn = root.querySelector('[data-signout]');
+  let busy = false;
+  if (allowedCalendars.length) {
+    listEl.innerHTML = allowedCalendars.map(cal => `
+      <button type="button" data-cal-id="${esc(cal.id)}" style="width:100%;text-align:left;padding:14px 16px;border:1px solid #b6c7f6;border-radius:14px;background:#f5f8ff;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;font:inherit;color:#172033">
+        <span style="min-width:0;display:grid;gap:4px">
+          <strong style="font-size:16px">${esc(cal.title)}</strong>
+          <span style="font-size:13px;color:#657188;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(cal.description || '')}</span>
+        </span>
+        <span style="flex-shrink:0;color:#3058be;font-weight:800;font-size:14px">입장 →</span>
+      </button>
+    `).join('');
+    listEl.querySelectorAll('[data-cal-id]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (busy) return;
+        busy = true;
+        btn.style.opacity = '0.65';
+        try {
+          await onSelectCalendar?.(btn.dataset.calId, '');
+        } finally {
+          busy = false;
+          btn.style.opacity = '';
+        }
+      });
+    });
+  } else {
+    listEl.innerHTML = `
+      <div style="padding:14px 16px;border-radius:12px;background:#f7f8fc;color:#526078;font-size:14px;line-height:1.55">지금은 이 계정에 배정된 캘린더가 없습니다. 관리자가 배정한 뒤 다시 확인해 주세요.</div>
+      <button type="button" data-retry style="width:100%;min-height:44px;border:1px solid #d7dce6;border-radius:12px;background:#fff;color:#3058be;font:inherit;font-weight:700;cursor:pointer">다시 확인</button>
+    `;
+    listEl.querySelector('[data-retry]')?.addEventListener('click', () => window.location.reload());
+  }
+  signOutBtn?.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true;
+    try { await onSignOut?.(); } finally { busy = false; }
+  });
+  root.dataset.calendarAccessNotice = '1';
+}

@@ -4,18 +4,39 @@ rules_version = '2';
 // makes administrative removal take effect for both new Storage requests and Firestore reads.
 service firebase.storage {
   match /b/{bucket}/o {
+    function accountAccessData() {
+      return firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data;
+    }
+
     function isRegisteredUser() {
       return request.auth != null
         && request.auth.token.firebase.sign_in_provider != 'anonymous'
-        && firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data.active == true;
+        && accountAccessData().active == true;
+    }
+
+    // 관리자 계정. firestore.rules 의 isAdmin 과 같은 목록이다.
+    function isAdmin() {
+      return isRegisteredUser()
+        && ('email' in request.auth.token)
+        && request.auth.token.email.lower() in ['pyw213@naver.com', 'pyw31337@gmail.com'];
     }
 
     // firestore.rules 의 canAccessCalendarDoc 와 같은 배정 규칙 (calendarDocIds 에는 'cal_<id>' 로 저장).
     function isCalendarId(id) {
       return isRegisteredUser() && id.matches('^[A-Za-z0-9_-]{1,64}$')
         && (
-          !('calendarDocIds' in firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data)
-          || ('cal_' + id) in firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data.calendarDocIds
+          !('calendarDocIds' in accountAccessData())
+          || ('cal_' + id) in accountAccessData().calendarDocIds
+        );
+    }
+
+    // 전역 공유 파일(sharedFiles/·memePool/·)은 캘린더를 하나라도 배정받은 계정(또는 제한 없는
+    // 레거시·관리자 계정)만 쓴다. 자동 승인으로 생긴 빈 배정 계정은 막는다.
+    function hasAnyCalendarAccess() {
+      return isRegisteredUser()
+        && (
+          !('calendarDocIds' in accountAccessData())
+          || (accountAccessData().calendarDocIds is list && accountAccessData().calendarDocIds.size() > 0)
         );
     }
 
@@ -73,8 +94,8 @@ service firebase.storage {
     // duplicated. Orphaned files (no calendar's messages reference them anymore) are harmless,
     // same as memePool's orphan-file note.
     match /sharedFiles/{fileName} {
-      allow get: if isRegisteredUser();
-      allow write: if isRegisteredUser() && request.resource.size <= 20 * 1024 * 1024
+      allow get: if hasAnyCalendarAccess();
+      allow write: if hasAnyCalendarAccess() && request.resource.size <= 20 * 1024 * 1024
         && (
           request.resource.contentType.matches('image/.*')
           || request.resource.contentType.matches('application/pdf')
@@ -87,12 +108,13 @@ service firebase.storage {
       allow delete: if false;
     }
 
-    // Shared meme keyboard files remain available to registered accounts only.
+    // 밈 키보드 파일은 캘린더가 배정된 계정만 읽을 수 있고, 올리기·삭제는 관리자만 한다
+    // (업로드는 관리자 대시보드의 밈키보드 화면에서만 일어난다).
     match /memePool/{fileName} {
-      allow get: if isRegisteredUser();
-      allow write: if isRegisteredUser() && request.resource.size <= 15 * 1024 * 1024
+      allow get: if hasAnyCalendarAccess();
+      allow write: if isAdmin() && request.resource.size <= 15 * 1024 * 1024
         && request.resource.contentType.matches('image/.*');
-      allow delete: if isRegisteredUser();
+      allow delete: if isAdmin();
     }
 
     match /{allPaths=**} {

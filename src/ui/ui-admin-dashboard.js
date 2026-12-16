@@ -16,6 +16,14 @@ import { todaySeoulDateKey, seoulMonthKey } from '../core/seoul-date.js';
 import { isCalendarScopedAdminPath } from '../core/app-address.js';
 import { ParticipantBadge as WidgetParticipantBadge } from './ui-widgets.js';
 
+// 관리자 회원 행 판정은 서버(listRegisteredUsers.isAdmin)가 기준이고, 구버전 서버 응답을
+// 대비해 두 관리자 이메일만 보조로 인정한다(예전에는 pyw213@naver.com 하나만 하드코딩돼
+// pyw31337@gmail.com 관리자 행이 일반 회원처럼 보여 저장 시 서버 403을 냈다).
+const ADMIN_DIRECTORY_EMAILS = ['pyw213@naver.com', 'pyw31337@gmail.com'];
+const isAdminDirectoryUser = user => Boolean(user) && (
+  user.isAdmin === true || ADMIN_DIRECTORY_EMAILS.includes(String(user.email || '').trim().toLowerCase())
+);
+
 /**
  * Icon unification pass (2026-09-17): a handful of admin icons that used to come from the
  * shared, mixed-family ui-icons.js exports (some Tabler, some Lucide) are swapped here for the
@@ -470,6 +478,7 @@ export function AdminDashboard({ initialCalendars }) {
   const [integrityBusy, setIntegrityBusy] = React.useState(false);
   const [integrityReport, setIntegrityReport] = React.useState(null);
   const [registeredUsers, setRegisteredUsers] = React.useState([]);
+  const [registeredUsersNotifyEmail, setRegisteredUsersNotifyEmail] = React.useState('');
   const [registeredUsersLoading, setRegisteredUsersLoading] = React.useState(false);
   const [registeredUsersError, setRegisteredUsersError] = React.useState('');
   const [userAdminRefresh, setUserAdminRefresh] = React.useState(0);
@@ -510,6 +519,7 @@ export function AdminDashboard({ initialCalendars }) {
         if (cancelled) return;
         setRegisteredUsers(Array.isArray(result.users) ? result.users : []);
         setAssignableCalendars(Array.isArray(result.calendars) ? result.calendars : []);
+        setRegisteredUsersNotifyEmail(String(result.notifyEmail || ''));
         setAssignDrafts({});
       })
       .catch(error => { if (!cancelled) setRegisteredUsersError(error.message || '회원 정보를 불러오지 못했습니다.'); })
@@ -518,9 +528,16 @@ export function AdminDashboard({ initialCalendars }) {
   }, [activeTab, adminViewMode, userAdminRefresh]);
 
   // 가입자에게 열 수 있는 캘린더를 배정한다 (accountAccess.calendarDocIds). 빈 목록 = 어느 캘린더도 못 연다.
+  // calendarDocIds 가 없는 레거시 계정은 제한 없이 모든 캘린더에 접근하므로, 체크박스도 전부
+  // 체크된 상태로 보여 준다(예전에는 전부 꺼진 채로 보여 하나만 체크해 저장하면 나머지가 전부
+  // 차단되는 함정이 있었다). 일부를 해제할 때만 그 차이가 배정 저장으로 반영된다.
+  const defaultAssignmentFor = user => (
+    Array.isArray(user?.calendarDocIds) ? user.calendarDocIds : assignableCalendars.map(cal => cal.docId)
+  );
+  const assignmentSelectionFor = user => assignDrafts[user.uid] ?? defaultAssignmentFor(user);
   const toggleAssignDraft = (user, docId) => {
     setAssignDrafts(drafts => {
-      const current = new Set(drafts[user.uid] || user.calendarDocIds || []);
+      const current = new Set(drafts[user.uid] ?? defaultAssignmentFor(user));
       if (current.has(docId)) current.delete(docId); else current.add(docId);
       return { ...drafts, [user.uid]: [...current] };
     });
@@ -532,6 +549,10 @@ export function AdminDashboard({ initialCalendars }) {
     if (!user.uid) { notice('error', '회원 정보를 확인할 수 없어 배정하지 못했습니다. 새로고침 후 다시 시도해 주세요.'); return; }
     // 아무것도 바꾸지 않고 누르면 예전에는 버튼이 꺼져 있어 아무 반응이 없었다. 무엇을 해야 하는지 알려 준다.
     if (!assignDrafts[user.uid]) {
+      if (user.calendarDocIds == null) {
+        notice('success', '제한 없이 모든 캘린더에 접근 중입니다. 제한하려면 체크를 해제한 뒤 배정 저장을 눌러 주세요.');
+        return;
+      }
       notice('error', assignableCalendars.length === 0
         ? '배정할 캘린더 목록을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.'
         : '열어 줄 캘린더를 먼저 체크한 뒤 배정 저장을 눌러 주세요.');
@@ -556,7 +577,7 @@ export function AdminDashboard({ initialCalendars }) {
   };
 
   const disableRegisteredUser = user => {
-    if (!user?.uid || !user.active || user.email?.toLowerCase() === 'pyw213@naver.com') return;
+    if (!user?.uid || !user.active || isAdminDirectoryUser(user)) return;
     requestConfirm(
       '계정 강제 탈퇴',
       `${user.email || user.displayName || user.uid} 계정을 강제 탈퇴 처리할까요?\n로그인과 서비스 데이터 접근이 차단됩니다.`,
@@ -645,11 +666,12 @@ export function AdminDashboard({ initialCalendars }) {
       });
       const results = await adminBulkTagPhotosRemote(session.password, entries);
       const okKeys = new Set(results.filter(r => r.ok).map(r => `${r.calendarId}::${r.assetKey}`));
-      setUntaggedPhotos(prev => {
-        const next = prev.filter(item => !okKeys.has(untaggedPhotoEntryKey(item)));
-        if (okKeys.size > 0) persistPhotoReport('untagged', { checkedAt: untaggedCheckedAt || Date.now(), payload: { items: next, nextCursor: untaggedPhotosCursor || null } });
-        return next;
-      });
+      if (okKeys.size > 0) {
+        // 상태 업데이터(순수 함수) 안에서 네트워크 저장을 부르지 않는다(StrictMode 이중 호출 시 중복 저장).
+        const nextUntagged = untaggedPhotos.filter(item => !okKeys.has(untaggedPhotoEntryKey(item)));
+        setUntaggedPhotos(nextUntagged);
+        persistPhotoReport('untagged', { checkedAt: untaggedCheckedAt || Date.now(), payload: { items: nextUntagged, nextCursor: untaggedPhotosCursor || null } });
+      }
       setSelectedUntaggedKeys(prev => prev.filter(key => !okKeys.has(key)));
       if (okKeys.size > 0) {
         setBulkTagInput('');
@@ -776,13 +798,11 @@ export function AdminDashboard({ initialCalendars }) {
       if (result.ok) {
         setDedupMergedKeys(prev => ({ ...prev, [loserAssetKey]: true }));
         // 처리된(병합된) 중복은 저장된 결과에서도 빼서 다음에도 남은 것만 보이게 한다.
-        setDedupGroups(prev => {
-          const next = prev.map(group => group.calendarId === calendarId
-            ? { ...group, losers: group.losers.filter(l => l.photo.assetKey !== loserAssetKey) }
-            : group).filter(group => group.losers.length > 0);
-          persistPhotoReport('dedup', { checkedAt: dedupCheckedAt || Date.now(), payload: { scannedCount: dedupScannedCount, groups: compactDedupGroups(next) } });
-          return next;
-        });
+        const nextGroups = dedupGroups.map(group => group.calendarId === calendarId
+          ? { ...group, losers: group.losers.filter(l => l.photo.assetKey !== loserAssetKey) }
+          : group).filter(group => group.losers.length > 0);
+        setDedupGroups(nextGroups);
+        persistPhotoReport('dedup', { checkedAt: dedupCheckedAt || Date.now(), payload: { scannedCount: dedupScannedCount, groups: compactDedupGroups(nextGroups) } });
         showAdminToast(`병합 완료 (댓글 ${result.mergedCommentCount}개). 이제 이 캘린더를 열어 중복 사진을 삭제하세요.`, 'success', 6000);
       } else {
         showAdminToast(`병합 실패: ${result.reason || '오류'}`, 'error');
@@ -2502,7 +2522,7 @@ export function AdminDashboard({ initialCalendars }) {
         /*#__PURE__*/React.createElement("div", null,
           /*#__PURE__*/React.createElement("h3", { style: styles.cardTitle }, "가입 회원"),
           /*#__PURE__*/React.createElement("p", { style: { margin: '6px 0 0', color: 'var(--text-muted)', fontSize: '0.86rem' } },
-            `전체 ${registeredUsers.length}명 · 이용 중 ${registeredUsers.filter(user => user.active).length}명 · 가입 알림은 ${'pyw213@naver.com'}으로 발송됩니다.`)
+            `전체 ${registeredUsers.length}명 · 이용 중 ${registeredUsers.filter(user => user.active).length}명 · 가입 알림은 ${registeredUsersNotifyEmail || '관리자'}으로 발송됩니다.`)
         ),
         /*#__PURE__*/React.createElement("button", {
           type: 'button', className: 'btn btn-secondary', disabled: registeredUsersLoading,
@@ -2546,7 +2566,7 @@ export function AdminDashboard({ initialCalendars }) {
                   /*#__PURE__*/React.createElement("div", { style: { color: 'var(--text-muted)', marginTop: '3px' } }, user.email || '(이메일 미제공)')),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, (user.providerIds || []).map(provider => provider === 'google.com' ? 'Google' : provider === 'password' ? '이메일' : provider).join(', ') || '—'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.createdAt ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' }).format(new Date(user.createdAt)) : '—'),
-                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', minWidth: '170px' } }, user.email?.toLowerCase() === 'pyw213@naver.com'
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', minWidth: '170px' } }, isAdminDirectoryUser(user)
                   ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "관리자 (전체)")
                   : /*#__PURE__*/React.createElement("details", { open: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 },
                     /*#__PURE__*/React.createElement("summary", { style: { cursor: 'pointer', color: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 ? '#b42318' : 'inherit', fontWeight: 600 } },
@@ -2556,10 +2576,13 @@ export function AdminDashboard({ initialCalendars }) {
                             key: docId,
                             style: { display: 'inline-block', padding: '2px 10px', borderRadius: 'var(--radius-full)', backgroundColor: 'rgba(22,163,74,0.12)', color: 'var(--status-green)', fontWeight: 800, fontSize: 'var(--font-size-xs)', whiteSpace: 'nowrap' }
                           }, assignableCalendars.find(cal => cal.docId === docId)?.title || calendarTitleFallback(String(docId).replace(/^cal_/, '')))))),
-                    /*#__PURE__*/React.createElement("div", { style: { marginTop: '6px', color: 'var(--text-muted)', fontSize: '0.8rem' } }, "열어 줄 캘린더를 체크하세요."),
+                    /*#__PURE__*/React.createElement("div", { style: { marginTop: '6px', color: 'var(--text-muted)', fontSize: '0.8rem' } },
+                      user.calendarDocIds == null
+                        ? '지금은 제한 없이 모든 캘린더에 접근합니다. 접근을 막을 캘린더만 체크를 해제하고 저장하세요.'
+                        : '열어 줄 캘린더를 체크하세요.'),
                     assignableCalendars.map(cal => /*#__PURE__*/React.createElement("label", { key: cal.docId, style: { display: 'flex', gap: '6px', alignItems: 'center', marginTop: '6px' } },
                       /*#__PURE__*/React.createElement("input", {
-                        type: 'checkbox', checked: (assignDrafts[user.uid] || user.calendarDocIds || []).includes(cal.docId),
+                        type: 'checkbox', checked: assignmentSelectionFor(user).includes(cal.docId),
                         onChange: () => toggleAssignDraft(user, cal.docId)
                       }), cal.title)),
                     /*#__PURE__*/React.createElement("button", {
@@ -2575,7 +2598,7 @@ export function AdminDashboard({ initialCalendars }) {
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, user.emailStatus === 'sent' ? '발송됨' : user.emailStatus === 'not-configured' ? '메일 설정 필요' : user.emailStatus === 'failed' ? '발송 실패' : '처리 중'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.active
                   ? /*#__PURE__*/React.createElement("button", {
-                    type: 'button', className: 'btn btn-secondary', disabled: disablingUid === user.uid || user.email?.toLowerCase() === 'pyw213@naver.com',
+                    type: 'button', className: 'btn btn-secondary', disabled: disablingUid === user.uid || isAdminDirectoryUser(user),
                     onClick: () => disableRegisteredUser(user), style: { color: '#b42318' }
                   }, disablingUid === user.uid ? '처리 중…' : '강제 탈퇴')
                   : /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "탈퇴 처리됨"))

@@ -3,14 +3,18 @@
 /**
  * 실명 → 캘린더 매칭 (서버 측).
  *
- * 규칙은 src/core/calendar-access-resolver.js 의 doesUserMatchParticipant 와 같아야 한다
- * ("송은혜"와 "은혜"가 같은 사람으로 인식되는 규칙). 두 구현이 어긋나지 않게
- * test/calendar-name-match-parity.test.mjs 가 같은 입력으로 둘을 비교한다.
+ * 규칙은 src/core/calendar-access-resolver.js 의 doesUserMatchParticipant 와 같아야 한다.
+ * 두 구현이 어긋나지 않게 test/calendar-name-match.test.mjs 가 같은 입력으로 둘을 비교한다.
+ *
+ * 보안: 예전에는 두 글자 이름("은혜")을 3~4자 성명("송은혜")의 끝부분과 같다고 보았다.
+ * 그러면 성만 빼고 이름 두 글자만 입력해도 그 사람이 속한 가족 캘린더 전부에 자동
+ * 배정되었다. 이제 이름은 정규화한 전체 이름이 정확히 같고 3자 이상일 때만 같은 사람으로
+ * 본다(짧은 이름·부분 이름은 자동 배정하지 않고 관리자 배정 대기로 둔다). 이메일이
+ * 정확히 같으면 이름과 무관하게 같은 사람으로 본다.
  */
 
-const HANGUL_ONLY_RE = /^[가-힣]+$/;
 const CALENDAR_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
-const MIN_NAME_LENGTH = 2;
+const MIN_NAME_LENGTH = 3;
 const MAX_NAME_LENGTH = 40;
 
 function normalizeName(value) {
@@ -36,11 +40,10 @@ function extractNameTokens(value) {
   return [...tokens];
 }
 
-function isHangulGivenNamePair(a, b) {
-  if (!HANGUL_ONLY_RE.test(a) || !HANGUL_ONLY_RE.test(b)) return false;
-  const shorter = a.length <= b.length ? a : b;
-  const longer = a.length <= b.length ? b : a;
-  return shorter.length === 2 && longer.length >= 3 && longer.length <= 4 && longer.endsWith(shorter);
+// 정규화한 전체 이름이 정확히 같고 충분히 길 때만 같은 사람으로 본다. 두 글자 이하의
+// 이름/부분 이름은 자동 매칭하지 않는다(짧은 이름으로 남의 캘린더에 들어오는 것을 막는다).
+function isExactNameMatch(normalizedA, normalizedB) {
+  return normalizedA === normalizedB && normalizedA.length >= MIN_NAME_LENGTH;
 }
 
 function isActiveParticipant(participant) {
@@ -67,14 +70,13 @@ function doesPersonMatchParticipant({ name = '', email = '' } = {}, participant)
     .filter(Boolean);
   for (const candidate of candidates) {
     for (const token of tokens) {
-      if (candidate === token) return true;
-      if (isHangulGivenNamePair(candidate, token)) return true;
+      if (isExactNameMatch(candidate, token)) return true;
     }
   }
   return false;
 }
 
-/** 입력 이름이 조회에 쓸 만큼 구체적인가 (한 글자·빈 값으로 명단을 더듬는 것을 막는다). */
+/** 입력 이름이 조회에 쓸 만큼 구체적인가 (두 글자 이하·빈 값으로 명단을 더듬는 것을 막는다). */
 function isLookupableName(value) {
   const name = String(value || '').trim();
   return name.length <= MAX_NAME_LENGTH && normalizeName(name).length >= MIN_NAME_LENGTH;

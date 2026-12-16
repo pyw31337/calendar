@@ -6,11 +6,23 @@ service cloud.firestore {
       return id is string && id.matches('^[A-Za-z0-9_-]{1,64}$');
     }
 
+    function accountAccessData() {
+      return get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data;
+    }
+
     function isRegisteredUser() {
       return request.auth != null
         && request.auth.token.firebase.sign_in_provider != 'anonymous'
         && exists(/databases/$(database)/documents/accountAccess/$(request.auth.uid))
-        && get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data.active == true;
+        && accountAccessData().active == true;
+    }
+
+    // 관리자 계정. functions/user-registration.js 의 isAdminEmail, src/core/calendar-access-resolver.js
+    // 의 ADMIN_EMAILS 와 같은 목록이다.
+    function isAdmin() {
+      return isRegisteredUser()
+        && ('email' in request.auth.token)
+        && request.auth.token.email.lower() in ['pyw213@naver.com', 'pyw31337@gmail.com'];
     }
 
     // 캘린더 배정. accountAccess/{uid}.calendarDocIds (예: ['cal_cw'])가 있으면 그 캘린더만 열 수 있다.
@@ -20,8 +32,8 @@ service cloud.firestore {
     function canAccessCalendarDoc(calendarDocId) {
       return isRegisteredUser()
         && (
-          !('calendarDocIds' in get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data)
-          || calendarDocId in get(/databases/$(database)/documents/accountAccess/$(request.auth.uid)).data.calendarDocIds
+          !('calendarDocIds' in accountAccessData())
+          || calendarDocId in accountAccessData().calendarDocIds
         );
     }
 
@@ -29,6 +41,23 @@ service cloud.firestore {
       return calendarDocId is string
         && calendarDocId.matches('^cal_[A-Za-z0-9_-]{1,64}$')
         && canAccessCalendarDoc(calendarDocId);
+    }
+
+    // 캘린더 문서 ID 접두사(cal_) 없이 저장된 값(예: imageShares.calendarId = 'cw')용.
+    function canAccessCalendarId(calendarId) {
+      return calendarId is string
+        && calendarId.matches('^[A-Za-z0-9_-]{1,64}$')
+        && canAccessCalendarDoc('cal_' + calendarId);
+    }
+
+    // 전역 공유 자원(밈 풀·링크 미리보기·공유 파일·날씨 캐시 등)은 캘린더를 하나라도 배정받은
+    // 계정(또는 제한 없는 레거시·관리자 계정)만 쓴다. 자동 승인으로 생긴 빈 배정 계정은 제외한다.
+    function hasAnyCalendarAccess() {
+      return isRegisteredUser()
+        && (
+          !('calendarDocIds' in accountAccessData())
+          || (accountAccessData().calendarDocIds is list && accountAccessData().calendarDocIds.size() > 0)
+        );
     }
 
     function hasValidCalendarShell(calendarDocId) {
@@ -634,7 +663,10 @@ service cloud.firestore {
     //    uploaded to Storage). Matches the client-side shareId format check
     //    (/^img_[A-Za-z0-9_-]{3,180}$/ in fetchImageShareDocument).
     match /imageShares/{shareId} {
-      allow get: if isRegisteredUser() && shareId is string && shareId.matches('^img_[A-Za-z0-9_-]{3,180}$');
+      // 캘린더별 사진 공유 문서: 그 캘린더에 배정된 사용자만 읽고 만들 수 있다.
+      // (없는 문서 조회는 resource == null 이라 기존처럼 통과시켜 '없음'으로 처리한다.)
+      allow get: if isRegisteredUser() && shareId is string && shareId.matches('^img_[A-Za-z0-9_-]{3,180}$')
+        && (resource == null || canAccessCalendarId(resource.data.calendarId));
       allow list: if false;
 
       function isValidMessageSharePointer(data) {
@@ -657,6 +689,7 @@ service cloud.firestore {
       }
 
       allow create: if isRegisteredUser() && request.resource.data.id == shareId
+        && canAccessCalendarId(request.resource.data.calendarId)
         && request.resource.data.calendarId is string
         && isCalendarId(request.resource.data.calendarId)
         && request.resource.data.thumbUrl is string
@@ -673,9 +706,9 @@ service cloud.firestore {
     // access: any client that already knows a URL can hash it and GET that one doc, but nobody
     // can enumerate every URL ever shared across every calendar.
     match /linkPreviews/{urlHash} {
-      allow get: if isRegisteredUser() && urlHash is string && urlHash.matches('^[a-f0-9]{1,16}$');
+      allow get: if hasAnyCalendarAccess() && urlHash is string && urlHash.matches('^[a-f0-9]{1,16}$');
       allow list: if false;
-      allow create, update: if isRegisteredUser() && urlHash is string && urlHash.matches('^[a-f0-9]{1,16}$')
+      allow create, update: if hasAnyCalendarAccess() && urlHash is string && urlHash.matches('^[a-f0-9]{1,16}$')
         // calendarIds: which calendars have used this URL (client arrayUnion's its own calendarId
         // in -- see markLinkPreviewUsedByCalendar in app-link-preview.js). calendarCount is a
         // denormalized count of calendarIds kept in sync by a server-side trigger (onLinkPreviewWrite
@@ -701,9 +734,9 @@ service cloud.firestore {
     // linkPreviews above, applied to file bytes instead of URL metadata. No 'list' access for the
     // same reason: a hash is only useful to someone who already has the matching file.
     match /sharedFiles/{fileHash} {
-      allow get: if isRegisteredUser() && fileHash is string && fileHash.size() <= 80;
+      allow get: if hasAnyCalendarAccess() && fileHash is string && fileHash.size() <= 80;
       allow list: if false;
-      allow create, update: if isRegisteredUser() && fileHash is string && fileHash.size() <= 80
+      allow create, update: if hasAnyCalendarAccess() && fileHash is string && fileHash.size() <= 80
         // calendarIds/calendarCount: same cross-calendar usage tracking as linkPreviews above
         // (see markSharedFileUsedByCalendar / registerSharedFile in chat-file-attachments.js and
         // onSharedFileWrite in functions/index.js).
@@ -727,9 +760,9 @@ service cloud.firestore {
     // free-plan rate limit for the panel's usage gauge -- written via separate merge() calls
     // from cachedCount/updatedAt, so fields are validated individually rather than all-required.
     match /appConfig/linkPreviewStats {
-      allow get: if isRegisteredUser();
+      allow get: if hasAnyCalendarAccess();
       allow list: if false;
-      allow create, update: if isRegisteredUser()
+      allow create, update: if hasAnyCalendarAccess()
         && request.resource.data.keys().hasOnly(['cachedCount', 'updatedAt', 'hourlyUsageBucket', 'hourlyUsageCount'])
         && (!('cachedCount' in request.resource.data) || (request.resource.data.cachedCount is number && request.resource.data.cachedCount >= 0))
         && (!('updatedAt' in request.resource.data) || request.resource.data.updatedAt is number)
@@ -743,7 +776,7 @@ service cloud.firestore {
     // bypasses these rules entirely -- so unlike linkPreviewStats above, no client write path is
     // needed here at all; this only ever needs to be read.
     match /appConfig/kakaoLocalSearchStats {
-      allow get: if isRegisteredUser();
+      allow get: if hasAnyCalendarAccess();
       allow list: if false;
       allow create, update, delete: if false;
     }
@@ -756,9 +789,9 @@ service cloud.firestore {
     // Key = lat_lon rounded to 2 decimals, e.g. "37.57_126.98".
     // Read: public (same as calendar weather badge). Write: small validated payload only.
     match /weatherCache/{cellId} {
-      allow get: if isRegisteredUser();
+      allow get: if hasAnyCalendarAccess();
       allow list: if false;
-      allow create, update: if isRegisteredUser()
+      allow create, update: if hasAnyCalendarAccess()
         && cellId is string
         && cellId.size() <= 32
         && request.resource.data.keys().hasOnly(['temp', 'code', 'lat', 'lon', 'fetchedAt', 'name'])
@@ -777,7 +810,7 @@ service cloud.firestore {
     }
 
     match /appConfig/googlePlacesSearchStats {
-      allow get: if isRegisteredUser();
+      allow get: if hasAnyCalendarAccess();
       allow list: if false;
       allow create, update, delete: if false;
     }
@@ -788,21 +821,23 @@ service cloud.firestore {
     // the admin-gated memePoolUpsert/memePoolDelete Cloud Functions may write -- see their
     // comment in functions/index.js for why client writes aren't allowed here.
     match /memePool/{memeId} {
-      allow get, list: if isRegisteredUser();
+      allow get, list: if hasAnyCalendarAccess();
       allow write: if false;
     }
 
     // Hair Shop SaaS Reservation System (/hairShops/{shopId})
+    // 이 컬렉션은 렛츠캘린더 기능이 아니라 옛 프로젝트(metro-live-2918e)의 헤어숍 앱이 쓰던
+    // 레거시다. 캘린더 배정과 무관한 자리라 관리자 계정만 읽고 쓸 수 있게 좁힌다.
     match /hairShops/{shopId} {
-      allow read: if isRegisteredUser() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
-      allow write: if isRegisteredUser() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
+      allow read: if isAdmin() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
+      allow write: if isAdmin() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
 
       match /reservations/{reservationId} {
-        allow read, write: if isRegisteredUser() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
+        allow read, write: if isAdmin() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
       }
 
       match /holidays/{holidayId} {
-        allow read, write: if isRegisteredUser() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
+        allow read, write: if isAdmin() && shopId is string && shopId.matches('^[A-Za-z0-9_-]{1,64}$');
       }
     }
 

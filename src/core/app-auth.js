@@ -15,7 +15,11 @@ const TOKEN_WAIT_MS = 1500;
 const state = {
   status: 'idle', // idle | loading | signed-in | unavailable
   ready: null,
-  auth: null
+  auth: null,
+  // accountAccess/{uid} 문서 스냅샷(활성 상태·배정된 캘린더 calendarDocIds). 로그인 직후
+  // waitForActiveAccount 가 읽은 값을 보관해, 캘린더 진입 게이트(calendar-access-resolver)가
+  // 추가 읽기 없이 배정 여부를 알 수 있게 한다.
+  accountAccess: null
 };
 
 function withTimeout(promise, ms) {
@@ -131,6 +135,7 @@ export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalT
       const user = auth.currentUser;
       if (!user) {
         state.status = 'signed-out';
+        state.accountAccess = null;
         return state.status;
       }
       state.status = await waitForActiveAccount(fb, user);
@@ -151,6 +156,7 @@ async function waitForActiveAccount(firebase, user) {
       const snapshot = await db.collection('accountAccess').doc(user.uid).get();
       if (snapshot.exists) {
         const data = snapshot.data() || {};
+        state.accountAccess = data;
         if (data.active === true) {
           // 가입은 승인 없이 바로 활성화된다. 다만 calendarDocIds 가 빈 배열이면(이름이 어느 캘린더
           // 참여자와도 맞지 않은 새 가입자) 관리자가 배정할 때까지 열 수 있는 캘린더가 없다.
@@ -174,7 +180,9 @@ async function waitForActiveAccount(firebase, user) {
  */
 export async function lookupCalendarsByName(name, { fetchImpl = globalThis.fetch, projectId = firebaseConfig.projectId, signal } = {}) {
   const trimmed = String(name || '').trim();
-  if (trimmed.replace(/[\s·•._-]+/g, '').length < 2) return { status: 'short', titles: [] };
+  // 전체 이름이 정확히 3자 이상이어야 자동 매칭된다(함수 쪽 MIN_NAME_LENGTH 와 같다).
+  // 두 글자 이하 이름은 서버에 묻지 않고 짧은 이름으로 처리한다.
+  if (trimmed.replace(/[\s·•._-]+/g, '').length < 3) return { status: 'short', titles: [] };
   if (typeof fetchImpl !== 'function') return { status: 'unavailable', titles: [] };
   try {
     const response = await fetchImpl(`https://asia-northeast3-${encodeURIComponent(projectId)}.cloudfunctions.net/lookupCalendarsByName`, {
@@ -196,6 +204,11 @@ export async function lookupCalendarsByName(name, { fetchImpl = globalThis.fetch
 
 export function getFirebaseAuth() {
   return state.auth;
+}
+
+/** 로그인 직후 읽어 둔 accountAccess/{uid} 문서 데이터(없으면 null). */
+export function getAccountAccess() {
+  return state.accountAccess;
 }
 
 export async function signInWithEmail(email, password) {
@@ -289,6 +302,7 @@ export async function signOutRegisteredUser() {
   if (state.auth) await state.auth.signOut();
   else await globalThis.firebase?.auth?.()?.signOut?.();
   state.status = 'signed-out';
+  state.accountAccess = null;
 }
 
 export async function signOutToAuthGate(baseUrl = '') {
@@ -305,6 +319,7 @@ export function watchAccountAccess(onRevoked) {
   if (!user || user.isAnonymous || typeof onRevoked !== 'function') return () => {};
   try {
     return globalThis.firebase.firestore().collection('accountAccess').doc(user.uid).onSnapshot(snapshot => {
+      if (snapshot.exists) state.accountAccess = snapshot.data() || null;
       if (!snapshot.exists || snapshot.data()?.active !== true) {
         state.status = 'disabled';
         Promise.resolve(state.auth.signOut()).finally(onRevoked);
@@ -320,4 +335,5 @@ export function __resetAuthStateForTests() {
   state.status = 'idle';
   state.ready = null;
   state.auth = null;
+  state.accountAccess = null;
 }

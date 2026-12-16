@@ -3,7 +3,7 @@
  */
 
 import { COLOR_THEMES, COLOR_THEME_GROUPS } from '../core/color-themes.js';
-import { signOutToAuthGate } from '../core/app-auth.js';
+import { signOutToAuthGate, getAccountAccess } from '../core/app-auth.js';
 import { resolveCanChooseCalendars } from '../core/calendar-access-resolver.js';
 
 /* P6 ESM classic-compat: free names that live scripts shared via global lexical scope */
@@ -68,11 +68,14 @@ export function AppSettingsModal({
     })();
     const db = __fb() || (typeof window !== 'undefined' ? window.firebase?.firestore?.() : null);
     const calendarIds = (typeof window !== 'undefined' && window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS) || [];
+    const accountAccess = getAccountAccess();
+    const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;
     resolveCanChooseCalendars({
       user: authUser,
       db,
       calendarIds,
-      isAdminSessionActive
+      isAdminSessionActive,
+      calendarDocIds
     }).then(allowed => {
       if (!cancelled) setCanChooseCalendar(Boolean(allowed));
     }).catch(() => {

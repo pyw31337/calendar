@@ -1,5 +1,7 @@
-const HANGUL_ONLY_RE = /^[가-힣]+$/;
 const ADMIN_EMAILS = new Set(['pyw213@naver.com', 'pyw31337@gmail.com']);
+// 이름으로 자동 매칭하려면 정규화한 전체 이름이 정확히 같고 3자 이상이어야 한다
+// (functions/calendar-name-match.js 의 MIN_NAME_LENGTH 와 같은 값).
+export const MIN_NAME_MATCH_LENGTH = 3;
 const choiceVisibilityCache = new Map();
 
 export function isCalendarAdminUser(user, { isAdminSessionActive = false } = {}) {
@@ -32,11 +34,31 @@ function extractNameTokens(value) {
   return [...tokens];
 }
 
-function isHangulGivenNamePair(a, b) {
-  if (!HANGUL_ONLY_RE.test(a) || !HANGUL_ONLY_RE.test(b)) return false;
-  const shorter = a.length <= b.length ? a : b;
-  const longer = a.length <= b.length ? b : a;
-  return shorter.length === 2 && longer.length >= 3 && longer.length <= 4 && longer.endsWith(shorter);
+function isExactNameMatch(normalizedA, normalizedB) {
+  return normalizedA === normalizedB && normalizedA.length >= MIN_NAME_MATCH_LENGTH;
+}
+
+/**
+ * accountAccess/{uid}.calendarDocIds(예: ['cal_cw']) 기준으로 이 계정이 열 수 있는 캘린더 ID인지.
+ * calendarDocIds 가 null/undefined 면(관리자·배정제 이전 레거시 계정) 모든 캘린더 허용이고,
+ * 배열이면 그 안에 'cal_<id>' 가 있을 때만 허용한다. 빈 배열이면 아무 캘린더도 열 수 없다.
+ * firestore.rules 의 canAccessCalendarDoc / storage.rules 의 isCalendarId 와 같은 기준이다.
+ */
+export function isCalendarAllowedForAccount(calendarId, calendarDocIds) {
+  const id = String(calendarId || '').trim();
+  if (!id) return false;
+  if (calendarDocIds == null) return true;
+  if (!Array.isArray(calendarDocIds)) return false;
+  return calendarDocIds.includes(`cal_${id}`) || calendarDocIds.includes(id);
+}
+
+export function filterAllowedCalendarIds(calendarIds, calendarDocIds) {
+  const ids = [...new Set((Array.isArray(calendarIds) ? calendarIds : [])
+    .map(id => String(id || '').trim())
+    .filter(Boolean))];
+  if (calendarDocIds == null) return ids;
+  if (!Array.isArray(calendarDocIds)) return [];
+  return ids.filter(id => isCalendarAllowedForAccount(id, calendarDocIds));
 }
 
 export function isActiveParticipant(participant) {
@@ -68,8 +90,7 @@ export function doesUserMatchParticipant({ userName = '', userEmail = '' } = {},
 
   for (const candidate of participantNames) {
     for (const token of userTokens) {
-      if (candidate === token) return true;
-      if (isHangulGivenNamePair(candidate, token)) return true;
+      if (isExactNameMatch(candidate, token)) return true;
     }
   }
   return false;
@@ -116,10 +137,11 @@ export async function resolveCalendarLanding({
   calendarIds = [],
   lastActiveCalId = '',
   isAdminSessionActive = false,
+  calendarDocIds,
   timeoutMs = 6000
 } = {}) {
   const isAdmin = isCalendarAdminUser(user, { isAdminSessionActive });
-  const ids = [...new Set((Array.isArray(calendarIds) ? calendarIds : []).map(id => String(id || '').trim()).filter(Boolean))];
+  const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds);
   if (!db || typeof db.collection !== 'function' || !ids.length) {
     return { all: [], matched: [], autoSelectCalId: null, autoParticipantId: '', isAdmin, canChoose: isAdmin, lastActiveCalId };
   }
@@ -141,7 +163,7 @@ export async function resolveCalendarLanding({
   });
   const matched = scored.filter(calendar => calendar.matchedParticipants.length > 0);
   const canChoose = isAdmin || matched.length > 1;
-  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}`;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : '*'}`;
   if (all.length > 0) {
     choiceVisibilityCache.set(cacheKey, canChoose);
   }
@@ -155,6 +177,19 @@ export async function resolveCalendarLanding({
         : '',
       isAdmin,
       canChoose,
+      lastActiveCalId
+    };
+  }
+  // 이름이 참여자 명단과 정확히 맞지 않아도, 관리자가 배정한 캘린더가 하나뿐이면
+  // 굳이 선택 화면을 거치지 않고 바로 그 캘린더로 들어간다.
+  if (all.length === 1 && scored.length === 1) {
+    return {
+      all: scored,
+      matched,
+      autoSelectCalId: scored[0].id,
+      autoParticipantId: '',
+      isAdmin,
+      canChoose: isAdmin,
       lastActiveCalId
     };
   }
@@ -174,12 +209,13 @@ export async function resolveCanChooseCalendars({
   db,
   calendarIds = [],
   isAdminSessionActive = false,
+  calendarDocIds,
   timeoutMs = 6000
 } = {}) {
   if (isCalendarAdminUser(user, { isAdminSessionActive })) return true;
-  const ids = [...new Set((Array.isArray(calendarIds) ? calendarIds : []).map(id => String(id || '').trim()).filter(Boolean))];
+  const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds);
   if (!user || !ids.length) return false;
-  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}`;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : '*'}`;
   if (choiceVisibilityCache.has(cacheKey)) {
     return choiceVisibilityCache.get(cacheKey);
   }

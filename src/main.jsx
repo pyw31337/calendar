@@ -344,7 +344,10 @@ async function boot() {
             || q.get('admin') === '1' || q.get('mode') === 'admin';
         } catch (_) { return false; }
       })();
-      if (resetJustDone || adminEntry) {
+      // 로그인은 됐지만 계정 상태 확인이 필요한 경우(배정된 캘린더 없음·이용 중지·가입 확인 중)도
+      // 소개 랜딩이 아니라 안내와 "다시 확인/다른 계정으로 로그인" 버튼이 있는 게이트 화면을 보여 준다.
+      const accountStatusGate = authStatus === 'no-calendar' || authStatus === 'disabled' || authStatus === 'registration-pending';
+      if (resetJustDone || adminEntry || accountStatusGate) {
         const { renderAuthGate } = await import('./ui/auth-gate.js');
         renderAuthGate(document.getElementById('root'), appAuth, authStatus);
       } else {
@@ -439,24 +442,73 @@ async function boot() {
     const { getCalendarIdFromURL } = await import('./core/app-domain-helpers.js');
     const explicitCalId = !isAdminRoute ? getCalendarIdFromURL() : null;
     const forceChooser = !isAdminRoute && params.get('choose') === '1';
-    if (!isAdminRoute && (!explicitCalId || forceChooser)) {
-      const { resolveCalendarLanding } = await import('./core/calendar-access-resolver.js');
-      let lastActiveCalId = '';
-      try { lastActiveCalId = window.localStorage?.getItem('gather_last_active_cal_id') || ''; } catch (_) {}
-      const user = appAuth.getFirebaseAuth()?.currentUser || null;
-      const db = window.firebase?.firestore?.() || null;
-      const calendarIds = window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS || [];
-      const isAdminSessionActive = (() => {
+    const user = appAuth.getFirebaseAuth()?.currentUser || null;
+    const db = window.firebase?.firestore?.() || null;
+    const accountAccess = appAuth.getAccountAccess?.() || null;
+    // calendarDocIds 가 배열이면 그 캘린더만 열 수 있다(레거시·관리자 계정은 필드가 없어 전체 허용).
+    const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;
+    const allCalendarIds = window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS || [];
+    const { resolveCalendarLanding, filterAllowedCalendarIds } = await import('./core/calendar-access-resolver.js');
+    const allowedCalendarIds = filterAllowedCalendarIds(allCalendarIds, calendarDocIds);
+    let lastActiveCalId = '';
+    try { lastActiveCalId = window.localStorage?.getItem('gather_last_active_cal_id') || ''; } catch (_) {}
+    const isAdminSessionActive = (() => {
+      try {
+        const raw = window.sessionStorage?.getItem('gather_admin_session_v1');
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        return Boolean(parsed?.password && parsed?.authenticatedAt && (Date.now() - parsed.authenticatedAt <= 24 * 60 * 60 * 1000));
+      } catch (_) {
+        return false;
+      }
+    })();
+    const enterCalendar = async (calId, participantId = '') => {
+      try { window.localStorage?.setItem('gather_last_active_cal_id', calId); } catch (_) {}
+      if (participantId) {
         try {
-          const raw = window.sessionStorage?.getItem('gather_admin_session_v1');
-          if (!raw) return false;
-          const parsed = JSON.parse(raw);
-          return Boolean(parsed?.password && parsed?.authenticatedAt && (Date.now() - parsed.authenticatedAt <= 24 * 60 * 60 * 1000));
-        } catch (_) {
-          return false;
+          const chosen = window.GATHER_APP_NOTIFICATIONS?.getChosenChatParticipantId?.(calId);
+          if (!chosen) window.GATHER_APP_NOTIFICATIONS?.setStoredChatParticipantId?.(calId, participantId);
+        } catch (_) {}
+      }
+      try {
+        const nextUrl = new URL(window.location.href);
+        nextUrl.searchParams.delete('cal');
+        nextUrl.searchParams.delete('choose');
+        nextUrl.searchParams.set('id', calId);
+        window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
+      } catch (_) {}
+      await finishAppBoot();
+    };
+    const showCalendarAccessNotice = async requestedId => {
+      const landing = await resolveCalendarLanding({
+        user, db, calendarIds: allowedCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds
+      }).catch(() => null);
+      const { renderCalendarAccessNotice } = await import('./ui/calendar-chooser.js');
+      const root = document.getElementById('root');
+      renderCalendarAccessNotice(root, {
+        requestedCalendarId: requestedId || '',
+        landing: landing || { all: [] },
+        user,
+        onSelectCalendar: enterCalendar,
+        onSignOut: async () => {
+          await appAuth.signOutRegisteredUser();
+          window.location.reload();
         }
-      })();
-      const landing = await resolveCalendarLanding({ user, db, calendarIds, lastActiveCalId, isAdminSessionActive }).catch(() => null);
+      });
+      if (root) root.dataset.booted = '1';
+      window.__GATHER_BOOT_READY__ = true;
+      dismissSplashScreen();
+    };
+    // 계정에 배정되지 않은 캘린더 주소(?id=cw 등)로 직접 들어오면 앱 셸을 열어 Firestore
+    // 권한 오류가 반복되게 두지 않고, 안내 화면에서 열 수 있는 캘린더로 유도한다.
+    if (!isAdminRoute && explicitCalId && !forceChooser && !allowedCalendarIds.includes(explicitCalId)) {
+      await showCalendarAccessNotice(explicitCalId);
+      return;
+    }
+    if (!isAdminRoute && (!explicitCalId || forceChooser)) {
+      const landing = await resolveCalendarLanding({
+        user, db, calendarIds: allCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds
+      }).catch(() => null);
       if (forceChooser) {
         try {
           const cleanUrl = new URL(window.location.href);
@@ -464,23 +516,6 @@ async function boot() {
           window.history.replaceState({}, '', `${cleanUrl.pathname}${cleanUrl.search}${cleanUrl.hash}`);
         } catch (_) {}
       }
-      const enterCalendar = async (calId, participantId = '') => {
-        try { window.localStorage?.setItem('gather_last_active_cal_id', calId); } catch (_) {}
-        if (participantId) {
-          try {
-            const chosen = window.GATHER_APP_NOTIFICATIONS?.getChosenChatParticipantId?.(calId);
-            if (!chosen) window.GATHER_APP_NOTIFICATIONS?.setStoredChatParticipantId?.(calId, participantId);
-          } catch (_) {}
-        }
-        try {
-          const nextUrl = new URL(window.location.href);
-          nextUrl.searchParams.delete('cal');
-          nextUrl.searchParams.delete('choose');
-          nextUrl.searchParams.set('id', calId);
-          window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`);
-        } catch (_) {}
-        await finishAppBoot();
-      };
       if (landing?.autoSelectCalId && (!forceChooser || !landing?.canChoose)) {
         await enterCalendar(landing.autoSelectCalId, landing.autoParticipantId);
         return;
@@ -500,6 +535,10 @@ async function boot() {
         if (root) root.dataset.booted = '1';
         window.__GATHER_BOOT_READY__ = true;
         dismissSplashScreen();
+        return;
+      }
+      if (calendarDocIds && allowedCalendarIds.length === 0) {
+        await showCalendarAccessNotice('');
         return;
       }
     }
