@@ -1003,3 +1003,42 @@ html:has(.renewal-shell.v2-design) .modal-overlay .confirm-dialog-actions {
     max-width: min(1180px, calc(100% - 48px)) !important;
   }
 }
+
+/* Calendar cell chips must stay inside their own date cell. A busy day
+ * (e.g. Dec 25: holiday corner + meeting pill + schedule chips) could
+ * overflow the fixed-height grid row and paint over the dates below.
+ * Clip vertically on the cell and let the chip stack shrink and clip
+ * inside it; horizontal overflow stays visible for multi-day labels. */
+
+.renewal-shell.v2-design .bp-home-calendar .bp-day-cell,
+.renewal-shell.v2-design .bp-cal-days-grid .bp-day-cell {
+  min-width: 0;
+  overflow: hidden;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+.renewal-shell.v2-design .bp-home-calendar .bp-day-head-row,
+.renewal-shell.v2-design .bp-cal-days-grid .bp-day-head-row {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.renewal-shell.v2-design .bp-home-calendar .bp-day-head-row .bp-day-corner,
+.renewal-shell.v2-design .bp-cal-days-grid .bp-day-head-row .bp-day-corner {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.renewal-shell.v2-design .bp-home-calendar .bp-day-bar-stack,
+.renewal-shell.v2-design .bp-cal-days-grid .bp-day-bar-stack {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.renewal-shell.v2-design .bp-home-calendar .bp-day-bar-stack > *,
+.renewal-shell.v2-design .bp-cal-days-grid .bp-day-bar-stack > * {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  max-width: 100%;
+}
