@@ -12,7 +12,7 @@
 // assets resolve instantly/offline without touching the freshness of the app itself.
 // Replaced at build time by scripts/copy-static-to-dist.mjs. A commit-scoped cache
 // prevents an older PWA shell from surviving a deployment.
-const BUILD_SHA = 'e3304c1acb0fcb957b7871c2c57bdc76d7956ead';
+const BUILD_SHA = 'bd1646a65840b722974784b7923123d3d2c1652c';
 const STATIC_CACHE = `moyeora-static-${BUILD_SHA}`;
 // Private media is never cached by the service worker. Images are fetched through the Firebase
 // SDK under the current account's Storage rules and held only as in-memory object URLs.
