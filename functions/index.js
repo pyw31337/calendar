@@ -85,6 +85,7 @@ const userRegistrationFunctions = createUserRegistrationFunctions({
   sha256Hex
 });
 exports.onRegisteredAccountCreate = userRegistrationFunctions.onRegisteredAccountCreate;
+exports.lookupCalendarsByName = userRegistrationFunctions.lookupCalendarsByName;
 
 function escapeHtml(value) {
   return String(value || '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));

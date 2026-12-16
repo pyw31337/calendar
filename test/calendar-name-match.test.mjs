@@ -1,0 +1,228 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import { doesUserMatchParticipant } from '../src/core/calendar-access-resolver.js';
+
+const require = createRequire(import.meta.url);
+const server = require('../functions/calendar-name-match.js');
+const { createUserRegistrationFunctions } = require('../functions/user-registration.js');
+
+const CW = { id: 'cw', title: '모아엘가', participants: [{ id: 'p1', name: '박영우' }, { id: 'p2', name: '송은혜' }, { id: 'p3', name: '김만식' }] };
+const JHAIR = { id: 'jhair', title: '제이헤어', participants: [{ id: 'q1', name: '이정희' }, { id: 'q2', name: '박영우' }] };
+const KKOT = { id: 'kkot', title: '꽃잎반', participants: [{ id: 'r1', name: '김꽃잎' }, { id: 'r2', name: '삭제됨', deletedAt: 1 }] };
+const CALENDARS = [CW, JHAIR, KKOT];
+
+test('server and client name matching agree on every case', () => {
+  const people = ['송은혜', '은혜', '송 은혜', '박영우', '영우', '박영우(제이헤어)', '김', '', '  ', 'eunhye', '삭제됨', '이정희', '정희', '꽃잎', '김꽃잎'];
+  const participants = [...CW.participants, ...JHAIR.participants, ...KKOT.participants,
+    { name: 'Eunhye Song', shortName: 'eunhye' }, { name: '홍길동', email: 'Hong@Example.com' }];
+  for (const person of people) {
+    for (const participant of participants) {
+      assert.equal(
+        server.doesPersonMatchParticipant({ name: person }, participant),
+        doesUserMatchParticipant({ userName: person }, participant),
+        `${JSON.stringify(person)} vs ${JSON.stringify(participant)}`
+      );
+    }
+  }
+  assert.equal(
+    server.doesPersonMatchParticipant({ name: 'x', email: 'hong@example.com' }, participants.at(-1)),
+    doesUserMatchParticipant({ userName: 'x', userEmail: 'hong@example.com' }, participants.at(-1))
+  );
+});
+
+test('"송은혜" and "은혜" both resolve to the 모아엘가 calendar only', () => {
+  for (const name of ['송은혜', '은혜', '송 은혜']) {
+    assert.deepEqual(server.matchCalendarsByName(CALENDARS, { name }), [{ id: 'cw', title: '모아엘가' }], name);
+  }
+});
+
+test('a name that appears in several calendars matches all of them', () => {
+  assert.deepEqual(
+    server.matchCalendarsByName(CALENDARS, { name: '박영우' }).map(item => item.title),
+    ['모아엘가', '제이헤어']
+  );
+});
+
+test('stage names, one-letter names, blanks and removed participants match nothing', () => {
+  for (const name of ['홍길동', '김', '', '   ', '삭제됨', '관리자']) {
+    assert.deepEqual(server.matchCalendarsByName(CALENDARS, { name }), [], JSON.stringify(name));
+  }
+});
+
+test('calendar summaries skip test calendars, bad ids and calendars without participants', () => {
+  assert.equal(server.summarizeCalendarDoc('cal_test_x', { calendar: { id: 'test_x', title: 't', participants: [{ name: '가나' }] } }), null);
+  assert.equal(server.summarizeCalendarDoc('cal_stress_1', { calendar: { id: 'stress_1', title: 't', participants: [{ name: '가나' }] } }), null);
+  assert.equal(server.summarizeCalendarDoc('cal_a', { calendar: { id: 'a', title: 't', participants: [] } }), null);
+  assert.equal(server.summarizeCalendarDoc('cal_a', {}), null);
+  assert.deepEqual(server.summarizeCalendarDoc('cal_cw', { calendar: { id: 'cw', title: '모아엘가', participants: [{ name: '송은혜' }] } }),
+    { id: 'cw', title: '모아엘가', participants: [{ name: '송은혜' }] });
+});
+
+test('the matcher caches calendar reads between keystrokes', async () => {
+  let reads = 0;
+  let clock = 0;
+  const getFirestore = () => ({
+    collection: () => ({
+      get: async () => {
+        reads += 1;
+        return { forEach: fn => CALENDARS.forEach(c => fn({ id: `cal_${c.id}`, data: () => ({ calendar: c }) })) };
+      }
+    })
+  });
+  const matcher = server.createCalendarNameMatcher({ getFirestore, now: () => clock, ttlMs: 60000 });
+  await matcher.match({ name: '송은혜' });
+  await matcher.match({ name: '은혜' });
+  assert.equal(reads, 1);
+  clock = 61000;
+  await matcher.match({ name: '은혜' });
+  assert.equal(reads, 2);
+});
+
+// ---- 서버 함수: 가입 트리거와 이름 조회 ----
+
+function fakeFirestore() {
+  const docs = new Map();
+  const ref = (col, id) => ({
+    col, id, key: `${col}/${id}`,
+    set: async value => { docs.set(`${col}/${id}`, { ...(docs.get(`${col}/${id}`) || {}), ...value }); }
+  });
+  const db = {
+    docs,
+    collection(col) {
+      return {
+        doc: id => ref(col, id),
+        get: async () => ({
+          forEach: fn => CALENDARS.forEach(c => fn({ id: `cal_${c.id}`, data: () => ({ calendar: c }) }))
+        })
+      };
+    },
+    async runTransaction(fn) {
+      const tx = {
+        get: async r => ({ exists: docs.has(r.key), data: () => docs.get(r.key) }),
+        create: (r, value) => { docs.set(r.key, { ...value }); },
+        set: (r, value) => { docs.set(r.key, { ...(docs.get(r.key) || {}), ...value }); }
+      };
+      return fn(tx);
+    }
+  };
+  return db;
+}
+
+function buildFunctions(db, { getUser } = {}) {
+  let triggerHandler = null;
+  const seoulTriggerFunctions = () => ({ runWith: () => ({ auth: { user: () => ({ onCreate: fn => { triggerHandler = fn; return fn; } }) } }) });
+  const seoulFunctions = () => ({ https: { onRequest: fn => fn } });
+  const fns = createUserRegistrationFunctions({
+    seoulFunctions, seoulTriggerFunctions,
+    getAuth: () => ({ getUser: getUser || (async () => ({})) }),
+    getFirestore: () => db,
+    RESEND_API_KEY: { value: () => '' }, MEDIA_BRIEF_FROM: { value: () => '' }, NAVER_SMTP_APP_PASSWORD: { value: () => '' },
+    MEDIA_BRIEF_RECIPIENT: 'admin@example.com', NAVER_SMTP_ACCOUNT: '',
+    isEmailDeliveryConfigured: () => false, isNaverSmtpConfigured: () => false,
+    sendResendMail: async () => '', sendNaverSmtpMail: async () => '', escapeHtml: String,
+    setAdminCorsHeaders: res => res.set('cors', '*'),
+    checkAdminAuthRateLimit: async () => ({}), recordAdminAuthResult: async () => {}, getStoredAdminPasswordHash: async () => '', sha256Hex: String
+  });
+  return { fns, trigger: () => triggerHandler };
+}
+
+const newUser = overrides => ({ uid: 'u1', email: 'someone@example.com', displayName: '송은혜', providerData: [{ providerId: 'password' }], ...overrides });
+
+test('a sign-up whose name matches a participant is activated and records the matched calendar', async () => {
+  const db = fakeFirestore();
+  const { trigger } = buildFunctions(db);
+  await trigger()(newUser({ displayName: '은혜' }));
+  assert.equal(db.docs.get('accountAccess/u1').active, true);
+  assert.equal(db.docs.get('accountAccess/u1').reason, undefined);
+  assert.deepEqual(db.docs.get('userRegistrations/u1').matchedCalendars, ['모아엘가']);
+});
+
+test('a sign-up whose name matches nobody is created inactive with a reason', async () => {
+  const db = fakeFirestore();
+  const { trigger } = buildFunctions(db);
+  await trigger()(newUser({ uid: 'u2', displayName: '아무개' }));
+  assert.equal(db.docs.get('accountAccess/u2').active, false);
+  assert.equal(db.docs.get('accountAccess/u2').reason, 'name-unmatched');
+});
+
+test('administrator accounts are active even though no participant matches', async () => {
+  const db = fakeFirestore();
+  const { trigger } = buildFunctions(db);
+  await trigger()(newUser({ uid: 'a1', email: 'ADMIN@example.com', displayName: '' }));
+  assert.equal(db.docs.get('accountAccess/a1').active, true);
+  await trigger()(newUser({ uid: 'a2', email: 'pyw31337@gmail.com', displayName: '' }));
+  assert.equal(db.docs.get('accountAccess/a2').active, true);
+});
+
+test('if the participant lookup fails the account is held, not opened', async () => {
+  const db = fakeFirestore();
+  const baseCollection = db.collection.bind(db);
+  db.collection = col => ({ ...baseCollection(col), get: async () => { throw new Error('boom'); } });
+  const { trigger } = buildFunctions(db);
+  await trigger()(newUser({ uid: 'u3' }));
+  assert.equal(db.docs.get('accountAccess/u3').active, false);
+  assert.equal(db.docs.get('accountAccess/u3').reason, 'name-unverified');
+});
+
+function fakeRes() {
+  const res = { statusCode: 0, body: undefined, headers: {} };
+  res.set = (k, v) => { res.headers[k] = v; return res; };
+  res.status = code => { res.statusCode = code; return res; };
+  res.json = body => { res.body = body; return res; };
+  res.send = body => { res.body = body; return res; };
+  return res;
+}
+
+test('the lookup endpoint returns only calendar titles, never ids or participant names', async () => {
+  const { fns } = buildFunctions(fakeFirestore());
+  const res = fakeRes();
+  await fns.lookupCalendarsByName({ method: 'POST', ip: '1.1.1.1', body: { name: '송은혜' } }, res);
+  assert.equal(res.statusCode, 200);
+  assert.deepEqual(res.body, { ok: true, matches: [{ title: '모아엘가' }] });
+  assert.ok(!JSON.stringify(res.body).includes('송은혜'));
+  assert.ok(!JSON.stringify(res.body).includes('"cw"'));
+});
+
+test('the lookup endpoint refuses short names without reading calendars and answers no match for strangers', async () => {
+  const { fns } = buildFunctions(fakeFirestore());
+  const short = fakeRes();
+  await fns.lookupCalendarsByName({ method: 'POST', ip: '2.2.2.2', body: { name: '김' } }, short);
+  assert.deepEqual(short.body, { ok: true, matches: [], tooShort: true });
+  const stranger = fakeRes();
+  await fns.lookupCalendarsByName({ method: 'POST', ip: '2.2.2.2', body: { name: '아무개' } }, stranger);
+  assert.deepEqual(stranger.body, { ok: true, matches: [] });
+  const bad = fakeRes();
+  await fns.lookupCalendarsByName({ method: 'GET', ip: '2.2.2.2', body: {} }, bad);
+  assert.equal(bad.statusCode, 405);
+});
+
+test('the lookup endpoint rate-limits one IP', async () => {
+  const { fns } = buildFunctions(fakeFirestore());
+  let last;
+  for (let i = 0; i < 61; i += 1) {
+    last = fakeRes();
+    await fns.lookupCalendarsByName({ method: 'POST', ip: '3.3.3.3', body: { name: '송은혜' } }, last);
+  }
+  assert.equal(last.statusCode, 429);
+  const other = fakeRes();
+  await fns.lookupCalendarsByName({ method: 'POST', ip: '4.4.4.4', body: { name: '송은혜' } }, other);
+  assert.equal(other.statusCode, 200);
+});
+
+test('the trigger waits for a late profile name on password sign-ups', async () => {
+  const db = fakeFirestore();
+  let calls = 0;
+  const { trigger } = buildFunctions(db, {
+    getUser: async () => { calls += 1; return { ...newUser({ uid: 'u9' }), displayName: calls >= 2 ? '송은혜' : '' }; }
+  });
+  const originalSetTimeout = globalThis.setTimeout;
+  globalThis.setTimeout = fn => originalSetTimeout(fn, 0);
+  try {
+    await trigger()(newUser({ uid: 'u9', displayName: '' }));
+  } finally {
+    globalThis.setTimeout = originalSetTimeout;
+  }
+  assert.equal(db.docs.get('accountAccess/u9').displayName, '송은혜');
+  assert.equal(db.docs.get('accountAccess/u9').active, true);
+});

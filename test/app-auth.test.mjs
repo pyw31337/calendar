@@ -231,3 +231,45 @@ test('a failed name save removes the just-created account instead of leaving a n
   await assert.rejects(() => auth.createEmailAccount('a@b.co', 'secret1', '박영우'), { code: 'auth/display-name-not-saved' });
   assert.equal(deleted, true);
 });
+
+function fetchReturning(body, ok = true) {
+  return async () => ({ ok, json: async () => body });
+}
+
+test('lookupCalendarsByName reports matched calendar titles, no match, short and unavailable', async () => {
+  const run = (impl, name = '송은혜') => auth.lookupCalendarsByName(name, { fetchImpl: impl, projectId: 'p' });
+  assert.deepEqual(await run(fetchReturning({ ok: true, matches: [{ title: '모아엘가' }] })), { status: 'matched', titles: ['모아엘가'] });
+  assert.deepEqual(await run(fetchReturning({ ok: true, matches: [] })), { status: 'unmatched', titles: [] });
+  assert.deepEqual(await run(fetchReturning({ ok: true, matches: [], tooShort: true })), { status: 'short', titles: [] });
+  assert.deepEqual(await run(fetchReturning({}, false)), { status: 'unavailable', titles: [] });
+  assert.deepEqual(await run(async () => { throw new Error('offline'); }), { status: 'unavailable', titles: [] });
+  let called = false;
+  assert.deepEqual(await run(async () => { called = true; }, '김'), { status: 'short', titles: [] });
+  assert.equal(called, false);
+});
+
+test('lookupCalendarsByName posts only the name to the Seoul function', async () => {
+  let seen;
+  await auth.lookupCalendarsByName('  송은혜 ', {
+    projectId: 'proj', fetchImpl: async (url, init) => { seen = { url, init }; return { ok: true, json: async () => ({ ok: true, matches: [] }) }; }
+  });
+  assert.equal(seen.url, 'https://asia-northeast3-proj.cloudfunctions.net/lookupCalendarsByName');
+  assert.equal(seen.init.method, 'POST');
+  assert.deepEqual(JSON.parse(seen.init.body), { name: '송은혜' });
+});
+
+test('an account held for an unmatched name reports name-unmatched, other inactive accounts stay disabled', async () => {
+  for (const [data, expected] of [
+    [{ active: false, reason: 'name-unmatched' }, 'name-unmatched'],
+    [{ active: false, reason: 'name-unverified' }, 'name-unmatched'],
+    [{ active: false }, 'disabled'],
+    [{ active: true }, 'authorized']
+  ]) {
+    auth.__resetAuthStateForTests();
+    const user = { uid: 'x', isAnonymous: false, getIdToken: async () => 't' };
+    const fakeAuth = { currentUser: user, onAuthStateChanged() { return () => {}; } };
+    const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => data }) }) }) };
+    const status = await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth, firestore: () => db }) });
+    assert.equal(status, expected, JSON.stringify(data));
+  }
+});
