@@ -2050,7 +2050,7 @@ export function AdminDashboard({ initialCalendars }) {
     },
     tabBar: {
       display: 'grid',
-      gridTemplateColumns: `repeat(${adminViewMode === 'global' ? 4 : 3}, minmax(0, 1fr))`,
+      gridTemplateColumns: `repeat(${adminViewMode === 'global' ? 5 : 3}, minmax(0, 1fr))`,
       gap: 0,
       borderTop: '1px solid var(--border-subtle)',
       padding: '6px 12px 0 12px',
