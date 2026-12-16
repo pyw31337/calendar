@@ -6,6 +6,11 @@ import { MemeAdminPanel } from './ui-meme-admin.js';
 import { MacBackupPanel } from './ui-mac-backup-admin.js';
 import { TABLER_ICONS } from './v2/tabler-icons.js';
 import { findDuplicatePhotoGroups, chooseDedupWinner } from '../core/gallery-dedup.js';
+import { getStorageUrlFileSize, getStorageUrlExt } from '../core/gallery-dedup.js';
+import {
+  rewriteLegacyStorageBucket, readLocalPhotoReport, writeLocalPhotoReport, fetchRemotePhotoReport,
+  saveRemotePhotoReport, formatCheckedAt, photoSourceLabel, calendarTitleFallback, formatBytes
+} from './admin-photo-report-cache.js';
 import { diffCalendarSettingsFields } from '../core/calendar-settings-diff.js';
 import { todaySeoulDateKey, seoulMonthKey } from '../core/seoul-date.js';
 import { isCalendarScopedAdminPath } from '../core/app-address.js';
@@ -328,6 +333,37 @@ function getCalendarAccentColor(...args) {
   const f = __gatherUiDeps().getCalendarAccentColor || GATHER_APP_UTILS.getCalendarAccentColor;
   return typeof f === 'function' ? f(...args) : undefined;
 }
+// 중복사진 검사 결과를 저장용으로 줄인다. 저장본에는 화면에 필요한 값만 남긴다.
+function compactDedupGroups(groups) {
+  return (groups || []).map(group => ({
+    c: group.calendarId,
+    k: group.kind,
+    p: [group.winner, ...(group.losers || [])].map(candidate => ({
+      a: candidate.photo?.assetKey || '',
+      t: candidate.photo?.thumb || '',
+      f: candidate.photo?.full || '',
+      s: candidate.photo?.source || '',
+      ts: Number(candidate.timestamp) || 0,
+      tg: candidate.tags || '',
+      cc: Number(candidate.commentCount) || 0,
+      b: Number(candidate.sizeBytes) || 0,
+      e: candidate.ext || '',
+      w: candidate === group.winner ? 1 : 0
+    }))
+  }));
+}
+function expandDedupGroups(compact) {
+  return (Array.isArray(compact) ? compact : []).map(row => {
+    const candidates = (row.p || []).map(item => ({
+      photo: { assetKey: item.a, thumb: item.t, full: item.f, source: item.s, calendarId: row.c },
+      timestamp: item.ts, tags: item.tg, commentCount: item.cc, sizeBytes: item.b, ext: item.e,
+      _winner: item.w === 1
+    }));
+    const winner = candidates.find(c => c._winner) || candidates[0];
+    return { calendarId: row.c, kind: row.k, winner, losers: candidates.filter(c => c !== winner) };
+  }).filter(group => group.winner);
+}
+
 export function AdminDashboard({ initialCalendars }) {
   const React = window.React;
   const __deps = window.GATHER_UI_DEPS || {};
@@ -559,19 +595,40 @@ export function AdminDashboard({ initialCalendars }) {
   const [bulkTagInput, setBulkTagInput] = React.useState('');
   const [bulkTagSaving, setBulkTagSaving] = React.useState(false);
   const untaggedPhotoEntryKey = item => `${item.calendarId}::${item.assetKey}`;
-  const loadUntaggedPhotos = React.useCallback((cursor = null) => {
+  const [untaggedCheckedAt, setUntaggedCheckedAt] = React.useState(0);
+  const persistPhotoReport = React.useCallback((kind, report) => {
+    writeLocalPhotoReport(kind, { ...report, savedAt: Date.now() });
+    const session = getAdminSession();
+    if (!session?.password) return;
+    saveRemotePhotoReport(session.password, kind, report).catch(() => { /* 서버 저장 실패해도 브라우저 저장본은 남는다 */ });
+  }, []);
+  const loadUntaggedPhotos = React.useCallback(async (cursor = null) => {
     const session = getAdminSession();
     if (!session?.password) return;
     setUntaggedPhotosLoading(true);
-    listUntaggedPhotoIndexEntriesRemote(session.password, { cursor, limit: 60 })
-      .then(({ items, nextCursor }) => {
-        setUntaggedPhotos(prev => cursor ? [...prev, ...items] : items);
-        setUntaggedPhotosCursor(nextCursor);
-        setUntaggedPhotosFetched(true);
-      })
-      .catch(err => showAdminToast(`미태그 사진 조회 실패: ${err.message || '오류'}`, 'error'))
-      .finally(() => setUntaggedPhotosLoading(false));
-  }, []);
+    try {
+      // "불러오기"/"다시 불러오기"는 첫 장부터 끝까지 모아서 저장한다. "더 보기"는 이어서 붙인다.
+      const collected = [];
+      let next = cursor;
+      for (let i = 0; i < 50; i += 1) {
+        const { items, nextCursor } = await listUntaggedPhotoIndexEntriesRemote(session.password, { cursor: next, limit: 200 });
+        collected.push(...items);
+        next = nextCursor;
+        if (!nextCursor || cursor) break;
+      }
+      const merged = cursor ? [...untaggedPhotos, ...collected] : collected;
+      setUntaggedPhotos(merged);
+      setUntaggedPhotosCursor(next || null);
+      setUntaggedPhotosFetched(true);
+      const checkedAt = cursor && untaggedCheckedAt ? untaggedCheckedAt : Date.now();
+      setUntaggedCheckedAt(checkedAt);
+      persistPhotoReport('untagged', { checkedAt, payload: { items: merged, nextCursor: next || null } });
+    } catch (err) {
+      showAdminToast(`미태그 사진 조회 실패: ${err.message || '오류'}`, 'error');
+    } finally {
+      setUntaggedPhotosLoading(false);
+    }
+  }, [persistPhotoReport, untaggedCheckedAt, untaggedPhotos]);
   const toggleUntaggedSelection = key => {
     setSelectedUntaggedKeys(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
   };
@@ -588,7 +645,11 @@ export function AdminDashboard({ initialCalendars }) {
       });
       const results = await adminBulkTagPhotosRemote(session.password, entries);
       const okKeys = new Set(results.filter(r => r.ok).map(r => `${r.calendarId}::${r.assetKey}`));
-      setUntaggedPhotos(prev => prev.filter(item => !okKeys.has(untaggedPhotoEntryKey(item))));
+      setUntaggedPhotos(prev => {
+        const next = prev.filter(item => !okKeys.has(untaggedPhotoEntryKey(item)));
+        if (okKeys.size > 0) persistPhotoReport('untagged', { checkedAt: untaggedCheckedAt || Date.now(), payload: { items: next, nextCursor: untaggedPhotosCursor || null } });
+        return next;
+      });
       setSelectedUntaggedKeys(prev => prev.filter(key => !okKeys.has(key)));
       if (okKeys.size > 0) {
         setBulkTagInput('');
@@ -610,6 +671,49 @@ export function AdminDashboard({ initialCalendars }) {
   const [dedupScanned, setDedupScanned] = React.useState(false);
   const [dedupScannedCount, setDedupScannedCount] = React.useState(0);
   const [dedupGroups, setDedupGroups] = React.useState([]);
+  const [dedupCheckedAt, setDedupCheckedAt] = React.useState(0);
+  const [dedupCalendarFilter, setDedupCalendarFilter] = React.useState('all');
+  const [dedupSort, setDedupSort] = React.useState('copies');
+  const [dedupPage, setDedupPage] = React.useState(0);
+  const photoReportsRestoredRef = React.useRef(false);
+  // 저장된 마지막 결과를 되살린다: 브라우저 저장본을 먼저 보여 주고, 서버 저장본이 더 새로우면 그것으로 바꾼다.
+  React.useEffect(() => {
+    if (adminViewMode !== 'global' || activeTab !== 'datapool' || photoReportsRestoredRef.current) return;
+    photoReportsRestoredRef.current = true;
+    const applyUntagged = report => {
+      if (!report?.payload) return;
+      setUntaggedPhotos(Array.isArray(report.payload.items) ? report.payload.items : []);
+      setUntaggedPhotosCursor(report.payload.nextCursor || null);
+      setUntaggedPhotosFetched(true);
+      setUntaggedCheckedAt(Number(report.checkedAt) || 0);
+    };
+    const applyDedup = report => {
+      if (!report?.payload) return;
+      setDedupGroups(expandDedupGroups(report.payload.groups));
+      setDedupScannedCount(Number(report.payload.scannedCount) || 0);
+      setDedupScanned(true);
+      setDedupCheckedAt(Number(report.checkedAt) || 0);
+    };
+    (async () => {
+      const localUntagged = await readLocalPhotoReport('untagged');
+      const localDedup = await readLocalPhotoReport('dedup');
+      applyUntagged(localUntagged);
+      applyDedup(localDedup);
+      const session = getAdminSession();
+      if (!session?.password) return;
+      // 서버 저장본은 문서 1~몇 개만 읽는다. 다른 기기에서 더 최근에 확인했으면 그 결과를 쓴다.
+      for (const [kind, local, apply] of [['untagged', localUntagged, applyUntagged], ['dedup', localDedup, applyDedup]]) {
+        try {
+          const remote = await fetchRemotePhotoReport(session.password, kind);
+          if (!remote) continue;
+          if (!local || (Number(remote.savedAt) || 0) > (Number(local.savedAt) || 0)) {
+            apply(remote);
+            writeLocalPhotoReport(kind, remote);
+          }
+        } catch (_) { /* 서버 저장본을 못 읽으면 브라우저 저장본을 그대로 쓴다 */ }
+      }
+    })();
+  }, [activeTab, adminViewMode]);
   const runDedupScan = React.useCallback(async () => {
     const session = getAdminSession();
     if (!session?.password) return;
@@ -646,13 +750,16 @@ export function AdminDashboard({ initialCalendars }) {
       });
       setDedupGroups(groups);
       setDedupScanned(true);
+      const checkedAt = Date.now();
+      setDedupCheckedAt(checkedAt);
+      setDedupPage(0);
+      persistPhotoReport('dedup', { checkedAt, payload: { scannedCount: all.length, groups: compactDedupGroups(groups) } });
     } catch (err) {
       showAdminToast(`중복사진 검사 실패: ${err.message || '오류'}`, 'error');
     } finally {
       setDedupScanning(false);
     }
   }, []);
-  const dedupDuplicatePhotoCount = dedupGroups.reduce((sum, g) => sum + g.losers.length, 0);
 
   // 병합 실행 -- 태그/댓글만 승자 쪽으로 합친다 (패자 사진 자체는 지우지 않음, mergeDedupPhotos의
   // 서버 쪽 주석 참고). 완료된 항목은 assetKey로 기억해 같은 세션 안에서 버튼이 다시 눌려도
@@ -668,6 +775,14 @@ export function AdminDashboard({ initialCalendars }) {
       const result = await mergeDedupPhotosRemote(session.password, { calendarId, winnerAssetKey, loserAssetKey });
       if (result.ok) {
         setDedupMergedKeys(prev => ({ ...prev, [loserAssetKey]: true }));
+        // 처리된(병합된) 중복은 저장된 결과에서도 빼서 다음에도 남은 것만 보이게 한다.
+        setDedupGroups(prev => {
+          const next = prev.map(group => group.calendarId === calendarId
+            ? { ...group, losers: group.losers.filter(l => l.photo.assetKey !== loserAssetKey) }
+            : group).filter(group => group.losers.length > 0);
+          persistPhotoReport('dedup', { checkedAt: dedupCheckedAt || Date.now(), payload: { scannedCount: dedupScannedCount, groups: compactDedupGroups(next) } });
+          return next;
+        });
         showAdminToast(`병합 완료 (댓글 ${result.mergedCommentCount}개). 이제 이 캘린더를 열어 중복 사진을 삭제하세요.`, 'success', 6000);
       } else {
         showAdminToast(`병합 실패: ${result.reason || '오류'}`, 'error');
@@ -2435,7 +2550,12 @@ export function AdminDashboard({ initialCalendars }) {
                   ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "관리자 (전체)")
                   : /*#__PURE__*/React.createElement("details", { open: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 },
                     /*#__PURE__*/React.createElement("summary", { style: { cursor: 'pointer', color: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 ? '#b42318' : 'inherit', fontWeight: 600 } },
-                      user.calendarDocIds == null ? '제한 없음 (전체 접근)' : user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)' : `${user.calendarDocIds.length}개 배정됨`),
+                      user.calendarDocIds == null ? '제한 없음 (전체 접근)' : user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)'
+                        : /*#__PURE__*/React.createElement("span", { style: { display: 'inline-flex', flexWrap: 'wrap', gap: '4px', verticalAlign: 'middle' } },
+                          user.calendarDocIds.map(docId => /*#__PURE__*/React.createElement("span", {
+                            key: docId,
+                            style: { display: 'inline-block', padding: '2px 10px', borderRadius: 'var(--radius-full)', backgroundColor: 'rgba(22,163,74,0.12)', color: 'var(--status-green)', fontWeight: 800, fontSize: 'var(--font-size-xs)', whiteSpace: 'nowrap' }
+                          }, assignableCalendars.find(cal => cal.docId === docId)?.title || calendarTitleFallback(String(docId).replace(/^cal_/, '')))))),
                     /*#__PURE__*/React.createElement("div", { style: { marginTop: '6px', color: 'var(--text-muted)', fontSize: '0.8rem' } }, "열어 줄 캘린더를 체크하세요."),
                     assignableCalendars.map(cal => /*#__PURE__*/React.createElement("label", { key: cal.docId, style: { display: 'flex', gap: '6px', alignItems: 'center', marginTop: '6px' } },
                       /*#__PURE__*/React.createElement("input", {
@@ -2530,8 +2650,10 @@ export function AdminDashboard({ initialCalendars }) {
                 onClick: () => loadUntaggedPhotos(null),
                 disabled: untaggedPhotosLoading,
                 style: { height: '36px', padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
-              }, untaggedPhotosLoading ? "불러오는 중..." : (untaggedPhotosFetched ? "새로고침" : "불러오기"))
+              }, untaggedPhotosLoading ? "불러오는 중..." : (untaggedPhotosFetched ? "다시 불러오기" : "불러오기"))
             ),
+            untaggedPhotosFetched && untaggedCheckedAt > 0 && /*#__PURE__*/React.createElement("p", { style: { margin: '-4px 0 10px', fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' } },
+              `마지막 확인: ${formatCheckedAt(untaggedCheckedAt)} · ${untaggedPhotos.length}장 · 결과는 저장되어 있어 새로고침해도 다시 불러오지 않습니다.`),
             !untaggedPhotosFetched
               ? /*#__PURE__*/React.createElement("div", { style: { padding: '20px', color: 'var(--text-muted)', fontSize: 'var(--font-size-sm)', textAlign: 'center' } }, "\"불러오기\"를 눌러 미태그 사진을 조회하세요.")
               : untaggedPhotos.length === 0
@@ -2552,7 +2674,7 @@ export function AdminDashboard({ initialCalendars }) {
                           }
                         },
                           /*#__PURE__*/React.createElement("img", {
-                            src: item.thumb || item.full, alt: "", loading: "lazy",
+                            src: rewriteLegacyStorageBucket(item.thumb || item.full), alt: "", loading: "lazy",
                             style: { width: '100%', height: '100%', objectFit: 'cover' }
                           }),
                           isSelected && /*#__PURE__*/React.createElement("span", {
@@ -2600,69 +2722,125 @@ export function AdminDashboard({ initialCalendars }) {
                 style: { height: '36px', padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
               }, dedupScanning ? `검사 중... (${dedupScannedCount}장)` : (dedupScanned ? "다시 검사" : "검사 시작"))
             ),
+            dedupScanned && dedupCheckedAt > 0 && /*#__PURE__*/React.createElement("p", { style: { margin: '-4px 0 10px', fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' } },
+              `마지막 검사: ${formatCheckedAt(dedupCheckedAt)} · 결과는 저장되어 있어 새로고침해도 다시 검사하지 않습니다.`),
             !dedupScanned
               ? /*#__PURE__*/React.createElement("div", { style: { padding: '20px', color: 'var(--text-muted)', fontSize: 'var(--font-size-sm)', textAlign: 'center' } }, "\"검사 시작\"을 눌러 중복 사진을 조회하세요.")
               : dedupGroups.length === 0
                 ? /*#__PURE__*/React.createElement("div", { style: { padding: '20px', color: 'var(--text-muted)', fontSize: 'var(--font-size-sm)', textAlign: 'center' } }, `${dedupScannedCount}장을 검사했고, 중복이 발견되지 않았습니다.`)
-                : /*#__PURE__*/React.createElement(React.Fragment, null,
-                    /*#__PURE__*/React.createElement("p", { style: { margin: '0 0 12px', fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)' } },
-                      `${dedupScannedCount}장 중 ${dedupGroups.length}개 그룹, 총 ${dedupDuplicatePhotoCount}장의 중복 후보를 발견했습니다. (태그 있음 > 댓글 많음 > 먼저 올라간 순으로 "유지"를 제안합니다)`),
-                    /*#__PURE__*/React.createElement("div", { style: { display: 'flex', flexDirection: 'column', gap: '10px' } },
-                      dedupGroups.map((group, gi) => /*#__PURE__*/React.createElement("div", {
-                        key: `${group.calendarId}:${group.winner.photo.assetKey || gi}`,
-                        style: { padding: '10px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)' }
-                      },
-                        /*#__PURE__*/React.createElement("p", { style: { margin: '0 0 8px', fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' } },
-                          `${group.calendarId} · ${group.kind === 'exact' ? '동일 업로드(파일명 일치)' : '재전송 추정(같은 업로더, 시간 근접)'}`),
-                        /*#__PURE__*/React.createElement("div", { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } },
-                          [{ candidate: group.winner, isWinner: true }, ...group.losers.map(candidate => ({ candidate, isWinner: false }))]
-                            .map(({ candidate, isWinner }, ci) => /*#__PURE__*/React.createElement("div", {
-                              key: candidate.photo.assetKey || ci,
-                              style: { position: 'relative', width: '84px' }
-                            },
-                              /*#__PURE__*/React.createElement("div", {
-                                style: { position: 'relative', borderRadius: 'var(--radius-sm)', overflow: 'hidden', aspectRatio: '1 / 1', backgroundColor: 'var(--bg-primary)' }
-                              },
-                                /*#__PURE__*/React.createElement("img", {
-                                  src: candidate.photo.thumb || candidate.photo.full, alt: "", loading: "lazy",
-                                  style: { width: '100%', height: '100%', objectFit: 'cover' }
-                                }),
-                                /*#__PURE__*/React.createElement("span", {
-                                  "aria-hidden": true,
-                                  style: {
-                                    position: 'absolute', top: '4px', left: '4px', padding: '1px 6px', borderRadius: 'var(--radius-full)',
-                                    backgroundColor: isWinner ? 'rgba(22,163,74,0.9)' : 'rgba(107,114,128,0.9)', color: '#fff',
-                                    fontSize: 'var(--font-size-2xs)', fontWeight: 800
-                                  }
-                                }, isWinner ? "유지" : "병합 대상")
-                              ),
-                              /*#__PURE__*/React.createElement("p", { style: { margin: '2px 0 0', fontSize: 'var(--font-size-2xs)', color: 'var(--text-muted)', textAlign: 'center' } },
-                                `태그 ${candidate.tags ? '있음' : '없음'} · 댓글 ${candidate.commentCount}`),
-                              !isWinner && (dedupMergedKeys[candidate.photo.assetKey]
-                                ? /*#__PURE__*/React.createElement("p", { style: { margin: '4px 0 0', fontSize: 'var(--font-size-2xs)', color: 'var(--status-green)', textAlign: 'center', fontWeight: 800 } }, "병합됨 -- 삭제 가능")
-                                : /*#__PURE__*/React.createElement("button", {
-                                    type: "button",
-                                    onClick: () => confirmMergeDedupPair(group.calendarId, group.winner.photo.assetKey, candidate.photo.assetKey),
-                                    disabled: !!dedupMergingKey,
-                                    style: {
-                                      marginTop: '4px', width: '100%', height: '22px', padding: 0, borderRadius: 'var(--radius-sm)',
-                                      border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-main)',
-                                      fontSize: 'var(--font-size-2xs)', fontWeight: 800, cursor: dedupMergingKey ? 'default' : 'pointer'
-                                    }
-                                  }, dedupMergingKey === candidate.photo.assetKey ? "병합 중..." : "병합"))
-                            ))
-                        ),
-                        group.losers.some(l => dedupMergedKeys[l.photo.assetKey]) && /*#__PURE__*/React.createElement("button", {
-                          type: "button", className: "btn btn-secondary",
-                          onClick: () => {
-                            const rootPath = window.location.pathname.replace(/\/admin(?:\/.*)?$/, '/');
-                            window.open(`${rootPath}?id=${group.calendarId}`, '_blank', 'noopener,noreferrer');
+                : (() => {
+                    const PAGE = 24;
+                    const copiesOf = group => 1 + (group.losers || []).length;
+                    const sizeOf = group => Math.max(0, ...[group.winner, ...(group.losers || [])].map(c => Number(c.sizeBytes) || getStorageUrlFileSize(c.photo?.full || c.photo?.thumb || '') || 0));
+                    const calendarIds = [...new Set(dedupGroups.map(g => g.calendarId))].sort();
+                    const calendarName = id => {
+                      const found = (serverCalendars || []).find(c => c && (c.id === id));
+                      return (found && found.title) || calendarTitleFallback(id);
+                    };
+                    const filtered = dedupGroups.filter(g => dedupCalendarFilter === 'all' || g.calendarId === dedupCalendarFilter);
+                    const sorted = [...filtered].sort((a, b) => dedupSort === 'size'
+                      ? (sizeOf(b) - sizeOf(a)) || (copiesOf(b) - copiesOf(a))
+                      : (copiesOf(b) - copiesOf(a)) || (sizeOf(b) - sizeOf(a)));
+                    const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE));
+                    const page = Math.min(dedupPage, pageCount - 1);
+                    const visible = sorted.slice(page * PAGE, (page + 1) * PAGE);
+                    const dupCount = filtered.reduce((sum, g) => sum + (g.losers || []).length, 0);
+                    const controlStyle = { height: '34px', padding: '0 10px', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-main)', fontSize: 'var(--font-size-sm)', fontWeight: 700 };
+                    const factStyle = { margin: 0, fontSize: 'var(--font-size-2xs)', color: 'var(--text-muted)', lineHeight: 1.45, wordBreak: 'break-all' };
+                    return /*#__PURE__*/React.createElement(React.Fragment, null,
+                      /*#__PURE__*/React.createElement("div", { style: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap', marginBottom: '12px' } },
+                        /*#__PURE__*/React.createElement("p", { style: { margin: 0, fontSize: 'var(--font-size-sm)', color: 'var(--text-main)', fontWeight: 700 } },
+                          `${dedupScannedCount}장 중 ${filtered.length}개 그룹 · 중복 후보 ${dupCount}장`,
+                          /*#__PURE__*/React.createElement("span", { style: { fontWeight: 500, color: 'var(--text-muted)' } }, " (태그 있음 > 댓글 많음 > 먼저 올라간 순으로 \"유지\"를 제안합니다)")),
+                        /*#__PURE__*/React.createElement("div", { style: { display: 'flex', gap: '6px', flexWrap: 'wrap' } },
+                          /*#__PURE__*/React.createElement("select", {
+                            "aria-label": "캘린더 필터", value: dedupCalendarFilter, style: controlStyle,
+                            onChange: e => { setDedupCalendarFilter(e.target.value); setDedupPage(0); }
                           },
-                          style: { marginTop: '8px', height: '30px', padding: '0 10px', fontWeight: 800, fontSize: 'var(--font-size-xs)' }
-                        }, `${group.calendarId} 캘린더 열어서 중복 사진 삭제하기 →`)
-                      ))
-                    )
-                  )
+                            /*#__PURE__*/React.createElement("option", { value: "all" }, `전체 캘린더 (${dedupGroups.length})`),
+                            calendarIds.map(id => /*#__PURE__*/React.createElement("option", { key: id, value: id }, `${calendarName(id)} (${dedupGroups.filter(g => g.calendarId === id).length})`))),
+                          /*#__PURE__*/React.createElement("select", {
+                            "aria-label": "정렬", value: dedupSort, style: controlStyle,
+                            onChange: e => { setDedupSort(e.target.value); setDedupPage(0); }
+                          },
+                            /*#__PURE__*/React.createElement("option", { value: "copies" }, "장수 많은 순"),
+                            /*#__PURE__*/React.createElement("option", { value: "size" }, "용량 큰 순")))),
+                      sorted.length === 0
+                        ? /*#__PURE__*/React.createElement("div", { style: { padding: '20px', color: 'var(--text-muted)', fontSize: 'var(--font-size-sm)', textAlign: 'center' } }, "이 캘린더에는 중복 그룹이 없습니다.")
+                        : /*#__PURE__*/React.createElement("div", { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))', gap: '12px' } },
+                          visible.map((group, gi) => {
+                            const items = [{ candidate: group.winner, isWinner: true }, ...(group.losers || []).map(candidate => ({ candidate, isWinner: false }))];
+                            return /*#__PURE__*/React.createElement("div", {
+                              key: `${group.calendarId}:${group.winner.photo.assetKey || gi}`,
+                              style: { padding: '12px', borderRadius: 'var(--radius-md)', border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-secondary, transparent)', minWidth: 0 }
+                            },
+                              /*#__PURE__*/React.createElement("div", { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginBottom: '8px' } },
+                                /*#__PURE__*/React.createElement("span", { style: { fontWeight: 800, fontSize: 'var(--font-size-sm)' } }, `${calendarName(group.calendarId)} · ${items.length}장`),
+                                /*#__PURE__*/React.createElement("span", { style: { padding: '1px 8px', borderRadius: 'var(--radius-full)', fontSize: 'var(--font-size-2xs)', fontWeight: 800, color: 'var(--status-green)', border: '1px solid var(--status-green)', whiteSpace: 'nowrap' } },
+                                  group.kind === 'exact' ? '동일 업로드' : '재전송 추정')),
+                              /*#__PURE__*/React.createElement("div", { style: { display: 'grid', gridTemplateColumns: `repeat(${Math.min(items.length, 3)}, minmax(0, 1fr))`, gap: '8px' } },
+                                items.map(({ candidate, isWinner }, ci) => {
+                                  const photo = candidate.photo || {};
+                                  const url = photo.full || photo.thumb || '';
+                                  const ext = candidate.ext || getStorageUrlExt(url) || '';
+                                  const bytes = Number(candidate.sizeBytes) || getStorageUrlFileSize(url) || 0;
+                                  const ts = Number(candidate.timestamp) || 0;
+                                  return /*#__PURE__*/React.createElement("div", { key: photo.assetKey || ci, style: { minWidth: 0 } },
+                                    /*#__PURE__*/React.createElement("div", {
+                                      style: { position: 'relative', borderRadius: 'var(--radius-sm)', overflow: 'hidden', aspectRatio: '1 / 1', backgroundColor: 'var(--bg-primary)' }
+                                    },
+                                      /*#__PURE__*/React.createElement("img", {
+                                        src: rewriteLegacyStorageBucket(photo.thumb || photo.full), alt: "", loading: "lazy",
+                                        style: { display: 'block', width: '100%', height: '100%', objectFit: 'cover' }
+                                      }),
+                                      /*#__PURE__*/React.createElement("span", {
+                                        "aria-hidden": true,
+                                        style: {
+                                          position: 'absolute', top: '4px', left: '4px', padding: '1px 6px', borderRadius: 'var(--radius-full)',
+                                          backgroundColor: isWinner ? 'rgba(22,163,74,0.92)' : 'rgba(107,114,128,0.9)', color: '#fff',
+                                          fontSize: 'var(--font-size-2xs)', fontWeight: 800
+                                        }
+                                      }, isWinner ? "유지" : "중복")),
+                                    /*#__PURE__*/React.createElement("div", { style: { marginTop: '4px' } },
+                                      /*#__PURE__*/React.createElement("p", { style: factStyle }, `${photoSourceLabel(photo.source)} · ${ext ? ext.toUpperCase() : '—'} · ${formatBytes(bytes)}`),
+                                      /*#__PURE__*/React.createElement("p", { style: factStyle }, ts ? formatCheckedAt(ts) : '업로드 시각 없음'),
+                                      /*#__PURE__*/React.createElement("p", { style: factStyle }, `태그 ${candidate.tags ? '있음' : '없음'} · 댓글 ${candidate.commentCount || 0}`)),
+                                    !isWinner && (dedupMergedKeys[photo.assetKey]
+                                      ? /*#__PURE__*/React.createElement("p", { style: { margin: '4px 0 0', fontSize: 'var(--font-size-2xs)', color: 'var(--status-green)', textAlign: 'center', fontWeight: 800 } }, "병합됨 -- 삭제 가능")
+                                      : /*#__PURE__*/React.createElement("button", {
+                                          type: "button",
+                                          onClick: () => confirmMergeDedupPair(group.calendarId, group.winner.photo.assetKey, photo.assetKey),
+                                          disabled: !!dedupMergingKey,
+                                          style: {
+                                            marginTop: '4px', width: '100%', height: '24px', padding: 0, borderRadius: 'var(--radius-sm)',
+                                            border: '1px solid var(--border-subtle)', backgroundColor: 'var(--bg-primary)', color: 'var(--text-main)',
+                                            fontSize: 'var(--font-size-2xs)', fontWeight: 800, cursor: dedupMergingKey ? 'default' : 'pointer'
+                                          }
+                                        }, dedupMergingKey === photo.assetKey ? "병합 중..." : "병합")));
+                                })),
+                              group.losers.some(l => dedupMergedKeys[l.photo.assetKey]) && /*#__PURE__*/React.createElement("button", {
+                                type: "button", className: "btn btn-secondary",
+                                onClick: () => {
+                                  const rootPath = window.location.pathname.replace(/\/admin(?:\/.*)?$/, '/');
+                                  window.open(`${rootPath}?id=${group.calendarId}`, '_blank', 'noopener,noreferrer');
+                                },
+                                style: { marginTop: '8px', height: '30px', padding: '0 10px', fontWeight: 800, fontSize: 'var(--font-size-xs)' }
+                              }, `${calendarName(group.calendarId)} 캘린더 열어서 중복 사진 삭제하기 →`));
+                          })),
+                      pageCount > 1 && /*#__PURE__*/React.createElement("div", { style: { display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '10px', marginTop: '14px' } },
+                        /*#__PURE__*/React.createElement("button", {
+                          type: "button", className: "btn btn-secondary", disabled: page === 0,
+                          onClick: () => setDedupPage(Math.max(0, page - 1)),
+                          style: { height: '32px', padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
+                        }, "이전"),
+                        /*#__PURE__*/React.createElement("span", { style: { fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)' } }, `${page + 1} / ${pageCount}`),
+                        /*#__PURE__*/React.createElement("button", {
+                          type: "button", className: "btn btn-secondary", disabled: page >= pageCount - 1,
+                          onClick: () => setDedupPage(Math.min(pageCount - 1, page + 1)),
+                          style: { height: '32px', padding: '0 12px', fontWeight: 800, fontSize: 'var(--font-size-sm)' }
+                        }, "다음"))
+                    );
+                  })()
           )
         ) : (dataPoolCategory === 'file' || dataPoolCategory === 'link') ? /*#__PURE__*/React.createElement(React.Fragment, null,
           /*#__PURE__*/React.createElement("p", { style: { margin: '0 0 10px', fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)' } },
