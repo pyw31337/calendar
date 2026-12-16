@@ -47,7 +47,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     [data-landing] .lg-wrap{width:100%;max-width:var(--lds-page-max,1320px);margin:0 auto;padding:0 var(--lds-gutter,clamp(16px,4vw,32px))}
     [data-landing] .lg-band{background:var(--lg-band)}
     [data-landing] .lg-band--white{background:#fff}
-    [data-landing] .lg-section{padding:var(--lds-sec-gap,clamp(40px,6vw,72px)) 0}
+    [data-landing] .lg-section{padding-top:var(--lds-sec-gap,clamp(40px,6vw,72px));padding-bottom:var(--lds-sec-gap,clamp(40px,6vw,72px))}
 
     /* ── 상단 바 ───────────────────────────────────────────── */
     [data-landing] .lg-top{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--lg-line)}
