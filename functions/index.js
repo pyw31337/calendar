@@ -86,6 +86,7 @@ const userRegistrationFunctions = createUserRegistrationFunctions({
 });
 exports.onRegisteredAccountCreate = userRegistrationFunctions.onRegisteredAccountCreate;
 exports.lookupCalendarsByName = userRegistrationFunctions.lookupCalendarsByName;
+exports.adminSetAccountCalendars = userRegistrationFunctions.adminSetAccountCalendars;
 
 function escapeHtml(value) {
   return String(value || '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));

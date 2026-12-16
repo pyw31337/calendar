@@ -10,8 +10,13 @@ service firebase.storage {
         && firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data.active == true;
     }
 
+    // firestore.rules 의 canAccessCalendarDoc 와 같은 배정 규칙 (calendarDocIds 에는 'cal_<id>' 로 저장).
     function isCalendarId(id) {
-      return isRegisteredUser() && id.matches('^[A-Za-z0-9_-]{1,64}$');
+      return isRegisteredUser() && id.matches('^[A-Za-z0-9_-]{1,64}$')
+        && (
+          !('calendarDocIds' in firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data)
+          || ('cal_' + id) in firestore.get(/databases/(default)/documents/accountAccess/$(request.auth.uid)).data.calendarDocIds
+        );
     }
 
     match /chatImages/{calendarId}/{fileName} {

@@ -99,7 +99,7 @@ function summarizeCalendarDoc(docId, data) {
   if (!CALENDAR_ID_RE.test(id) || id.startsWith('test_') || id.startsWith('stress_')) return null;
   const participants = Array.isArray(calendar.participants) ? calendar.participants.filter(isActiveParticipant) : [];
   if (!participants.length) return null;
-  return { id, title: String(calendar.title || id).trim(), participants };
+  return { id, docId: String(docId || `cal_${id}`), title: String(calendar.title || id).trim(), participants };
 }
 
 /**

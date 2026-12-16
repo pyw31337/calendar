@@ -436,6 +436,9 @@ export function AdminDashboard({ initialCalendars }) {
   const [registeredUsersError, setRegisteredUsersError] = React.useState('');
   const [userAdminRefresh, setUserAdminRefresh] = React.useState(0);
   const [disablingUid, setDisablingUid] = React.useState('');
+  const [assignableCalendars, setAssignableCalendars] = React.useState([]);
+  const [assignDrafts, setAssignDrafts] = React.useState({});
+  const [assigningUid, setAssigningUid] = React.useState('');
 
   // 서버 감사 로그는 더 이상 독립된 탭이 아니라 복구 탭의 로그 상세 팝업에 통합되어 보여진다
   // (openRecoveryLogDetail 참고) -- 예전 '로그' 탭은 로딩이 느리고 채팅/복구 탭과 중복되는
@@ -464,11 +467,39 @@ export function AdminDashboard({ initialCalendars }) {
     setRegisteredUsersLoading(true);
     setRegisteredUsersError('');
     callUserAdminEndpoint('listRegisteredUsers', { password: session.password })
-      .then(result => { if (!cancelled) setRegisteredUsers(Array.isArray(result.users) ? result.users : []); })
+      .then(result => {
+        if (cancelled) return;
+        setRegisteredUsers(Array.isArray(result.users) ? result.users : []);
+        setAssignableCalendars(Array.isArray(result.calendars) ? result.calendars : []);
+        setAssignDrafts({});
+      })
       .catch(error => { if (!cancelled) setRegisteredUsersError(error.message || '회원 정보를 불러오지 못했습니다.'); })
       .finally(() => { if (!cancelled) setRegisteredUsersLoading(false); });
     return () => { cancelled = true; };
   }, [activeTab, adminViewMode, userAdminRefresh]);
+
+  // 가입자에게 열 수 있는 캘린더를 배정한다 (accountAccess.calendarDocIds). 빈 목록 = 어느 캘린더도 못 연다.
+  const toggleAssignDraft = (user, docId) => {
+    setAssignDrafts(drafts => {
+      const current = new Set(drafts[user.uid] || user.calendarDocIds || []);
+      if (current.has(docId)) current.delete(docId); else current.add(docId);
+      return { ...drafts, [user.uid]: [...current] };
+    });
+  };
+  const saveAssignedCalendars = async user => {
+    const session = getAdminSession();
+    if (!session?.password) { setRegisteredUsersError('관리자 세션이 만료되었습니다. 다시 로그인해 주세요.'); return; }
+    const calendarDocIds = assignDrafts[user.uid] || user.calendarDocIds || [];
+    setAssigningUid(user.uid);
+    try {
+      await callUserAdminEndpoint('adminSetAccountCalendars', { password: session.password, uid: user.uid, calendarDocIds });
+      setRegisteredUsers(rows => rows.map(row => row.uid === user.uid ? { ...row, calendarDocIds } : row));
+      setAssignDrafts(drafts => { const next = { ...drafts }; delete next[user.uid]; return next; });
+      showAdminToast('캘린더를 배정했습니다.', 'success');
+    } catch (error) {
+      setRegisteredUsersError(error.message || '캘린더 배정에 실패했습니다.');
+    } finally { setAssigningUid(''); }
+  };
 
   const disableRegisteredUser = user => {
     if (!user?.uid || !user.active || user.email?.toLowerCase() === 'pyw213@naver.com') return;
@@ -2366,11 +2397,12 @@ export function AdminDashboard({ initialCalendars }) {
         : registeredUsers.length === 0
           ? /*#__PURE__*/React.createElement("p", { style: { padding: '20px 0', color: 'var(--text-muted)' } }, "아직 가입한 회원이 없습니다.")
           : /*#__PURE__*/React.createElement("div", { style: { overflowX: 'auto', marginTop: '16px' } },
-            /*#__PURE__*/React.createElement("table", { style: { width: '100%', borderCollapse: 'collapse', minWidth: '680px', fontSize: '0.88rem' } },
+            /*#__PURE__*/React.createElement("table", { style: { width: '100%', borderCollapse: 'collapse', minWidth: '820px', fontSize: '0.88rem' } },
               /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", { style: { color: 'var(--text-muted)', textAlign: 'left', borderBottom: '1px solid var(--border-color, #e6e9f0)' } },
                 /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "이름 / 이메일"),
                 /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "가입 방식"),
                 /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "가입 시각"),
+                /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "캘린더 배정"),
                 /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "알림 메일"),
                 /*#__PURE__*/React.createElement("th", { style: { padding: '10px 8px' } }, "상태 / 관리")
               )),
@@ -2382,6 +2414,21 @@ export function AdminDashboard({ initialCalendars }) {
                   /*#__PURE__*/React.createElement("div", { style: { color: 'var(--text-muted)', marginTop: '3px' } }, user.email || '(이메일 미제공)')),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, (user.providerIds || []).map(provider => provider === 'google.com' ? 'Google' : provider === 'password' ? '이메일' : provider).join(', ') || '—'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.createdAt ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' }).format(new Date(user.createdAt)) : '—'),
+                /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', minWidth: '170px' } }, user.calendarDocIds == null
+                  ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "제한 없음 (기존·관리자)")
+                  : /*#__PURE__*/React.createElement("details", { open: user.calendarDocIds.length === 0 },
+                    /*#__PURE__*/React.createElement("summary", { style: { cursor: 'pointer', color: user.calendarDocIds.length === 0 ? '#b42318' : 'inherit', fontWeight: 600 } },
+                      user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)' : `${user.calendarDocIds.length}개 배정됨`),
+                    assignableCalendars.map(cal => /*#__PURE__*/React.createElement("label", { key: cal.docId, style: { display: 'flex', gap: '6px', alignItems: 'center', marginTop: '6px' } },
+                      /*#__PURE__*/React.createElement("input", {
+                        type: 'checkbox', checked: (assignDrafts[user.uid] || user.calendarDocIds).includes(cal.docId),
+                        onChange: () => toggleAssignDraft(user, cal.docId)
+                      }), cal.title)),
+                    /*#__PURE__*/React.createElement("button", {
+                      type: 'button', className: 'btn btn-primary', style: { marginTop: '8px' },
+                      disabled: assigningUid === user.uid || !assignDrafts[user.uid],
+                      onClick: () => saveAssignedCalendars(user)
+                    }, assigningUid === user.uid ? '저장 중…' : '배정 저장'))),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, user.emailStatus === 'sent' ? '발송됨' : user.emailStatus === 'not-configured' ? '메일 설정 필요' : user.emailStatus === 'failed' ? '발송 실패' : '처리 중'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.active
                   ? /*#__PURE__*/React.createElement("button", {
