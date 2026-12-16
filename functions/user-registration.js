@@ -71,6 +71,19 @@ function createUserRegistrationFunctions({
     const providerIds = Array.isArray(user.providerData) ? user.providerData.map(item => item.providerId).filter(Boolean) : [];
     if (!providerIds.length || providerIds.every(id => id === 'anonymous')) return null;
 
+    // 이메일 가입은 계정 생성 직후에 클라이언트가 updateProfile 로 이름을 저장한다. 이 트리거는
+    // 생성 즉시 돌기 때문에 그 전에 읽으면 이름이 비어 가입 기록과 알림 메일에 "(미입력)"이
+    // 찍힌다. 이름이 비어 있는 비소셜 가입은 잠깐 기다리며 다시 읽는다.
+    if (!String(user.displayName || '').trim() && providerIds.includes('password')) {
+      for (let attempt = 0; attempt < 4; attempt += 1) {
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        try {
+          const fresh = await getAuth().getUser(user.uid);
+          if (String(fresh.displayName || '').trim()) { user = fresh; break; }
+        } catch (_) { break; }
+      }
+    }
+
     const db = getFirestore();
     const accessRef = db.collection('accountAccess').doc(user.uid);
     const registrationRef = db.collection('userRegistrations').doc(user.uid);

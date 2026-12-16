@@ -187,3 +187,47 @@ test('setAuthPersistence is a no-op when the SDK has no setPersistence', async (
   await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth }) });
   await auth.setAuthPersistence('session');
 });
+
+async function authWith(fakeAuth) {
+  auth.__resetAuthStateForTests();
+  await auth.startRegisteredAuth({ firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth }) });
+}
+
+test('email sign-up requires a name and creates no account without one', async () => {
+  let created = 0;
+  await authWith({
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
+    async createUserWithEmailAndPassword() { created += 1; return { user: {} }; }
+  });
+  for (const blank of ['', '   ', undefined, null]) {
+    await assert.rejects(() => auth.createEmailAccount('a@b.co', 'secret1', blank), { code: 'auth/missing-display-name' });
+  }
+  assert.equal(created, 0);
+});
+
+test('email sign-up saves the trimmed name on the new account', async () => {
+  const profiles = [];
+  await authWith({
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
+    async createUserWithEmailAndPassword() {
+      return { user: { emailVerified: true, async updateProfile(p) { profiles.push(p); } } };
+    }
+  });
+  await auth.createEmailAccount('a@b.co', 'secret1', '  박영우  ');
+  assert.deepEqual(profiles, [{ displayName: '박영우' }]);
+});
+
+test('a failed name save removes the just-created account instead of leaving a nameless one', async () => {
+  let deleted = false;
+  await authWith({
+    currentUser: null,
+    onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; },
+    async createUserWithEmailAndPassword() {
+      return { user: { async updateProfile() { throw new Error('offline'); }, async delete() { deleted = true; } } };
+    }
+  });
+  await assert.rejects(() => auth.createEmailAccount('a@b.co', 'secret1', '박영우'), { code: 'auth/display-name-not-saved' });
+  assert.equal(deleted, true);
+});

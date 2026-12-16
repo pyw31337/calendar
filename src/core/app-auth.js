@@ -169,9 +169,25 @@ export async function signInWithEmail(email, password) {
 
 export async function createEmailAccount(email, password, displayName = '') {
   if (!state.auth) throw new Error('Firebase Authentication is not ready');
-  const credential = await state.auth.createUserWithEmailAndPassword(String(email || '').trim(), String(password || ''));
+  // 이름은 필수다. 화면(auth-gate)에서만 막으면 다른 호출 경로가 이름 없는 계정을 만든다.
+  // 계정을 만들기 전에 검사한다.
   const name = String(displayName || '').trim().slice(0, 80);
-  if (name && credential.user?.updateProfile) await credential.user.updateProfile({ displayName: name });
+  if (!name) {
+    const error = new Error('이름을 입력해 주세요.');
+    error.code = 'auth/missing-display-name';
+    throw error;
+  }
+  const credential = await state.auth.createUserWithEmailAndPassword(String(email || '').trim(), String(password || ''));
+  try {
+    if (typeof credential.user?.updateProfile !== 'function') throw new Error('profile update unavailable');
+    await credential.user.updateProfile({ displayName: name });
+  } catch (error) {
+    // 이름을 저장하지 못했다면 이름 없는 계정이 남지 않도록 방금 만든 계정을 되돌린다.
+    try { await credential.user.delete(); } catch (_) { try { await state.auth.signOut(); } catch (__) { /* best-effort */ } }
+    const failure = new Error('이름을 저장하지 못해 가입을 완료하지 못했습니다. 다시 시도해 주세요.');
+    failure.code = 'auth/display-name-not-saved';
+    throw failure;
+  }
   if (credential.user && !credential.user.emailVerified && typeof credential.user.sendEmailVerification === 'function') {
     credential.user.sendEmailVerification().catch(() => {});
   }
