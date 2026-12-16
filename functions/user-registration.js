@@ -1,5 +1,13 @@
 'use strict';
 
+const { createCalendarNameMatcher, isLookupableName } = require('./calendar-name-match');
+
+// 관리자 계정은 참여자 명단과 무관하게 항상 이용할 수 있다 (src/core/calendar-access-resolver.js 와 동일).
+const EXTRA_ADMIN_EMAILS = ['pyw31337@gmail.com'];
+// 가입 화면의 "이 이름이 어느 캘린더와 맞는지" 조회를 IP당 이 횟수로 제한한다.
+const NAME_LOOKUP_WINDOW_MS = 10 * 60 * 1000;
+const NAME_LOOKUP_MAX_REQUESTS = 60;
+
 /**
  * Create Auth registration trigger and admin user-management Cloud Functions.
  * Keeps member access provisioning and admin revocation out of functions/index.js.
@@ -65,6 +73,58 @@ function createUserRegistrationFunctions({
     return true;
   }
 
+  const nameMatcher = createCalendarNameMatcher({ getFirestore });
+
+  function isAdminEmail(email) {
+    const normalized = String(email || '').trim().toLowerCase();
+    return Boolean(normalized) && (
+      normalized === String(MEDIA_BRIEF_RECIPIENT || '').toLowerCase() || EXTRA_ADMIN_EMAILS.includes(normalized)
+    );
+  }
+
+  // 고정 윈도우 방식 IP 제한. 문서는 Admin SDK 만 건드린다 (firestore.rules 기본 거부).
+  async function takeNameLookupSlot(ip) {
+    const docId = String(ip || 'unknown').replace(/[^a-zA-Z0-9.:_-]/g, '_').slice(0, 200) || 'unknown';
+    const ref = getFirestore().collection('nameLookupAttempts').doc(docId);
+    const now = Date.now();
+    return getFirestore().runTransaction(async tx => {
+      const snap = await tx.get(ref);
+      const data = snap.exists ? snap.data() : null;
+      const withinWindow = data && data.windowStart && (now - data.windowStart) < NAME_LOOKUP_WINDOW_MS;
+      const count = withinWindow ? (data.count || 0) : 0;
+      if (count >= NAME_LOOKUP_MAX_REQUESTS) return false;
+      tx.set(ref, { count: count + 1, windowStart: withinWindow ? data.windowStart : now });
+      return true;
+    });
+  }
+
+  /**
+   * 로그인 전 가입 화면용. 입력한 이름이 어느 캘린더 참여자와 맞는지 "캘린더 제목"만 돌려준다.
+   * 참여자 명단·캘린더 ID 는 내보내지 않고, 너무 짧은 이름은 조회하지 않으며, IP당 횟수를 제한한다.
+   */
+  const lookupCalendarsByName = seoulFunctions().https.onRequest(async (req, res) => {
+    setAdminCorsHeaders(res);
+    if (req.method === 'OPTIONS') { res.status(204).send(''); return; }
+    if (req.method !== 'POST') { res.status(405).json({ ok: false, message: 'Method not allowed' }); return; }
+    const name = req.body && req.body.name;
+    if (typeof name !== 'string' || !isLookupableName(name)) {
+      res.status(200).json({ ok: true, matches: [], tooShort: true });
+      return;
+    }
+    try {
+      if (!(await takeNameLookupSlot(req.ip))) {
+        res.status(429).json({ ok: false, message: '잠시 후 다시 시도해 주세요.' });
+        return;
+      }
+      const matches = await nameMatcher.match({ name });
+      const titles = [...new Set(matches.map(item => item.title).filter(Boolean))];
+      res.status(200).json({ ok: true, matches: titles.map(title => ({ title })) });
+    } catch (error) {
+      console.error('lookupCalendarsByName failed:', error);
+      res.status(500).json({ ok: false, message: '이름을 확인하지 못했습니다.' });
+    }
+  });
+
   const onRegisteredAccountCreate = seoulTriggerFunctions().runWith({
     secrets: [RESEND_API_KEY, MEDIA_BRIEF_FROM, NAVER_SMTP_APP_PASSWORD]
   }).auth.user().onCreate(async user => {
@@ -84,6 +144,22 @@ function createUserRegistrationFunctions({
       }
     }
 
+    // 실명 확인: 가입 이름(또는 이메일)이 어느 캘린더의 참여자와 맞아야 이용할 수 있다.
+    // 관리자 계정은 예외. 확인 중 오류가 나면 통과시키지 않고 보류한다(관리자가 승인).
+    let calendarMatches = [];
+    let nameCheckFailed = false;
+    const adminAccount = isAdminEmail(user.email);
+    if (!adminAccount) {
+      try {
+        calendarMatches = await nameMatcher.match({ name: user.displayName, email: user.email });
+      } catch (error) {
+        nameCheckFailed = true;
+        console.error('name match failed:', error);
+      }
+    }
+    const nameMatched = adminAccount || calendarMatches.length > 0;
+    const matchedTitles = [...new Set(calendarMatches.map(item => item.title).filter(Boolean))];
+
     const db = getFirestore();
     const accessRef = db.collection('accountAccess').doc(user.uid);
     const registrationRef = db.collection('userRegistrations').doc(user.uid);
@@ -98,13 +174,15 @@ function createUserRegistrationFunctions({
         email: String(user.email || '').slice(0, 320),
         displayName: String(user.displayName || '').slice(0, 120),
         providerIds,
-        active: true,
+        active: nameMatched,
+        ...(nameMatched ? {} : { reason: nameCheckFailed ? 'name-unverified' : 'name-unmatched' }),
         createdAt: now,
         updatedAt: now
       };
       tx.create(accessRef, row);
       tx.create(registrationRef, {
         ...row,
+        matchedCalendars: matchedTitles,
         emailStatus: 'pending',
         disabled: false
       });
@@ -123,11 +201,12 @@ function createUserRegistrationFunctions({
       '렛츠 캘린더 신규 가입 알림',
       `가입 시각: ${dateLabel} (KST)`,
       `이름: ${displayName || '(미입력)'}`,
+      `매칭 캘린더: ${nameMatched ? (matchedTitles.join(', ') || '(관리자 계정)') : '없음 — 이용 불가 처리됨 (Firestore accountAccess/' + user.uid + ' 의 active 를 true 로 바꾸면 승인)'}`,
       `이메일: ${email || '(미제공)'}`,
       `가입 방식: ${providerIds.join(', ')}`,
       `계정 ID: ${user.uid}`
     ].join('\n');
-    const html = `<h2>렛츠 캘린더 신규 가입</h2><p>가입 시각: ${dateLabel} (KST)</p><p>이름: ${escapeHtml(displayName || '(미입력)')}</p><p>이메일: ${escapeHtml(email || '(미제공)')}</p><p>가입 방식: ${escapeHtml(providerIds.join(', '))}</p><p>계정 ID: ${escapeHtml(user.uid)}</p>`;
+    const html = `<h2>렛츠 캘린더 신규 가입</h2><p>가입 시각: ${dateLabel} (KST)</p><p>이름: ${escapeHtml(displayName || '(미입력)')}</p><p>매칭 캘린더: ${escapeHtml(nameMatched ? (matchedTitles.join(', ') || '(관리자 계정)') : '없음 — 이용 불가 처리됨')}</p><p>이메일: ${escapeHtml(email || '(미제공)')}</p><p>가입 방식: ${escapeHtml(providerIds.join(', '))}</p><p>계정 ID: ${escapeHtml(user.uid)}</p>`;
     try {
       let providerMessageId = '';
       if (isEmailDeliveryConfigured({ apiKey, from })) {
@@ -211,6 +290,7 @@ function createUserRegistrationFunctions({
   });
 
   return {
+    lookupCalendarsByName,
     onRegisteredAccountCreate,
     listRegisteredUsers,
     adminDisableRegisteredUser

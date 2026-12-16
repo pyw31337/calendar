@@ -6,7 +6,7 @@
  * fetch wrapper installed here, so none of the ~50 call sites need to change.
  */
 
-import { applyFirestoreTransportSettings, ensureFirebaseApp } from './firebase-config.js';
+import { applyFirestoreTransportSettings, ensureFirebaseApp, firebaseConfig } from './firebase-config.js';
 
 const FIRESTORE_REST_PREFIX = 'https://firestore.googleapis.com/';
 // A REST call made while sign-in is still in flight waits at most this long for the token.
@@ -149,13 +149,46 @@ async function waitForActiveAccount(firebase, user) {
   for (let attempt = 0; attempt < 12; attempt += 1) {
     try {
       const snapshot = await db.collection('accountAccess').doc(user.uid).get();
-      if (snapshot.exists) return snapshot.data()?.active === true ? 'authorized' : 'disabled';
+      if (snapshot.exists) {
+        const data = snapshot.data() || {};
+        if (data.active === true) return 'authorized';
+        // 가입 이름이 어느 캘린더 참여자와도 맞지 않아 서버가 이용을 보류한 계정.
+        return /^name-/.test(String(data.reason || '')) ? 'name-unmatched' : 'disabled';
+      }
     } catch (_) {
       return 'unavailable';
     }
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
   return 'registration-pending';
+}
+
+/**
+ * 가입 화면용: 입력한 이름이 어느 캘린더 참여자와 맞는지 캘린더 제목만 받아 온다 (로그인 전 호출).
+ * 반환: { status: 'matched', titles } | { status: 'unmatched', titles: [] }
+ *      | { status: 'short', titles: [] } | { status: 'unavailable', titles: [] }
+ * 서버가 응답하지 못하면 'unavailable' — 호출한 쪽은 이 경우 가입을 막지 않는다.
+ */
+export async function lookupCalendarsByName(name, { fetchImpl = globalThis.fetch, projectId = firebaseConfig.projectId, signal } = {}) {
+  const trimmed = String(name || '').trim();
+  if (trimmed.replace(/[\s·•._-]+/g, '').length < 2) return { status: 'short', titles: [] };
+  if (typeof fetchImpl !== 'function') return { status: 'unavailable', titles: [] };
+  try {
+    const response = await fetchImpl(`https://asia-northeast3-${encodeURIComponent(projectId)}.cloudfunctions.net/lookupCalendarsByName`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: trimmed }),
+      signal
+    });
+    if (!response || !response.ok) return { status: 'unavailable', titles: [] };
+    const data = await response.json();
+    if (!data || data.ok !== true) return { status: 'unavailable', titles: [] };
+    if (data.tooShort) return { status: 'short', titles: [] };
+    const titles = (Array.isArray(data.matches) ? data.matches : []).map(item => String(item?.title || '').trim()).filter(Boolean);
+    return titles.length ? { status: 'matched', titles } : { status: 'unmatched', titles: [] };
+  } catch (_) {
+    return { status: 'unavailable', titles: [] };
+  }
 }
 
 export function getFirebaseAuth() {

@@ -71,7 +71,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
         <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#5a6780">렛츠 캘린더</div>
         <h1 style="margin:10px 0 6px;font-size:25px">로그인하고 시작하기</h1>
         <p style="margin:0 0 22px;color:#657188;line-height:1.55">약속 일정 조율부터 정산, 추억 공유까지 모임 하나를 처음부터 끝까지 한곳에서 관리합니다. 가입한 계정으로 로그인하면 내 캘린더와 모임을 볼 수 있습니다.</p>
-        <div data-auth-notice style="margin-bottom:14px;color:#a33b38;font-size:14px" role="status">${status === 'disabled' ? '이 계정은 이용이 중지되었습니다.' : status === 'registration-pending' ? '이 계정은 아직 승인되지 않았습니다. 초대된 계정만 사용할 수 있습니다. 이메일 계정으로 로그인하거나 관리자에게 승인을 요청해 주세요.' : status === 'unavailable' ? '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.' : ''}</div>
+        <div data-auth-notice style="margin-bottom:14px;color:#a33b38;font-size:14px" role="status">${status === 'name-unmatched' ? '가입하신 이름이 참여자 명단과 확인되지 않아 서비스를 이용할 수 없습니다. 실명으로 다시 가입하거나 관리자에게 문의해 주세요.' : status === 'disabled' ? '이 계정은 이용이 중지되었습니다.' : status === 'registration-pending' ? '이 계정은 아직 승인되지 않았습니다. 초대된 계정만 사용할 수 있습니다. 이메일 계정으로 로그인하거나 관리자에게 승인을 요청해 주세요.' : status === 'unavailable' ? '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.' : ''}</div>
         <div data-login-view>
           <button type="button" data-google style="width:100%;height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d7dce6;border-radius:12px;background:#fff;color:#172033;font:inherit;font-size:15px;font-weight:700;cursor:pointer">${GOOGLE_MARK}<span>Google로 계속하기</span></button>
           <div style="display:flex;align-items:center;gap:12px;margin:18px 0;color:#5f6b7e;font-size:12px"><span style="height:1px;flex:1;background:#e8ebf1"></span><span>또는 이메일로 계속하기</span><span style="height:1px;flex:1;background:#e8ebf1"></span></div>
@@ -80,7 +80,14 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
             <button type="button" data-mode="signup" style="flex:1;height:44px;border:0;border-radius:10px;background:transparent;color:#69758a;font-weight:700;cursor:pointer">회원가입</button>
           </div>
           <form data-auth-form novalidate style="display:grid;gap:12px">
-            <label data-name-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">이름<input data-name autocomplete="name" maxlength="80" style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
+            <div data-name-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">
+              <label for="gather-signup-name">이름</label>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                <input id="gather-signup-name" data-name autocomplete="name" maxlength="80" style="box-sizing:border-box;flex:1 1 150px;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px">
+                <span data-name-match aria-live="polite" style="display:none;flex-wrap:wrap;align-items:center;gap:6px"></span>
+              </div>
+              <div data-name-hint role="status" style="font-size:12px;font-weight:600;line-height:1.4;color:#d93025">실명이 아닌 이름으로는 서비스를 이용할 수 없습니다.</div>
+            </div>
             <label style="display:grid;gap:6px;font-size:13px;font-weight:700">이메일<input data-email type="email" autocomplete="email" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"></label>
             <label style="display:grid;gap:6px;font-size:13px;font-weight:700"><span>비밀번호 <span class="cal-info-wrap"><button type="button" class="cal-info" aria-label="비밀번호 규칙 보기" aria-expanded="false">i</button><span class="cal-info-pop" role="tooltip">비밀번호는 6자 이상으로 정해 주세요.</span></span></span><span style="position:relative;display:block"><input data-password type="password" autocomplete="current-password" minlength="6" required style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 52px 0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"><button type="button" data-toggle-password aria-label="비밀번호 보기" aria-pressed="false" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#69758a;cursor:pointer">${EYE_ON}</button></span></label>
             <label data-confirm-wrap hidden style="display:grid;gap:6px;font-size:13px;font-weight:700">비밀번호 확인<span style="position:relative;display:block"><input data-password-confirm type="password" autocomplete="new-password" minlength="6" style="box-sizing:border-box;width:100%;min-width:0;height:44px;padding:0 52px 0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px"><button type="button" data-toggle-password aria-label="비밀번호 보기" aria-pressed="false" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:#69758a;cursor:pointer">${EYE_ON}</button></span></label>
@@ -190,6 +197,56 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
   };
   root.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
   setMode('login', { clearNotice: false });
+
+  // 이름 확인: 입력한 이름이 어느 캘린더 참여자와 맞는지 서버에 물어, 맞으면 경고를 지우고 입력칸
+  // 오른쪽에 매칭 캘린더를 보여 준다. 서버가 응답하지 못하면(unavailable) 가입은 막지 않는다.
+  const nameHint = root.querySelector('[data-name-hint]');
+  const nameMatchBox = root.querySelector('[data-name-match]');
+  const NAME_WARNING = '실명이 아닌 이름으로는 서비스를 이용할 수 없습니다.';
+  const nameCheck = { token: 0, timer: null, status: 'idle', titles: [], value: '' };
+  const renderNameCheck = () => {
+    if (nameCheck.status === 'matched') {
+      nameHint.style.display = 'none';
+      nameMatchBox.style.display = 'flex';
+      nameMatchBox.replaceChildren(...nameCheck.titles.map(title => {
+        const chip = document.createElement('span');
+        chip.textContent = title;
+        chip.style.cssText = 'padding:4px 10px;border-radius:999px;background:#dce6ff;color:#274cb0;font-size:12px;font-weight:700;white-space:nowrap';
+        return chip;
+      }));
+      return;
+    }
+    nameMatchBox.style.display = 'none';
+    nameMatchBox.replaceChildren();
+    nameHint.style.display = 'block';
+    if (nameCheck.status === 'unavailable') {
+      nameHint.textContent = '지금은 이름을 확인할 수 없습니다. 실명으로 입력해 주세요. 가입 후 자동으로 확인됩니다.';
+      nameHint.style.color = '#657188';
+    } else {
+      nameHint.textContent = NAME_WARNING;
+      nameHint.style.color = '#d93025';
+    }
+  };
+  const checkName = async value => {
+    const token = ++nameCheck.token;
+    const result = typeof authApi?.lookupCalendarsByName === 'function'
+      ? await authApi.lookupCalendarsByName(value)
+      : { status: 'unavailable', titles: [] };
+    if (token !== nameCheck.token) return result; // 그 사이 이름이 바뀌었다면 화면은 건드리지 않는다
+    Object.assign(nameCheck, { status: result.status, titles: result.titles || [], value });
+    renderNameCheck();
+    return result;
+  };
+  name.addEventListener('input', () => {
+    clearTimeout(nameCheck.timer);
+    nameCheck.token += 1;
+    Object.assign(nameCheck, { status: 'idle', titles: [], value: '' });
+    renderNameCheck();
+    const value = String(name.value || '').trim();
+    if (value.replace(/[\s·•._-]+/g, '').length < 2) return;
+    nameCheck.timer = setTimeout(() => { checkName(value); }, 350);
+  });
+  renderNameCheck();
   if (resetParam === '1' && status === 'signed-out') {
     setNotice('비밀번호가 변경되었습니다. 새 비밀번호로 로그인해 주세요.', true);
   }
@@ -351,7 +408,19 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
     setBusy(true);
     try {
       await applyPersistence();
-      if (mode === 'signup') await authApi.createEmailAccount(email.value, password.value, name.value);
+      if (mode === 'signup') {
+        const typed = String(name.value || '').trim();
+        const known = nameCheck.value === typed && (nameCheck.status === 'matched' || nameCheck.status === 'unmatched')
+          ? nameCheck
+          : await checkName(typed);
+        if (known.status === 'unmatched' || known.status === 'short') {
+          setNotice('등록된 실명을 입력해 주세요. 실명이 아닌 이름으로는 서비스를 이용할 수 없습니다.');
+          name.focus();
+          setBusy(false);
+          return;
+        }
+        await authApi.createEmailAccount(email.value, password.value, name.value);
+      }
       else await authApi.signInWithEmail(email.value, password.value);
       window.location.reload();
     } catch (error) {
@@ -359,7 +428,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
       setBusy(false);
     }
   });
-  if (status === 'registration-pending' || status === 'disabled') {
+  if (status === 'registration-pending' || status === 'disabled' || status === 'name-unmatched') {
     const actions = document.createElement('div');
     actions.style.cssText = 'display:flex;gap:8px;margin-top:12px';
     if (status === 'registration-pending') {
