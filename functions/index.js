@@ -87,6 +87,8 @@ const userRegistrationFunctions = createUserRegistrationFunctions({
 exports.onRegisteredAccountCreate = userRegistrationFunctions.onRegisteredAccountCreate;
 exports.lookupCalendarsByName = userRegistrationFunctions.lookupCalendarsByName;
 exports.adminSetAccountCalendars = userRegistrationFunctions.adminSetAccountCalendars;
+const { createAdminPhotoReportFunctions } = require('./admin-photo-reports');
+exports.adminPhotoReports = createAdminPhotoReportFunctions({ seoulFunctions, getFirestore, setAdminCorsHeaders, checkAdminAuthRateLimit, recordAdminAuthResult, getStoredAdminPasswordHash, sha256Hex }).adminPhotoReports;
 
 function escapeHtml(value) {
   return String(value || '').replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
