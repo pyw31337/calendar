@@ -9308,23 +9308,23 @@
 	}]);
 	var cs = u(((e, t) => {
 		void 0 !== t && (t.exports = function(e, t) {
-			for (var r, i, n = 3 & e.length, a = e.length - n, s = t, o = 3432918353, l = 461845907, u = 0; u < a;) i = 255 & e.charCodeAt(u) | (255 & e.charCodeAt(++u)) << 8 | (255 & e.charCodeAt(++u)) << 16 | (255 & e.charCodeAt(++u)) << 24, ++u, s = 27492 + (65535 & (r = 5 * (65535 & (s = (s ^= i = (65535 & (i = (i = (65535 & i) * o + (((i >>> 16) * o & 65535) << 16) & 4294967295) << 15 | i >>> 17)) * l + (((i >>> 16) * l & 65535) << 16) & 4294967295) << 13 | s >>> 19)) + ((5 * (s >>> 16) & 65535) << 16) & 4294967295)) + ((58964 + (r >>> 16) & 65535) << 16);
+			for (var r, i, n = 3 & e.length, a = e.length - n, s = t, o = 0xcc9e2d51, l = 461845907, u = 0; u < a;) i = 255 & e.charCodeAt(u) | (255 & e.charCodeAt(++u)) << 8 | (255 & e.charCodeAt(++u)) << 16 | (255 & e.charCodeAt(++u)) << 24, ++u, s = 27492 + (65535 & (r = 5 * (65535 & (s = (s ^= i = (65535 & (i = (i = (65535 & i) * o + (((i >>> 16) * o & 65535) << 16) & 0xffffffff) << 15 | i >>> 17)) * l + (((i >>> 16) * l & 65535) << 16) & 0xffffffff) << 13 | s >>> 19)) + ((5 * (s >>> 16) & 65535) << 16) & 0xffffffff)) + ((58964 + (r >>> 16) & 65535) << 16);
 			switch (i = 0, n) {
 				case 3: i ^= (255 & e.charCodeAt(u + 2)) << 16;
 				case 2: i ^= (255 & e.charCodeAt(u + 1)) << 8;
-				case 1: s ^= i = (65535 & (i = (i = (65535 & (i ^= 255 & e.charCodeAt(u))) * o + (((i >>> 16) * o & 65535) << 16) & 4294967295) << 15 | i >>> 17)) * l + (((i >>> 16) * l & 65535) << 16) & 4294967295;
+				case 1: s ^= i = (65535 & (i = (i = (65535 & (i ^= 255 & e.charCodeAt(u))) * o + (((i >>> 16) * o & 65535) << 16) & 0xffffffff) << 15 | i >>> 17)) * l + (((i >>> 16) * l & 65535) << 16) & 0xffffffff;
 			}
-			return s ^= e.length, s = 2246822507 * (65535 & (s ^= s >>> 16)) + ((2246822507 * (s >>> 16) & 65535) << 16) & 4294967295, s = 3266489909 * (65535 & (s ^= s >>> 13)) + ((3266489909 * (s >>> 16) & 65535) << 16) & 4294967295, (s ^= s >>> 16) >>> 0;
+			return s ^= e.length, s = 0x85ebca6b * (65535 & (s ^= s >>> 16)) + ((0x85ebca6b * (s >>> 16) & 65535) << 16) & 0xffffffff, s = 0xc2b2ae35 * (65535 & (s ^= s >>> 13)) + ((0xc2b2ae35 * (s >>> 16) & 65535) << 16) & 0xffffffff, (s ^= s >>> 16) >>> 0;
 		});
 	})), ps = u(((e, t) => {
 		t.exports = function(e, t) {
-			for (var r, i = e.length, n = t ^ i, a = 0; i >= 4;) r = 1540483477 * (65535 & (r = 255 & e.charCodeAt(a) | (255 & e.charCodeAt(++a)) << 8 | (255 & e.charCodeAt(++a)) << 16 | (255 & e.charCodeAt(++a)) << 24)) + ((1540483477 * (r >>> 16) & 65535) << 16), n = 1540483477 * (65535 & n) + ((1540483477 * (n >>> 16) & 65535) << 16) ^ (r = 1540483477 * (65535 & (r ^= r >>> 24)) + ((1540483477 * (r >>> 16) & 65535) << 16)), i -= 4, ++a;
+			for (var r, i = e.length, n = t ^ i, a = 0; i >= 4;) r = 0x5bd1e995 * (65535 & (r = 255 & e.charCodeAt(a) | (255 & e.charCodeAt(++a)) << 8 | (255 & e.charCodeAt(++a)) << 16 | (255 & e.charCodeAt(++a)) << 24)) + ((0x5bd1e995 * (r >>> 16) & 65535) << 16), n = 0x5bd1e995 * (65535 & n) + ((0x5bd1e995 * (n >>> 16) & 65535) << 16) ^ (r = 0x5bd1e995 * (65535 & (r ^= r >>> 24)) + ((0x5bd1e995 * (r >>> 16) & 65535) << 16)), i -= 4, ++a;
 			switch (i) {
 				case 3: n ^= (255 & e.charCodeAt(a + 2)) << 16;
 				case 2: n ^= (255 & e.charCodeAt(a + 1)) << 8;
-				case 1: n = 1540483477 * (65535 & (n ^= 255 & e.charCodeAt(a))) + ((1540483477 * (n >>> 16) & 65535) << 16);
+				case 1: n = 0x5bd1e995 * (65535 & (n ^= 255 & e.charCodeAt(a))) + ((0x5bd1e995 * (n >>> 16) & 65535) << 16);
 			}
-			return n = 1540483477 * (65535 & (n ^= n >>> 13)) + ((1540483477 * (n >>> 16) & 65535) << 16), (n ^= n >>> 15) >>> 0;
+			return n = 0x5bd1e995 * (65535 & (n ^= n >>> 13)) + ((0x5bd1e995 * (n >>> 16) & 65535) << 16), (n ^= n >>> 15) >>> 0;
 		};
 	})), fs = ((e, t, r) => (r = null == e ? {} : i(o(e)), h(n(r, "default", {
 		value: e,
@@ -10749,7 +10749,7 @@
 		}
 	}
 	function hl(e, t, r, i, n) {
-		return (e = 1431655765 & ((e = 858993459 & ((e = 252645135 & ((e = 16711935 & ((e = (e - r) * n | 0) | e << 8)) | e << 4)) | e << 2)) | e << 1)) | (t = 1431655765 & ((t = 858993459 & ((t = 252645135 & ((t = 16711935 & ((t = (t - i) * n | 0) | t << 8)) | t << 4)) | t << 2)) | t << 1)) << 1;
+		return (e = 0x55555555 & ((e = 858993459 & ((e = 0xf0f0f0f & ((e = 0xff00ff & ((e = (e - r) * n | 0) | e << 8)) | e << 4)) | e << 2)) | e << 1)) | (t = 0x55555555 & ((t = 858993459 & ((t = 0xf0f0f0f & ((t = 0xff00ff & ((t = (t - i) * n | 0) | t << 8)) | t << 4)) | t << 2)) | t << 1)) << 1;
 	}
 	function cl(e) {
 		let t = e, r = e;
@@ -15121,9 +15121,9 @@
 		}
 		writeVarint(e) {
 			if ((e = +e || 0) >= 0 && e < 128) return this.pos >= this.length && this.realloc(1), void (this.buf[this.pos++] = e);
-			e > 268435455 || e < 0 ? function(e, t) {
+			e > 0xfffffff || e < 0 ? function(e, t) {
 				let r, i;
-				if (e >= 0 ? (r = e % 4294967296 | 0, i = e / 4294967296 | 0) : (r = ~(-e % 4294967296), i = ~(-e / 4294967296), 4294967295 ^ r ? r = r + 1 | 0 : (r = 0, i = i + 1 | 0)), e >= 0x10000000000000000 || e < -0x10000000000000000) throw Error("Given varint doesn't fit into 10 bytes");
+				if (e >= 0 ? (r = e % 4294967296 | 0, i = e / 4294967296 | 0) : (r = ~(-e % 4294967296), i = ~(-e / 4294967296), 0xffffffff ^ r ? r = r + 1 | 0 : (r = 0, i = i + 1 | 0)), e >= 0x10000000000000000 || e < -0x10000000000000000) throw Error("Given varint doesn't fit into 10 bytes");
 				t.realloc(10), function(e, t, r) {
 					r.buf[r.pos++] = 127 & e | 128, e >>>= 7, r.buf[r.pos++] = 127 & e | 128, e >>>= 7, r.buf[r.pos++] = 127 & e | 128, e >>>= 7, r.buf[r.pos++] = 127 & e | 128, e >>>= 7, r.buf[r.pos] = 127 & e;
 				}(r, 0, t), function(e, t) {
@@ -15243,7 +15243,7 @@
 		}
 	};
 	function Vc(e, t, r) {
-		let i = t <= 16383 ? 1 : t <= 2097151 ? 2 : t <= 268435455 ? 3 : Math.floor(Math.log(t) / (7 * Math.LN2));
+		let i = t <= 16383 ? 1 : t <= 2097151 ? 2 : t <= 0xfffffff ? 3 : Math.floor(Math.log(t) / (7 * Math.LN2));
 		r.realloc(i), r.buf.copyWithin(e + i, e, r.pos);
 	}
 	function Oc(e, t) {
@@ -16276,8 +16276,8 @@
 				F > e.maxHeightOffset && (e.maxHeightOffset = F);
 				let k, I, T, C, B = 0, P = 0, M = 0, z = 0, L = -1, V = -1, O = {}, R = (0, fs.default)("");
 				if (e.allowVerticalPlacement && i.vertical) {
-					let e = o.layout.get("text-rotate").evaluate(b, {}, D) + 90, r = i.vertical;
-					T = new Rp(l, t, u, h, c, r, p, f, d, e), s && (C = new Rp(l, t, u, h, c, s, m, g, d, e));
+					let e = o.layout.get("text-rotate").evaluate(b, {}, D) + 90;
+					T = new Rp(l, t, u, h, c, i.vertical, p, f, d, e), s && (C = new Rp(l, t, u, h, c, s, m, g, d, e));
 				}
 				if (n) {
 					let r = o.layout.get("icon-rotate").evaluate(b, {}), i = "none" !== o.layout.get("icon-text-fit"), a = Pp(n, r, _, i), p = s ? Pp(s, r, _, i) : void 0;
@@ -17000,7 +17000,7 @@
 		}
 		sendAsync(e, t) {
 			return new Promise(((r, i) => {
-				let n = Math.round(0xde0b6b3a7640000 * Math.random()).toString(36).substring(0, 10), a = t ? P(t.signal, "abort", (() => {
+				let n = Math.round(1e18 * Math.random()).toString(36).substring(0, 10), a = t ? P(t.signal, "abort", (() => {
 					null == a || a.unsubscribe(), delete this.resolveRejects[n];
 					let r = {
 						id: n,
@@ -17494,7 +17494,7 @@
 	}(Wf || (Wf = {}));
 	const Kf = /* @__PURE__ */ new Uint32Array(33);
 	Kf[0] = 0;
-	for (let Bm = 1; Bm <= 32; Bm++) Kf[Bm] = 32 === Bm ? 4294967295 : 4294967295 >>> 32 - Bm;
+	for (let Bm = 1; Bm <= 32; Bm++) Kf[Bm] = 32 === Bm ? 0xffffffff : 0xffffffff >>> 32 - Bm;
 	const Jf = Kf;
 	function Qf(e, t) {
 		return e - e % t;
