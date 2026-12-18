@@ -43,7 +43,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
       -webkit-font-smoothing:antialiased;word-break:keep-all}
     [data-landing] *{box-sizing:border-box}
     [data-landing] h1,[data-landing] h2,[data-landing] h3,[data-landing] p,[data-landing] ol,[data-landing] ul{margin:0}
-    [data-landing] img{max-width:100%;height:auto}
+    [data-landing] img{max-width:100%;height:auto}      [data-landing] .weekday-label:not(.sun):not(.sat){position:relative;z-index:5;visibility:visible!important;opacity:1!important;color:#5d6a85!important}
     [data-landing] a:focus-visible,[data-landing] button:focus-visible{outline:2px solid var(--lg-blue);outline-offset:3px}
     [data-landing] .lg-wrap{width:100%;max-width:var(--lds-page-max,1320px);margin:0 auto;padding:0 var(--lds-gutter,clamp(16px,4vw,32px))}
     [data-landing] .lg-band{background:var(--lg-band)}
