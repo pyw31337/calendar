@@ -127,7 +127,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
        스크롤되지 않으므로, 랜딩이 떠 있는 동안만 그 전역 고정을 되돌린다.
        데모에 딸려오는 앱 셸 요소(메뉴 FAB)는 숨기고, 상단 바는 페이지 헤더가 아니라 패널 안의
        미리보기이므로 sticky를 풀어 랜딩 헤더 밑에 겹쳐 뜨지 않게 한다. */
-    [data-landing] .lg-demo-tabpanel .bp-fab,
+    [data-landing] .lg-demo-tabpanel .weekday-label{visibility:visible!important;opacity:1!important}.lg-demo-tabpanel .bp-fab,
     [data-landing] .lg-demo-tabpanel .bp-menu-fab,[data-landing] .lg-demo-tabpanel .bp-home-menu-fab{display:none !important}
     html:has([data-landing]) .lg-demo-tabpanel .bp-header,
     html:has([data-landing]) .lg-demo-tabpanel .v2-page-header,
