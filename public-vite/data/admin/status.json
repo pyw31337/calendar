@@ -3,10 +3,10 @@
  "service_id": "calendar",
  "service_name": "모여라달력",
  "repo": "pyw31337/calendar",
- "generated_at": "2026-12-18T22:12:22+00:00",
+ "generated_at": "2026-12-19T21:29:48+00:00",
  "build": {
-  "id": "calendar-20261218T221221Z",
-  "built_at": "2026-12-18T22:12:22+00:00"
+  "id": "calendar-20261219T212948Z",
+  "built_at": "2026-12-19T21:29:48+00:00"
  },
  "overall": {
   "level": "attn",
@@ -18,31 +18,31 @@
   {
    "key": "records",
    "label": "달력 일정",
-   "value": 7376,
+   "value": 7328,
    "unit": "건"
   },
   {
    "key": "upcoming",
    "label": "앞으로 열리는 일정",
-   "value": 4084,
+   "value": 3824,
    "unit": "건"
   },
   {
    "key": "week",
    "label": "7일 내 종료",
-   "value": 1153,
+   "value": 1171,
    "unit": "건"
   },
   {
    "key": "dup",
    "label": "중복 의심",
-   "value": 78,
+   "value": 77,
    "unit": "건"
   },
   {
    "key": "expired",
    "label": "종료 지난 일정",
-   "value": 3276,
+   "value": 3488,
    "unit": "건"
   },
   {
@@ -58,11 +58,11 @@
    "label": "공연·전시",
    "paths": "public-vite/data/culture-performances.json",
    "files": 1,
-   "bytes": 12972801,
-   "records": 6736,
-   "last_at": "2026-12-18T15:57:21.407Z",
+   "bytes": 12856729,
+   "records": 6691,
+   "last_at": "2026-12-19T15:12:48.210Z",
    "stale": null,
-   "expired": 3258,
+   "expired": 3465,
    "undated": 12
   },
   {
@@ -72,7 +72,7 @@
    "files": 1,
    "bytes": 99525,
    "records": 45,
-   "last_at": "2026-12-18T15:57:21.535Z",
+   "last_at": "2026-12-19T15:12:48.306Z",
    "stale": null,
    "expired": 12,
    "undated": 0
@@ -82,11 +82,11 @@
    "label": "스포츠",
    "paths": "public-vite/data/culture-sports.json",
    "files": 1,
-   "bytes": 821501,
-   "records": 525,
-   "last_at": "2026-12-18T15:57:21.575Z",
+   "bytes": 816664,
+   "records": 522,
+   "last_at": "2026-12-19T15:12:48.331Z",
    "stale": null,
-   "expired": 3,
+   "expired": 8,
    "undated": 0
   },
   {
@@ -96,7 +96,7 @@
    "files": 1,
    "bytes": 160650,
    "records": 70,
-   "last_at": "2026-12-18T15:57:25.091Z",
+   "last_at": "2026-12-19T15:12:48.349Z",
    "stale": null,
    "expired": 3,
    "undated": 4
@@ -107,13 +107,13 @@
    "id": "feeds",
    "label": "일정 스냅샷 4종을 열어 셈",
    "ok": true,
-   "detail": "7376건"
+   "detail": "7328건"
   },
   {
    "id": "dup",
    "label": "중복 점검",
    "ok": false,
-   "detail": "중복 78건(피드 간 0)"
+   "detail": "중복 77건(피드 간 0)"
   },
   {
    "id": "analyze",
@@ -125,7 +125,7 @@
    "id": "obs",
    "label": "관측 원장",
    "ok": true,
-   "detail": "run_id=calendar-20261218T221221Z"
+   "detail": "run_id=calendar-20261219T212948Z"
   }
  ],
  "coverage": [],
@@ -133,12 +133,12 @@
   "stages": {
    "collect": {
     "status": "success",
-    "ok": 7438,
+    "ok": 7390,
     "artifact": true
    },
    "analyze": {
     "status": "success",
-    "ok": 7438,
+    "ok": 7390,
     "metrics": 3,
     "quality_issue_count": 7,
     "detail": "카테고리·지역·중복·만료·원본 대조 분석"
@@ -152,17 +152,17 @@
     "artifact": true
    }
   },
-  "last_success_at": "2026-12-18T22:12:21.696024+00:00",
-  "observed_at": "2026-12-18T22:12:21.696024+00:00",
-  "run_id": "calendar-20261218T221221Z",
+  "last_success_at": "2026-12-19T21:29:48.235547+00:00",
+  "observed_at": "2026-12-19T21:29:48.235547+00:00",
+  "run_id": "calendar-20261219T212948Z",
   "counts": {
-   "records": 7438,
-   "increment": 43,
-   "previous_records": 7395,
-   "calendar_items": 7376,
-   "upcoming": 4084,
-   "expired": 3276,
-   "duplicates": 78,
+   "records": 7390,
+   "increment": 0,
+   "previous_records": 7438,
+   "calendar_items": 7328,
+   "upcoming": 3824,
+   "expired": 3488,
+   "duplicates": 77,
    "analysis_issues": 7
   }
  },
@@ -172,8 +172,8 @@
    "severity": "low",
    "key": "expired-culture-performances.json",
    "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-   "detail": "3258건 / 앞으로 열리는 3466건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-   "count": 3258
+   "detail": "3465건 / 앞으로 열리는 3214건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+   "count": 3465
   },
   {
    "severity": "low",
@@ -186,8 +186,8 @@
    "severity": "low",
    "key": "expired-culture-sports.json",
    "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-   "detail": "3건 / 앞으로 열리는 522건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-   "count": 3
+   "detail": "8건 / 앞으로 열리는 514건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+   "count": 8
   },
   {
    "severity": "low",
@@ -207,14 +207,14 @@
    "severity": "medium",
    "key": "dup",
    "title": "같은 제목·같은 종료일 항목이 여러 번 있어요",
-   "detail": "78건(피드 간 중복 0건)",
-   "count": 78
+   "detail": "77건(피드 간 중복 0건)",
+   "count": 77
   },
   {
    "severity": "low",
    "key": "owner-gap",
    "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
-   "detail": "원본 8243건 → 달력 7376건(차이 867) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다.",
+   "detail": "원본 8152건 → 달력 7328건(차이 824) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다.",
    "count": null
   }
  ],
@@ -232,7 +232,7 @@
  },
  "analysis": {
   "schema": "lets_calendar_analysis_v1",
-  "generated_at": "2026-12-18T22:12:21.900790+00:00",
+  "generated_at": "2026-12-19T21:29:48.437879+00:00",
   "metrics_count": 3,
   "quality_issue_count": 7
  }
