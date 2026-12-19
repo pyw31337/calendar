@@ -227,7 +227,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
         <div class="lg-top-tools">
           <button type="button" class="lg-tool" data-lg-search aria-label="통합검색" title="통합검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button>
           <a class="lg-tool" href="${ME_HREF}" aria-label="마이페이지" title="마이페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"></circle><path d="M5 20c1.3-3.5 4-5 7-5s5.7 1.5 7 5"></path></svg></a>
-          <button type="button" class="lg-top-login" data-lg-login>로그인</button>
+          <button type="button" class="lg-top-login" data-lg-gate>로그인</button>
           <button type="button" class="lg-tool lg-menu-btn" data-lg-menu aria-expanded="false" aria-controls="lg-mnav" aria-label="메뉴" title="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
         </div>
       </div>
@@ -237,7 +237,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
           <a href="#lg-steps">이용 흐름</a>
           <a href="#lg-demo">데모</a>
           <a href="${ME_HREF}">마이페이지</a>
-          <button type="button" data-lg-login>로그인하고 시작하기</button>
+          <button type="button" data-lg-gate>로그인하고 시작하기</button>
         </nav>
       </div>
     </header>
@@ -429,7 +429,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
       onBack: () => renderLanding(root, authApi, status),
     });
   };
-  root.querySelectorAll('[data-lg-login]').forEach((button) => {
+  root.querySelectorAll('[data-lg-login], [data-lg-gate]').forEach((button) => {
     button.addEventListener('click', () => { showAuthGate(); });
   });
 
