@@ -2716,7 +2716,7 @@ export function CreateSettlementModal({ calendar, initialData, onClose, onSave, 
             React.createElement('input', {
               type: 'text', className: 'form-input', value: participantMemoInput,
               maxLength: 500, onChange: e => setParticipantMemoInput(e.target.value),
-              placeholder: '일정 메모를 남길 수 있습니다 (최대 500자)',
+              placeholder: '메모 (최대 500자)',
               style: { width: '100%', height: '44px', borderRadius: 'var(--radius-md)', fontSize: 'var(--font-size-md)' }
             }),
             editingParticipantRowId

@@ -624,6 +624,7 @@ export function MemoPreviewSection({ memos = [], calendar = null, onViewAll, onO
       ),
       /*#__PURE__*/React.createElement("button", {
         type: "button",
+        className: "summary-more-btn",
         onClick: e => { e.stopPropagation(); openMemoPage(); },
         style: { background: 'none', border: 'none', color: '#3B82F6', fontSize: 'var(--font-size-md)', fontWeight: 800, cursor: 'pointer', padding: '4px 6px', flexShrink: 0 }
       }, "전체보기")
@@ -793,6 +794,7 @@ export function PhotoGallery({ chatMessages, memos = [], calendar = null, totalG
       ),
       /*#__PURE__*/React.createElement("button", {
         type: "button",
+        className: "summary-more-btn",
         onClick: e => { e.stopPropagation(); openGalleryPage(); },
         style: {
           border: 'none', background: 'transparent', cursor: 'pointer',

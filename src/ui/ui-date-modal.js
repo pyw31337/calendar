@@ -2638,7 +2638,7 @@ export function DateModal({
               type: "text",
               className: "form-input",
               style: { flex: 1 },
-              placeholder: "일정 메모를 남길 수 있습니다 (최대 500자)",
+              placeholder: "메모 (최대 500자)",
               maxLength: 500,
               value: note,
               disabled: isSubmitting,

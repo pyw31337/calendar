@@ -27,6 +27,7 @@ export function renderCalendarChooser(root, {
 
   root.dataset.booted = '0';
   root.innerHTML = `
+    <style>.cal-check{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid #cbd5e1;border-radius:6px;background:#fff center/14px no-repeat;cursor:pointer;vertical-align:middle}.cal-check:checked{background-color:#315bd6;border-color:#315bd6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}.cal-check:focus-visible{outline:2px solid #315bd6;outline-offset:2px}</style>
     <main style="min-height:100svh;display:grid;place-items:center;padding:24px;background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
       <section style="width:min(100%,460px);padding:28px;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
         <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#71809a">LET'S CALENDAR</div>
@@ -42,7 +43,7 @@ export function renderCalendarChooser(root, {
             <input data-name-filter type="search" value="${esc(userName)}" placeholder="예: 박영우, 영우" maxlength="80" style="height:44px;padding:0 12px;border:1px solid #d7dce6;border-radius:10px;font:inherit;font-size:16px">
           </label>
           <label data-save-name-wrap style="display:${hasMultipleMatches ? 'none' : 'flex'};align-items:center;gap:8px;font-size:13px;color:#526078;cursor:pointer">
-            <input data-save-name type="checkbox" ${!userName || !initialMatched.length ? 'checked' : ''} style="width:16px;height:16px">
+            <input data-save-name type="checkbox" class="cal-check" ${!userName || !initialMatched.length ? 'checked' : ''}>
             <span>입력한 이름을 내 프로필에 저장해 다음부터 자동으로 들어가기</span>
           </label>
         </div>

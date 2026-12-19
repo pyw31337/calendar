@@ -27,6 +27,7 @@ const DEMO_TOAST = '데모에서는 저장할 수 없어요. 로그인하면 내
 // PR 프리뷰 base(/calendar/pr-preview/pr-<n>/)가 모두 다르므로 BASE_URL로만 참조한다.
 const HERO_PNG = `${import.meta.env.BASE_URL}hero-gathering.png`;
 const HERO_WEBP = `${import.meta.env.BASE_URL}hero-gathering.webp`;
+const ME_HREF = `${import.meta.env.BASE_URL}me.html`;
 
 export function renderLanding(root, authApi, status = 'signed-out') {
   if (!root) return;
@@ -53,9 +54,35 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     /* ── 상단 바 ───────────────────────────────────────────── */
     [data-landing] .lg-top{position:sticky;top:0;z-index:30;background:rgba(246,247,251,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--lg-line)}
     [data-landing] .lg-top-in{display:flex;align-items:center;justify-content:space-between;gap:var(--lds-sp-3, 12px);min-height:60px}
-    [data-landing] .lg-brand{display:inline-flex;align-items:center;gap:var(--lds-sp-2, 8px);color:inherit;text-decoration:none;font-size:var(--lds-fs-body, 15px);font-weight:800;letter-spacing:-.01em;line-height:1}
+    [data-landing] .lg-brand{display:inline-flex;align-items:center;gap:var(--lds-sp-2, 8px);min-height:44px;color:inherit;text-decoration:none;font-size:var(--lds-fs-body, 15px);font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap}
     [data-landing] .lg-brand-mark{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:var(--lds-r-md, 10px);background:linear-gradient(150deg,#3f6ae4,#24479f);box-shadow:0 6px 14px -6px rgba(49,91,214,.7);flex:none}
     [data-landing] .lg-brand-mark svg{display:block}
+    /* 공용 메뉴·검색·마이페이지·로그인·메뉴 (LDS §14·§15) */
+    [data-landing] .lg-nav{display:none;align-items:center;gap:2px;margin-left:auto}
+    [data-landing] .lg-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;color:var(--lg-ink-soft);font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+    [data-landing] .lg-nav a:hover{background:#eef1f8;color:var(--lg-ink)}
+    [data-landing] .lg-top-tools{display:flex;align-items:center;gap:2px;margin-left:auto}
+    [data-landing] .lg-nav + .lg-top-tools{margin-left:0}
+    [data-landing] .lg-tool{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:#3c4a63;cursor:pointer;text-decoration:none}
+    [data-landing] .lg-tool:hover{background:#eef1f8;color:#172033}
+    [data-landing] .lg-tool svg{display:block;width:20px;height:20px}
+    [data-landing] .lg-top-login{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid #d7dce6;border-radius:12px;background:#fff;color:#172033;font:inherit;font-size:14px;font-weight:800;white-space:nowrap;cursor:pointer}
+    [data-landing] .lg-top-login:hover{border-color:#b9c3d6}
+    [data-landing] .lg-mnav{display:none;border-top:1px solid var(--lg-line);background:rgba(246,247,251,.98)}
+    [data-landing] .lg-mnav.is-open{display:block}
+    [data-landing] .lg-mnav-in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:8px 0 12px}
+    [data-landing] .lg-mnav-in a,[data-landing] .lg-mnav-in button{display:flex;align-items:center;min-height:48px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:#172033;font:inherit;font-size:15px;font-weight:700;text-decoration:none;text-align:left;cursor:pointer;white-space:nowrap}
+    [data-landing] .lg-mnav-in a:hover,[data-landing] .lg-mnav-in button:hover{background:#eef1f8}
+    @media (min-width:760px){ [data-landing] .lg-nav{display:flex} [data-landing] .lg-menu-btn{display:none} }
+    @media (max-width:479px){ [data-landing] .lg-top-login{display:none} }
+    /* 터치 타깃 44px 보완 — 데모·로그인 화면의 작은 컨트롤(감사 2026-12-19) */
+    [data-landing] .bp-month-nav-btn{min-width:44px;min-height:44px;justify-content:center;align-items:center}
+    [data-landing] .v2-period-toggle{min-height:44px;padding:0 12px;display:inline-flex;align-items:center}
+    [data-landing] .bp-settlement-card-badge{position:relative}
+    [data-landing] .bp-settlement-card-badge::after{content:"";position:absolute;inset:-11px}
+    [data-landing] div.summary-title.is-toggleable{min-height:44px;display:flex;align-items:center}
+    [data-landing] .summary-more-btn{position:relative;min-height:44px;padding:10px 6px}
+    [data-landing] .bp-floating-back-btn{width:44px !important;height:44px !important;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
 
     /* ── 히어로 ───────────────────────────────────────────── */
     [data-landing] .lg-hero-band{position:relative;overflow:hidden;background:var(--lg-band)}
@@ -192,7 +219,26 @@ export function renderLanding(root, authApi, status = 'signed-out') {
           </span>
           <span class="lg-brand-name">렛츠 캘린더</span>
         </a>
-        <!-- 검색·로그인은 공통 SDK(lets-auth.js)가 이 행 오른쪽에 붙인다. -->
+        <nav class="lg-nav" aria-label="주 메뉴">
+          <a href="#lg-values">특징</a>
+          <a href="#lg-steps">이용 흐름</a>
+          <a href="#lg-demo">데모</a>
+        </nav>
+        <div class="lg-top-tools">
+          <button type="button" class="lg-tool" data-lg-search aria-label="통합검색" title="통합검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path></svg></button>
+          <a class="lg-tool" href="${ME_HREF}" aria-label="마이페이지" title="마이페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"></circle><path d="M5 20c1.3-3.5 4-5 7-5s5.7 1.5 7 5"></path></svg></a>
+          <button type="button" class="lg-top-login" data-lg-login>로그인</button>
+          <button type="button" class="lg-tool lg-menu-btn" data-lg-menu aria-expanded="false" aria-controls="lg-mnav" aria-label="메뉴" title="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+        </div>
+      </div>
+      <div class="lg-mnav" id="lg-mnav" data-lg-mnav hidden>
+        <nav class="lg-wrap lg-mnav-in" aria-label="메뉴">
+          <a href="#lg-values">특징</a>
+          <a href="#lg-steps">이용 흐름</a>
+          <a href="#lg-demo">데모</a>
+          <a href="${ME_HREF}">마이페이지</a>
+          <button type="button" data-lg-login>로그인하고 시작하기</button>
+        </nav>
       </div>
     </header>
 
@@ -386,6 +432,26 @@ export function renderLanding(root, authApi, status = 'signed-out') {
   root.querySelectorAll('[data-lg-login]').forEach((button) => {
     button.addEventListener('click', () => { showAuthGate(); });
   });
+
+  // --- 헤더 검색(공통 SDK 검색 시트) · 모바일 메뉴 토글 ---
+  const searchBtn = root.querySelector('[data-lg-search]');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', () => {
+      if (window.LetsAuth && typeof window.LetsAuth.openSearch === 'function') window.LetsAuth.openSearch();
+      else root.querySelector('#lg-demo')?.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+  const menuBtn = root.querySelector('[data-lg-menu]');
+  const mnav = root.querySelector('[data-lg-mnav]');
+  if (menuBtn && mnav) {
+    const setOpen = (open) => {
+      mnav.hidden = !open;
+      mnav.classList.toggle('is-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    menuBtn.addEventListener('click', () => setOpen(mnav.hidden));
+    mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  }
 
   // --- 데모: 탭 전환 + 지연 마운트 ---
   const toastEl = root.querySelector('[data-lg-demo-toast]');
