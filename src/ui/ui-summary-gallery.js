@@ -481,7 +481,7 @@ export function SimpleBottomSheetPicker({ title, value, options, onSelect, place
   const safeOptions = Array.isArray(options) ? options : [];
   const selected = safeOptions.find(o => o.value === value);
   const sheet = isOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     // This sheet is portaled to document.body below, so its synthetic click still bubbles up
     // the React component tree (not the DOM tree) to whatever ancestor rendered it -- without
     // stopPropagation, a click meant only to dismiss this sheet can also trigger an ancestor
@@ -821,11 +821,17 @@ export function PhotoGallery({ chatMessages, memos = [], calendar = null, totalG
             loading: "lazy",
             decoding: "async",
             referrerPolicy: 'no-referrer',
-            onClick: () => setLightbox({
-              urls: displayedEntries.map(e => e.full),
-              meta: displayedEntries.map(e => ({ timestamp: e.timestamp, messageId: e.messageId, imageIndex: e.imageIndex, thumb: e.thumb, tags: e.tags, directMediaUrl: e.directMediaUrl, source: e.source, uploadSource: e.uploadSource, meetingDate: e.meetingDate, photoId: e.photoId, sourceMessageId: e.sourceMessageId, sourceImageIndex: e.sourceImageIndex, assetKey: e.assetKey, mediaKey: e.mediaKey, refKey: e.refKey, legacyKeys: e.legacyKeys, slotKey: e.slotKey })),
-              index: idx
-            }),
+            onClick: (event) => {
+              // LDS v5.9 §32-2 그 자리에서 펼치기 — 누른 썸네일 자리에서 라이트박스가 이어서 펼쳐진다.
+              const open = () => setLightbox({
+                urls: displayedEntries.map(e => e.full),
+                meta: displayedEntries.map(e => ({ timestamp: e.timestamp, messageId: e.messageId, imageIndex: e.imageIndex, thumb: e.thumb, tags: e.tags, directMediaUrl: e.directMediaUrl, source: e.source, uploadSource: e.uploadSource, meetingDate: e.meetingDate, photoId: e.photoId, sourceMessageId: e.sourceMessageId, sourceImageIndex: e.sourceImageIndex, assetKey: e.assetKey, mediaKey: e.mediaKey, refKey: e.refKey, legacyKeys: e.legacyKeys, slotKey: e.slotKey })),
+                index: idx
+              });
+              const el = event && event.currentTarget, M = window.LDSMotion || window.LdsMotion;
+              if (M && M.expandInPlace && el) M.expandInPlace(el, () => new Promise(res => { open(); requestAnimationFrame(() => requestAnimationFrame(res)); }), { target: '.lightbox-overlay' });
+              else open();
+            },
             onBroken: (e, brokenInfo) => handleBrokenPhoto(entry, brokenInfo),
             style: { width: '100%', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: 'var(--radius-sm)', cursor: 'pointer' }
           }),
@@ -1343,7 +1349,7 @@ function SideMenuOverlay({ isOpen, onClose, homeLabel, ariaLabel, calendar, onGo
   const SharedSideMenuFooter = __comp.SharedSideMenuFooter || __deps.SharedSideMenuFooter;
   if (!isOpen) return null;
   const overlay = /*#__PURE__*/React.createElement("div", {
-    className: "admin-side-menu-overlay", onClick: onClose
+    className: "admin-side-menu-overlay lds-bd", onClick: onClose
   }, /*#__PURE__*/React.createElement("div", {
     className: "admin-side-menu", onClick: e => e.stopPropagation(), role: "dialog", "aria-label": ariaLabel
   },
@@ -3390,7 +3396,7 @@ export function HistoryView({
       ),
       renderMemoryGroups(),
       isMemoryAddModalOpen && /*#__PURE__*/React.createElement("div", {
-        className: "bottom-sheet-overlay", onClick: () => setIsMemoryAddModalOpen(false), style: { zIndex: 12000 }
+        className: "bottom-sheet-overlay lds-bd", onClick: () => setIsMemoryAddModalOpen(false), style: { zIndex: 12000 }
       }, /*#__PURE__*/React.createElement("div", { className: "bottom-sheet", onClick: e => e.stopPropagation() },
         /*#__PURE__*/React.createElement("div", { className: "bottom-sheet-header" },
           /*#__PURE__*/React.createElement("h4", null, "추억에 추가할 기념일"),
@@ -3479,7 +3485,7 @@ export function HistoryView({
         })
       )),
       isAddBackModalOpen && /*#__PURE__*/React.createElement("div", {
-        className: "bottom-sheet-overlay",
+        className: "bottom-sheet-overlay lds-bd",
         onClick: () => setIsAddBackModalOpen(false),
         style: { zIndex: 12000 }
       }, /*#__PURE__*/React.createElement("div", {
@@ -4832,7 +4838,7 @@ export function RegionFilterBackdrop({ isOpen, onClose, selections = [], onAdd, 
   };
 
   const sheet = /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay region-filter-overlay",
+    className: "modal-overlay region-filter-overlay lds-bd",
     onClick: e => { e.stopPropagation(); onClose(); }
   }, /*#__PURE__*/React.createElement("div", {
     className: "modal-container region-filter-sheet",
@@ -5728,7 +5734,7 @@ function ContentRegisterModal({ calendar = null, onClose, onSave, showToast = nu
   if (typeof document === 'undefined' || !ReactDOM) return null;
   return ReactDOM.createPortal(
     /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       onClick: () => !saving && onClose && onClose(),
       style: { zIndex: 14000 }
     },
@@ -6901,7 +6907,7 @@ export function CulturePerformancesTab({ calendar, anniversaries = [], memos = [
     ),
     selected && ReactDOM.createPortal(
       /*#__PURE__*/React.createElement("div", {
-        className: "modal-overlay",
+        className: "modal-overlay lds-bd",
         onClick: () => setSelected(null),
         style: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 13000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }
       },
@@ -7198,7 +7204,7 @@ export function CulturePerformancesTab({ calendar, anniversaries = [], memos = [
     ),
     contentShareUrl && ReactDOM.createPortal(
       /*#__PURE__*/React.createElement("div", {
-        className: "modal-overlay",
+        className: "modal-overlay lds-bd",
         onClick: () => setContentShareUrl(''),
         style: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 30000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }
       }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -7244,7 +7250,7 @@ function SharedContentPreviewModal({ item, onClose }) {
   if (!item || typeof document === 'undefined' || !ReactDOM) return null;
   return ReactDOM.createPortal(
     /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       onClick: onClose,
       style: { position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.55)', zIndex: 40000, display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }
     },

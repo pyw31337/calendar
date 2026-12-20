@@ -2220,7 +2220,7 @@ export function ChatGalleryModal({
     // Paste preview/confirm modal -- shown after clicking '붙여넣기' and before the clipboard
   // image(s) actually upload, so the user can see what's about to be attached.
   const pastePreviewModal = pastePreview ? /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     style: { zIndex: 30000 },
     onClick: handleCancelPastePreview
   }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -2262,7 +2262,7 @@ export function ChatGalleryModal({
   // 해시태그를 함께 보여줘, 붙여넣은 뒤에는 이 캘린더에서 독립적으로 관리된다는 걸 알 수 있게
   // 태그 개수를 명시한다.
   const gatherPhotoPasteModal = gatherPhotoPastePreview ? /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     style: { zIndex: 30000 },
     onClick: handleCancelGatherPhotoPaste
   }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -2312,7 +2312,7 @@ export function ChatGalleryModal({
 
   // 다른 캘린더에서 "일괄공유"로 묶어 보낸 사진 여러 장을 한꺼번에 붙여넣기 전 확인하는 모달.
   const gatherPhotosPasteModal = gatherPhotosPastePreview ? /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     style: { zIndex: 30000 },
     onClick: handleCancelGatherPhotosPaste
   }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -2355,7 +2355,7 @@ export function ChatGalleryModal({
   // "일괄공유" 결과 URL 모달 -- 복사는 이미 handleClickBulkShare에서 자동으로 시도하지만,
   // 클립보드 권한이 없는 환경을 위해 URL을 직접 보고 복사할 수 있게 남겨둔다.
   const bulkShareResultModal = bulkShareResultUrl ? /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     style: { zIndex: 30000 },
     onClick: () => setBulkShareResultUrl('')
   }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -2486,11 +2486,18 @@ export function ChatGalleryModal({
       referrerPolicy: 'no-referrer',
       onClick: event => isBulkShareMode ? toggleBulkShareSelected(photoKey, {
         shiftKey: Boolean(event?.shiftKey), orderedKeys: (items || []).map(getPhotoKey)
-      }) : (setActiveLightbox && setActiveLightbox({
-        urls: (lightboxItems || []).map(p => p.full),
-        index: lightboxIndex >= 0 ? lightboxIndex : idx,
-        meta: (lightboxItems || []).map(p => ({ timestamp: p.timestamp, messageId: p.messageId, imageIndex: p.imageIndex, thumb: p.thumb, tags: p.tags, directMediaUrl: p.directMediaUrl, source: p.source, uploadSource: p.uploadSource, meetingDate: p.meetingDate, photoId: p.photoId, sourceMessageId: p.sourceMessageId, sourceImageIndex: p.sourceImageIndex, assetKey: p.assetKey, mediaKey: p.mediaKey, refKey: p.refKey, legacyKeys: p.legacyKeys, slotKey: p.slotKey }))
-      })),
+      }) : (() => {
+        if (!setActiveLightbox) return;
+        // LDS v5.9 §32-2 그 자리에서 펼치기 — 누른 썸네일 자리에서 라이트박스가 이어서 펼쳐진다.
+        const open = () => setActiveLightbox({
+          urls: (lightboxItems || []).map(p => p.full),
+          index: lightboxIndex >= 0 ? lightboxIndex : idx,
+          meta: (lightboxItems || []).map(p => ({ timestamp: p.timestamp, messageId: p.messageId, imageIndex: p.imageIndex, thumb: p.thumb, tags: p.tags, directMediaUrl: p.directMediaUrl, source: p.source, uploadSource: p.uploadSource, meetingDate: p.meetingDate, photoId: p.photoId, sourceMessageId: p.sourceMessageId, sourceImageIndex: p.sourceImageIndex, assetKey: p.assetKey, mediaKey: p.mediaKey, refKey: p.refKey, legacyKeys: p.legacyKeys, slotKey: p.slotKey }))
+        });
+        const el = event && event.currentTarget, M = window.LDSMotion || window.LdsMotion;
+        if (M && M.expandInPlace && el) M.expandInPlace(el, () => new Promise(res => { open(); requestAnimationFrame(() => requestAnimationFrame(res)); }), { target: '.lightbox-overlay' });
+        else open();
+      })(),
       onBroken: (e, brokenInfo) => handleBrokenPhoto(photo, brokenInfo),
       style: {
         width: '100%',
@@ -4292,7 +4299,7 @@ export function ChatGalleryModal({
   }),
   asPage && isMenuOpen && typeof document !== 'undefined' && window.ReactDOM && window.ReactDOM.createPortal
     ? window.ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
-    className: "admin-side-menu-overlay",
+    className: "admin-side-menu-overlay lds-bd",
     onClick: () => setIsMenuOpen(false)
   }, /*#__PURE__*/React.createElement("nav", {
     className: "admin-side-menu",
@@ -4486,7 +4493,7 @@ export function ChatGalleryModal({
   // comment on this).
   const galleryYearMonthPickerSheet = isGalleryPickerOpen && typeof document !== 'undefined' && ReactDOM.createPortal(
     /*#__PURE__*/React.createElement("div", {
-      className: "bottom-sheet-overlay",
+      className: "bottom-sheet-overlay lds-bd",
       onClick: () => setIsGalleryPickerOpen(false),
       style: { zIndex: 12000 }
     }, /*#__PURE__*/React.createElement("div", {

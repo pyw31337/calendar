@@ -264,7 +264,7 @@ export function WeatherBadge({ weatherLocation }) {
     /* Weather Icon */
     getWeatherIcon(weather.code),
     /* Temperature */
-    /*#__PURE__*/React.createElement("span", null, displayTemp)
+    /*#__PURE__*/React.createElement("span", { "data-lds-roll": "" }, displayTemp)
   );
 }
 
@@ -364,6 +364,9 @@ export function WeatherLocationModal({ onClose, onSelectLocation, onDeleteRecent
     const cleanQuery = query.trim();
     if (!cleanQuery) {
       showToast('검색할 지역 이름을 입력해 주세요.', 'error');
+      const M = window.LDSMotion || window.LdsMotion;   // §32-4 흔들어 알리기
+      const inp = document.querySelector('.modal-overlay input, .bottom-sheet-overlay input');
+      if (M && M.shake && inp) M.shake(inp.closest('.form-field, .field') || inp);
       return;
     }
     setLoading(true);
@@ -407,7 +410,7 @@ export function WeatherLocationModal({ onClose, onSelectLocation, onDeleteRecent
   };
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 12000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {
@@ -794,7 +797,7 @@ export function WeatherLocationSettingModal({ isOpen, onClose, onSelectLocation,
   })();
 
   const modalNode = /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay region-filter-overlay",
+    className: "modal-overlay region-filter-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 13500 }
   }, /*#__PURE__*/React.createElement("div", {
@@ -1534,7 +1537,7 @@ export function WeatherDetailModal({
   };
 
   const modalNode = /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay weather-detail-modal-overlay",
+    className: "modal-overlay weather-detail-modal-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 12500 }
   }, /*#__PURE__*/React.createElement("div", {
@@ -1664,7 +1667,7 @@ export function WeatherDetailModal({
           /*#__PURE__*/React.createElement("div", { className: "weather-highlight-copy" },
             /*#__PURE__*/React.createElement("span", { className: "weather-highlight-condition" }, weatherDesc),
             /*#__PURE__*/React.createElement("div", { className: "weather-highlight-main" },
-              /*#__PURE__*/React.createElement("strong", { className: "weather-highlight-temp-big" }, displayTemp != null ? displayTemp : "--"),
+              /*#__PURE__*/React.createElement("strong", { className: "weather-highlight-temp-big", "data-lds-roll": "" }, displayTemp != null ? displayTemp : "--"),
               /*#__PURE__*/React.createElement("span", { className: "weather-highlight-degree", "aria-hidden": "true" }, "°")
             ),
             /*#__PURE__*/React.createElement("span", { className: "weather-highlight-range" },

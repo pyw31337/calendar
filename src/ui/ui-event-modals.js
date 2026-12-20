@@ -491,6 +491,9 @@ export function AnniversaryModal({
   const handleSaveAnniversary = async () => {
     if (!newTitle.trim()) {
       showToast('기념일 제목을 입력해 주세요.', 'error');
+      const M = window.LDSMotion || window.LdsMotion;   // §32-4 흔들어 알리기
+      const inp = document.querySelector('.modal-overlay input[type="text"], .bottom-sheet-overlay input[type="text"]');
+      if (M && M.shake && inp) M.shake(inp.closest('.form-field, .field, .form-group') || inp);
       return;
     }
     if (!isLegacyDdayEdit && dayMode === 'range' && rangeStartDate > rangeEndDate) {
@@ -1545,7 +1548,7 @@ export function AnniversaryModal({
         style: { display: 'flex', flexDirection: 'column', minHeight: 0, width: '100%' }
       }, anniversaryPanelInner)
     : /*#__PURE__*/React.createElement("div", {
-        className: "modal-overlay",
+        className: "modal-overlay lds-bd",
         onClick: overlayOnClick,
         style: { zIndex: 11000 }
       }, /*#__PURE__*/React.createElement(ResizableModalContainer, {
@@ -1573,7 +1576,7 @@ export function AnniversaryModal({
   // Bottom-sheet rule: never nest under ResizableModalContainer (CSS transform traps fixed) --
   // portaled as its own sibling rather than embedded inside portalContent's JSX tree.
   const bulkParticipantSheet = isBulkParticipantSheetOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     onClick: () => setIsBulkParticipantSheetOpen(false)
   }, /*#__PURE__*/React.createElement("div", {
     className: "bottom-sheet",
@@ -1613,7 +1616,7 @@ export function AnniversaryModal({
   ));
 
   const bulkWeekSheet = isBulkWeekSheetOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     onClick: () => setIsBulkWeekSheetOpen(false)
   }, /*#__PURE__*/React.createElement("div", {
     className: "bottom-sheet",
@@ -1652,7 +1655,7 @@ export function AnniversaryModal({
   ));
 
   const bulkWeekdaySheet = isBulkWeekdaySheetOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     onClick: () => setIsBulkWeekdaySheetOpen(false)
   }, /*#__PURE__*/React.createElement("div", {
     className: "bottom-sheet",
@@ -1695,7 +1698,7 @@ export function AnniversaryModal({
   // .bottom-sheet-* classes for visual consistency) rather than SimpleBottomSheetPicker, since
   // each row needs a leading category icon that picker doesn't support.
   const categorySheet = isCategorySheetOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     onClick: () => setIsCategorySheetOpen(false)
   }, /*#__PURE__*/React.createElement("div", {
     className: "bottom-sheet",
@@ -2625,7 +2628,7 @@ export function CreateSettlementModal({ calendar, initialData, onClose, onSave, 
 
   return React.createElement(React.Fragment, null,
   React.createElement('div', {
-    className: 'modal-overlay',
+    className: 'modal-overlay lds-bd',
     onClick: closeOverlay,
     style: { zIndex: 11000 }
   }, React.createElement(ResizableModalContainer, {
@@ -3092,7 +3095,7 @@ export function CreateSettlementModal({ calendar, initialData, onClose, onSave, 
     )
   )),
   isSettlementCardPreviewOpen && React.createElement('div', {
-    className: 'modal-overlay',
+    className: 'modal-overlay lds-bd',
     onClick: () => setIsSettlementCardPreviewOpen(false),
     style: { zIndex: 12000 }
   }, React.createElement(ResizableModalContainer, {
@@ -3190,7 +3193,7 @@ export function CreateSettlementModal({ calendar, initialData, onClose, onSave, 
     )
   )),
   settlementCardImageUrl && React.createElement('div', {
-    className: 'modal-overlay',
+    className: 'modal-overlay lds-bd',
     onClick: () => setSettlementCardImageUrl(null),
     style: { zIndex: 12500 }
   }, React.createElement(ResizableModalContainer, {
@@ -4230,7 +4233,7 @@ export function SettlementSummaryModal({ calendar, onBack, onSelectDate, onOpenS
   bodyContent,
   (() => {
     const sheet = isPickerOpen && /*#__PURE__*/React.createElement("div", {
-      className: "bottom-sheet-overlay",
+      className: "bottom-sheet-overlay lds-bd",
       onClick: () => setIsPickerOpen(false),
       style: { zIndex: 12000 }
     }, /*#__PURE__*/React.createElement("div", {
@@ -4293,7 +4296,7 @@ export function SettlementSummaryModal({ calendar, onBack, onSelectDate, onOpenS
      download is unreliable on iOS Safari; long-pressing the <img> to save works on every
      mobile browser, and the explicit 다운로드 link below covers desktop. */
   shareImageUrl && /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: () => setShareImageUrl(null),
     style: { zIndex: 12000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {
@@ -4317,7 +4320,7 @@ export function SettlementSummaryModal({ calendar, onBack, onSelectDate, onOpenS
     )
   )),
   isSettlementMenuOpen && renderSettlementPortal(/*#__PURE__*/React.createElement("div", {
-    className: "admin-side-menu-overlay",
+    className: "admin-side-menu-overlay lds-bd",
     onClick: () => setIsSettlementMenuOpen(false)
   }, /*#__PURE__*/React.createElement("nav", {
     className: "admin-side-menu",
@@ -4425,7 +4428,7 @@ export function SettlementSummaryModal({ calendar, onBack, onSelectDate, onOpenS
 
   /* Settlement list Layer Popup */
   (isSettlementListOpen && canUseSettlement && React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: () => setIsSettlementListOpen(false),
     style: { zIndex: 12000 }
   }, React.createElement(ResizableModalContainer, {
@@ -4884,7 +4887,7 @@ export function PollModal({ calendar, poll, onSave, onClose, showToast, onReques
     onClose();
   };
   const modalEl = /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: e => {
       if (!isSubmitting) overlayOnClick(e);
     },

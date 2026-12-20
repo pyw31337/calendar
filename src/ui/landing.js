@@ -263,7 +263,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
         <div class="lg-hero-visual">
           <picture>
             <source srcset="${HERO_WEBP}" type="image/webp">
-            <img src="${HERO_PNG}" width="1400" height="1120" alt="렛츠 캘린더를 표현한 3D 일러스트. 일정 핀이 꽂힌 투명한 달력, 반으로 나뉜 정산 동전, 모임 사진 폴라로이드가 함께 놓여 있습니다." fetchpriority="high" decoding="async">
+            <img src="${HERO_PNG}" width="1400" height="1120" alt="렛츠 캘린더를 표현한 3D 일러스트. 일정 핀이 꽂힌 투명한 달력, 반으로 나뉜 정산 동전, 모임 사진 폴라로이드가 함께 놓여 있습니다." fetchpriority="high" decoding="async" data-lds-blur>
           </picture>
         </div>
       </div>
@@ -470,6 +470,16 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     });
     if (!mounted.has(tab)) {
       mounted.add(tab);
+      // LDS v5.9 §32-6 뼈대 먼저 보이기 — 데모 모듈을 불러오는 동안 패널에 공용 스켈레톤을 보여 준다.
+      const skelPanel = root.querySelector(`[data-lg-demo-panel="${tab}"]`);
+      if (skelPanel && !skelPanel.children.length) {
+        skelPanel.innerHTML = '<div class="lds-skeleton-group" aria-busy="true" aria-label="데모를 불러오는 중" style="padding:8px 4px">'
+          + '<span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>'
+          + '<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>'
+          + '<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>'
+          + '<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>'
+          + '<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span></div>';
+      }
       mountDemoTab(tab).catch((err) => {
         console.warn('[landing] demo mount failed:', tab, err);
         const panel = root.querySelector(`[data-lg-demo-panel="${tab}"]`);

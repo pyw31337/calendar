@@ -1562,7 +1562,7 @@ const [isSearchOpen, setIsSearchOpen] = React.useState(false);
 
     isMemoMenuOpen && typeof document !== 'undefined' && window.ReactDOM && window.ReactDOM.createPortal
       ? window.ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
-      className: "admin-side-menu-overlay",
+      className: "admin-side-menu-overlay lds-bd",
       onClick: () => setIsMemoMenuOpen(false)
     }, /*#__PURE__*/React.createElement("nav", {
       className: "admin-side-menu",

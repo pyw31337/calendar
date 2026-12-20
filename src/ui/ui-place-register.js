@@ -316,7 +316,7 @@ export function PlaceRegisterModal({ calendar, editingPlace, onClose, onSave, on
   const categoryOptions = categories.map(c => ({ value: c.id, label: /*#__PURE__*/React.createElement(window.GATHER_UI_COMPONENTS.PlaceCategoryOptionLabel, { category: c, size: 18 }) }));
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: overlayOnClick,
     style: { zIndex: 12000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {

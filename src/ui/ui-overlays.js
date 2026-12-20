@@ -186,6 +186,7 @@ export function MediaThumb({
   return /*#__PURE__*/React.createElement('img', {
     ...rest,
     className: ['media-thumb', rest.className].filter(Boolean).join(' ') || 'media-thumb',
+    'data-lds-blur': '',
     src: currentSrc,
     alt,
     loading,
@@ -370,7 +371,7 @@ export function EmojiPickerSheet({ onSelect, onClose }) {
   }, []);
 
   const sheet = /*#__PURE__*/React.createElement('div', {
-    className: 'bottom-sheet-overlay emoji-sheet-overlay',
+    className: 'bottom-sheet-overlay emoji-sheet-overlay lds-bd',
     onClick: onClose
   }, /*#__PURE__*/React.createElement('div', {
     ref: sheetPanelRef,

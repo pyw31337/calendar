@@ -3574,7 +3574,7 @@ select.form-select {
   /* Stay above fixed page headers (incl. transform-promoted iOS compositing layers). Drawers
      must be portaled to document.body -- inline z-index:12000 inside a page shell loses on iOS. */
   z-index: 2147483000;
-  background: rgba(15, 23, 42, 0.28);
+  background: var(--lds-scrim, rgba(15, 23, 42, 0.28));
   display: flex;
   justify-content: flex-end;
   animation: adminMenuFadeIn 0.18s ease-out;
@@ -5139,7 +5139,7 @@ select.form-select {
    backdrop. Still below the always-on-top progress-overlay/toast tier (99999/100000). */
 .bottom-sheet-overlay {
   position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(15, 23, 42, 0.6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  background: var(--lds-scrim, rgba(15, 23, 42, 0.6)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 4px)); backdrop-filter: blur(var(--lds-scrim-blur, 4px));
   z-index: 20000; display: flex; align-items: flex-end; justify-content: center;
   animation: motion-overlay-fade var(--motion-base) ease both;
   overscroll-behavior: none;
@@ -5248,8 +5248,8 @@ select.form-select {
 
 /* Modal Overlay & Card */
 .modal-overlay {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.6);
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 1000;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: var(--lds-scrim, rgba(15, 23, 42, 0.6));
+  -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 4px)); backdrop-filter: blur(var(--lds-scrim-blur, 4px)); display: flex; align-items: center; justify-content: center; z-index: 1000;
   padding: max(16px, env(safe-area-inset-top, 0px)) 0 max(16px, env(safe-area-inset-bottom, 0px));
   overflow-x: hidden;
   box-sizing: border-box;

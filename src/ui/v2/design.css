@@ -682,7 +682,7 @@
    DateModal portals into .renewal-shell.v2-design so these selectors apply.
    Default shell never sets shellChrome, so modal-overlay stays unchanged there. */
 .v2-design .bp-sheet-backdrop.modal-overlay {
-  background: rgba(20, 15, 35, 0.5);
+  background: var(--lds-scrim, rgba(20, 15, 35, 0.5));
   align-items: flex-end !important;
   justify-content: center;
   padding: 0;

@@ -667,7 +667,7 @@ export function DeadlineDateTimePicker({ value, onChange, disabled, dateOnly = f
     ),
     (() => {
       const sheet = isOpen && /*#__PURE__*/React.createElement('div', {
-        className: 'bottom-sheet-overlay',
+        className: 'bottom-sheet-overlay lds-bd',
         onClick: () => setIsOpen(false),
         style: { zIndex: sheetZIndex || 15000 }
       }, /*#__PURE__*/React.createElement('div', {
@@ -1003,7 +1003,7 @@ export function ImageUrlModal({ imageUrl, tags = '', onClose, showToast, onEnsur
     return () => { cancelled = true; };
   }, [imageUrl]);
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay image-url-modal",
+    className: "modal-overlay image-url-modal lds-bd",
     onClick: e => { e.stopPropagation(); onClose(); },
     style: { zIndex: 10050 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {

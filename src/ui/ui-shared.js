@@ -559,6 +559,15 @@ export function FormAddEditActionButtons({ isEditing, isSaving, onCancel, onSubm
   const React = window.React;
   const __deps = window.GATHER_UI_DEPS || {};
   const __comp = window.GATHER_UI_COMPONENTS || {};
+  const submitBtnRef = React.useRef(null);
+  // LDS v5.9 §32-8 버튼 안 로딩 — 저장 중에는 버튼 폭을 유지한 채 공용 스피너가 돈다.
+  React.useEffect(function () {
+    const btn = submitBtnRef.current;
+    const M = typeof window !== 'undefined' ? (window.LDSMotion || window.LdsMotion) : null;
+    if (!btn || !M || !M.setButtonLoading) return undefined;
+    M.setButtonLoading(btn, !!isSaving);
+    return function () { if (isSaving && M.setButtonLoading) M.setButtonLoading(btn, false); };
+  }, [isSaving]);
 
   const base = {
     flexShrink: flexGrow ? 1 : 0,
@@ -587,6 +596,7 @@ export function FormAddEditActionButtons({ isEditing, isSaving, onCancel, onSubm
       }
     }, "취소"),
     /*#__PURE__*/React.createElement("button", {
+      ref: submitBtnRef,
       type: "button",
       className: "btn btn-secondary",
       style: primaryStyle,
@@ -1228,7 +1238,7 @@ export function LinkPreviewProgressOverlay({ progress, remainingSec }) {
 
   return ReactDOM.createPortal(
     /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       style: { zIndex: 12000, display: 'flex', alignItems: 'center', justifyContent: 'center' }
     },
       /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -1404,7 +1414,7 @@ export function ColorSwatchPicker({ value, onChange, disabled, title = "색상 �
     ? PRESET_COLORS
     : [normalized, ...PRESET_COLORS];
   const sheet = isOpen && /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     onClick: () => setIsOpen(false)
   }, /*#__PURE__*/React.createElement("div", {
     className: "bottom-sheet",
@@ -1651,7 +1661,7 @@ export function ParticipantSelectSheet({
   // Bottom-sheet rule: portal to document.body so a `position: fixed` sheet never gets trapped
   // by a transformed ancestor (e.g. a poll card's hover lift, or a memo card's :hover lift).
   return ReactDOM.createPortal(/*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     // Portaled elements replay their synthetic events through the React component tree, not
     // the DOM tree, so this click would otherwise still bubble up to whatever ancestor
     // component (e.g. a poll card's or memo card's "tap to open" handler) rendered this sheet.
@@ -2408,3 +2418,36 @@ export function useOverlayHistory(onClose, { enabled = true, key = 'overlay', st
     CommonPagination: CommonPagination,
   });
 }
+
+/* LDS v5.9 §32-7 당기면 늘어나기 — 스크롤 목록 컨테이너에 공용 SDK 를 바인딩한다.
+   애니메이션은 공용 SDK(lds-motion.js)만 쓴다. */
+(function bindLdsPullContainers() {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  const SEL = '.v2-dest-body, .chat-messages-scroll, .history-page-scroll';
+  const bindOne = el => {
+    if (!el || el.__ldsPullBound) return;
+    const M = window.LDSMotion || window.LdsMotion;
+    if (!M || !M.bindPull) return;
+    el.classList.add('lds-pull__content');
+    el.setAttribute('data-lds-pull', '64');
+    M.bindPull(el, { threshold: 64, content: el });
+  };
+  const bindRoot = root => {
+    if (!root) return;
+    if (root.nodeType !== 1) return;
+    if (root.matches && root.matches(SEL)) bindOne(root);
+    if (root.querySelectorAll) root.querySelectorAll(SEL).forEach(bindOne);
+  };
+  const start = () => {
+    bindRoot(document.body);
+    if (typeof MutationObserver === 'function') {
+      new MutationObserver(muts => {
+        for (const m of muts) {
+          for (const n of m.addedNodes) if (n && n.nodeType === 1) bindRoot(n);
+        }
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
+})();

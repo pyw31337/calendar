@@ -828,7 +828,7 @@ export function CalendarGrid({
     d: "M6 9l6 6l6 -6"
   }))))), (() => {
     const sheet = isPickerOpen && /*#__PURE__*/React.createElement("div", {
-      className: "bottom-sheet-overlay",
+      className: "bottom-sheet-overlay lds-bd",
       onClick: () => setIsPickerOpen(false)
     }, /*#__PURE__*/React.createElement("div", {
       className: "bottom-sheet",
@@ -965,8 +965,18 @@ export function CalendarGrid({
         ...(isTouchDropTarget ? { outline: '2px solid var(--accent-primary)', outlineOffset: '-2px' } : {}),
         "--cell-index": idx
       },
-      onClick: () => {
-        if (!calendarSwipe.justSwipedRef.current) onSelectDate(dateStr);
+      onClick: event => {
+        if (calendarSwipe.justSwipedRef.current) return;
+        // LDS v5.9 §32-2 그 자리에서 펼치기 — 누른 날짜 칸에서 일정 상세 시트가 이어서 펼쳐진다.
+        const M = window.LDSMotion || window.LdsMotion;
+        if (M && M.expandInPlace && event && event.currentTarget) {
+          M.expandInPlace(event.currentTarget, () => new Promise(res => {
+            onSelectDate(dateStr);
+            requestAnimationFrame(() => requestAnimationFrame(res));
+          }), { target: '.modal-overlay .modal-container' });
+        } else {
+          onSelectDate(dateStr);
+        }
       },
       onDragOver: event => {
         event.preventDefault();
@@ -3423,7 +3433,7 @@ export function EditMessageModal({
   };
 
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: e => { if (!isSubmitting) overlayOnClick(e); },
     style: { zIndex: 11000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {

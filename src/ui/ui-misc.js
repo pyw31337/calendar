@@ -320,7 +320,7 @@ export function MemoShareModal({ memo, calendarId, onClose, showToast }) {
     }
   }, [shareUrl]);
   return ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 11000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {
@@ -405,7 +405,7 @@ export function ChatSideMenu({
     }, 1200);
   };
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "admin-side-menu-overlay",
+    className: "admin-side-menu-overlay lds-bd",
     onClick: onClose
   }, /*#__PURE__*/React.createElement("nav", {
     className: "admin-side-menu" + (isScrollingActive ? " scroll-active" : ""),

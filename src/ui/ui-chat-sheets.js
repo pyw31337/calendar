@@ -115,7 +115,7 @@ export function NotificationPermissionHelpModal({ onClose, onRetry, showToast })
         ? '브라우저 권한 요청하기'
         : '권한 다시 확인';
   return ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     role: "dialog",
     "aria-modal": "true",
     "aria-label": "채팅알림 권한 안내",

@@ -544,6 +544,9 @@ export function LightboxTagPanel({ tags = '', onSaveTags, onSearchTag, showToast
     const newTokens = rawInput.split(/[,\s#]+/).map(t => t.trim()).filter(Boolean);
     if (newTokens.length === 0) {
       if (typeof showToast === 'function') showToast('태그를 입력해 주세요.', 'error');
+      const M = window.LDSMotion || window.LdsMotion;   // §32-4 흔들어 알리기
+      const el = tagInputRef.current;
+      if (M && M.shake && el) M.shake(el.closest('.form-field, .field, .lightbox-tag-row') || el);
       return;
     }
     // Merge with existing, deduplicate, enforce limit
@@ -2216,7 +2219,7 @@ export function Lightbox({ urls, index, onClose, onNavigate, meta, calendar = nu
   };
 
   const lightboxNode = /*#__PURE__*/React.createElement("div", {
-    className: "lightbox-overlay",
+    className: "lightbox-overlay lds-bd",
     onClick: handleOverlayClick,
     style: {
       position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,

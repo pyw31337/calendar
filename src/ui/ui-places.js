@@ -2194,7 +2194,7 @@ export function PlacesView({
 
     isPlacesMenuOpen && typeof document !== 'undefined' && window.ReactDOM && window.ReactDOM.createPortal
       ? window.ReactDOM.createPortal(/*#__PURE__*/React.createElement("div", {
-      className: "admin-side-menu-overlay",
+      className: "admin-side-menu-overlay lds-bd",
       onClick: () => setIsPlacesMenuOpen(false)
     }, /*#__PURE__*/React.createElement("div", {
       className: "admin-side-menu",
@@ -2292,7 +2292,7 @@ export function PlacesView({
       }) : null;
     })(),
     gatherPlacesPastePreview && /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       style: { zIndex: 30000 },
       onClick: () => { if (!isSavingGatherPlacesPaste) setGatherPlacesPastePreview(null); }
     }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -2334,7 +2334,7 @@ export function PlacesView({
       )
     )),
     bulkShareResultUrl && /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       style: { zIndex: 30000 },
       onClick: () => setBulkShareResultUrl('')
     }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {

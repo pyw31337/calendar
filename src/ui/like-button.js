@@ -47,7 +47,13 @@ export function LikeButton({ calendarId, item, variant = 'plain', size, classNam
     event.stopPropagation();
     if (busy) return;
     setBusy(true);
-    try { await likes.toggle(item); } finally { setBusy(false); }
+    try {
+      // LDS v5.9 §32-1 하트 터뜨리기 — 좋아요를 새로 누를 때만 공용 SDK 하트 버스트를 띄운다(끄는 클릭 제외).
+      const anchor = event && event.currentTarget;
+      const M = typeof window !== 'undefined' ? (window.LDSMotion || window.LdsMotion) : null;
+      if (!liked && M && M.heartBurst && anchor) M.heartBurst(anchor, { size: onMedia ? 56 : 48 });
+      await likes.toggle(item);
+    } finally { setBusy(false); }
   };
   const asSpan = as === 'span';
   return React.createElement(asSpan ? 'span' : 'button', {
@@ -55,6 +61,7 @@ export function LikeButton({ calendarId, item, variant = 'plain', size, classNam
       ? { role: 'button', tabIndex: 0, onKeyDown: event => { if (event.key === 'Enter' || event.key === ' ') onClick(event); } }
       : { type: 'button' }),
     className: `gather-like-btn is-${variant}${liked ? ' is-liked' : ''}${className ? ` ${className}` : ''}`,
+    'data-lds-heart': 'true',
     'aria-pressed': liked ? 'true' : 'false',
     'aria-label': liked ? '좋아요 취소' : '좋아요',
     title: liked ? '좋아요 취소' : '좋아요',

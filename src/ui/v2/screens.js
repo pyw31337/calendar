@@ -261,7 +261,7 @@ function LayerPopupInner({ label, title, onClose, children }) {
   const Box = (window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || 'div';
   const dialog = h(
     'div',
-    { className: 'modal-overlay', onClick: closeOverlay, style: { zIndex: 12000 } },
+    { className: 'modal-overlay lds-bd', onClick: closeOverlay, style: { zIndex: 12000 } },
     h(
       Box,
       {
@@ -551,7 +551,7 @@ export function PageHeader({ title, subtitle, brand, count, onBack, onSearch, se
             'div',
             { className: `v2-header-title-block${centerSubtitle ? ' v2-header-title-left' : ''}` },
             h('div', { className: 'bp-header-title' }, title),
-            count ? h('span', { className: 'bp-header-count' }, count) : null,
+            count ? h('span', { className: 'bp-header-count', 'data-lds-roll': '' }, count) : null,
             !centerSubtitle && subtitle ? h('div', { className: 'bp-header-sub' }, subtitle) : null
           )
         ),
@@ -1376,7 +1376,7 @@ export function SettlementScreen(p) {
                 'div',
                 { className: 'bp-settlement-total-row' },
                 '총 지출 ',
-                h('b', null, won(Number(card.amount) || p.allTimeExpense))
+                h('b', { 'data-lds-roll': '' }, won(Number(card.amount) || p.allTimeExpense))
               ),
               settlementRows(card, p.calendar, p.allTimeExpense).map(row =>
                 h(
@@ -1425,7 +1425,7 @@ export function SettlementScreen(p) {
                 'div',
                 { className: 'bp-settlement-card-row', key: label },
                 h('span', { className: 'bp-name' }, label),
-                h('span', { className: 'bp-amt' }, `${amount < 0 ? '-' : ''}${won(amount)}`)
+                h('span', { className: 'bp-amt', 'data-lds-roll': '' }, `${amount < 0 ? '-' : ''}${won(amount)}`)
               )
             )
           ),

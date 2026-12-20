@@ -1444,6 +1444,7 @@ export function DateModal({
   // user's point of view. Scroll the 지출 명목 field into view and focus it so the edit is
   // immediately visible.
   const expenseLabelFieldRef = React.useRef(null);
+  const expenseAmountFieldRef = React.useRef(null);
 
   React.useEffect(() => {
     setExpenseLabelInput('');
@@ -1594,11 +1595,15 @@ export function DateModal({
     const label = expenseLabelInput.trim();
     if (!label) {
       showToast('내역을 입력해 주세요.', 'error');
+      const M = window.LDSMotion || window.LdsMotion;   // §32-4 흔들어 알리기
+      if (M && M.shake) M.shake(expenseLabelFieldRef.current || undefined);
       return;
     }
     const cleanAmount = Number(expenseAmountInput.replace(/[^0-9]/g, ''));
     if (!cleanAmount) {
       showToast('금액을 입력해 주세요.', 'error');
+      const M = window.LDSMotion || window.LdsMotion;   // §32-4 흔들어 알리기
+      if (M && M.shake) M.shake(expenseAmountFieldRef.current || undefined);
       return;
     }
     setIsSavingExpense(true);
@@ -2178,7 +2183,7 @@ export function DateModal({
 
   const isBentoSheet = shellChrome === 'bento';
   const portalContent = /*#__PURE__*/React.createElement("div", {
-    className: isBentoSheet ? "modal-overlay bp-sheet-backdrop bp-is-open" : "modal-overlay",
+    className: isBentoSheet ? "modal-overlay bp-sheet-backdrop bp-is-open lds-bd" : "modal-overlay lds-bd",
     onMouseDown: e => { dateOverlayMouseDownTargetRef.current = e.target; },
     onClick: e => {
       const mousedownTarget = dateOverlayMouseDownTargetRef.current;
@@ -3276,7 +3281,7 @@ export function DateModal({
             onChange: e => setExpenseLabelInput(e.target.value)
           })
         ),
-        /*#__PURE__*/React.createElement("div", null,
+        /*#__PURE__*/React.createElement("div", { ref: expenseAmountFieldRef },
           /*#__PURE__*/React.createElement("label", {
             style: { display: 'block', fontSize: 'var(--font-size-md)', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '6px' }
           }, expenseIsIncome ? "수입 금액" : "지출 금액"),
@@ -3717,7 +3722,7 @@ export function DateModal({
 
   // Bottom-sheet rule: never nest under ResizableModalContainer (CSS transform traps fixed).
   const participantSheet = isSheetOpen ? /*#__PURE__*/React.createElement("div", {
-    className: "bottom-sheet-overlay",
+    className: "bottom-sheet-overlay lds-bd",
     style: { zIndex: 20050 },
     onClick: () => setIsSheetOpen(false)
   }, /*#__PURE__*/React.createElement("div", {
@@ -3759,7 +3764,7 @@ export function DateModal({
   // Paste preview/confirm modal -- shown after clicking '붙여넣기' (photo tab) and before the
   // clipboard image(s) actually upload, so the user can see what's about to be attached.
   const pastePreviewModal = pastePreview ? /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     style: { zIndex: 30000 },
     onClick: handleCancelPastePreview
   }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {

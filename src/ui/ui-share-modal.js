@@ -98,7 +98,7 @@ function getDeps() { return window.GATHER_UI_DEPS || {}; }
     }, [shareUrl]);
 
     return React.createElement('div', {
-      className: 'modal-overlay',
+      className: 'modal-overlay lds-bd',
       onClick: onClose,
       style: { zIndex: 11000 }
     }, React.createElement(ResizableModalContainer, {
@@ -129,9 +129,12 @@ function getDeps() { return window.GATHER_UI_DEPS || {}; }
       readOnly: true
     }), React.createElement('button', {
       className: 'btn btn-primary',
-      onClick: async function () {
+      onClick: async function (event) {
         const ok = await copyTextToClipboard(shareUrl);
         const message = ok ? 'URL이 복사되었습니다!' : '복사에 실패했습니다. URL을 직접 선택해 복사해 주세요.';
+        const btn = event && event.currentTarget;
+        const M = typeof window !== 'undefined' ? (window.LDSMotion || window.LdsMotion) : null;
+        if (ok && btn && M && M.setButtonDone) M.setButtonDone(btn, { resetAfter: 1600 });   // LDS §32-9 체크로 끝내기
         if (showToast) showToast(message, ok ? 'success' : 'error');
         else console.warn(message);
       }
@@ -187,9 +190,12 @@ function getDeps() { return window.GATHER_UI_DEPS || {}; }
         React.createElement('button', {
           type: 'button',
           className: 'btn',
-          onClick: async function () {
+          onClick: async function (event) {
             const text = `[${calendar?.title || '모아엘가'} 캘린더 초대]\n모임 일정 및 장소 확인하기:\n${shareUrl}`;
             const ok = await copyTextToClipboard(text);
+            const btn = event && event.currentTarget;
+            const M = typeof window !== 'undefined' ? (window.LDSMotion || window.LdsMotion) : null;
+            if (ok && btn && M && M.setButtonDone) M.setButtonDone(btn, { resetAfter: 1600 });   // LDS §32-9 체크로 끝내기
             if (showToast) showToast(ok ? '초대 문구가 복사되었습니다! 카카오톡에 붙여넣어 공유하세요.' : '복사 실패', ok ? 'success' : 'error');
           },
           style: {

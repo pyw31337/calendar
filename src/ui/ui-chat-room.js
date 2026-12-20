@@ -1938,7 +1938,13 @@ export function ChatRoomView({
         style: { flex: 1, height: '44px', minHeight: '44px', backgroundColor: '#0F172A', borderColor: '#0F172A', color: '#FFFFFF', justifyContent: 'center' },
         onClick: () => {
           const trimmed = noticeInput.trim();
-          if (!trimmed) { if (showToast) showToast('공지 내용을 입력해 주세요', 'error'); return; }
+          if (!trimmed) {
+            if (showToast) showToast('공지 내용을 입력해 주세요', 'error');
+            const M = window.LDSMotion || window.LdsMotion;   // §32-4 흔들어 알리기
+            const ta = document.querySelector('.modal-overlay textarea, .bottom-sheet-overlay textarea');
+            if (M && M.shake && ta) M.shake(ta.closest('.form-field, .field') || ta);
+            return;
+          }
           onAddPinnedNotice && onAddPinnedNotice(trimmed, (participantsMap[chatParticipantId] || {}).name || '');
           setNoticeInput('');
           setNoticePanelMode('list');
@@ -2540,7 +2546,7 @@ export function ChatRoomView({
     onNavigate: i => setActiveDocumentLightbox(prev => prev ? { ...prev, index: i } : prev)
   }) : null,
   memePreviewItem && /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay meme-preview-overlay",
+    className: "modal-overlay meme-preview-overlay lds-bd",
     role: "dialog",
     "aria-modal": "true",
     "aria-label": "밈 이미지 전송 확인",

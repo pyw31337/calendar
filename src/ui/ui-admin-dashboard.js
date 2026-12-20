@@ -2426,7 +2426,7 @@ export function AdminDashboard({ initialCalendars }) {
                  /*#__PURE__*/React.createElement("path", { d: "M6 9l6 6l6 -6" }))
             ),
             isHeaderCalPickerOpen && /*#__PURE__*/React.createElement("div", {
-              className: "bottom-sheet-overlay",
+              className: "bottom-sheet-overlay lds-bd",
               onClick: () => setIsHeaderCalPickerOpen(false)
             },
               /*#__PURE__*/React.createElement("div", {
@@ -2914,7 +2914,7 @@ export function AdminDashboard({ initialCalendars }) {
     })(),
 
     isAdminMenuOpen && /*#__PURE__*/React.createElement("div", {
-      className: "admin-side-menu-overlay",
+      className: "admin-side-menu-overlay lds-bd",
       onClick: () => setIsAdminMenuOpen(false)
     },
       /*#__PURE__*/React.createElement("nav", {
@@ -2992,7 +2992,7 @@ export function AdminDashboard({ initialCalendars }) {
 
     /* Admin password change modal */
     isChangePwOpen && /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       onClick: () => { setIsChangePwOpen(false); resetChangePwForm(); },
       style: { zIndex: 11000 }
     },

@@ -395,6 +395,9 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const failValidation = (field, message) => {
     setNotice(message);
+    // LDS v5.9 §32-4 흔들어 알리기 — 입력칸과 그 감싼 필드에 공용 셰이크
+    const M = typeof window !== 'undefined' ? (window.LDSMotion || window.LdsMotion) : null;
+    if (M && M.shake && field) M.shake(field.closest('.form-field, .field, .auth-field') || field);
     field?.focus();
     return false;
   };

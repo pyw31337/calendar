@@ -532,7 +532,7 @@ export function AdminModal({
 
   if (!calendar || !calendar.id) {
     return /*#__PURE__*/React.createElement("div", {
-      className: "modal-overlay",
+      className: "modal-overlay lds-bd",
       onClick: onClose,
       style: { zIndex: 10000 }
     }, /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
@@ -543,7 +543,7 @@ export function AdminModal({
   }
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: e => { if (!isSubmitting) overlayOnClick(e); },
     style: { zIndex: 10000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {
@@ -1335,7 +1335,7 @@ export function AdminCreateCalendarModal({ onCreate, onClose }) {
   };
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 10000 }
   },
@@ -1390,7 +1390,7 @@ export function AdminRestorePhraseModal({ onConfirm, onClose }) {
   };
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 10000 }
   },
@@ -1440,7 +1440,7 @@ export function AdminUnifiedSearchModal({ onClose, onSearch }) {
   };
 
   return /*#__PURE__*/React.createElement("div", {
-    className: "modal-overlay",
+    className: "modal-overlay lds-bd",
     onClick: onClose,
     style: { zIndex: 11000 }
   }, /*#__PURE__*/React.createElement(ResizableModalContainer, {

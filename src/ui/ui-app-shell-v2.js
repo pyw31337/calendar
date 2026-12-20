@@ -1474,7 +1474,7 @@ function BentoCalendarCard({ calendarContext, onSelectDate }) {
 
   const monthPickerSheet = monthPickerOpen
     ? React.createElement('div', {
-      className: 'bottom-sheet-overlay bp-month-picker-overlay',
+      className: 'bottom-sheet-overlay bp-month-picker-overlay lds-bd',
       role: 'presentation',
       onClick: () => setMonthPickerOpen(false),
       style: { zIndex: 12000 },
@@ -3427,7 +3427,7 @@ function MemoPane({ recordsContext, onChangeView, onOpenAppSettings, onOpenSideN
   if (!loaded) {
     if (!editorOnly) return React.createElement(DestinationLoadingSurface, { shape: 'memo' });
     return React.createElement('div', {
-      className: 'modal-overlay home-memo-editor-loading-overlay',
+      className: 'modal-overlay home-memo-editor-loading-overlay lds-bd',
       role: 'status',
       'aria-live': 'polite',
     }, React.createElement('div', { className: 'modal-container home-memo-editor-loading-card' }, '메모 편집기를 여는 중...'));

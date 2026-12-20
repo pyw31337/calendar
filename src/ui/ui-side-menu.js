@@ -84,7 +84,7 @@ export function AppSettingsModal({
     return () => { cancelled = true; };
   }, [authUid, authDisplayName, authEmail]);
 
-  return /*#__PURE__*/React.createElement("div", { className: "modal-overlay", onClick: onClose, style: { zIndex: 12000 } },
+  return /*#__PURE__*/React.createElement("div", { className: "modal-overlay lds-bd", onClick: onClose, style: { zIndex: 12000 } },
     /*#__PURE__*/React.createElement(ResizableModalContainer, {
       // The V2 shell scopes the responsive modal treatment; V1 keeps this
       // component's existing presentation because its stylesheet is inert
@@ -292,7 +292,7 @@ export function NotificationOnboardingModal({ onClose, isMasterNotifyEnabled, on
   const SmallXIcon = __deps.SmallXIcon;
   const ToggleSwitch = __deps.ToggleSwitch;
   const BellIcon = __deps.BellIcon;
-  return /*#__PURE__*/React.createElement("div", { className: "modal-overlay", style: { zIndex: 13000 } },
+  return /*#__PURE__*/React.createElement("div", { className: "modal-overlay lds-bd", style: { zIndex: 13000 } },
     /*#__PURE__*/React.createElement((window.GATHER_UI_COMPONENTS && window.GATHER_UI_COMPONENTS.ResizableModalContainer) || "div", {
       className: "modal-container", onClick: e => e.stopPropagation(),
       style: { maxWidth: '520px', width: '92%', maxHeight: '90vh', display: 'flex', flexDirection: 'column', backgroundColor: 'var(--bg-card)', borderRadius: '20px', border: '1px solid var(--border-subtle)', overflow: 'hidden' }
@@ -616,7 +616,7 @@ export function MainSideMenu({
     if (scrollTimeoutRef.current) clearTimeout(scrollTimeoutRef.current);
   }, []);
   return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
-    className: "admin-side-menu-overlay",
+    className: "admin-side-menu-overlay lds-bd",
     onClick: onClose
   }, /*#__PURE__*/React.createElement("nav", {
     className: "admin-side-menu main-side-menu" + (isScrollingActive ? " scroll-active" : ""),
