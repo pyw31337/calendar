@@ -2440,6 +2440,15 @@ export function useOverlayHistory(onClose, { enabled = true, key = 'overlay', st
   };
   const start = () => {
     bindRoot(document.body);
+    /* lds-motion.js 는 lets-auth.js 가 뒤늦게 싣는다. 아직 없으면 생길 때까지 다시 훑는다. */
+    const hasM = () => !!(window.LDSMotion || window.LdsMotion);
+    if (!hasM()) {
+      let tries = 0;
+      const timer = setInterval(() => {
+        bindRoot(document.body);
+        if (hasM() || ++tries > 80) clearInterval(timer);
+      }, 80);
+    }
     if (typeof MutationObserver === 'function') {
       new MutationObserver(muts => {
         for (const m of muts) {
