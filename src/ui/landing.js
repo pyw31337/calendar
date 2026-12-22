@@ -99,14 +99,14 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     [data-landing] .lg-hero-visual img{display:block;width:100%;height:auto}
 
     /* ── 공통 버튼 ────────────────────────────────────────── */
-    [data-landing] .lg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 var(--lds-sp-5, 20px);border:0;border-radius:var(--lds-r-lg, 16px);
+    [data-landing] .lg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--lds-btn-h, 40px);padding:0 var(--lds-sp-5, 20px);border:0;border-radius:var(--lds-r-lg, 16px);
       font:inherit;font-size:var(--lds-fs-body, 15px);font-weight:800;cursor:pointer;text-decoration:none;transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease}
     [data-landing] .lg-btn:active{transform:translateY(1px)}
     [data-landing] .lg-btn-primary{background:var(--lg-blue);color:#fff;box-shadow:0 12px 26px -14px rgba(49,91,214,.95)}
     [data-landing] .lg-btn-primary:hover{background:#2a50c4}
     [data-landing] .lg-btn-ghost{border:1px solid #d7dce6;background:#fff;color:var(--lg-ink)}
     [data-landing] .lg-btn-ghost:hover{border-color:#b9c3d6}
-    [data-landing] .lg-btn-lg{min-height:54px;padding:0 var(--lds-sp-6, 24px);font-size:var(--lds-fs-lg, 17px)}
+    [data-landing] .lg-btn-lg{min-height:var(--lds-btn-h, 40px);padding:0 var(--lds-sp-6, 24px);font-size:var(--lds-fs-lg, 17px)}
     [data-landing] .lg-btn-white{background:#fff;color:#172033}
     [data-landing] .lg-btn-quiet{border:1px solid rgba(255,255,255,.3);background:transparent;color:#ccd6e8}
     [data-landing] .lg-btn-quiet:hover{border-color:rgba(255,255,255,.55)}
@@ -139,7 +139,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     [data-landing] .lg-demo-badge{padding:var(--lds-sp-1, 4px) var(--lds-sp-2, 8px);border-radius:var(--lds-r-full, 999px);background:#edf2ff;color:#2a50c4;font-size:var(--lds-fs-caption, 12px);font-weight:800}
     [data-landing] .lg-tabs{display:flex;gap:var(--lds-sp-2, 8px);margin-bottom:var(--lds-sp-4, 16px);padding-bottom:var(--lds-sp-1, 4px);overflow-x:auto;scrollbar-width:none}
     [data-landing] .lg-tabs::-webkit-scrollbar{display:none}
-    [data-landing] .lg-tab{min-height:var(--lds-hit, 44px);padding:0 var(--lds-sp-5, 20px);border:1px solid #d7dce6;border-radius:var(--lds-r-full, 999px);background:#fff;color:#526078;font:inherit;font-size:var(--lds-fs-body, 15px);font-weight:700;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease,border-color .16s ease}
+    [data-landing] .lg-tab{min-height:var(--lds-btn-h, 40px);padding:0 var(--lds-sp-5, 20px);border:1px solid #d7dce6;border-radius:var(--lds-r-full, 999px);background:#fff;color:#526078;font:inherit;font-size:var(--lds-fs-body, 15px);font-weight:700;cursor:pointer;white-space:nowrap;transition:background .16s ease,color .16s ease,border-color .16s ease}
     [data-landing] .lg-tab:hover{border-color:#b9c3d6}
     [data-landing] .lg-tab[aria-selected="true"]{background:#172033;border-color:#172033;color:#fff}
     [data-landing] .lg-demo-panelbox{padding:clamp(12px,2.4vw,24px);border:1px solid var(--lg-line);border-radius:var(--lds-r-xl, 24px);background:#fff}
