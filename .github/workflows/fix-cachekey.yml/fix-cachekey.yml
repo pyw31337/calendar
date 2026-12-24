@@ -1,0 +1,34 @@
+name: fix-cachekey
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/calendar-assignment-hard-rules-v2
+      - name: Fix template literal quotes
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('src/core/calendar-access-resolver.js')
+          s = p.read_text()
+          bt = chr(96)
+          a = "cacheKey = '"
+          b = "'full' : ''}';"
+          print('start count', s.count(a))
+          print('end count', s.count(b))
+          assert s.count(a) == 1, s.count(a)
+          assert s.count(b) == 1, s.count(b)
+          s = s.replace(a, 'cacheKey = ' + bt).replace(b, "'full' : ''}" + bt + ';')
+          p.write_text(s)
+          PY
+          grep -rn "'\\${" src functions test || true
+          rm .github/workflows/fix-cachekey.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "fix(access): cacheKey 템플릿 리터럴 백틱 복원"
+          git push origin HEAD:fix/calendar-assignment-hard-rules-v2
