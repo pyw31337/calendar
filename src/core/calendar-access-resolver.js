@@ -40,25 +40,25 @@ function isExactNameMatch(normalizedA, normalizedB) {
 
 /**
  * accountAccess/{uid}.calendarDocIds(예: ['cal_cw']) 기준으로 이 계정이 열 수 있는 캘린더 ID인지.
- * calendarDocIds 가 null/undefined 면(관리자·배정제 이전 레거시 계정) 모든 캘린더 허용이고,
- * 배열이면 그 안에 'cal_<id>' 가 있을 때만 허용한다. 빈 배열이면 아무 캘린더도 열 수 없다.
+ * 하드 규칙(2026-12-24): 전체 열람은 fullAccess === true 인 명시 필드가 있을 때만 허용하고,
+ * 그 외에는 calendarDocIds 배열에 'cal_<id>' 가 있을 때만 허용한다. 필드 없음·빈 배열·배정 정보 없음은 아무 캘린더도 열 수 없다.
  * firestore.rules 의 canAccessCalendarDoc / storage.rules 의 isCalendarId 와 같은 기준이다.
  */
-export function isCalendarAllowedForAccount(calendarId, calendarDocIds) {
+export function isCalendarAllowedForAccount(calendarId, calendarDocIds, fullAccess = false) {
   const id = String(calendarId || '').trim();
   if (!id) return false;
-  if (calendarDocIds == null) return true;
+  if (fullAccess === true) return true;
   if (!Array.isArray(calendarDocIds)) return false;
   return calendarDocIds.includes(`cal_${id}`) || calendarDocIds.includes(id);
 }
 
-export function filterAllowedCalendarIds(calendarIds, calendarDocIds) {
+export function filterAllowedCalendarIds(calendarIds, calendarDocIds, fullAccess = false) {
   const ids = [...new Set((Array.isArray(calendarIds) ? calendarIds : [])
     .map(id => String(id || '').trim())
     .filter(Boolean))];
-  if (calendarDocIds == null) return ids;
+  if (fullAccess === true) return ids;
   if (!Array.isArray(calendarDocIds)) return [];
-  return ids.filter(id => isCalendarAllowedForAccount(id, calendarDocIds));
+  return ids.filter(id => isCalendarAllowedForAccount(id, calendarDocIds, fullAccess));
 }
 
 export function isActiveParticipant(participant) {
@@ -138,12 +138,13 @@ export async function resolveCalendarLanding({
   lastActiveCalId = '',
   isAdminSessionActive = false,
   calendarDocIds,
+  fullAccess = false,
   timeoutMs = 6000
 } = {}) {
   const isAdmin = isCalendarAdminUser(user, { isAdminSessionActive });
-  const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds);
+  const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds, fullAccess);
   if (!db || typeof db.collection !== 'function' || !ids.length) {
-    return { all: [], matched: [], autoSelectCalId: null, autoParticipantId: '', isAdmin, canChoose: isAdmin, lastActiveCalId };
+    return { all: [], matched: [], autoSelectCalId: null, autoParticipantId: '', isAdmin, canChoose: fullAccess === true, lastActiveCalId };
   }
   const snapshots = await withTimeout(
     Promise.all(ids.map(async id => {
@@ -162,8 +163,8 @@ export async function resolveCalendarLanding({
     userEmail: user?.email || ''
   });
   const matched = scored.filter(calendar => calendar.matchedParticipants.length > 0);
-  const canChoose = isAdmin || matched.length > 1;
-  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : '*'}`;
+  const canChoose = fullAccess === true || matched.length > 1;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : ''}|${fullAccess === true ? 'full' : ''}`;
   if (all.length > 0) {
     choiceVisibilityCache.set(cacheKey, canChoose);
   }
@@ -189,7 +190,7 @@ export async function resolveCalendarLanding({
       autoSelectCalId: scored[0].id,
       autoParticipantId: '',
       isAdmin,
-      canChoose: isAdmin,
+      canChoose: fullAccess === true,
       lastActiveCalId
     };
   }
@@ -210,16 +211,17 @@ export async function resolveCanChooseCalendars({
   calendarIds = [],
   isAdminSessionActive = false,
   calendarDocIds,
+  fullAccess = false,
   timeoutMs = 6000
 } = {}) {
-  if (isCalendarAdminUser(user, { isAdminSessionActive })) return true;
-  const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds);
+  if (fullAccess === true) return true;
+  const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds, fullAccess);
   if (!user || !ids.length) return false;
-  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : '*'}`;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : ''}|${fullAccess === true ? 'full' : ''}`;
   if (choiceVisibilityCache.has(cacheKey)) {
     return choiceVisibilityCache.get(cacheKey);
   }
-  const landing = await resolveCalendarLanding({ user, db, calendarIds: ids, isAdminSessionActive, timeoutMs });
+  const landing = await resolveCalendarLanding({ user, db, calendarIds: ids, isAdminSessionActive, calendarDocIds, fullAccess, timeoutMs });
   return Boolean(landing?.canChoose);
 }
 

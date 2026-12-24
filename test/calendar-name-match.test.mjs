@@ -49,11 +49,11 @@ test('two-letter given names cannot open someone else\'s family calendar (유리
   assert.equal(doesUserMatchParticipant({ userName: '유리' }, FAMILY.participants[0]), false);
 });
 
-test('a name that appears in several calendars matches all of them', () => {
-  assert.deepEqual(
-    server.matchCalendarsByName(CALENDARS, { name: '박영우' }).map(item => item.title),
-    ['모아엘가', '제이헤어']
-  );
+test('a duplicate name in several calendars is held, not auto-assigned', () => {
+  assert.deepEqual(server.matchCalendarsByName(CALENDARS, { name: '박영우' }), []);
+  const held = server.resolveCalendarAssignment(CALENDARS, { name: '박영우' });
+  assert.equal(held.held, true);
+  assert.equal(held.reason, 'duplicate-name');
 });
 
 test('stage names, one-letter names, blanks and removed participants match nothing', () => {
@@ -122,21 +122,22 @@ function fakeFirestore() {
 }
 
 function buildFunctions(db, { getUser } = {}) {
+  const sentMails = [];
   let triggerHandler = null;
   const seoulTriggerFunctions = () => ({ runWith: () => ({ auth: { user: () => ({ onCreate: fn => { triggerHandler = fn; return fn; } }) } }) });
-  const seoulFunctions = () => ({ https: { onRequest: fn => fn } });
+  const seoulFunctions = () => ({ runWith: () => ({ https: { onRequest: fn => fn } }), https: { onRequest: fn => fn } });
   const fns = createUserRegistrationFunctions({
     seoulFunctions, seoulTriggerFunctions,
     getAuth: () => ({ getUser: getUser || (async () => ({})) }),
     getFirestore: () => db,
     RESEND_API_KEY: { value: () => '' }, MEDIA_BRIEF_FROM: { value: () => '' }, NAVER_SMTP_APP_PASSWORD: { value: () => '' },
     MEDIA_BRIEF_RECIPIENT: 'admin@example.com', NAVER_SMTP_ACCOUNT: '',
-    isEmailDeliveryConfigured: () => false, isNaverSmtpConfigured: () => false,
-    sendResendMail: async () => '', sendNaverSmtpMail: async () => '', escapeHtml: String,
+    isEmailDeliveryConfigured: () => true, isNaverSmtpConfigured: () => false,
+    sendResendMail: async mail => { sentMails.push(mail); return 'mail-id'; }, sendNaverSmtpMail: async () => '', escapeHtml: String,
     setAdminCorsHeaders: res => res.set('cors', '*'),
     checkAdminAuthRateLimit: async () => ({}), recordAdminAuthResult: async () => {}, getStoredAdminPasswordHash: async () => '', sha256Hex: String
   });
-  return { fns, trigger: () => triggerHandler };
+  return { fns, trigger: () => triggerHandler, sentMails };
 }
 
 const newUser = overrides => ({ uid: 'u1', email: 'someone@example.com', displayName: '송은혜', providerData: [{ providerId: 'password' }], ...overrides });
@@ -176,7 +177,8 @@ test('administrator accounts are active even though no participant matches', asy
   const { trigger } = buildFunctions(db);
   await trigger()(newUser({ uid: 'a1', email: 'ADMIN@example.com', displayName: '' }));
   assert.equal(db.docs.get('accountAccess/a1').active, true);
-  assert.equal('calendarDocIds' in db.docs.get('accountAccess/a1'), false);
+  assert.deepEqual(db.docs.get('accountAccess/a1').calendarDocIds, []);
+  assert.equal(db.docs.get('accountAccess/a1').fullAccess, true);
   await trigger()(newUser({ uid: 'a2', email: 'pyw31337@gmail.com', displayName: '' }));
   assert.equal(db.docs.get('accountAccess/a2').active, true);
 });
@@ -254,4 +256,30 @@ test('the trigger waits for a late profile name on password sign-ups', async () 
   assert.equal(db.docs.get('accountAccess/u9').displayName, '송은혜');
   assert.equal(db.docs.get('accountAccess/u9').active, true);
   assert.deepEqual(db.docs.get('accountAccess/u9').calendarDocIds, ['cal_cw']);
+});
+
+test('email match resolves a duplicate name to only that calendar', () => {
+  const calendars = [
+    { id: 'a', title: 'A', participants: [{ id: 'p1', name: '박영우', email: 'a@example.com' }] },
+    { id: 'b', title: 'B', participants: [{ id: 'p2', name: '박영우', email: 'b@example.com' }] }
+  ];
+  assert.deepEqual(server.matchCalendarsByName(calendars, { name: '박영우', email: 'b@example.com' }), [{ id: 'b', title: 'B' }]);
+  assert.deepEqual(server.matchCalendarsByName(calendars, { name: '박영우', email: 'c@example.com' }), []);
+});
+
+test('unassigned sign-up mails the admin [배정 필요] and a waiting notice to the registrant', async () => {
+  const db = fakeFirestore();
+  const { trigger, sentMails } = buildFunctions(db);
+  await trigger()(newUser({ uid: 'u7', email: 'wait@example.com', displayName: '아무개' }));
+  assert.ok(sentMails.some(mail => mail.subject.includes('[배정 필요]')));
+  assert.ok(sentMails.some(mail => mail.to === 'wait@example.com' && mail.subject.includes('배정 대기')));
+});
+
+test('duplicate-name sign-up is held with no calendar and notified', async () => {
+  const db = fakeFirestore();
+  const { trigger, sentMails } = buildFunctions(db);
+  await trigger()(newUser({ uid: 'u8', email: 'dup@example.com', displayName: '박영우' }));
+  assert.deepEqual(db.docs.get('accountAccess/u8').calendarDocIds, []);
+  assert.ok(sentMails.some(mail => mail.subject.includes('[배정 필요]') && mail.text.includes('자동 배정을 보류')));
+  assert.ok(sentMails.some(mail => mail.to === 'dup@example.com' && mail.subject.includes('배정 대기')));
 });

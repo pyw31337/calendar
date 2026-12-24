@@ -1,6 +1,6 @@
 'use strict';
 // firestore.rules / storage.rules: accountAccess/{uid}.calendarDocIds limits which calendars an
-// account can open. No field = legacy account with full access; [] = no calendar at all.
+// account can open. Hard rule: fullAccess=true only for full access; no field or [] = no calendar.
 // Global shared resources (memePool/sharedFiles/linkPreviews/weatherCache/stats) require at least
 // one assigned calendar; imageShares are limited to the calendar the share belongs to; hairShops
 // and memePool Storage uploads are administrator-only.
@@ -29,6 +29,7 @@ async function seed(path, fields) {
 }
 
 const LEGACY = 'assign-legacy';
+const FULL = 'assign-full';
 const ONLY_A = 'assign-only-a';
 const NONE = 'assign-none';
 const ADMIN = 'assign-admin';
@@ -36,9 +37,10 @@ const ADMIN_EMAIL = 'pyw213@naver.com';
 
 test.before(async () => {
   await seed(`accountAccess/${LEGACY}`, { active: { booleanValue: true } });
+  await seed(`accountAccess/${FULL}`, { active: { booleanValue: true }, calendarDocIds: list([]), fullAccess: { booleanValue: true } });
   await seed(`accountAccess/${ONLY_A}`, { active: { booleanValue: true }, calendarDocIds: list(['cal_a']) });
   await seed(`accountAccess/${NONE}`, { active: { booleanValue: true }, calendarDocIds: list([]) });
-  await seed(`accountAccess/${ADMIN}`, { active: { booleanValue: true } });
+  await seed(`accountAccess/${ADMIN}`, { active: { booleanValue: true }, fullAccess: { booleanValue: true }, calendarDocIds: list([]) });
   for (const id of ['cal_a', 'cal_b']) {
     await seed(`calendars/${id}`, { lastModified: { integerValue: '1' } });
     await seed(`calendars/${id}/messages/m1`, { text: str('hello') });
@@ -65,10 +67,13 @@ const writeAs = (userId, path, fields, options) => authenticatedFetch(`${documen
   body: JSON.stringify({ fields })
 }, userId, options).then(res => res.status);
 
-test('an account without calendarDocIds keeps full access (legacy and admin accounts)', async () => {
-  assert.equal(await read(LEGACY, 'calendars/cal_a'), 200);
-  assert.equal(await read(LEGACY, 'calendars/cal_b'), 200);
-  assert.equal(await read(LEGACY, 'calendars/cal_b/messages/m1'), 200);
+test('an account without assignment info opens no calendar; fullAccess opens all', async () => {
+  assert.equal(await read(LEGACY, 'calendars/cal_a'), 403);
+  assert.equal(await read(LEGACY, 'calendars/cal_b'), 403);
+  assert.equal(await read(LEGACY, 'calendars/cal_b/messages/m1'), 403);
+  assert.equal(await read(FULL, 'calendars/cal_a'), 200);
+  assert.equal(await read(FULL, 'calendars/cal_b'), 200);
+  assert.equal(await read(FULL, 'calendars/cal_b/messages/m1'), 200);
 });
 
 test('an assigned account opens its own calendar and nothing else', async () => {
@@ -106,7 +111,8 @@ test('global shared collections require at least one assigned calendar', async (
   for (const path of ['memePool/m1', 'sharedFiles/h1', 'linkPreviews/0123456789abcdef', 'weatherCache/37.5_126.8', 'appConfig/linkPreviewStats']) {
     assert.equal(await read(NONE, path), 403, `unassigned should be denied: ${path}`);
     assert.equal(await read(ONLY_A, path), 200, `assigned should read: ${path}`);
-    assert.equal(await read(LEGACY, path), 200, `legacy full access should read: ${path}`);
+    assert.equal(await read(LEGACY, path), 403, `unassigned should be denied: ${path}`);
+    assert.equal(await read(FULL, path), 200, `fullAccess should read: ${path}`);
   }
   const listNone = await authenticatedFetch(`${documents}/memePool`, {}, NONE);
   const listAssigned = await authenticatedFetch(`${documents}/memePool`, {}, ONLY_A);
@@ -118,7 +124,8 @@ test('image shares are limited to the calendar they belong to', async () => {
   assert.equal(await read(ONLY_A, 'imageShares/img_cala_old1'), 200);
   assert.equal(await read(ONLY_A, 'imageShares/img_calb_old1'), 403);
   assert.equal(await read(NONE, 'imageShares/img_cala_old1'), 403);
-  assert.equal(await read(LEGACY, 'imageShares/img_calb_old1'), 200);
+  assert.equal(await read(LEGACY, 'imageShares/img_calb_old1'), 403);
+  assert.equal(await read(FULL, 'imageShares/img_calb_old1'), 200);
 
   const shareFields = (id, calendarId) => ({
     id: str(id), calendarId: str(calendarId), source: str('message'), messageId: str('m1'),
@@ -149,7 +156,8 @@ test('storage: media of a calendar is limited to assigned accounts', { skip: !st
   const object = calendarId => `http://${storageHost}/v0/b/${project}.appspot.com/o/${encodeURIComponent(`chatImages/${calendarId}/x.jpg`)}`;
   const status = (userId, calendarId) => authenticatedFetch(object(calendarId), {}, userId).then(res => res.status);
   // Allowed requests reach the (empty) bucket and 404; denied requests stop at the rules with 403.
-  assert.equal(await status(LEGACY, 'a'), 404);
+  assert.equal(await status(LEGACY, 'a'), 403);
+  assert.equal(await status(FULL, 'a'), 404);
   assert.equal(await status(ONLY_A, 'a'), 404);
   assert.equal(await status(ONLY_A, 'b'), 403);
   assert.equal(await status(NONE, 'a'), 403);
@@ -161,7 +169,8 @@ test('storage: sharedFiles and memePool need an assigned calendar; meme uploads 
   const status = (userId, name, options) => authenticatedFetch(object(name), {}, userId, options).then(res => res.status);
   assert.equal(await status(NONE, 'sharedFiles/x.jpg'), 403);
   assert.equal(await status(ONLY_A, 'sharedFiles/x.jpg'), 404);
-  assert.equal(await status(LEGACY, 'sharedFiles/x.jpg'), 404);
+  assert.equal(await status(LEGACY, 'sharedFiles/x.jpg'), 403);
+  assert.equal(await status(FULL, 'sharedFiles/x.jpg'), 404);
   assert.equal(await status(NONE, 'memePool/x.jpg'), 403);
   assert.equal(await status(ONLY_A, 'memePool/x.jpg'), 404);
   assert.equal(await status(ADMIN, 'memePool/x.jpg', { email: ADMIN_EMAIL }), 404);

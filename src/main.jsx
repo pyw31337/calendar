@@ -445,11 +445,12 @@ async function boot() {
     const user = appAuth.getFirebaseAuth()?.currentUser || null;
     const db = window.firebase?.firestore?.() || null;
     const accountAccess = appAuth.getAccountAccess?.() || null;
-    // calendarDocIds 가 배열이면 그 캘린더만 열 수 있다(레거시·관리자 계정은 필드가 없어 전체 허용).
+    // 하드 규칙: fullAccess === true 일 때만 전체 열람, 그 외에는 calendarDocIds 에 포함된 캘린더만. 필드 없음·빈 배열은 아무 캘린더도 열 수 없다.
     const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;
+    const fullAccess = accountAccess?.fullAccess === true;
     const allCalendarIds = window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS || [];
     const { resolveCalendarLanding, filterAllowedCalendarIds } = await import('./core/calendar-access-resolver.js');
-    const allowedCalendarIds = filterAllowedCalendarIds(allCalendarIds, calendarDocIds);
+    const allowedCalendarIds = filterAllowedCalendarIds(allCalendarIds, calendarDocIds, fullAccess);
     let lastActiveCalId = '';
     try { lastActiveCalId = window.localStorage?.getItem('gather_last_active_cal_id') || ''; } catch (_) {}
     const isAdminSessionActive = (() => {
@@ -481,7 +482,7 @@ async function boot() {
     };
     const showCalendarAccessNotice = async requestedId => {
       const landing = await resolveCalendarLanding({
-        user, db, calendarIds: allowedCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds
+        user, db, calendarIds: allowedCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds, fullAccess
       }).catch(() => null);
       const { renderCalendarAccessNotice } = await import('./ui/calendar-chooser.js');
       const root = document.getElementById('root');
@@ -507,7 +508,7 @@ async function boot() {
     }
     if (!isAdminRoute && (!explicitCalId || forceChooser)) {
       const landing = await resolveCalendarLanding({
-        user, db, calendarIds: allCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds
+        user, db, calendarIds: allCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds, fullAccess
       }).catch(() => null);
       if (forceChooser) {
         try {
@@ -537,7 +538,7 @@ async function boot() {
         dismissSplashScreen();
         return;
       }
-      if (calendarDocIds && allowedCalendarIds.length === 0) {
+      if (!fullAccess && allowedCalendarIds.length === 0) {
         await showCalendarAccessNotice('');
         return;
       }

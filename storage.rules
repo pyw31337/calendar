@@ -25,18 +25,18 @@ service firebase.storage {
     function isCalendarId(id) {
       return isRegisteredUser() && id.matches('^[A-Za-z0-9_-]{1,64}$')
         && (
-          !('calendarDocIds' in accountAccessData())
-          || ('cal_' + id) in accountAccessData().calendarDocIds
+          accountAccessData().get('fullAccess', false) == true
+          || (accountAccessData().get('calendarDocIds', []) is list && ('cal_' + id) in accountAccessData().get('calendarDocIds', []))
         );
     }
 
     // 전역 공유 파일(sharedFiles/·memePool/·)은 캘린더를 하나라도 배정받은 계정(또는 제한 없는
-    // 레거시·관리자 계정)만 쓴다. 자동 승인으로 생긴 빈 배정 계정은 막는다.
+    // fullAccess 인 계정만 쓴다. 미배정(필드 없음·빈 배열) 계정은 막는다(하드 규칙, 2026-12-24).
     function hasAnyCalendarAccess() {
       return isRegisteredUser()
         && (
-          !('calendarDocIds' in accountAccessData())
-          || (accountAccessData().calendarDocIds is list && accountAccessData().calendarDocIds.size() > 0)
+          accountAccessData().get('fullAccess', false) == true
+          || (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().get('calendarDocIds', []).size() > 0)
         );
     }
 

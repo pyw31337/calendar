@@ -2074,7 +2074,7 @@ exports.listPublicCalendarSummaries = seoulFunctions().https.onRequest((_req, re
 // bypasses firestore.rules, since only *this* server-side code can invoke it) so the client SDK
 // no longer needs (or is granted) direct list/write access to that data. firestore.rules should
 // have `list` on /calendars and `create`/`update` on appConfig/adminAuth disabled to match.
-const DEFAULT_ADMIN_PASSWORD_HASH = '32625be384ed05129315617a65f0b070e7b35a4257bdd11e0d98185c6f0cecfe'; // sha256("0602")
+// 관리자 기본 비밀번호 폴백 없음(하드 규칙, 2026-12-24). 저장된 해시가 없으면 관리자 비밀번호 로그인은 거부된다. 해시 설정은 docs/calendar-assignment-runbook.md 참조.
 
 function sha256Hex(text) {
   return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
@@ -2083,7 +2083,7 @@ function sha256Hex(text) {
 async function getStoredAdminPasswordHash() {
   const snap = await getFirestore().collection('appConfig').doc('adminAuth').get();
   const hash = snap.exists ? snap.data()?.passwordHash : null;
-  return typeof hash === 'string' && /^[a-f0-9]{64}$/.test(hash) ? hash : DEFAULT_ADMIN_PASSWORD_HASH;
+  return typeof hash === 'string' && /^[a-f0-9]{64}$/.test(hash) ? hash : null;
 }
 
 // Simple per-IP lockout so the (short, PIN-style) admin password can't be brute-forced online --
@@ -3371,7 +3371,7 @@ function formatBriefDate(date = new Date()) {
   }).format(date);
 }
 
-async function sendResendMail({ apiKey, from, subject, html, text, idempotencyKey }) {
+async function sendResendMail({ apiKey, from, subject, html, text, idempotencyKey, to } ) {
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -3379,14 +3379,14 @@ async function sendResendMail({ apiKey, from, subject, html, text, idempotencyKe
       'Content-Type': 'application/json',
       'Idempotency-Key': idempotencyKey
     },
-    body: JSON.stringify({ from, to: [MEDIA_BRIEF_RECIPIENT], subject, html, text })
+    body: JSON.stringify({ from, to: [to || MEDIA_BRIEF_RECIPIENT], subject, html, text })
   });
   const payload = await response.json().catch(() => ({}));
   if (!response.ok || !payload?.id) throw new Error(String(payload?.message || `Email provider failed (${response.status})`).slice(0, 500));
   return String(payload.id);
 }
 
-async function sendNaverSmtpMail({ account, appPassword, subject, html, text, dateKey, messageIdKey }) {
+async function sendNaverSmtpMail({ account, appPassword, subject, html, text, dateKey, messageIdKey, to } ) {
   const transport = nodemailer.createTransport({
     host: 'smtp.naver.com',
     port: 587,
@@ -3401,7 +3401,7 @@ async function sendNaverSmtpMail({ account, appPassword, subject, html, text, da
   try {
     const info = await transport.sendMail({
       from: `렛츠 캘린더 <${account}>`,
-      to: [MEDIA_BRIEF_RECIPIENT],
+      to: [to || MEDIA_BRIEF_RECIPIENT],
       subject,
       html,
       text,
