@@ -33,7 +33,7 @@ service cloud.firestore {
       return isRegisteredUser()
         && (
           accountAccessData().get('fullAccess', false) == true
-          || (accountAccessData().get('calendarDocIds', []) is list && calendarDocId in accountAccessData().calendarDocIds)
+          || (accountAccessData().get('calendarDocIds', []) is list && calendarDocId in accountAccessData().get('calendarDocIds', []))
         );
     }
 
@@ -56,7 +56,7 @@ service cloud.firestore {
       return isRegisteredUser()
         && (
           accountAccessData().get('fullAccess', false) == true
-          || (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().calendarDocIds.size() > 0)
+          || (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().get('calendarDocIds', []).size() > 0)
         );
     }
 
