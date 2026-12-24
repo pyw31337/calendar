@@ -164,7 +164,7 @@ export async function resolveCalendarLanding({
   });
   const matched = scored.filter(calendar => calendar.matchedParticipants.length > 0);
   const canChoose = fullAccess === true || matched.length > 1;
-  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : ''}|${fullAccess === true ? 'full' : ''}``;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : ''}|${fullAccess === true ? 'full' : ''}`;
   if (all.length > 0) {
     choiceVisibilityCache.set(cacheKey, canChoose);
   }
@@ -217,7 +217,7 @@ export async function resolveCanChooseCalendars({
   if (fullAccess === true) return true;
   const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds, fullAccess);
   if (!user || !ids.length) return false;
-  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : ''}|${fullAccess === true ? 'full' : ''}``;
+  const cacheKey = `${String(user?.uid || '')}|${String(user?.displayName || '').trim()}|${String(user?.email || '').trim().toLowerCase()}|${ids.join(',')}|${Array.isArray(calendarDocIds) ? calendarDocIds.join(',') : ''}|${fullAccess === true ? 'full' : ''}`;
   if (choiceVisibilityCache.has(cacheKey)) {
     return choiceVisibilityCache.get(cacheKey);
   }
