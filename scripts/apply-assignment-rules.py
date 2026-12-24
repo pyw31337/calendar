@@ -40,7 +40,7 @@ edit('test/calendar-name-match.test.mjs', [
      "test('a duplicate name in several calendars is held, not auto-assigned', () => {"),
     ("""  assert.deepEqual(
     server.matchCalendarsByName(CALENDARS, { name: '박영우' }).map(item => item.title),
-    ['가족', '모아엘가', '꽃잎반']
+    ['모아엘가', '제이헤어']
   );""",
      """  assert.deepEqual(server.matchCalendarsByName(CALENDARS, { name: '박영우' }), []);
   const held = server.resolveCalendarAssignment(CALENDARS, { name: '박영우' });
