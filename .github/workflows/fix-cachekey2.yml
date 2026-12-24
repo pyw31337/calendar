@@ -1,5 +1,5 @@
 name: fix-cachekey
-on: workflow_dispatch
+on: [push]
 permissions:
   contents: write
 jobs:
