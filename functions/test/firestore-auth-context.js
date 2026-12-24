@@ -28,7 +28,7 @@ async function ensureActiveTestAccount(userId = uid) {
   const response = await fetch(`${documents}/accountAccess/${userId}`, {
     method: 'PATCH',
     headers: { Authorization: 'Bearer owner', 'Content-Type': 'application/json' },
-    body: JSON.stringify({ fields: { active: { booleanValue: true } } })
+    body: JSON.stringify({ fields: { active: { booleanValue: true }, fullAccess: { booleanValue: true } } })
   });
   if (!response.ok) throw new Error(`Could not seed active emulator test account (${response.status}).`);
 }

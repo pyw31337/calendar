@@ -79,7 +79,7 @@ test('an active registered account is required before the app can start', async 
   auth.__resetAuthStateForTests();
   const user = { uid: 'member-1', isAnonymous: false, getIdToken: async () => 'member-token' };
   const fakeAuth = { currentUser: user, onAuthStateChanged() { return () => {}; } };
-  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true }) }) }) }) };
+  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true, calendarDocIds: ['cal_cw'] }) }) }) }) };
   const fb = { apps: [{}], auth: () => fakeAuth, firestore: () => db };
   const status = await auth.startRegisteredAuth({ firebaseGlobal: () => fb });
   assert.equal(status, 'authorized');
@@ -91,7 +91,7 @@ test('startRegisteredAuth initializes Firebase app when compat SDK is loaded but
   let initializedWith = null;
   const user = { uid: 'member-2', isAnonymous: false, getIdToken: async () => 'google-token' };
   const fakeAuth = { currentUser: user, onAuthStateChanged() { return () => {}; } };
-  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true }) }) }) }) };
+  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true, calendarDocIds: ['cal_cw'] }) }) }) }) };
   const fb = {
     apps: [],
     initializeApp(cfg) {
@@ -264,7 +264,8 @@ test('an active account with an empty calendar assignment reports no-calendar; i
     [{ active: true, calendarDocIds: [] }, 'no-calendar'],
     [{ active: true, calendarDocIds: ['cal_a'] }, 'authorized'],
     [{ active: false }, 'disabled'],
-    [{ active: true }, 'authorized']
+    [{ active: true }, 'no-calendar'],
+    [{ active: true, fullAccess: true }, 'authorized']
   ]) {
     auth.__resetAuthStateForTests();
     const user = { uid: 'x', isAnonymous: false, getIdToken: async () => 't' };
