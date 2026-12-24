@@ -160,7 +160,7 @@ async function waitForActiveAccount(firebase, user) {
         if (data.active === true) {
           // 가입은 승인 없이 바로 활성화된다. 다만 calendarDocIds 가 빈 배열이면(이름이 어느 캘린더
           // 참여자와도 맞지 않은 새 가입자) 관리자가 배정할 때까지 열 수 있는 캘린더가 없다.
-          return Array.isArray(data.calendarDocIds) && data.calendarDocIds.length === 0 ? 'no-calendar' : 'authorized';
+          return data.fullAccess === true || (Array.isArray(data.calendarDocIds) && data.calendarDocIds.length > 0) ? 'authorized' : 'no-calendar';
         }
         return 'disabled';
       }

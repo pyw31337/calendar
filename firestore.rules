@@ -25,15 +25,15 @@ service cloud.firestore {
         && request.auth.token.email.lower() in ['pyw213@naver.com', 'pyw31337@gmail.com'];
     }
 
-    // 캘린더 배정. accountAccess/{uid}.calendarDocIds (예: ['cal_cw'])가 있으면 그 캘린더만 열 수 있다.
-    // 필드가 없는 계정(배정 제도 이전에 가입한 기존 계정, 관리자 계정)은 이전과 같이 전체 접근이다.
-    // 새 가입 계정에는 서버(onRegisteredAccountCreate)가 항상 이 필드를 만들어 둔다. 비어 있으면
-    // 어느 캘린더도 열 수 없다. 배정은 관리자만(Admin SDK 경유) 바꾼다.
+    // 캘린더 배정(하드 규칙, 2026-12-24). calendarDocIds (예: ['cal_cw'])에 포함된 캘린더만 열 수 있고,
+    // 전체 열람은 fullAccess == true 인 명시 필드가 있을 때만 허용한다. 필드 없음·빈 배열·배정 정보
+    // 없음은 어느 캘린더도 열 수 없다(레거시 전체 허용 폴백 없음). 기존 계정 데이터 채우기는
+    // docs/calendar-assignment-runbook.md 참조. 배정은 관리자만(Admin SDK 경유) 바꾼다.
     function canAccessCalendarDoc(calendarDocId) {
       return isRegisteredUser()
         && (
-          !('calendarDocIds' in accountAccessData())
-          || calendarDocId in accountAccessData().calendarDocIds
+          accountAccessData().get('fullAccess', false) == true
+          || (accountAccessData().get('calendarDocIds', []) is list && calendarDocId in accountAccessData().calendarDocIds)
         );
     }
 
@@ -51,12 +51,12 @@ service cloud.firestore {
     }
 
     // 전역 공유 자원(밈 풀·링크 미리보기·공유 파일·날씨 캐시 등)은 캘린더를 하나라도 배정받은
-    // 계정(또는 제한 없는 레거시·관리자 계정)만 쓴다. 자동 승인으로 생긴 빈 배정 계정은 제외한다.
+    // fullAccess 인 계정만 쓴다. 미배정(필드 없음·빈 배열) 계정은 제외한다.
     function hasAnyCalendarAccess() {
       return isRegisteredUser()
         && (
-          !('calendarDocIds' in accountAccessData())
-          || (accountAccessData().calendarDocIds is list && accountAccessData().calendarDocIds.size() > 0)
+          accountAccessData().get('fullAccess', false) == true
+          || (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().calendarDocIds.size() > 0)
         );
     }
 

@@ -528,11 +528,11 @@ export function AdminDashboard({ initialCalendars }) {
   }, [activeTab, adminViewMode, userAdminRefresh]);
 
   // 가입자에게 열 수 있는 캘린더를 배정한다 (accountAccess.calendarDocIds). 빈 목록 = 어느 캘린더도 못 연다.
-  // calendarDocIds 가 없는 레거시 계정은 제한 없이 모든 캘린더에 접근하므로, 체크박스도 전부
-  // 체크된 상태로 보여 준다(예전에는 전부 꺼진 채로 보여 하나만 체크해 저장하면 나머지가 전부
-  // 차단되는 함정이 있었다). 일부를 해제할 때만 그 차이가 배정 저장으로 반영된다.
+  // 하드 규칙: fullAccess === true 인 계정만 전체 접근이고, calendarDocIds 가 없거나 빈 계정은
+  // 어느 캘린더도 열 수 없다. 체크박스는 실제 배정 목록만 체크된 상태로 보여 준다(예전 레거시
+  // 전체 허용 표시를 제거했다).
   const defaultAssignmentFor = user => (
-    Array.isArray(user?.calendarDocIds) ? user.calendarDocIds : assignableCalendars.map(cal => cal.docId)
+    Array.isArray(user?.calendarDocIds) ? user.calendarDocIds : []
   );
   const assignmentSelectionFor = user => assignDrafts[user.uid] ?? defaultAssignmentFor(user);
   const toggleAssignDraft = (user, docId) => {
@@ -549,8 +549,8 @@ export function AdminDashboard({ initialCalendars }) {
     if (!user.uid) { notice('error', '회원 정보를 확인할 수 없어 배정하지 못했습니다. 새로고침 후 다시 시도해 주세요.'); return; }
     // 아무것도 바꾸지 않고 누르면 예전에는 버튼이 꺼져 있어 아무 반응이 없었다. 무엇을 해야 하는지 알려 준다.
     if (!assignDrafts[user.uid]) {
-      if (user.calendarDocIds == null) {
-        notice('success', '제한 없이 모든 캘린더에 접근 중입니다. 제한하려면 체크를 해제한 뒤 배정 저장을 눌러 주세요.');
+      if (user.fullAccess === true) {
+        notice('success', '전체 접근(fullAccess) 중입니다. 캘린더별 배정으로 바꾸려면 런북 절차를 따라 주세요.');
         return;
       }
       notice('error', assignableCalendars.length === 0
@@ -2567,18 +2567,18 @@ export function AdminDashboard({ initialCalendars }) {
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px' } }, (user.providerIds || []).map(provider => provider === 'google.com' ? 'Google' : provider === 'password' ? '이메일' : provider).join(', ') || '—'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', whiteSpace: 'nowrap' } }, user.createdAt ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' }).format(new Date(user.createdAt)) : '—'),
                 /*#__PURE__*/React.createElement("td", { style: { padding: '12px 8px', minWidth: '170px' } }, isAdminDirectoryUser(user)
-                  ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "관리자 (전체)")
+                  ? /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "관리자 (전체 접근)")
                   : /*#__PURE__*/React.createElement("details", { open: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 },
                     /*#__PURE__*/React.createElement("summary", { style: { cursor: 'pointer', color: Array.isArray(user.calendarDocIds) && user.calendarDocIds.length === 0 ? '#b42318' : 'inherit', fontWeight: 600 } },
-                      user.calendarDocIds == null ? '제한 없음 (전체 접근)' : user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)'
+                      user.fullAccess === true ? '전체 접근 (fullAccess)' : (!Array.isArray(user.calendarDocIds) || user.calendarDocIds.length === 0) ? '배정 필요 (접속 불가)'
                         : /*#__PURE__*/React.createElement("span", { style: { display: 'inline-flex', flexWrap: 'wrap', gap: '4px', verticalAlign: 'middle' } },
                           user.calendarDocIds.map(docId => /*#__PURE__*/React.createElement("span", {
                             key: docId,
                             style: { display: 'inline-block', padding: '2px 10px', borderRadius: 'var(--radius-full)', backgroundColor: 'rgba(22,163,74,0.12)', color: 'var(--status-green)', fontWeight: 800, fontSize: 'var(--font-size-xs)', whiteSpace: 'nowrap' }
                           }, assignableCalendars.find(cal => cal.docId === docId)?.title || calendarTitleFallback(String(docId).replace(/^cal_/, '')))))),
                     /*#__PURE__*/React.createElement("div", { style: { marginTop: '6px', color: 'var(--text-muted)', fontSize: '0.8rem' } },
-                      user.calendarDocIds == null
-                        ? '지금은 제한 없이 모든 캘린더에 접근합니다. 접근을 막을 캘린더만 체크를 해제하고 저장하세요.'
+                      user.fullAccess === true
+                        ? '지금은 전체 접근(fullAccess)입니다. 아래 배정 목록과 무관하게 모든 캘린더를 열 수 있습니다.'
                         : '열어 줄 캘린더를 체크하세요.'),
                     assignableCalendars.map(cal => /*#__PURE__*/React.createElement("label", { key: cal.docId, style: { display: 'flex', gap: '6px', alignItems: 'center', marginTop: '6px' } },
                       /*#__PURE__*/React.createElement("input", {

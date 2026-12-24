@@ -70,12 +70,14 @@ export function AppSettingsModal({
     const calendarIds = (typeof window !== 'undefined' && window.GATHER_APP_CONFIG?.PUBLIC_CALENDAR_IDS) || [];
     const accountAccess = getAccountAccess();
     const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;
+    const fullAccess = accountAccess?.fullAccess === true;
     resolveCanChooseCalendars({
       user: authUser,
       db,
       calendarIds,
       isAdminSessionActive,
-      calendarDocIds
+      calendarDocIds,
+      fullAccess
     }).then(allowed => {
       if (!cancelled) setCanChooseCalendar(Boolean(allowed));
     }).catch(() => {
