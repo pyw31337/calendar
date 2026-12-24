@@ -350,7 +350,7 @@ function TopHeader({ calendarName, onOpenCalendarSettings, onOpenAnniversaries }
   const React = window.React;
   // The service brand is rendered separately in the PWA/OG metadata. This slot
   // identifies the active calendar (모아엘가, 꽃잎반, 제이헤어, ...).
-  const brandName = String(calendarName || '렛츠 캘린더')
+  const brandName = String(calendarName || "Let's Calendar")
     .replace(/^[^\p{L}\p{N}]+/u, '')
     .replace(/\s*캘린더\s*$/u, '')
     .trim();
@@ -4668,7 +4668,7 @@ export function RenewalAppShell({ activeCalId, calendar, moreContext, calendarCo
     .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
     .replace(/\s+/g, ' ')
     .trim();
-  const activeCalendarLabel = cleanCalBadge(calendarName) || '렛츠 캘린더';
+  const activeCalendarLabel = cleanCalBadge(calendarName) || "Let's Calendar";
 
   // Per-tab side-nav submenu content (see the `is-tab-menu` group inside `bentoSideNav` below).
   // 캘린더's three items are static (openMoreModalById covers them directly); every other tab's
