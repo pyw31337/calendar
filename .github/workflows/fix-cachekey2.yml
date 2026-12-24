@@ -16,13 +16,13 @@ jobs:
           p = pathlib.Path('src/core/calendar-access-resolver.js')
           s = p.read_text()
           bt = chr(96)
-          a = "cacheKey = '"
-          b = "'full' : ''}';"
+          a = '}' + bt + bt + ';'
+          b = '}' + bt + ';'
           print('start count', s.count(a))
           print('end count', s.count(b))
           assert s.count(a) == 1, s.count(a)
-          assert s.count(b) == 1, s.count(b)
-          s = s.replace(a, 'cacheKey = ' + bt).replace(b, "'full' : ''}" + bt + ';')
+          pass
+          s = s.replace(a, b)
           p.write_text(s)
           PY
           grep -rn "'\\${" src functions test || true
