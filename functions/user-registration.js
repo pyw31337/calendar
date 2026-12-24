@@ -149,11 +149,16 @@ function createUserRegistrationFunctions({
     // 이름은 자동 배정하지 않는다(성만 빼고 이름 두 글자로 남의 캘린더가 열리던 문제). 맞는
     // 캘린더가 없으면 빈 목록 = 어느 캘린더도 못 열고 관리자 배정 대기. 확인 중 오류가 나도 빈 목록.
     let calendarMatches = [];
+    let duplicateNameHeld = false;
     let nameCheckFailed = false;
     const adminAccount = isAdminEmail(user.email);
     if (!adminAccount) {
       try {
-        calendarMatches = await nameMatcher.match({ name: user.displayName, email: user.email });
+        const detail = nameMatcher.matchDetailed
+          ? await nameMatcher.matchDetailed({ name: user.displayName, email: user.email })
+          : { matches: await nameMatcher.match({ name: user.displayName, email: user.email }) };
+        calendarMatches = detail.matches || [];
+        duplicateNameHeld = detail.held === true;
       } catch (error) {
         nameCheckFailed = true;
         console.error('name match failed:', error);
@@ -178,7 +183,8 @@ function createUserRegistrationFunctions({
         displayName: String(user.displayName || '').slice(0, 120),
         providerIds,
         active: true,
-        ...(adminAccount ? {} : { calendarDocIds }),
+        calendarDocIds: adminAccount ? [] : calendarDocIds,
+        fullAccess: adminAccount,
         createdAt: now,
         updatedAt: now
       };
@@ -200,7 +206,7 @@ function createUserRegistrationFunctions({
     }).format(new Date(now));
     const displayName = String(user.displayName || '').slice(0, 120);
     const email = String(user.email || '').slice(0, 320);
-    const assignedLabel = adminAccount ? '(관리자 계정 — 전체)' : (matchedTitles.join(', ') || '없음');
+    const assignedLabel = adminAccount ? '(관리자 계정 — 전체 접근 fullAccess)' : (matchedTitles.join(', ') || '없음');
     const subject = needsAssignment ? '[배정 필요] 렛츠 캘린더 신규 가입' : '렛츠 캘린더 신규 가입 알림';
     const text = [
       '렛츠 캘린더 신규 가입 알림',
@@ -208,7 +214,7 @@ function createUserRegistrationFunctions({
       `이름: ${displayName || '(미입력)'}`,
       `배정된 캘린더: ${assignedLabel}`,
       ...(needsAssignment ? [
-        nameCheckFailed ? '※ 이름 확인 중 오류가 나 배정하지 못했습니다.' : '※ 이름이 어느 캘린더 참여자와도 맞지 않아 지금은 어느 캘린더도 열 수 없습니다.',
+        duplicateNameHeld ? '※ 같은 이름이 여러 캘린더/참여자와 겹쳐 자동 배정을 보류했습니다. 이메일로 본인을 확인해 배정하거나, 양쪽 배정을 제거한 뒤 다시 배정해 주세요 (docs/calendar-assignment-runbook.md).' : nameCheckFailed ? '※ 이름 확인 중 오류가 나 배정하지 못했습니다.' : '※ 이름이 어느 캘린더 참여자와도 맞지 않아 지금은 어느 캘린더도 열 수 없습니다.',
         '관리자 > 회원 목록에서 이 가입자에게 캘린더를 배정해 주세요.'
       ] : []),
       `이메일: ${email || '(미제공)'}`,
@@ -236,6 +242,29 @@ function createUserRegistrationFunctions({
     } catch (error) {
       console.error('Registration notification failed:', error);
       await registrationRef.set({ emailStatus: 'failed', emailError: String(error?.message || error).slice(0, 300), emailCheckedAt: Date.now() }, { merge: true });
+    }
+    if (needsAssignment && email) {
+      const waitSubject = '[렛츠 캘린더] 가입 완료 — 캘린더 배정 대기 중입니다';
+      const waitText = [
+        '렛츠 캘린더에 가입해 주셔서 감사합니다.',
+        '',
+        duplicateNameHeld
+          ? '같은 이름이 여러 캘린더와 겹쳐 자동 배정을 보류했습니다. 관리자가 확인 후 배정해 드립니다.'
+          : '아직 열 수 있는 캘린더가 배정되지 않았습니다. 관리자가 배정하면 메일로 알려 드립니다.',
+        '배정이 완료될 때까지는 캘린더를 열 수 없습니다.'
+      ].join('\n');
+      const waitHtml = `<h2>렛츠 캘린더 가입 완료</h2><p>${escapeHtml(waitText).replace(/\n/g, '<br>')}</p>`;
+      try {
+        if (isEmailDeliveryConfigured({ apiKey, from })) {
+          await sendResendMail({ apiKey, from, to: email, subject: waitSubject, html: waitHtml, text: waitText, idempotencyKey: `moyeora-assignment-waiting-${user.uid}` });
+        } else if (isNaverSmtpConfigured({ account: NAVER_SMTP_ACCOUNT, appPassword: smtpPassword })) {
+          await sendNaverSmtpMail({ account: NAVER_SMTP_ACCOUNT, appPassword: smtpPassword, to: email, subject: waitSubject, html: waitHtml, text: waitText, dateKey: `assignment-waiting-${user.uid}`, messageIdKey: `assignment-waiting-${user.uid}` });
+        }
+        await registrationRef.set({ assignmentWaitingEmailStatus: 'sent', assignmentWaitingEmailSentAt: Date.now() }, { merge: true });
+      } catch (error) {
+        console.error('Assignment waiting mail failed:', error);
+        await registrationRef.set({ assignmentWaitingEmailStatus: 'failed', assignmentWaitingEmailError: String(error?.message || error).slice(0, 300) }, { merge: true });
+      }
     }
     return null;
   });
@@ -276,8 +305,10 @@ function createUserRegistrationFunctions({
           isAdmin: isAdminEmail(row.email || user?.email || ''),
           emailStatus: row.emailStatus || 'unknown',
           emailError: row.emailError || '',
-          // null = 제한 없음(기존·관리자 계정), 배열 = 배정된 캘린더 문서 ID
-          calendarDocIds: access && Array.isArray(access.calendarDocIds) ? access.calendarDocIds : null
+          // 하드 규칙: fullAccess === true 일 때만 전체 접근, 그 외에는 배열에 포함된 캘린더만.
+          // 필드 없음은 빈 배열로 내려준다(어느 캘린더도 열 수 없음).
+          fullAccess: Boolean(access && access.fullAccess === true),
+          calendarDocIds: access && Array.isArray(access.calendarDocIds) ? access.calendarDocIds : []
         };
       });
       res.status(200).json({
@@ -318,7 +349,9 @@ function createUserRegistrationFunctions({
   });
 
   // 관리자가 가입자에게 열 수 있는 캘린더를 배정한다. 빈 배열 = 어느 캘린더도 못 연다.
-  const adminSetAccountCalendars = seoulFunctions().https.onRequest(async (req, res) => {
+  const adminSetAccountCalendars = seoulFunctions().runWith({
+    secrets: [RESEND_API_KEY, MEDIA_BRIEF_FROM, NAVER_SMTP_APP_PASSWORD]
+  }).https.onRequest(async (req, res) => {
     if (!(await verifyAdminMemberRequest(req, res))) return;
     const { uid, calendarDocIds } = req.body || {};
     if (typeof uid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
@@ -345,6 +378,31 @@ function createUserRegistrationFunctions({
       }
       await ref.set({ calendarDocIds: ids, updatedAt: now }, { merge: true });
       await getFirestore().collection('userRegistrations').doc(uid).set({ calendarDocIds: ids, assignedAt: now }, { merge: true });
+      if (ids.length && target.email) {
+        try {
+          const calDocs = await getFirestore().getAll(...ids.map(id => getFirestore().collection('calendars').doc(id)));
+          const assigned = calDocs.map((doc, index) => {
+            const summary = doc.exists ? summarizeCalendarDoc(doc.id, doc.data()) : null;
+            const calId = summary?.id || ids[index].replace(/^cal_/, '');
+            return { title: summary?.title || calId, url: `https://pyw31337.github.io/calendar/app/${calId}/` };
+          });
+          const subject = '[렛츠 캘린더] 캘린더 배정이 완료되었습니다';
+          const text = ['캘린더 배정이 완료되었습니다. 아래 링크에서 바로 열 수 있습니다.', '', ...assigned.map(item => `- ${item.title}: ${item.url}`)].join('\n');
+          const html = `<h2>캘린더 배정 완료</h2><p>아래 링크에서 바로 열 수 있습니다.</p><ul>${assigned.map(item => `<li><a href="${escapeHtml(item.url)}">${escapeHtml(item.title)}</a></li>`).join('')}</ul>`;
+          const apiKey = String(process.env.RESEND_API_KEY || RESEND_API_KEY.value() || '').trim();
+          const from = String(process.env.MEDIA_BRIEF_FROM || MEDIA_BRIEF_FROM.value() || '').trim();
+          const smtpPassword = String(process.env.NAVER_SMTP_APP_PASSWORD || NAVER_SMTP_APP_PASSWORD.value() || '').trim();
+          if (isEmailDeliveryConfigured({ apiKey, from })) {
+            await sendResendMail({ apiKey, from, to: target.email, subject, html, text, idempotencyKey: `moyeora-assigned-${uid}-${now}` });
+          } else if (isNaverSmtpConfigured({ account: NAVER_SMTP_ACCOUNT, appPassword: smtpPassword })) {
+            await sendNaverSmtpMail({ account: NAVER_SMTP_ACCOUNT, appPassword: smtpPassword, to: target.email, subject, html, text, dateKey: `assigned-${uid}-${now}`, messageIdKey: `assigned-${uid}-${now}` });
+          }
+          await getFirestore().collection('userRegistrations').doc(uid).set({ assignmentEmailStatus: 'sent', assignmentEmailSentAt: Date.now() }, { merge: true });
+        } catch (error) {
+          console.error('Assignment mail failed:', error);
+          await getFirestore().collection('userRegistrations').doc(uid).set({ assignmentEmailStatus: 'failed', assignmentEmailError: String(error?.message || error).slice(0, 300) }, { merge: true });
+        }
+      }
       res.status(200).json({ ok: true, uid, calendarDocIds: ids });
     } catch (error) {
       console.error('adminSetAccountCalendars failed:', error);

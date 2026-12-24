@@ -86,12 +86,39 @@ function isLookupableName(value) {
  * calendars: [{ id, title, participants: [] }]. 이름과 맞는 캘린더만 {id, title} 로 돌려준다.
  */
 function matchCalendarsByName(calendars, { name = '', email = '' } = {}) {
-  if (!isLookupableName(name) && !String(email || '').trim()) return [];
-  return (Array.isArray(calendars) ? calendars : [])
-    .filter(calendar => (calendar.participants || []).some(participant => (
-      doesPersonMatchParticipant({ name, email }, participant)
-    )))
-    .map(calendar => ({ id: calendar.id, title: calendar.title }));
+  return resolveCalendarAssignment(calendars, { name, email }).matches;
+}
+
+/**
+ * 이름 기반 자동 배정 판정(하드 규칙, 2026-12-24). 이름이 여러 캘린더 또는 여러 참여자와
+ * 겹치면(중복 이름) 자동 배정을 보류한다(held). 참여자 이메일과 가입 이메일이 정확히 같은
+ * 캘린더가 있으면 이메일로 판단해 그 캘린더만 배정한다. 보류된 계정은 관리자가 이메일로
+ * 본인을 확인해 배정하거나, 양쪽 배정을 제거한 뒤 다시 배정한다(런북 참조).
+ */
+function resolveCalendarAssignment(calendars, { name = '', email = '' } = {}) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  if (!isLookupableName(name) && !normalizedEmail) return { matches: [], held: false, reason: '' };
+  const list = Array.isArray(calendars) ? calendars : [];
+  const summarize = calendar => ({ id: calendar.id, title: calendar.title });
+  if (normalizedEmail) {
+    const emailMatches = list.filter(calendar => (calendar.participants || []).some(participant => (
+      isActiveParticipant(participant)
+      && String(participant.email || '').trim().toLowerCase() === normalizedEmail
+    )));
+    if (emailMatches.length) return { matches: emailMatches.map(summarize), held: false, reason: 'email' };
+  }
+  const nameMatched = list.map(calendar => ({
+    calendar,
+    count: (calendar.participants || []).filter(participant => doesPersonMatchParticipant({ name, email: '' }, participant)).length
+  })).filter(entry => entry.count > 0);
+  const participantCount = nameMatched.reduce((sum, entry) => sum + entry.count, 0);
+  if (nameMatched.length > 1 || participantCount > 1) {
+    return {
+      matches: [], held: true, reason: 'duplicate-name',
+      candidateTitles: nameMatched.map(entry => entry.calendar.title)
+    };
+  }
+  return { matches: nameMatched.map(entry => summarize(entry.calendar)), held: false, reason: '' };
 }
 
 function summarizeCalendarDoc(docId, data) {
@@ -125,6 +152,9 @@ function createCalendarNameMatcher({ getFirestore, now = () => Date.now(), ttlMs
     async match({ name = '', email = '' } = {}) {
       return matchCalendarsByName(await loadCalendars(), { name, email });
     },
+    async matchDetailed({ name = '', email = '' } = {}) {
+      return resolveCalendarAssignment(await loadCalendars(), { name, email });
+    },
     resetCache() { cache = null; }
   };
 }
@@ -135,6 +165,7 @@ module.exports = {
   doesPersonMatchParticipant,
   isLookupableName,
   matchCalendarsByName,
+  resolveCalendarAssignment,
   summarizeCalendarDoc,
   createCalendarNameMatcher
 };
