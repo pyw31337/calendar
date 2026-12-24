@@ -1,0 +1,134 @@
+name: Apply calendar assignment hard rules (one-time)
+on:
+  push:
+    branches: [fix/calendar-assignment-hard-rules-v2]
+    paths: ['.github/workflows/apply-assignment-rules.yml']
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/calendar-assignment-hard-rules-v2
+      - name: Apply assignment rule changes
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path('.')
+          def edit(path, pairs):
+              p = root / path
+              s = p.read_text(encoding='utf-8')
+              for old, new in pairs:
+                  if old not in s:
+                      raise SystemExit(f'NOT FOUND in {path}: {old[:120]!r}')
+                  s = s.replace(old, new)
+              p.write_text(s, encoding='utf-8')
+              print('edited', path)
+          if 'fullAccess' in (root/'firestore.rules').read_text(encoding='utf-8'):
+              print('already applied'); sys.exit(0)
+          for path in ['firestore.rules', 'storage.rules']:
+              edit(path, [
+                  ("!('calendarDocIds' in accountAccessData())", "accountAccessData().get('fullAccess', false) == true"),
+                  ("|| (accountAccessData().calendarDocIds is list && accountAccessData().calendarDocIds.size() > 0)",
+                   "|| (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().calendarDocIds.size() > 0)"),
+              ])
+          edit('firestore.rules', [
+              ("|| calendarDocId in accountAccessData().calendarDocIds",
+               "|| (accountAccessData().get('calendarDocIds', []) is list && calendarDocId in accountAccessData().calendarDocIds)"),
+              ("// 캘린더 배정. accountAccess/{uid}.calendarDocIds (예: ['cal_cw'])가 있으면 그 캘린더만 열 수 있다.",
+               "// 캘린더 배정(하드 규칙, 2026-12-24). calendarDocIds (예: ['cal_cw'])에 포함된 캘린더만 열 수 있고,"),
+              ("// 필드가 없는 계정(배정 제도 이전에 가입한 기존 계정, 관리자 계정)은 이전과 같이 전체 접근이다.",
+               "// 전체 열람은 fullAccess == true 인 명시 필드가 있을 때만 허용한다. 필드 없음·빈 배열·배정 정보"),
+              ("// 새 가입 계정에는 서버(onRegisteredAccountCreate)가 항상 이 필드를 만들어 둔다. 비어 있으면",
+               "// 없음은 어느 캘린더도 열 수 없다(레거시 전체 허용 폴백 없음). 기존 계정 데이터 채우기는"),
+              ("// 어느 캘린더도 열 수 없다. 배정은 관리자만(Admin SDK 경유) 바꾼다.",
+               "// docs/calendar-assignment-runbook.md 참조. 배정은 관리자만(Admin SDK 경유) 바꾼다."),
+              ("// 계정(또는 제한 없는 레거시·관리자 계정)만 쓴다. 자동 승인으로 생긴 빈 배정 계정은 제외한다.",
+               "// fullAccess 인 계정만 쓴다. 미배정(필드 없음·빈 배열) 계정은 제외한다."),
+          ])
+          edit('storage.rules', [
+              ("|| ('cal_' + id) in accountAccessData().calendarDocIds",
+               "|| (accountAccessData().get('calendarDocIds', []) is list && ('cal_' + id) in accountAccessData().calendarDocIds)"),
+              ("// 레거시·관리자 계정)만 쓴다. 자동 승인으로 생긴 빈 배정 계정은 막는다.",
+               "// fullAccess 인 계정만 쓴다. 미배정(필드 없음·빈 배열) 계정은 막는다(하드 규칙, 2026-12-24)."),
+          ])
+          edit('src/core/calendar-access-resolver.js', [
+              ("calendarDocIds 가 null/undefined 면(관리자·배정제 이전 레거시 계정) 모든 캘린더 허용이고,",
+               "하드 규칙(2026-12-24): 전체 열람은 fullAccess === true 인 명시 필드가 있을 때만 허용하고,"),
+              ("배열이면 그 안에 'cal_<id>' 가 있을 때만 허용한다. 빈 배열이면 아무 캘린더도 열 수 없다.",
+               "그 외에는 calendarDocIds 배열에 'cal_<id>' 가 있을 때만 허용한다. 필드 없음·빈 배열·배정 정보 없음은 아무 캘린더도 열 수 없다."),
+              ("export function isCalendarAllowedForAccount(calendarId, calendarDocIds) {",
+               "export function isCalendarAllowedForAccount(calendarId, calendarDocIds, fullAccess = false) {"),
+              ("if (calendarDocIds == null) return true;", "if (fullAccess === true) return true;"),
+              ("export function filterAllowedCalendarIds(calendarIds, calendarDocIds) {",
+               "export function filterAllowedCalendarIds(calendarIds, calendarDocIds, fullAccess = false) {"),
+              ("if (calendarDocIds == null) return ids;", "if (fullAccess === true) return ids;"),
+              ("return ids.filter(id => isCalendarAllowedForAccount(id, calendarDocIds));",
+               "return ids.filter(id => isCalendarAllowedForAccount(id, calendarDocIds, fullAccess));"),
+              ("const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds);",
+               "const ids = filterAllowedCalendarIds(calendarIds, calendarDocIds, fullAccess);"),
+              ("canChoose: isAdmin, lastActiveCalId", "canChoose: fullAccess === true, lastActiveCalId"),
+              ("const canChoose = isAdmin || matched.length > 1;", "const canChoose = fullAccess === true || matched.length > 1;"),
+              ("canChoose: isAdmin,", "canChoose: fullAccess === true,"),
+              ("if (isCalendarAdminUser(user, { isAdminSessionActive })) return true;", "if (fullAccess === true) return true;"),
+              ("resolveCalendarLanding({ user, db, calendarIds: ids, isAdminSessionActive, timeoutMs })",
+               "resolveCalendarLanding({ user, db, calendarIds: ids, isAdminSessionActive, calendarDocIds, fullAccess, timeoutMs })"),
+          ])
+          p = root/'src/core/calendar-access-resolver.js'; s = p.read_text(encoding='utf-8')
+          s, n = re.subn(r"(\s+)calendarDocIds,(\s+)timeoutMs = 6000", r"\1calendarDocIds,\1fullAccess = false,\2timeoutMs = 6000", s)
+          assert n == 2, n
+          s = s.replace(": '*'}", ": ''}|${fullAccess === true ? 'full' : ''}`")
+          p.write_text(s, encoding='utf-8')
+          edit('src/core/app-auth.js', [
+              ("return Array.isArray(data.calendarDocIds) && data.calendarDocIds.length === 0 ? 'no-calendar' : 'authorized';",
+               "return data.fullAccess === true || (Array.isArray(data.calendarDocIds) && data.calendarDocIds.length > 0) ? 'authorized' : 'no-calendar';"),
+          ])
+          edit('src/main.jsx', [
+              ("// calendarDocIds 가 배열이면 그 캘린더만 열 수 있다(레거시·관리자 계정은 필드가 없어 전체 허용).",
+               "// 하드 규칙: fullAccess === true 일 때만 전체 열람, 그 외에는 calendarDocIds 에 포함된 캘린더만. 필드 없음·빈 배열은 아무 캘린더도 열 수 없다."),
+              ("const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;",
+               "const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;\n    const fullAccess = accountAccess?.fullAccess === true;"),
+              ("const allowedCalendarIds = filterAllowedCalendarIds(allCalendarIds, calendarDocIds);",
+               "const allowedCalendarIds = filterAllowedCalendarIds(allCalendarIds, calendarDocIds, fullAccess);"),
+              ("user, db, calendarIds: allowedCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds",
+               "user, db, calendarIds: allowedCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds, fullAccess"),
+              ("user, db, calendarIds: allCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds",
+               "user, db, calendarIds: allCalendarIds, lastActiveCalId, isAdminSessionActive, calendarDocIds, fullAccess"),
+              ("if (calendarDocIds && allowedCalendarIds.length === 0) {", "if (!fullAccess && allowedCalendarIds.length === 0) {"),
+          ])
+          edit('src/ui/ui-side-menu.js', [
+              ("const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;",
+               "const calendarDocIds = accountAccess && Array.isArray(accountAccess.calendarDocIds) ? accountAccess.calendarDocIds : undefined;\n    const fullAccess = accountAccess?.fullAccess === true;"),
+          ])
+          p = root/'src/ui/ui-side-menu.js'; s = p.read_text(encoding='utf-8')
+          s = s.replace('      calendarDocIds\n', '      calendarDocIds,\n      fullAccess\n', 1)
+          p.write_text(s, encoding='utf-8')
+          edit('src/ui/ui-admin-dashboard.js', [
+              ("// calendarDocIds 가 없는 레거시 계정은 제한 없이 모든 캘린더에 접근하므로, 체크박스도 전부",
+               "// 하드 규칙: fullAccess === true 인 계정만 전체 접근이고, calendarDocIds 가 없거나 빈 계정은"),
+              ("// 체크된 상태로 보여 준다(예전에는 전부 꺼진 채로 보여 하나만 체크해 저장하면 나머지가 전부",
+               "// 어느 캘린더도 열 수 없다. 체크박스는 실제 배정 목록만 체크된 상태로 보여 준다(예전 레거시"),
+              ("// 차단되는 함정이 있었다). 일부를 해제할 때만 그 차이가 배정 저장으로 반영된다.",
+               "// 전체 허용 표시를 제거했다)."),
+              ("Array.isArray(user?.calendarDocIds) ? user.calendarDocIds : assignableCalendars.map(cal => cal.docId)",
+               "Array.isArray(user?.calendarDocIds) ? user.calendarDocIds : []"),
+              ("if (user.calendarDocIds == null) {", "if (user.fullAccess === true) {"),
+              ("notice('success', '제한 없이 모든 캘린더에 접근 중입니다. 제한하려면 체크를 해제한 뒤 배정 저장을 눌러 주세요.');",
+               "notice('success', '전체 접근(fullAccess) 중입니다. 캘린더별 배정으로 바꾸려면 런북 절차를 따라 주세요.');"),
+              ("user.calendarDocIds == null ? '제한 없음 (전체 접근)' : user.calendarDocIds.length === 0 ? '배정 필요 (접속 불가)'",
+               "user.fullAccess === true ? '전체 접근 (fullAccess)' : (!Array.isArray(user.calendarDocIds) || user.calendarDocIds.length === 0) ? '배정 필요 (접속 불가)'"),
+              ("user.calendarDocIds == null\n                        ? '지금은 제한 없이 모든 캘린더에 접근합니다. 접근을 막을 캘린더만 체크를 해제하고 저장하세요.'",
+               "user.fullAccess === true\n                        ? '지금은 전체 접근(fullAccess)입니다. 아래 배정 목록과 무관하게 모든 캘린더를 열 수 있습니다.'"),
+              ('"관리자 (전체)"', '"관리자 (전체 접근)"'),
+          ])
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet && echo 'no changes' && exit 0
+          git commit -m 'fix(access): 배정 없는 계정 전체 허용 제거, fullAccess 명시 필드 도입 (1/3)'
+          git push origin HEAD:fix/calendar-assignment-hard-rules-v2
