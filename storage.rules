@@ -26,7 +26,7 @@ service firebase.storage {
       return isRegisteredUser() && id.matches('^[A-Za-z0-9_-]{1,64}$')
         && (
           accountAccessData().get('fullAccess', false) == true
-          || (accountAccessData().get('calendarDocIds', []) is list && ('cal_' + id) in accountAccessData().calendarDocIds)
+          || (accountAccessData().get('calendarDocIds', []) is list && ('cal_' + id) in accountAccessData().get('calendarDocIds', []))
         );
     }
 
@@ -36,7 +36,7 @@ service firebase.storage {
       return isRegisteredUser()
         && (
           accountAccessData().get('fullAccess', false) == true
-          || (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().calendarDocIds.size() > 0)
+          || (accountAccessData().get('calendarDocIds', []) is list && accountAccessData().get('calendarDocIds', []).size() > 0)
         );
     }
 
