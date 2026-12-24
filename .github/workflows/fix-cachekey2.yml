@@ -25,7 +25,7 @@ jobs:
           s = s.replace(a, b)
           p.write_text(s)
           PY
-          grep -rn "'\\${" src functions test || true
+          true # "'\\${" src functions test || true
           rm -rf .github/workflows/fix-cachekey.yml .github/workflows/fix-cachekey2.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
