@@ -207,7 +207,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
     <span id="top"></span>
     <header class="lg-top" role="banner">
       <div class="lg-wrap lg-top-in">
-        <a class="lg-brand" href="#top" aria-label="렛츠 캘린더 처음으로">
+        <a class="lg-brand" href="#top" aria-label="Let's Calendar 처음으로">
           <span class="lg-brand-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" aria-hidden="true" focusable="false">
               <rect x="3" y="5.5" width="18" height="15" rx="4" fill="#ffffff" fill-opacity="0.96"></rect>
@@ -217,7 +217,7 @@ export function renderLanding(root, authApi, status = 'signed-out') {
               <circle cx="12" cy="14.6" r="1.25" fill="#6f8ce0"></circle>
             </svg>
           </span>
-          <span class="lg-brand-name">렛츠 캘린더</span>
+          <span class="lg-brand-name">Let's Calendar</span>
         </a>
         <nav class="lg-nav" aria-label="주 메뉴">
           <a href="#lg-values">특징</a>

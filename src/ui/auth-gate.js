@@ -73,7 +73,7 @@ export function renderAuthGate(root, authApi, status = 'signed-out', opts = {}) 
     <main data-auth-gate style="min-height:100svh;display:flex;flex-direction:column;align-items:center;gap:16px;box-sizing:border-box;width:100%;padding:clamp(12px,4vw,24px);background:#f6f7fb;font-family:'Pretendard Variable',Pretendard,system-ui,sans-serif;color:#172033">
       ${backButtonHtml}
       <section style="box-sizing:border-box;width:min(100%,420px);min-width:0;padding:clamp(20px,6vw,28px);word-break:keep-all;border:1px solid #e6e9f0;border-radius:24px;background:#fff;box-shadow:0 18px 60px #1b2c4814">
-        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#5a6780">렛츠 캘린더</div>
+        <div style="font-size:13px;font-weight:800;letter-spacing:.08em;color:#5a6780">Let's Calendar</div>
         <h1 style="margin:10px 0 6px;font-size:25px">로그인하고 시작하기</h1>
         <p style="margin:0 0 22px;color:#657188;line-height:1.55">약속 일정 조율부터 정산, 추억 공유까지 모임 하나를 처음부터 끝까지 한곳에서 관리합니다. 가입한 계정으로 로그인하면 내 캘린더와 모임을 볼 수 있습니다.</p>
         <div data-auth-notice style="margin-bottom:14px;color:#a33b38;font-size:14px" role="status">${status === 'no-calendar' ? '이용할 수 있는 캘린더가 아직 없습니다. 관리자가 확인 후 캘린더를 배정하면 이용할 수 있습니다. 배정이 끝나면 "다시 확인"을 눌러 주세요.' : status === 'disabled' ? '이 계정은 이용이 중지되었습니다.' : status === 'registration-pending' ? '가입 확인 중입니다. 잠시 후 "다시 확인"을 눌러 주세요. 계속 같으면 관리자에게 문의해 주세요.' : status === 'unavailable' ? '로그인 서비스를 연결할 수 없습니다. 네트워크를 확인하고 다시 시도해 주세요.' : ''}</div>
