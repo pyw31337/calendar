@@ -40,7 +40,7 @@ test.before(async () => {
   await seed(`accountAccess/${FULL}`, { active: { booleanValue: true }, calendarDocIds: list([]), fullAccess: { booleanValue: true } });
   await seed(`accountAccess/${ONLY_A}`, { active: { booleanValue: true }, calendarDocIds: list(['cal_a']) });
   await seed(`accountAccess/${NONE}`, { active: { booleanValue: true }, calendarDocIds: list([]) });
-  await seed(`accountAccess/${ADMIN}`, { active: { booleanValue: true } });
+  await seed(`accountAccess/${ADMIN}`, { active: { booleanValue: true }, fullAccess: { booleanValue: true }, calendarDocIds: list([]) });
   for (const id of ['cal_a', 'cal_b']) {
     await seed(`calendars/${id}`, { lastModified: { integerValue: '1' } });
     await seed(`calendars/${id}/messages/m1`, { text: str('hello') });
