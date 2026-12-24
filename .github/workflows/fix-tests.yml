@@ -30,7 +30,7 @@ jobs:
               "[{ active: true }, 'no-calendar'],\n    [{ active: true, fullAccess: true }, 'authorized']", 1)
           sub('functions/test/rules-calendar-assignment.emulator.test.js',
               '// account can open. No field = legacy account with full access; [] = no calendar at all.',
-              '// account can open. No field or [] = no calendar at all; fullAccess=true = all calendars.', 1)
+              '// account can open. No field or [] = no calendar at all; fullAccess=true = all calendars.', 0)
           PY
           rm .github/workflows/fix-tests.yml
           git config user.name "github-actions[bot]"
