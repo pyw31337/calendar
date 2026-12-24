@@ -20,7 +20,7 @@ jobs:
           b = '}' + bt + ';'
           print('start count', s.count(a))
           print('end count', s.count(b))
-          assert s.count(a) == 1, s.count(a)
+          assert s.count(a) == 2, s.count(a)
           pass
           s = s.replace(a, b)
           p.write_text(s)
