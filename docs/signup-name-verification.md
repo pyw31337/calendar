@@ -42,3 +42,5 @@ Cloud Function 과 규칙을 **함께** 배포한다: Actions > "Deploy Firebase
 - `functions/test/rules-calendar-assignment.emulator.test.js` (에뮬레이터: 기존/배정/빈 목록, 쓰기·자기 수정 차단,
   전역 공유 경로·imageShares·hairShops·관리자·스토리지 제한)
 - `test/calendar-name-match.test.mjs`, `test/calendar-access-resolver.test.mjs`, `test/app-auth.test.mjs`
+
+> 하드 규칙(2026-12-24): 배정 정보가 없는 계정은 아무 캘린더도 볼 수 없고, 전체 열람은 `fullAccess === true` 인 경우만 허용한다. 중복 이름은 자동 배정을 보류한다. 데이터 채우기와 운영 절차는 [calendar-assignment-runbook.md](calendar-assignment-runbook.md) 참조.

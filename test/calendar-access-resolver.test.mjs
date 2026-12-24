@@ -47,6 +47,7 @@ test('resolveCalendarLanding auto-selects single calendar matching user displayN
     user: { displayName: '김철수', email: 'cs@example.com' },
     db,
     calendarIds: ['kkot', 'cw', 'jhair'],
+    calendarDocIds: ['cal_kkot', 'cal_cw', 'cal_jhair'],
     lastActiveCalId: 'jhair'
   });
   assert.equal(result.autoSelectCalId, 'kkot');
@@ -84,13 +85,16 @@ test('resolveCalendarLanding matches exact full names and parenthetical Google p
 });
 
 test('calendar assignment filters which calendars an account may open', () => {
-  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], undefined), ['kkot', 'cw', 'jhair']);
-  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], null), ['kkot', 'cw', 'jhair']);
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], undefined), []);
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], null), []);
+  assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], [], true), ['kkot', 'cw', 'jhair']);
   assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], ['cal_cw']), ['cw']);
   assert.deepEqual(resolver.filterAllowedCalendarIds(['kkot', 'cw', 'jhair'], []), []);
   assert.equal(resolver.isCalendarAllowedForAccount('cw', ['cal_cw']), true);
   assert.equal(resolver.isCalendarAllowedForAccount('cb', ['cal_cw']), false);
-  assert.equal(resolver.isCalendarAllowedForAccount('cw', undefined), true);
+  assert.equal(resolver.isCalendarAllowedForAccount('cw', undefined), false);
+  assert.equal(resolver.isCalendarAllowedForAccount('cw', [], true), true);
+  assert.equal(resolver.isCalendarAllowedForAccount('cw', ['cal_cw'], false), true);
 });
 
 test('resolveCalendarLanding hides calendars that are not assigned to the account', async () => {
@@ -140,7 +144,8 @@ test('resolveCalendarLanding returns chooser state when multiple or zero calenda
   const multi = await resolver.resolveCalendarLanding({
     user: { displayName: '박영우' },
     db,
-    calendarIds: ['kkot', 'cw', 'jhair']
+    calendarIds: ['kkot', 'cw', 'jhair'],
+    fullAccess: true
   });
   assert.equal(multi.autoSelectCalId, null);
   assert.deepEqual(multi.matched.map(c => c.id), ['kkot', 'cw']);
@@ -148,14 +153,15 @@ test('resolveCalendarLanding returns chooser state when multiple or zero calenda
   const none = await resolver.resolveCalendarLanding({
     user: { displayName: 'Youngwoo Park' },
     db,
-    calendarIds: ['kkot', 'cw', 'jhair']
+    calendarIds: ['kkot', 'cw', 'jhair'],
+    fullAccess: true
   });
   assert.equal(none.autoSelectCalId, null);
   assert.equal(none.matched.length, 0);
   assert.equal(none.all.length, 3);
 });
 
-test('resolveCanChooseCalendars shows chooser only for admins or multi-calendar members', async () => {
+test('resolveCanChooseCalendars shows chooser only for fullAccess or multi-calendar members', async () => {
   resolver.__resetCalendarResolverForTests();
   const db = fakeDb({
     kkot: {
@@ -180,7 +186,8 @@ test('resolveCanChooseCalendars shows chooser only for admins or multi-calendar 
     await resolver.resolveCanChooseCalendars({
       user: { uid: 'u-pyw', email: 'pyw213@naver.com', displayName: '' },
       db,
-      calendarIds
+      calendarIds,
+      fullAccess: true
     }),
     true
   );
@@ -188,7 +195,8 @@ test('resolveCanChooseCalendars shows chooser only for admins or multi-calendar 
     await resolver.resolveCanChooseCalendars({
       user: { uid: 'u-yuri', email: 'yuri@example.com', displayName: '김유리' },
       db,
-      calendarIds
+      calendarIds,
+      fullAccess: true
     }),
     true
   );
@@ -196,7 +204,8 @@ test('resolveCanChooseCalendars shows chooser only for admins or multi-calendar 
     await resolver.resolveCanChooseCalendars({
       user: { uid: 'u-jy', email: 'jy@example.com', displayName: '유장용' },
       db,
-      calendarIds
+      calendarIds,
+      calendarDocIds: ['cal_kkot']
     }),
     false
   );
@@ -204,7 +213,8 @@ test('resolveCanChooseCalendars shows chooser only for admins or multi-calendar 
     await resolver.resolveCanChooseCalendars({
       user: { uid: 'u-eh', email: 'eh@example.com', displayName: '송은혜' },
       db,
-      calendarIds
+      calendarIds,
+      calendarDocIds: ['cal_cw']
     }),
     false
   );
