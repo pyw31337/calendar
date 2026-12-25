@@ -1,13 +1,13 @@
 {
  "schema": "lets_calendar_analysis_v1",
- "generated_at": "2026-12-24T23:05:50.952008+00:00",
+ "generated_at": "2026-12-25T23:04:19.266985+00:00",
  "ok": true,
  "metrics_count": 3,
  "sections": {
   "feeds": {
    "records": 7011,
-   "upcoming": 3668,
-   "expired": 3324,
+   "upcoming": 3486,
+   "expired": 3506,
    "by_feed": [
     {
      "file": "culture-performances.json",
@@ -15,11 +15,11 @@
      "records": 6386,
      "generated_at": "2026-12-24T16:51:55.407Z",
      "declared_count": 6386,
-     "expired": 3309,
-     "ending_today": 173,
-     "ending_within_7d": 1202,
+     "expired": 3482,
+     "ending_today": 208,
+     "ending_within_7d": 1063,
      "undated": 15,
-     "upcoming": 3062,
+     "upcoming": 2889,
      "by_genre": [
       {
        "key": "classic_tradition",
@@ -98,11 +98,11 @@
      "records": 52,
      "generated_at": "2026-12-24T16:51:55.497Z",
      "declared_count": 52,
-     "expired": 9,
-     "ending_today": 1,
-     "ending_within_7d": 23,
+     "expired": 10,
+     "ending_today": 0,
+     "ending_within_7d": 22,
      "undated": 0,
-     "upcoming": 43,
+     "upcoming": 42,
      "by_genre": [
       {
        "key": "exhibition",
@@ -153,11 +153,11 @@
      "records": 498,
      "generated_at": "2026-12-24T16:51:55.522Z",
      "declared_count": 498,
-     "expired": 3,
-     "ending_today": 8,
-     "ending_within_7d": 32,
+     "expired": 11,
+     "ending_today": 4,
+     "ending_within_7d": 28,
      "undated": 0,
-     "upcoming": 495,
+     "upcoming": 487,
      "by_genre": [
       {
        "key": "basketball",
@@ -218,7 +218,7 @@
      "declared_count": 75,
      "expired": 3,
      "ending_today": 0,
-     "ending_within_7d": 11,
+     "ending_within_7d": 13,
      "undated": 4,
      "upcoming": 68,
      "by_genre": [
@@ -380,22 +380,22 @@
     "severity": "low",
     "key": "expired-culture-performances.json",
     "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "3309건 / 앞으로 열리는 3062건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 3309
+    "detail": "3482건 / 앞으로 열리는 2889건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 3482
    },
    {
     "severity": "low",
     "key": "expired-culture-festivals.json",
     "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "9건 / 앞으로 열리는 43건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 9
+    "detail": "10건 / 앞으로 열리는 42건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 10
    },
    {
     "severity": "low",
     "key": "expired-culture-sports.json",
     "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "3건 / 앞으로 열리는 495건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 3
+    "detail": "11건 / 앞으로 열리는 487건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 11
    },
    {
     "severity": "low",
