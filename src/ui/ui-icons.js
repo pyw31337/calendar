@@ -275,8 +275,8 @@ export function SnowflakeIcon({ size = 16 }) {
   const React = window.React;
 
   return /*#__PURE__*/React.createElement("svg", {
-    xmlns: "http://www.w3.org/2000/svg", width: String(size), height: String(size), viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", className: "icon icon-tabler icon-tabler-snowflake"
-  }, /*#__PURE__*/React.createElement("path", { stroke: "none", d: "M0 0h24v24H0z", fill: "none" }), /*#__PURE__*/React.createElement("path", { d: "M10 4l2 1l2 -1M12 2v6.5M10 20l2 -1l2 1M12 15.5v6.5M20 10l-1 2l1 2M15.5 12h6.5M4 10l1 2l-1 2M2 12h6.5M4.43 4.43l4.24 4.24M2.5 5.5l1.5 1.5l1.5 -1.5M19.56 19.56l-4.24 -4.24M18.5 17.5l1.5 1.5l1.5 -1.5M19.56 4.43l-4.24 4.24M18.5 6.5l1.5 -1.5l1.5 1.5M4.43 19.56l4.24 -4.24M2.5 18.5l1.5 -1.5l1.5 1.5" }));
+    xmlns: "http://www.w3.org/2000/svg", width: String(size), height: String(size), viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "1.8", strokeLinecap: "round", strokeLinejoin: "round", className: "icon lucide lucide-snowflake"
+  }, /*#__PURE__*/React.createElement("path", { d: "M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17" }), /*#__PURE__*/React.createElement("path", { d: "M9.5 4.5L12 7l2.5-2.5" }), /*#__PURE__*/React.createElement("path", { d: "M9.5 19.5L12 17l2.5 2.5" }), /*#__PURE__*/React.createElement("path", { d: "M4.2 10.2l3.1-.5-.5-3.1" }), /*#__PURE__*/React.createElement("path", { d: "M19.8 13.8l-3.1.5.5 3.1" }), /*#__PURE__*/React.createElement("path", { d: "M19.8 10.2l-3.1-.5.5-3.1" }), /*#__PURE__*/React.createElement("path", { d: "M4.2 13.8l3.1.5-.5 3.1" }));
 }
 
 export function CloudLightningIcon({ size = 16 }) {
