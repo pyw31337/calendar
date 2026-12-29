@@ -46,7 +46,7 @@ except Exception as exc:
 
 feeds = (analysis or {}).get("sections", {}).get("feeds") or {}
 counts = {"records": len(records),
-          "increment": max(0, len(records) - prev_records) if isinstance(prev_records, int) else None,
+          "increment": len(records) - prev_records if isinstance(prev_records, int) else None,
           "previous_records": prev_records}
 if analysis:
     counts.update({"calendar_items": feeds.get("records"), "upcoming": feeds.get("upcoming"),
