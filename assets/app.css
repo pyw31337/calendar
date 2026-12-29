@@ -3339,7 +3339,7 @@ select.form-select {
   padding: 16px 20px; border-bottom: 1px solid var(--border-subtle);
   display: flex; align-items: center; justify-content: space-between;
   background: var(--bg-primary);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  
 }
 .bottom-sheet-header h4 { font-size: 1rem; font-weight: 800; margin: 0; }
 .bottom-sheet-body {

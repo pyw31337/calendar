@@ -1900,7 +1900,7 @@ body:has(.v2-design) .v2-avail-drag-ghost {
   border: none;
   box-shadow: none;
   padding: 2px var(--lds-sp-2, 8px);
-  border-radius: var(--lds-r-full, 999px);
+  
   margin-left: 2px;
 }
 
@@ -2028,7 +2028,7 @@ body:has(.v2-design) .v2-avail-drag-ghost {
   border: 0;
   color: var(--v2-ink-2, #6b6580);
   padding: var(--lds-sp-2, 8px);
-  border-radius: 0;
+  
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   box-shadow: none;

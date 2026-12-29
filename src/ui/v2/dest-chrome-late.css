@@ -1510,7 +1510,7 @@ html:has(.renewal-shell.v2-design) .bottom-sheet-header button:last-child {
   padding: var(--lds-sp-1, 4px) !important;
   margin: 0 !important;
   border: none !important;
-  border-radius: var(--lds-r-md, 10px) !important;
+  
   background: transparent !important;
   color: var(--text-muted, #64748B) !important;
   cursor: pointer !important;
@@ -4054,7 +4054,7 @@ html:has(.renewal-shell.v2-design) .bp-floating-back-btn {
   align-items: center !important;
   justify-content: center !important;
   border: 1px solid var(--border, #e7e4ef) !important;
-  border-radius: 50% !important;
+  
   background: color-mix(in srgb, var(--bg-card) 94%, transparent) !important;
   color: var(--text-main, #2c2740) !important;
   box-shadow: 0 4px 14px rgb(var(--a-ink-rgb, 35 20 64) / 0.14) !important;

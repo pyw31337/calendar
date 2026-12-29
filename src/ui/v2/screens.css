@@ -24,7 +24,7 @@
 .v2-design .v2-page-header .bp-header-row { height: 100%; display: flex; align-items: center; gap: var(--lds-sp-2, 8px); }
 .v2-design .v2-page-header .bp-back-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: var(--lds-sp-1, 4px); }
 .v2-design .v2-page-header .bp-header-actions { min-width: 56px; min-height: 28px; display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--lds-sp-1, 4px); }
-.v2-design .v2-page-header .bp-icon-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: var(--lds-sp-1, 4px); border: 0; border-radius: 0; background: transparent; }
+.v2-design .v2-page-header .bp-icon-btn { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; padding: var(--lds-sp-1, 4px); border: 0;  background: transparent; }
 .v2-design .v2-page-header .bp-icon-btn svg { width: 20px; height: 20px; }
 .v2-design .v2-page-header--centered .bp-header-row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 .v2-design .v2-page-header--centered .v2-header-title-block { justify-self: start; flex-direction: row; align-items: center; gap: var(--lds-sp-2, 8px); }
@@ -2266,7 +2266,7 @@ html:has(.renewal-shell.v2-design) .gallery-pagination {
   justify-content: center;
   padding: 0;
   border: 0;
-  border-radius: 0;
+  
   background: transparent;
   color: var(--v2-ink-2, #6b6580);
   box-shadow: none;

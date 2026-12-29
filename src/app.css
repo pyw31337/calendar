@@ -5181,7 +5181,7 @@ select.form-select {
   padding: var(--lds-sp-4, 16px) var(--lds-sp-5, 20px); border-bottom: 1px solid var(--border-subtle);
   display: flex; align-items: center; justify-content: space-between;
   background: var(--bg-primary);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  
   flex-shrink: 0;
 }
 .bottom-sheet-header h4 { font-size: var(--lds-fs-lg, 17px); font-weight: 800; margin: 0; }
@@ -6822,7 +6822,7 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
 .renewal-shell-header-actions { display: flex; gap: var(--lds-sp-2, 8px); }
 .renewal-shell-header-icon-btn, .renewal-shell .icon-btn {
   background: rgba(255,255,255,0.16); backdrop-filter: blur(10px) saturate(180%); -webkit-backdrop-filter: blur(10px) saturate(180%);
-  border: 1px solid rgba(255,255,255,0.32); border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.32); 
   padding: var(--lds-sp-2, 8px); color: rgba(255,255,255,0.96); display: inline-flex; cursor: pointer;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); transition: transform 0.15s ease, background 0.15s ease;
 }
@@ -7132,7 +7132,7 @@ a.link-preview-card[data-no-press-feedback].is-pressing {
     max-width: var(--renewal-page-max);
     margin: 0 auto;
     border: 1px solid rgba(255, 255, 255, .2);
-    border-radius: var(--lds-r-lg, 16px) var(--lds-r-lg, 16px) 0 0;
+    
   }
   .renewal-shell-main.is-calendar > .calendar-card,
   .renewal-shell-main.is-calendar > .renewal-shell-section,
@@ -8322,7 +8322,7 @@ body:has(.v2-design) {
   .renewal-shell-main.is-calendar > .renewal-home-hero { margin-top: var(--lds-sp-6, 24px); border-radius: var(--lds-r-xl, 24px) !important; overflow: hidden !important; }
   .renewal-shell-main.is-calendar > .renewal-shell-header .renewal-shell-header-brand { display: none !important; }
   .renewal-shell-main.is-calendar > .renewal-shell-header .renewal-shell-header-icon-btn:not(.side-nav-toggle-btn) {
-    width: 36px; height: 36px; border-radius: 50%; background: #0ea5e9; border: 0; color: #fff;
+    width: 36px; height: 36px;  background: #0ea5e9; border: 0; color: #fff;
     box-shadow: 0 2px 8px rgba(14,165,233,0.35); display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
   }
 
