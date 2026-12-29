@@ -29,18 +29,6 @@
         "bubblePadding": "8px 11px",
         "bubbleFont": "12.8px",
         "bubbleRadius": "12px 0px 12px 12px"
-      },
-      {
-        "rowMarginBottom": "12px",
-        "bubblePadding": "8px 11px",
-        "bubbleFont": "12.8px",
-        "bubbleRadius": "12px 0px 12px 12px"
-      },
-      {
-        "rowMarginBottom": "12px",
-        "bubblePadding": "8px 11px",
-        "bubbleFont": "12.8px",
-        "bubbleRadius": "0px 12px 12px"
       }
     ],
     "features": {
@@ -60,16 +48,6 @@
     "searchToComposer": 29,
     "composerToFirst": 10,
     "cards": [
-      {
-        "padding": "12px",
-        "borderRadius": "0px 14px 14px 0px",
-        "borderLeft": "4px solid rgb(236, 234, 245)"
-      },
-      {
-        "padding": "12px",
-        "borderRadius": "0px 14px 14px 0px",
-        "borderLeft": "4px solid rgb(236, 234, 245)"
-      },
       {
         "padding": "12px",
         "borderRadius": "0px 14px 14px 0px",
