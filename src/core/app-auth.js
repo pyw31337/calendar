@@ -138,6 +138,15 @@ export function startRegisteredAuth({ loadScript, firebaseGlobal = () => globalT
         state.accountAccess = null;
         return state.status;
       }
+      // Firestore compat is loaded lazily only for signed-in users. main.jsx no longer
+      // puts it on the critical path of a signed-out landing visit; it is awaited here before
+      // waitForActiveAccount() reads accountAccess/{uid} (and before app-main's data layer).
+      if (typeof fb.firestore !== 'function') {
+        if (typeof loadScript !== 'function') throw new Error('no script loader');
+        await loadScript('vendor/firebase-firestore-compat.js');
+        fb = firebaseGlobal();
+        if (!fb || typeof fb.firestore !== 'function') throw new Error('firestore sdk unavailable');
+      }
       state.status = await waitForActiveAccount(fb, user);
     } catch (err) {
       state.status = 'unavailable';

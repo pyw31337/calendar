@@ -178,14 +178,17 @@ async function loadScriptWithRetry(src, timeoutMs, attempts = 3, delayMs = 700) 
 // (not one flat value) since firebase-firestore-compat.js is ~340KB, about 8-12x the other two
 // files (~29KB / ~40KB).
 async function loadFirebaseSdk() {
-  // index.html preloads these same-origin files with defer. Only load a missing piece here;
+  // index.html preloads firebase-app-compat.js with defer. Only load a missing piece here;
   // injecting every file again used to race the deferred tags and could replace window.firebase
   // while app-firebase-data.js was initializing, leaving some browsers with no usable SDK.
+  //
+  // firebase-firestore-compat.js (~344 KB / ~101 KB gzip) is deliberately NOT loaded here:
+  // a signed-out visit only needs Auth to determine the landing/auth-gate screen. app-auth.js
+  // loads the Firestore compat bundle once a signed-in user actually exists, right before it
+  // reads accountAccess/{uid}. That keeps the bundle off the landing path without changing the
+  // signed-in boot sequence (it is still awaited before app-main imports app-firebase-data).
   if (typeof window.firebase === 'undefined') {
     await loadScriptWithRetry('vendor/firebase-app-compat.js', 12000);
-  }
-  if (typeof window.firebase === 'undefined' || typeof window.firebase.firestore !== 'function') {
-    await loadScriptWithRetry('vendor/firebase-firestore-compat.js', 30000);
   }
 }
 
@@ -326,7 +329,9 @@ async function boot() {
     // continue into the calendar UI without an active registered account.
     const appAuth = await import('./core/app-auth.js');
     appAuth.installFirestoreAuthFetch(window);
-    const authStatus = await appAuth.startRegisteredAuth({ loadScript: src => loadScriptWithRetry(src, 15000) });
+    const authStatus = await appAuth.startRegisteredAuth({
+      loadScript: src => loadScriptWithRetry(src, /firestore/i.test(src) ? 30000 : 15000)
+    });
     if (authStatus !== 'authorized') {
       // 비밀번호 재설정 직후(?reset=1)에는 소개 랜딩이 아니라 로그인 화면으로
       // 바로 간다. 재설정 완료 안내("비밀번호가 변경되었습니다...")는

@@ -277,3 +277,33 @@ test('an active account with an empty calendar assignment reports no-calendar; i
   }
   auth.__resetAuthStateForTests();
 });
+
+test('signed-out visits never request the Firestore compat bundle', async () => {
+  auth.__resetAuthStateForTests();
+  const seen = [];
+  const fakeAuth = { currentUser: null, onAuthStateChanged(cb) { Promise.resolve().then(() => cb(null)); return () => {}; } };
+  const status = await auth.startRegisteredAuth({
+    loadScript: async src => { seen.push(src); },
+    firebaseGlobal: () => ({ apps: [{}], auth: () => fakeAuth })
+  });
+  assert.equal(status, 'signed-out');
+  assert.deepEqual(seen, [], 'the landing/auth-gate path must not load firestore');
+});
+
+test('a signed-in user loads Firestore compat lazily before reading accountAccess', async () => {
+  auth.__resetAuthStateForTests();
+  const user = { uid: 'member-3', isAnonymous: false, getIdToken: async () => 'tok' };
+  const fakeAuth = { currentUser: user, onAuthStateChanged() { return () => {}; } };
+  const calls = [];
+  const db = { collection: () => ({ doc: () => ({ get: async () => ({ exists: true, data: () => ({ active: true, calendarDocIds: ['cal_cw'] }) }) }) }) };
+  let fb = { apps: [{}], auth: () => fakeAuth };
+  const status = await auth.startRegisteredAuth({
+    firebaseGlobal: () => fb,
+    loadScript: async src => {
+      calls.push(src);
+      if (src.includes('firebase-firestore-compat')) fb = { ...fb, firestore: () => db };
+    }
+  });
+  assert.equal(status, 'authorized');
+  assert.deepEqual(calls, ['vendor/firebase-firestore-compat.js']);
+});
