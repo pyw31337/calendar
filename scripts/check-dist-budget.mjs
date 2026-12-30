@@ -5,7 +5,11 @@ const DIST_ASSETS_DIR = join(process.cwd(), 'dist', 'assets');
 
 // Per-chunk caps retain practical release headroom while catching accidental eager growth.
 const BUDGETS = [
-  { pattern: /^app-main-.*\.js$/, maxBytes: 360_000 },
+  // app-main is one dynamic-entry chunk again. Before the chunking fix it was emitted as two
+  // ~213 KB + ~231 KB chunks (443,890 bytes) loaded together; the merged chunk is 393,401 bytes
+  // (115.7 KB gzip, down from 133.0 KB) and removes one request, so the cap tracks the single
+  // combined bundle with the same ~6.5% headroom the old 360 KB per-chunk cap had.
+  { pattern: /^app-main-.*\.js$/, maxBytes: 420_000 },
   { pattern: /^photo-comment-items-.*\.js$/, maxBytes: 40_000 },
   { pattern: /^ui-calendar-core-.*\.js$/, maxBytes: 120_000 },
   { pattern: /^ui-chat-room-.*\.js$/, maxBytes: 100_000 },
