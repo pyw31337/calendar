@@ -41,7 +41,7 @@ const skippedShareDirectories = fs.existsSync(shareSource)
   : [];
 console.log(`[copy-static-to-dist] published share calendars: ${calendarIds.join(', ')}${skippedShareDirectories.length ? `; excluded local fixtures: ${skippedShareDirectories.length}` : ''}`);
 copyDir(path.join(root, 'icons'), path.join(dist, 'icons'));
-for (const f of ['404.html', 'og-thumb.jpg', 'og-thumb-v2.jpg', 'og-thumb-v3.jpg', 'og-thumb-v4.jpg', 'og-thumb-v5.jpg', 'og-1200x630.png', 'og-1200x630.jpg', 'sw.js', 'favicon.ico', 'manifest.json', 'manifest-kkot.json', 'manifest-cw.json', 'manifest-jhair.json']) {
+for (const f of ['404.html', 'missing.html', 'og-thumb.jpg', 'og-thumb-v2.jpg', 'og-thumb-v3.jpg', 'og-thumb-v4.jpg', 'og-thumb-v5.jpg', 'og-1200x630.png', 'og-1200x630.jpg', 'sw.js', 'favicon.ico', 'manifest.json', 'manifest-kkot.json', 'manifest-cw.json', 'manifest-jhair.json']) {
   const s = path.join(root, f);
   if (!fs.existsSync(s)) continue;
   if (f === 'sw.js') {
@@ -49,6 +49,11 @@ for (const f of ['404.html', 'og-thumb.jpg', 'og-thumb-v2.jpg', 'og-thumb-v3.jpg
     const source = fs.readFileSync(s, 'utf8').replaceAll('__BUILD_SHA__', buildSha);
     fs.writeFileSync(path.join(dist, f), source);
   } else fs.copyFileSync(s, path.join(dist, f));
+}
+for (const f of ['js/plain-linkify.js', 'data/missing-queue.json']) {
+  const dest = path.join(dist, f);
+  fs.mkdirSync(path.dirname(dest), { recursive: true });
+  fs.copyFileSync(path.join(root, f), dest);
 }
 const pv = path.join(root, 'public-vite');
 if (fs.existsSync(pv)) {
