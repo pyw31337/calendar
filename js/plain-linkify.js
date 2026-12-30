@@ -13,3 +13,4 @@
  function start(){load();mark();mo.observe(document.body,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},15000);}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+/* global document, NodeFilter, window, MutationObserver, setTimeout */
