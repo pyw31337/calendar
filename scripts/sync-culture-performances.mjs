@@ -35,6 +35,7 @@ import {
   timeTicketPosterFromHtml,
   timeTicketProductUrl
 } from './lib/culture-normalize.mjs';
+import { buildCultureResolver, loadCulturePageIndex, withCultureLink } from './lib/culture-ledger.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_URL = 'https://pyw31337.github.io/culture/data/performances.json';
@@ -77,6 +78,9 @@ const FETCH_HEADERS = {
   'accept-language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7'
 };
 
+let cultureResolver = null;
+let cultureIndexAvailable = false;
+let previousCultureLinks = new Map();
 let posterCache = {};
 try {
   if (fs.existsSync(POSTER_CACHE_FILE)) {
@@ -356,7 +360,16 @@ function writeFeedIfHealthy(outputPath, items, label) {
   } catch {
     // No readable previous snapshot -- nothing to compare against.
   }
-  const output = { generatedAt: new Date().toISOString(), sourceUrl: SOURCE_URL, count: items.length, items: items.map(compactItem) };
+  const linkedItems = items.map(item => {
+    const out = withCultureLink(item, cultureResolver);
+    // An offline local worker still uses its downloaded source. Retain a previously generated
+    // archive link only when the Culture Flow page index could not be loaded.
+    if (!out.cultureUrl && !cultureIndexAvailable && previousCultureLinks.has(item.id)) {
+      out.cultureUrl = previousCultureLinks.get(item.id);
+    }
+    return out;
+  });
+  const output = { generatedAt: new Date().toISOString(), sourceUrl: SOURCE_URL, count: items.length, items: linkedItems.map(compactItem) };
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   const tmpPath = `${outputPath}.tmp`;
   // Compact, not pretty-printed: these are fetched whole by the content tab on open, and the
@@ -404,8 +417,27 @@ async function main() {
     return;
   }
 
+  let pageIndex = null;
+  try {
+    pageIndex = await loadCulturePageIndex();
+    cultureIndexAvailable = true;
+  } catch (error) {
+    if (process.env.CULTURE_REQUIRE_PAGE_INDEX === '1') throw error;
+    console.error('[sync-culture-performances] Culture Flow page index unavailable; using current source IDs: ' + error.message);
+  }
+  cultureResolver = buildCultureResolver(all, pageIndex);
+
   const REQUIRED_FIELDS = ['title', 'date', 'link'];
   for (const feed of FEEDS) {
+    previousCultureLinks = new Map();
+    try {
+      const previous = JSON.parse(fs.readFileSync(path.resolve(DATA_DIR, feed.file), 'utf8'));
+      for (const item of previous.items || []) {
+        if (item?.id && item.cultureUrl) previousCultureLinks.set(item.id, item.cultureUrl);
+      }
+    } catch {
+      // First run without a previous snapshot.
+    }
     let normalized = [];
     const seenIds = new Set();
     let skipped = 0;
@@ -454,6 +486,14 @@ async function main() {
     writeFeedIfHealthy(outputPath, normalized, feed.label);
   }
   if (process.env.CULTURE_ENRICH_POSTERS !== "0") savePosterCache();
+  if (process.env.CULTURE_DEFER_LEDGER !== '1') {
+    if (cultureIndexAvailable) {
+      const { generateCultureLedger } = await import('./generate-culture-ledger.mjs');
+      await generateCultureLedger({ source: all, index: pageIndex });
+    } else {
+      console.error('[sync-culture-performances] kept existing missing queue because the page index is unavailable');
+    }
+  }
 }
 
 await main();

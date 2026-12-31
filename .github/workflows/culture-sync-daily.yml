@@ -8,9 +8,13 @@ name: Culture Performances Daily Sync
 # failed/suspicious fetch (Culture Flow is a separate project we don't control the release
 # cadence of).
 
+# Every run also refreshes Culture Flow links and data/missing-queue.json. The 02:00 KST run
+# does only this refresh, before the lets hub collects the queue at 03:00 KST.
+
 on:
   workflow_dispatch:
   schedule:
+    - cron: '0 17 * * *' # 02:00 KST, before the lets hub collects at 03:00 KST
     - cron: '43 19 * * *' # 04:43 KST, after the early fallback window
     - cron: '43 9 * * *'  # 18:43 KST, to pick up a later owner publication
 
@@ -29,22 +33,41 @@ jobs:
         uses: actions/checkout@v5
       - name: Stage a new CultureFlow version
         id: owner
+        if: github.event.schedule != '0 17 * * *'
         run: node scripts/stage-culture-owner.mjs "$RUNNER_TEMP"
+      - name: Stage Culture Flow page index
+        if: steps.owner.outputs.changed == 'true'
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 60 \
+            https://pyw31337.github.io/culture/data/performance-page-index.json \
+            --output "$RUNNER_TEMP/culture-page-index.json"
       - name: Sync culture performances snapshot
         if: steps.owner.outputs.changed == 'true'
         env:
           CULTURE_SYNC_SOURCE_FILE: ${{ runner.temp }}/culture-owner-feed.json
+          CULTURE_SYNC_INDEX_FILE: ${{ runner.temp }}/culture-page-index.json
+          CULTURE_REQUIRE_PAGE_INDEX: '1'
+          CULTURE_DEFER_LEDGER: '1'
         run: node scripts/sync-culture-performances.mjs
       - name: Enforce culture snapshot quality
         if: steps.owner.outputs.changed == 'true'
         run: node scripts/culture-quality-report.mjs --strict --output=/tmp/culture-quality-report.json
-      - name: Commit if changed
-        if: steps.owner.outputs.changed == 'true'
+      - name: Refresh Culture Flow links and missing queue
         run: |
-          cp "$RUNNER_TEMP/culture-owner-source.json" public-vite/data/culture-owner-source.json
-          git add -- 'public-vite/data/culture-*.json' 'scripts/data/culture-poster-cache.json'
+          if [ -f "$RUNNER_TEMP/culture-owner-feed.json" ]; then
+            export CULTURE_SYNC_SOURCE_FILE="$RUNNER_TEMP/culture-owner-feed.json"
+            export CULTURE_SYNC_INDEX_FILE="$RUNNER_TEMP/culture-page-index.json"
+          fi
+          node scripts/generate-culture-ledger.mjs
+          node scripts/missing-queue.mjs
+      - name: Commit if changed
+        run: |
+          if [ -f "$RUNNER_TEMP/culture-owner-source.json" ]; then
+            cp "$RUNNER_TEMP/culture-owner-source.json" public-vite/data/culture-owner-source.json
+          fi
+          git add -- 'public-vite/data/culture-*.json' 'scripts/data/culture-poster-cache.json' 'data/missing-queue.json'
           if git diff --cached --quiet; then
-            echo "No change in culture snapshots or source version."
+            echo "No change in culture snapshots, source version, or missing queue."
             exit 0
           fi
           git config user.name "github-actions[bot]"

@@ -34,3 +34,11 @@ The authoritative workflow files remain in this repository under `.github/workfl
 - Firestore documents were copied by export/import including all subcollections (56,387 documents). Media URLs stored inside documents were repointed to `letscalendar-app.firebasestorage.app`; new uploads already use the new bucket.
 - Storage rules call `firestore.get()`; the project needs `roles/firebaserules.firestoreServiceAgent` on `service-<number>@firebase-rules` and `service-<number>@gcp-sa-firebasestorage`, otherwise every media read is denied.
 - Roll back by restoring the previous client config/workflow project id and the old `FIREBASE_SERVICE_ACCOUNT` value; no data needs to be moved back because `metro-live-2918e` was left intact.
+
+## 2026-12-31 Culture Flow links and daily missing queue
+
+- Source: pyw31337/calendar, default branch main, .github/workflows/culture-sync-daily.yml.
+- Owner: GitHub Actions calendar/main. No new secrets; existing permissions contents: write.
+- Added schedule 0 17 * * * UTC (02:00 KST), which refreshes Culture Flow links and data/missing-queue.json before the lets hub collects at 03:00 KST. Existing schedules 04:43 and 18:43 KST and manual dispatch remain; they also refresh the links and queue after the existing projection sync and quality check.
+- Commits only changed files, including data/missing-queue.json. Existing deployment on completion of Culture Performances Daily Sync also publishes these changes.
+- Rollback: revert this change or remove the 02:00 KST schedule and the link/queue refresh step. See docs/culture-ledger.md.
