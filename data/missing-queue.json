@@ -2914,7 +2914,6 @@
         "perf_정글북_부산민주공원_공연장_20270117",
         "perf_정글북_빛고을시민문화관_20270321"
       ],
-      "candidates_count": 3,
       "ext": {
         "generated_by": "culture-ledger",
         "feed": "culture-performances.json",
@@ -2926,7 +2925,8 @@
             "venue": "부산민주공원 공연장 큰방",
             "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307782"
           }
-        ]
+        ],
+        "candidates_count": 3
       }
     },
     {
