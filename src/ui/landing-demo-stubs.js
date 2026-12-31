@@ -6,6 +6,12 @@
 // 있으면 덮어쓰지 않는다(실제 앱과 절대 함께 뜨지 않으므로 충돌은 없지만,
 // 방어적으로 기존 값이 있으면 그대로 둔다).
 
+// 순수 헬퍼 중 일부는 데모용으로 다시 쓰지 않고 이미 로드된 모듈의 실제 구현을 그대로
+// 쓴다(앱의 bindGatherUiDeps가 GATHER_UI_DEPS에 옮겨 두는 것과 같은 역할).
+import * as appDomainHelpers from '../core/app-domain-helpers.js';
+import * as koreanHolidays from '../core/app-calendar-holidays.js';
+import * as appPlaceMap from '../core/app-place-map.js';
+
 // --- 순수 판정 함수 (실제 구현의 데모용 근사 — 원본 규칙은 GATHER_APP_UTILS에 있음) ---
 export function demoGetActiveParticipants(calendar) {
   return (calendar?.participants || []).filter((p) => !p.deletedAt);
@@ -100,6 +106,17 @@ export function DemoLightboxStub() {
   return null;
 }
 
+// 'YYYY-MM-DD' -> 'YYMMDD' (앱의 날짜 해시태그 규칙 — app-firebase-data.js의 dateStrToHashtag와 동일).
+export function demoDateStrToHashtag(dateStr) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(String(dateStr || '')) ? String(dateStr).replace(/-/g, '').slice(2) : '';
+}
+
+// DateModal이 설명·메모·장소 메모를 그릴 때 쓰는 링크 뱃지 렌더러는 chat-render.js(앱-main 쪽)에
+// 있다. 데모 텍스트에는 URL이 없으므로 텍스트 그대로 돌려준다(React 자식으로 유효한 문자열).
+export function demoRenderTextWithUrlBadge(text) {
+  return text == null ? null : String(text);
+}
+
 // --- 설치 ---
 // categories: 데모 지출 카테고리 배열 (buildDemoData().expenseCategories).
 export function installDemoStubs(categories = []) {
@@ -141,4 +158,31 @@ export function installDemoStubs(categories = []) {
   // 라이트박스 스텁 (없으면 PhotoGallery 클릭 시 크래시 가능)
   const comps = (window.GATHER_UI_COMPONENTS = window.GATHER_UI_COMPONENTS || {});
   if (typeof comps.Lightbox !== 'function' && Object.isExtensible(comps)) comps.Lightbox = DemoLightboxStub;
+
+  // 아이콘·컴포넌트 브리지: ui-icons.js와 ui-* 모듈은 자기 컴포넌트를 GATHER_UI_COMPONENTS에
+  // 등록한다. 앱에서는 app-main의 bindGatherUiDeps()/syncIconsFromComponents()가 그 별칭들을
+  // GATHER_UI_DEPS로 복사하지만, 랜딩은 app-main 청크를 불러오지 않으므로(PR #971 속도 개선)
+  // 여기서 같은 복사를 해 둔다. PhotoGallery는 GalleryIcon을 __deps에서만 읽고, DateModal은
+  // AutoGrowTextarea·UrlCapsuleBadge 등을 __deps에서만 읽어서 없으면 React #130/TypeError로 죽는다.
+  Object.keys(comps).forEach((key) => {
+    if (typeof comps[key] === 'function') put(deps, key, comps[key]);
+  });
+  // 순수 유틸(GATHER_APP_UTILS)도 앱에서는 bindGatherUiDeps가 DEPS에 일부 옮겨 두지만,
+  // 랜딩-DateModal은 getPlaceCategories·normalizePlaceDateForSort·sanitizeText를 DEPS에서만
+  // 직접 읽는다(폴백 없음). GATHER_APP_UTILS는 app-domain-helpers 경유로 이미 로드돼 있다.
+  const appUtils = window.GATHER_APP_UTILS || {};
+  Object.keys(appUtils).forEach((key) => {
+    if (typeof appUtils[key] === 'function') put(deps, key, appUtils[key]);
+  });
+  // app-domain-helpers(ui-summary-gallery가 이미 불러오는 모듈)와 공휴일 계산·장소 카테고리
+  // 마커 모듈의 함수들도 앱에서는 bindGatherUiDeps가 DEPS에 옮겨 둔다. DateModal·PhotoGallery는
+  // autoGrowTextarea, getPhotoCommentCount, getHolidayNamesForDate, getPlaceCategoryMarkerContent
+  // 등을 __deps에서만 읽는다.
+  [appDomainHelpers, koreanHolidays, appPlaceMap].forEach((mod) => {
+    Object.keys(mod).forEach((key) => {
+      if (typeof mod[key] === 'function') put(deps, key, mod[key]);
+    });
+  });
+  put(deps, 'dateStrToHashtag', demoDateStrToHashtag);
+  put(deps, 'renderTextWithUrlBadge', demoRenderTextWithUrlBadge);
 }
