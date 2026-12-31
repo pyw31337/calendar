@@ -5,6 +5,7 @@
 //   node scripts/missing-queue.mjs           validate the committed file
 //   node scripts/missing-queue.mjs --write   migrate a legacy file (fails without writing on invalid data)
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const SCHEMA = 'lets.missing_queue.v1';
@@ -26,6 +27,28 @@ export const KIND_TO_OWNER = Object.freeze({
   meat_item: 'meat',
   hair_salon: 'hair'
 });
+
+export const STATUSES = Object.freeze(['open', 'resolved', 'ambiguous', 'rejected']);
+export const REASONS = Object.freeze(['not_found', 'ambiguous', 'stale', 'invalid']);
+
+// Standard record fields from the contract and ledger registry, plus the interim id/status rules.
+// Every other record field must live inside ext.
+export const ITEM_FIELDS = Object.freeze([
+  'id', 'name', 'entity_kind', 'owner', 'source_service', 'context_url', 'context_snippet',
+  'count', 'reason', 'first_seen', 'last_seen', 'status', 'candidates',
+  'raw_id', 'candidates_count', 'ext'
+]);
+
+// Same normalization as the lets hub (norm_name): Unicode NFKC, lowercase, trim,
+// and collapse every run of whitespace into one ASCII space.
+export function normalizeQueueName(name) {
+  return String(name ?? '').normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+}
+
+// First 12 lowercase hex characters of SHA-1 over UTF-8 "<service>|<kind>|<normalized name>".
+export function missingQueueId(service, kind, name) {
+  return createHash('sha1').update(service + '|' + kind + '|' + normalizeQueueName(name), 'utf8').digest('hex').slice(0, 12);
+}
 
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v);
 const isText = v => typeof v === 'string' && v.trim().length > 0;
@@ -64,6 +87,7 @@ export function validateMissingQueue(doc) {
     errors.push('items must be an array');
     return errors;
   }
+  const seenIds = new Set();
   doc.items.forEach((item, index) => {
     const at = 'items[' + index + ']';
     if (!isObject(item)) {
@@ -87,7 +111,37 @@ export function validateMissingQueue(doc) {
     if (Object.hasOwn(item, 'context_snippet') && typeof item.context_snippet !== 'string') {
       errors.push(at + '.context_snippet must be a string');
     }
-    if (Object.hasOwn(item, 'reason') && !isText(item.reason)) errors.push(at + '.reason must be a non-empty string');
+    if (!REASONS.includes(item.reason)) errors.push(at + '.reason must be one of ' + REASONS.join(', '));
+    if (!STATUSES.includes(item.status)) errors.push(at + '.status must be one of ' + STATUSES.join(', '));
+    if (isText(item.name) && typeof item.entity_kind === 'string') {
+      const expected = missingQueueId(SERVICE, item.entity_kind, item.name);
+      if (item.id !== expected) errors.push(at + '.id must be ' + expected);
+    }
+    if (seenIds.has(item.id)) errors.push(at + '.id is duplicated');
+    seenIds.add(item.id);
+    if (Object.hasOwn(item, 'candidates')) {
+      if (!Array.isArray(item.candidates) || !item.candidates.every(isText) || new Set(item.candidates).size !== item.candidates.length) {
+        errors.push(at + '.candidates must be an array of unique non-empty ids');
+      }
+    }
+    if (item.status === 'ambiguous' && item.reason !== 'ambiguous') {
+      errors.push(at + '.reason must be ambiguous when status is ambiguous');
+    }
+    if (item.reason === 'ambiguous' && !['ambiguous', 'resolved', 'rejected'].includes(item.status)) {
+      errors.push(at + '.status must be ambiguous when reason is ambiguous');
+    }
+    if (item.status === 'ambiguous' || item.reason === 'ambiguous') {
+      if (!Array.isArray(item.candidates) || item.candidates.length < 2) {
+        errors.push(at + '.candidates must contain at least two candidate ids');
+      }
+      if (Array.isArray(item.candidates) && Object.hasOwn(item, 'candidates_count') && item.candidates_count !== item.candidates.length) {
+        errors.push(at + '.candidates_count must equal the number of candidates');
+      }
+    }
+    if (Object.hasOwn(item, 'ext') && !isObject(item.ext)) errors.push(at + '.ext must be an object');
+    for (const key of Object.keys(item)) {
+      if (!ITEM_FIELDS.includes(key)) errors.push(at + '.' + key + ' must be placed inside ext');
+    }
     if (Object.hasOwn(item, 'candidates_count') && (!Number.isInteger(item.candidates_count) || item.candidates_count < 0)) {
       errors.push(at + '.candidates_count must be a non-negative integer');
     }
@@ -108,12 +162,37 @@ function assignAlias(item, field, alias, index) {
   delete item[alias];
 }
 
-// Never drops or merges entries. Unknown extra metadata is preserved.
+// Never drops or merges entries. Unknown extra item metadata is preserved inside ext.
+export function completeMissingQueueItem(entry, index = 0) {
+  if (!isObject(entry)) throw new Error('items[' + index + '] must be an object');
+  const item = {};
+  const extras = {};
+  if (Object.hasOwn(entry, 'ext') && !isObject(entry.ext)) throw new Error('items[' + index + '].ext must be an object');
+  for (const [key, value] of Object.entries(entry)) {
+    if (ITEM_FIELDS.includes(key)) item[key] = value;
+    else extras[key] = value;
+  }
+  if (Object.keys(extras).length) {
+    for (const key of Object.keys(extras)) {
+      if (item.ext && Object.hasOwn(item.ext, key)) throw new Error('items[' + index + '] has conflicting ext.' + key);
+    }
+    item.ext = { ...(item.ext || {}), ...extras };
+  }
+  if (item.reason === undefined) item.reason = item.status === 'ambiguous' ? 'ambiguous' : 'not_found';
+  if (item.status === undefined) item.status = item.reason === 'ambiguous' ? 'ambiguous' : 'open';
+  if (item.id === undefined && isText(item.name) && typeof item.entity_kind === 'string') {
+    item.id = missingQueueId(SERVICE, item.entity_kind, item.name);
+  }
+  const { id, ...rest } = item;
+  return { id, ...rest };
+}
+
 export function migrateMissingQueue(doc, now = new Date()) {
   if (!isObject(doc)) throw new Error('document must be an object');
   let result;
   if (doc.schema === SCHEMA) {
     result = structuredClone(doc);
+    if (Array.isArray(result.items)) result.items = result.items.map(completeMissingQueueItem);
   } else {
     if (doc.schema !== undefined) throw new Error('unsupported schema: ' + doc.schema);
     if (!Array.isArray(doc.queue)) throw new Error('legacy queue must be an array');
@@ -131,8 +210,7 @@ export function migrateMissingQueue(doc, now = new Date()) {
       }
       if (item.source_service === undefined) item.source_service = SERVICE;
       if (item.count === undefined) item.count = 1;
-      if (item.reason === undefined) item.reason = 'not_found';
-      return item;
+      return completeMissingQueueItem(item, index);
     });
     result = {
       schema: SCHEMA,
