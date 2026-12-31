@@ -158,8 +158,9 @@ export function buildCultureQueue({ items, resolver, previous, now = new Date() 
       last_seen: today,
       status: old?.status === 'rejected' ? 'rejected' : strongest.status,
       ...(first.id != null && first.id !== '' ? { raw_id: String(first.id) } : {}),
-      ...(strongest.reason === 'ambiguous' ? { candidates, candidates_count: candidates.length } : {}),
+      ...(strongest.reason === 'ambiguous' ? { candidates } : {}),
       ext: {
+        ...(strongest.reason === 'ambiguous' ? { candidates_count: candidates.length } : {}),
         generated_by: GENERATED_BY,
         feed: 'culture-performances.json',
         events: group.events.map(e => eventSummary(e.item))

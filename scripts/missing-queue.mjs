@@ -36,7 +36,7 @@ export const REASONS = Object.freeze(['not_found', 'ambiguous', 'stale', 'invali
 export const ITEM_FIELDS = Object.freeze([
   'id', 'name', 'entity_kind', 'owner', 'source_service', 'context_url', 'context_snippet',
   'count', 'reason', 'first_seen', 'last_seen', 'status', 'candidates',
-  'raw_id', 'candidates_count', 'ext'
+  'raw_id', 'ext'
 ]);
 
 // Same normalization as the lets hub (norm_name): Unicode NFKC, lowercase, trim,
@@ -134,16 +134,16 @@ export function validateMissingQueue(doc) {
       if (!Array.isArray(item.candidates) || item.candidates.length < 2) {
         errors.push(at + '.candidates must contain at least two candidate ids');
       }
-      if (Array.isArray(item.candidates) && Object.hasOwn(item, 'candidates_count') && item.candidates_count !== item.candidates.length) {
-        errors.push(at + '.candidates_count must equal the number of candidates');
+      if (Array.isArray(item.candidates) && isObject(item.ext) && Object.hasOwn(item.ext, 'candidates_count') && item.ext.candidates_count !== item.candidates.length) {
+        errors.push(at + '.ext.candidates_count must equal the number of candidates');
       }
     }
     if (Object.hasOwn(item, 'ext') && !isObject(item.ext)) errors.push(at + '.ext must be an object');
     for (const key of Object.keys(item)) {
       if (!ITEM_FIELDS.includes(key)) errors.push(at + '.' + key + ' must be placed inside ext');
     }
-    if (Object.hasOwn(item, 'candidates_count') && (!Number.isInteger(item.candidates_count) || item.candidates_count < 0)) {
-      errors.push(at + '.candidates_count must be a non-negative integer');
+    if (isObject(item.ext) && Object.hasOwn(item.ext, 'candidates_count') && (!Number.isInteger(item.ext.candidates_count) || item.ext.candidates_count < 0)) {
+      errors.push(at + '.ext.candidates_count must be a non-negative integer');
     }
   });
   return errors;
