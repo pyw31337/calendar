@@ -75,7 +75,7 @@ test('rejects invalid standard queues', () => {
     d => { d.items[0].first_seen = '2026-02-30'; },
     d => { d.items[0].last_seen = '2026-12-29'; },
     d => { delete d.items[0].last_seen; },
-    d => { d.items[0].candidates_count = -1; },
+    d => { d.items[0].ext = { candidates_count: -1 }; },
     d => { d.items[0] = 'name only'; },
     d => { delete d.items[0].id; },
     d => { d.items[0].id = '000000000000'; },
@@ -126,10 +126,23 @@ test('derives ids from normalized names and accepts all allowed states', () => {
     }
   }
   const d = standard();
-  Object.assign(d.items[0], { status: 'ambiguous', reason: 'ambiguous', candidates: ['a', 'b'], candidates_count: 2 });
+  Object.assign(d.items[0], { status: 'ambiguous', reason: 'ambiguous', candidates: ['a', 'b'], ext: { candidates_count: 2 } });
   assert.deepEqual(validateMissingQueue(d), []);
 
   const previous = { ...standard(), items: [{ ...sample(), note: 'from earlier version' }] };
   const migrated = migrateMissingQueue(previous, now);
   assert.deepEqual(migrated.items, [{ ...completeSample(), ext: { note: 'from earlier version' } }]);
+});
+
+test('candidate counts live inside ext and legacy top-level counts migrate', () => {
+  const legacy = standard();
+  Object.assign(legacy.items[0], { status: 'ambiguous', reason: 'ambiguous', candidates: ['a', 'b'], candidates_count: 2 });
+  assert.notEqual(validateMissingQueue(legacy).length, 0);
+  const migrated = migrateMissingQueue(legacy, now);
+  assert.equal(Object.hasOwn(migrated.items[0], 'candidates_count'), false);
+  assert.equal(migrated.items[0].ext.candidates_count, 2);
+  assert.deepEqual(validateMissingQueue(migrated), []);
+
+  const published = JSON.parse(fs.readFileSync(new URL('../data/missing-queue.json', import.meta.url), 'utf8'));
+  assert.deepEqual(validateMissingQueue(published), []);
 });
