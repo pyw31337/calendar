@@ -1,0 +1,3437 @@
+{
+  "schema": "lets.missing_queue.v1",
+  "service": "calendar",
+  "updated_at": "2026-12-31T10:51:09+09:00",
+  "rule": "정확 1건 상세, 동명 검색, 모호 평문; 미해결 이름은 이 큐에 쌓는다",
+  "items": [
+    {
+      "id": "0014f5d7bc01",
+      "name": "이상은 단독콘서트: 플레이리스트, 겨울",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "이상은 단독콘서트: 플레이리스트, 겨울 / 2026.12.30 (수) ~ 2026.12.31 (목) / 꿈의숲아트센터 퍼포먼스홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_이상은_단독콘서트_플레이리스트_겨울_꿈의숲아트센터_퍼포먼스홀_20261230",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_이상은_단독콘서트_플레이리스트_겨울_꿈의숲아트센터_퍼포먼스홀_20261230",
+            "start_date": "2026-12-30",
+            "end_date": "2026-12-31",
+            "venue": "꿈의숲아트센터 퍼포먼스홀",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF306721"
+          }
+        ]
+      }
+    },
+    {
+      "id": "001c95144095",
+      "name": "타임슬립 코믹연극 <영시기>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "타임슬립 코믹연극 <영시기> / 2025.08.01 (금) ~ 2026.12.31 (목) / 서울 | 성수",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_타임슬립_코믹연극_영시기_서울_성수_소극장_20250801",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_타임슬립_코믹연극_영시기_서울_성수_소극장_20250801",
+            "start_date": "2025-08-01",
+            "end_date": "2026-12-31",
+            "venue": "서울 | 성수",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=66814"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0026250760b6",
+      "name": "요네즈 켄시 내한공연",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "요네즈 켄시 내한공연 / 2027.01.14 (목) ~ 2027.01.17 (일) / 인스파이어 엔터테인먼트 리조트",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_요네즈_켄시_내한공연_인스파이어_엔터테인먼트_리조트_20270114",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_요네즈_켄시_내한공연_인스파이어_엔터테인먼트_리조트_20270114",
+            "start_date": "2027-01-14",
+            "end_date": "2027-01-17",
+            "venue": "인스파이어 엔터테인먼트 리조트",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF304185"
+          }
+        ]
+      }
+    },
+    {
+      "id": "03de1ea272c0",
+      "name": "그날, 꽃피는 청춘",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "그날, 꽃피는 청춘 / 2030.08.07 (수) / 대구문화예술회관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_그날_꽃피는_청춘_대구_대구문화예술회관_팔공홀_20300807",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_그날_꽃피는_청춘_대구_대구문화예술회관_팔공홀_20300807",
+            "start_date": "2030-08-07",
+            "end_date": "2030-08-07",
+            "venue": "대구문화예술회관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=45305"
+          }
+        ]
+      }
+    },
+    {
+      "id": "041471b360de",
+      "name": "파리의 이방인",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "파리의 이방인 / 2026.12.17 (목) ~ 2027.05.09 (일) / 국립현대미술관 덕수궁",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_파리의_이방인_서울_국립현대미술관_덕수궁관_20261217",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_파리의_이방인_서울_국립현대미술관_덕수궁관_20261217",
+            "start_date": "2026-12-17",
+            "end_date": "2027-05-09",
+            "venue": "국립현대미술관 덕수궁",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=64356"
+          }
+        ]
+      }
+    },
+    {
+      "id": "08e27e8fe2a5",
+      "name": "오~감각미술관",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "오~감각미술관 / 2026.04.30 (목) ~ 2027.02.21 (일) / 국립현대미술관 과천",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_오_감각미술관_경기_국립현대미술관_과천관_20260430",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_오_감각미술관_경기_국립현대미술관_과천관_20260430",
+            "start_date": "2026-04-30",
+            "end_date": "2027-02-21",
+            "venue": "국립현대미술관 과천",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=69033"
+          }
+        ]
+      }
+    },
+    {
+      "id": "09591ed0fa44",
+      "name": "카피추 뮤직 토크 콘서트 : 천지창조 - 충주",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "카피추 뮤직 토크 콘서트 : 천지창조 - 충주 / 2027.01.31 (일) / 호암예술관",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_카피추_뮤직_토크_콘서트_천지창조_충주_호암예술관_20270131",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_카피추_뮤직_토크_콘서트_천지창조_충주_호암예술관_20270131",
+            "start_date": "2027-01-31",
+            "end_date": "2027-01-31",
+            "venue": "호암예술관",
+            "source_url": "https://tickets.interpark.com/goods/26017950"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0a8ce09cf4c8",
+      "name": "로보카폴리: 브룸스타운의 에너지를 지켜라! [안동]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "로보카폴리: 브룸스타운의 에너지를 지켜라! [안동] / 2027.02.20 (토) / 안동시청 대동관 구. 안동시민회관",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_로보카폴리_브룸스타운의_에너지를_지켜라_안동_안동시청_대동관_구_안_5e79b950",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_로보카폴리_브룸스타운의_에너지를_지켜라_안동_안동시청_대동관_구_안_5e79b950",
+            "start_date": "2027-02-20",
+            "end_date": "2027-02-20",
+            "venue": "안동시청 대동관 구. 안동시민회관",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308378"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0b71c6d3d172",
+      "name": "《우리는 무수히 많은 제목과 이름 속에서 길을 잃고》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "《우리는 무수히 많은 제목과 이름 속에서 길을 잃고》 / 2026.12.10 (목) ~ 2027.01.11 (월) / 김희수아트센터",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_우리는_무수히_많은_제목과_이름_속에서_길을_잃고_김희수아트센터_20261210",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_우리는_무수히_많은_제목과_이름_속에서_길을_잃고_김희수아트센터_20261210",
+            "start_date": "2026-12-10",
+            "end_date": "2027-01-11",
+            "venue": "김희수아트센터",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79638"
+          }
+        ]
+      }
+    },
+    {
+      "id": "0faa49f5438b",
+      "name": "아트워크 (Art work) ＜혀의 메아리＞ - 2026년 창작산실 올해의신작 음악",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "아트워크 (Art work) ＜혀의 메아리＞ - 2026년 창작산실 올해의신작 음악 / 2027.01.15 (금) ~ 2027.01.16 (토) / 대학로예술극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_아트워크_Art_work_혀의_메아리_2026년_창작산실_올해의신작_음악_서울_대_1351e953",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_아트워크_Art_work_혀의_메아리_2026년_창작산실_올해의신작_음악_서울_대_1351e953",
+            "start_date": "2027-01-15",
+            "end_date": "2027-01-16",
+            "venue": "대학로예술극장",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79965"
+          }
+        ]
+      }
+    },
+    {
+      "id": "147bcb5880a2",
+      "name": "외규장각 의궤실 공개",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "외규장각 의궤실 공개 / 2024.11.15 (금) ~ 2027.12.31 (금) / 국립중앙박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_외규장각_의궤실_공개_서울_국립중앙박물관_20241115",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_외규장각_의궤실_공개_서울_국립중앙박물관_20241115",
+            "start_date": "2024-11-15",
+            "end_date": "2027-12-31",
+            "venue": "국립중앙박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=47504"
+          }
+        ]
+      }
+    },
+    {
+      "id": "16464e500070",
+      "name": "한불수교 140주년 기념 《내일의 뉴스》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "한불수교 140주년 기념 《내일의 뉴스》 / 2026.12.11 (금) ~ 2027.02.28 (일) / 양평군립미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_한불수교_140주년_기념_내일의_뉴스_양평군립미술관_20261211",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_한불수교_140주년_기념_내일의_뉴스_양평군립미술관_20261211",
+            "start_date": "2026-12-11",
+            "end_date": "2027-02-28",
+            "venue": "양평군립미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79724"
+          }
+        ]
+      }
+    },
+    {
+      "id": "16aa290c2077",
+      "name": "서도호",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "서도호 / 2026.08.28 (금) ~ 2027.02.09 (화) / 국립현대미술관 서울",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_서도호_서울_국립현대미술관_서울관_20260828",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_서도호_서울_국립현대미술관_서울관_20260828",
+            "start_date": "2026-08-28",
+            "end_date": "2027-02-09",
+            "venue": "국립현대미술관 서울",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=64725"
+          }
+        ]
+      }
+    },
+    {
+      "id": "16fc844c5fc9",
+      "name": "수상한 PT샵",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "수상한 PT샵 / 2027.01.22 (금) ~ 2027.01.24 (일) / 제주한라대학교 한라아트홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_수상한_PT샵_한라아트홀_소극장_20270122",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_수상한_PT샵_한라아트홀_소극장_20270122",
+            "start_date": "2027-01-22",
+            "end_date": "2027-01-24",
+            "venue": "제주한라대학교 한라아트홀",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309225"
+          }
+        ]
+      }
+    },
+    {
+      "id": "176ff8d6abd1",
+      "name": "대동여지도를 펼치다",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "대동여지도를 펼치다 / 2026.02.12 (목) ~ 2028.12.31 (일) / 국립중앙박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_대동여지도를_펼치다_서울_국립중앙박물관_20260212",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_대동여지도를_펼치다_서울_국립중앙박물관_20260212",
+            "start_date": "2026-02-12",
+            "end_date": "2028-12-31",
+            "venue": "국립중앙박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=65674"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1883855ef138",
+      "name": "소리나무숲합창단 창단연주회 첫 울림, 행복을 노래하는 숲",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "소리나무숲합창단 창단연주회 첫 울림, 행복을 노래하는 숲 / 2027.01.04 (월) / 롯데콘서트홀",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_소리나무숲합창단_창단연주회_첫_울림_행복을_노래하는_숲_서울_롯데콘_fa2b8dfc",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_소리나무숲합창단_창단연주회_첫_울림_행복을_노래하는_숲_서울_롯데콘_fa2b8dfc",
+            "start_date": "2027-01-04",
+            "end_date": "2027-01-04",
+            "venue": "롯데콘서트홀",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79329"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1a680ddba085",
+      "name": "앰비규어스댄스컴퍼니 - [세 개의 심장]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "앰비규어스댄스컴퍼니 - [세 개의 심장] / 2027.02.12 (금) ~ 2027.02.28 (일) / 한전아트센터",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_앰비규어스댄스컴퍼니_세_개의_심장_한전아트센터_20270212",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_앰비규어스댄스컴퍼니_세_개의_심장_한전아트센터_20270212",
+            "start_date": "2027-02-12",
+            "end_date": "2027-02-28",
+            "venue": "한전아트센터",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78192"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1a9548eb9b47",
+      "name": "시민참여형 갤러리 이음 - 고광준 초청전 〈생명의 숨결, 자연의 노래〉",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "시민참여형 갤러리 이음 - 고광준 초청전 〈생명의 숨결, 자연의 노래〉 / 2026.12.23 (수) ~ 2027.01.10 (일) / 경기 | 구리아트홀 갤러리",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_시민참여형_갤러리_이음_고광준_초청전_생명의_숨결_자연의_노래_경기_e79b4f17",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_시민참여형_갤러리_이음_고광준_초청전_생명의_숨결_자연의_노래_경기_e79b4f17",
+            "start_date": "2026-12-23",
+            "end_date": "2027-01-10",
+            "venue": "경기 | 구리아트홀 갤러리",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80448"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1c58efa674e6",
+      "name": "개방 수장고 개편",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "개방 수장고 개편 / 2020.12.03 (목) ~ 2026.12.31 (목) / 국립현대미술관 청주관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_개방_수장고_개편_국립현대미술관_청주관_20201203",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_개방_수장고_개편_국립현대미술관_청주관_20201203",
+            "start_date": "2020-12-03",
+            "end_date": "2026-12-31",
+            "venue": "국립현대미술관 청주관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=37540"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1d2a24b0e5f1",
+      "name": "국립공주박물관 특별전 '한국의 영산, 계룡산(가제)'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립공주박물관 특별전 '한국의 영산, 계룡산(가제)' / 2026.09.22 (화) ~ 2027.03.01 (월) / 충남 | 국립공주박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립공주박물관_특별전_한국의_영산_계룡산_가제_충남_국립공주박물관_20260922",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립공주박물관_특별전_한국의_영산_계룡산_가제_충남_국립공주박물관_20260922",
+            "start_date": "2026-09-22",
+            "end_date": "2027-03-01",
+            "venue": "충남 | 국립공주박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=67684"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1edb029bf0e1",
+      "name": "허각 전국투어 콘서트, 공연각: 사이 [서울 (앵콜) ]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "허각 전국투어 콘서트, 공연각: 사이 [서울 (앵콜) ] / 2027.02.13 (토) ~ 2027.02.14 (일) / 블루스퀘어 우리WON뱅킹홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_허각_전국투어_콘서트_공연각_사이_서울_앵콜_블루스퀘어_우리WON뱅킹홀_3b4c12d5",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_허각_전국투어_콘서트_공연각_사이_서울_앵콜_블루스퀘어_우리WON뱅킹홀_3b4c12d5",
+            "start_date": "2027-02-13",
+            "end_date": "2027-02-14",
+            "venue": "블루스퀘어 우리WON뱅킹홀",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309607"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1fb29a948685",
+      "name": "강원도, 불교도의 이상향",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "강원도, 불교도의 이상향 / 2025.09.16 (화) ~ 2027.12.31 (금) / 국립춘천박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_강원도_불교도의_이상향_강원_국립춘천박물관_20250916",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_강원도_불교도의_이상향_강원_국립춘천박물관_20250916",
+            "start_date": "2025-09-16",
+            "end_date": "2027-12-31",
+            "venue": "국립춘천박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=48994"
+          }
+        ]
+      }
+    },
+    {
+      "id": "219a0dac979f",
+      "name": "한·중 수교 35주년 기념 특별전 《수묵, 전통을 넘어 동시대로》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "한·중 수교 35주년 기념 특별전 《수묵, 전통을 넘어 동시대로》 / 2026.12.02 (수) ~ 2027.02.28 (일) / 광주 | 광주시립미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_한_중_수교_35주년_기념_특별전_수묵_전통을_넘어_동시대로_광주_광주시_c1e94e15",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_한_중_수교_35주년_기념_특별전_수묵_전통을_넘어_동시대로_광주_광주시_c1e94e15",
+            "start_date": "2026-12-02",
+            "end_date": "2027-02-28",
+            "venue": "광주 | 광주시립미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79319"
+          }
+        ]
+      }
+    },
+    {
+      "id": "25489d9cf296",
+      "name": "현대도예-오디세이",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "현대도예-오디세이 / 2023.11.24 (금) ~ 2027.01.10 (일) / 이천 경기도자미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_현대도예_오디세이_경기도자미술관_20231124",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_현대도예_오디세이_경기도자미술관_20231124",
+            "start_date": "2023-11-24",
+            "end_date": "2027-01-10",
+            "venue": "이천 경기도자미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=41699"
+          }
+        ]
+      }
+    },
+    {
+      "id": "260aa27e599f",
+      "name": "2025년 짜장면박물관 특별기획전 '두 개의 시선, 하나의 거리'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2025년 짜장면박물관 특별기획전 '두 개의 시선, 하나의 거리' / 2025.09.26 (금) ~ 2030.05.01 (수) / 짜장면박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2025년_짜장면박물관_특별기획전_두_개의_시선_하나의_거리_인천_짜장면박물관_20250926",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2025년_짜장면박물관_특별기획전_두_개의_시선_하나의_거리_인천_짜장면박물관_20250926",
+            "start_date": "2025-09-26",
+            "end_date": "2030-05-01",
+            "venue": "짜장면박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=59126"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26c57cbff8b9",
+      "name": "2026 드영미술관 소장품전 《시선의 수집》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026 드영미술관 소장품전 《시선의 수집》 / 2026.12.05 (토) ~ 2027.03.23 (화) / 드영미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026_드영미술관_소장품전_시선의_수집_드영미술관_20261205",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026_드영미술관_소장품전_시선의_수집_드영미술관_20261205",
+            "start_date": "2026-12-05",
+            "end_date": "2027-03-23",
+            "venue": "드영미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79649"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2ccb3e112381",
+      "name": "Mountains as Mountains, Waters as Waters",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "Mountains as Mountains, Waters as Waters / 2026.11.25 (수) ~ 2026.12.31 (목) / 갤러리 팔조 대구",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_Mountains_as_Mountains_Waters_as_Waters_갤러리_팔조_20261125",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_Mountains_as_Mountains_Waters_as_Waters_갤러리_팔조_20261125",
+            "start_date": "2026-11-25",
+            "end_date": "2026-12-31",
+            "venue": "갤러리 팔조 대구",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78907"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2d0c414ba15d",
+      "name": "지역예술도약지원 통합전시《2026 ARKO LEAP》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "지역예술도약지원 통합전시《2026 ARKO LEAP》 / 2026.11.05 (목) ~ 2027.02.14 (일) / 아르코미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_지역예술도약지원_통합전시_2026_ARKO_LEAP_서울_아르코미술관_20261105",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_지역예술도약지원_통합전시_2026_ARKO_LEAP_서울_아르코미술관_20261105",
+            "start_date": "2026-11-05",
+            "end_date": "2027-02-14",
+            "venue": "아르코미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80047"
+          }
+        ]
+      }
+    },
+    {
+      "id": "315dfdf973b3",
+      "name": "MMCA 해외 명작 : 수련과 샹들리에",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "MMCA 해외 명작 : 수련과 샹들리에 / 2025.10.02 (목) ~ 2027.01.03 (일) / 국립현대미술관 과천",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_MMCA_해외_명작_수련과_샹들리에_경기_국립현대미술관_과천관_20251002",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_MMCA_해외_명작_수련과_샹들리에_경기_국립현대미술관_과천관_20251002",
+            "start_date": "2025-10-02",
+            "end_date": "2027-01-03",
+            "venue": "국립현대미술관 과천",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=58981"
+          }
+        ]
+      }
+    },
+    {
+      "id": "31636cebef58",
+      "name": "길 위의 노마드: 중앙아시아 이동과 교류의 유산",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "길 위의 노마드: 중앙아시아 이동과 교류의 유산 / 2025.11.25 (화) ~ 2027.11.24 (수) / 국립아시아문화전당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_길_위의_노마드_중앙아시아_이동과_교류의_유산_광주_국립아시아문화전당_20251125",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_길_위의_노마드_중앙아시아_이동과_교류의_유산_광주_국립아시아문화전당_20251125",
+            "start_date": "2025-11-25",
+            "end_date": "2027-11-24",
+            "venue": "국립아시아문화전당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=62209"
+          }
+        ]
+      }
+    },
+    {
+      "id": "32b52113b8ec",
+      "name": "2026 소장품전《블랑 블랙 파노라마》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026 소장품전《블랑 블랙 파노라마》 / 2026.02.12 (목) ~ 2027.03.01 (월) / 수원시립미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026_소장품전_블랑_블랙_파노라마_경기_수원시립미술관_20260212",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026_소장품전_블랑_블랙_파노라마_경기_수원시립미술관_20260212",
+            "start_date": "2026-02-12",
+            "end_date": "2027-03-01",
+            "venue": "수원시립미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=65447"
+          }
+        ]
+      }
+    },
+    {
+      "id": "32fbb046d3e9",
+      "name": "서울시립과학관 특별기획전 '겉은 바삭하게, 속은 과학으로'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "서울시립과학관 특별기획전 '겉은 바삭하게, 속은 과학으로' / 2026.11.27 (금) ~ 2027.05.30 (일) / 서울시립과학관 1~4교육실",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_서울시립과학관_특별기획전_겉은_바삭하게_속은_과학으로_서울_서울시_57aae60a",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_서울시립과학관_특별기획전_겉은_바삭하게_속은_과학으로_서울_서울시_57aae60a",
+            "start_date": "2026-11-27",
+            "end_date": "2027-05-30",
+            "venue": "서울시립과학관 1~4교육실",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78820"
+          }
+        ]
+      }
+    },
+    {
+      "id": "35920ed9c8ef",
+      "name": "2026-27 허각 전국투어 콘서트 〈공연각:사이〉 앵콜",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026-27 허각 전국투어 콘서트 〈공연각:사이〉 앵콜 / 2027.02.13 (토) ~ 2027.02.14 (일) / 블루스퀘어 우리WON뱅킹홀",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026_27_허각_전국투어_콘서트_공연각_사이_앵콜_블루스퀘어_우리WON뱅킹홀_20270213",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026_27_허각_전국투어_콘서트_공연각_사이_앵콜_블루스퀘어_우리WON뱅킹홀_20270213",
+            "start_date": "2027-02-13",
+            "end_date": "2027-02-14",
+            "venue": "블루스퀘어 우리WON뱅킹홀",
+            "source_url": "https://tickets.interpark.com/goods/26018002"
+          }
+        ]
+      }
+    },
+    {
+      "id": "391abd312eed",
+      "name": "국립심포니오케스트라 제269회 정기연주회 <로맨틱 스피릿 Ⅰ>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립심포니오케스트라 제269회 정기연주회 <로맨틱 스피릿 Ⅰ> / 2027.02.19 (금) / 예술의전당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립심포니오케스트라_제269회_정기연주회_로맨틱_스피릿_예술의전당_d1f0f4b5",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립심포니오케스트라_제269회_정기연주회_로맨틱_스피릿_예술의전당_d1f0f4b5",
+            "start_date": "2027-02-19",
+            "end_date": "2027-02-19",
+            "venue": "예술의전당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79728"
+          }
+        ]
+      }
+    },
+    {
+      "id": "39e4e75ef01f",
+      "name": "GOOD MORNING MR. PAIK & JUNG - 정기용 컬렉션: 백남준, 존 케이지, 요제프 보이스가 그린 우정의 지도",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "GOOD MORNING MR. PAIK & JUNG - 정기용 컬렉션: 백남준, 존 케이지, 요제프 보이스가 그린 우정의 지도 / 2026.04.04 (토) ~ 2027.02.28 (일) / 전남 | 전남도립미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_GOOD_MORNING_MR_PAIK_JUNG_정기용_컬렉션_백남준_존_케이지_요제프_보이스가_그린_우정의_지도_전남_전남도립미술관_20260404",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_GOOD_MORNING_MR_PAIK_JUNG_정기용_컬렉션_백남준_존_케이지_요제프_보이스가_그린_우정의_지도_전남_전남도립미술관_20260404",
+            "start_date": "2026-04-04",
+            "end_date": "2027-02-28",
+            "venue": "전남 | 전남도립미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=67952"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3b86ecc93f1d",
+      "name": "공포연극 조각",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "공포연극 조각 / 2022.07.01 (금) ~ 2027.01.31 (일) / 댕로홀",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_공포연극_조각_댕로홀_20220701",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_공포연극_조각_댕로홀_20220701",
+            "start_date": "2022-07-01",
+            "end_date": "2027-01-31",
+            "venue": "댕로홀",
+            "source_url": "https://tickets.interpark.com/goods/22007314"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3c567f538ed0",
+      "name": "그림 속으로 들어온 자연",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "그림 속으로 들어온 자연 / 2026.12.23 (수) ~ 2027.03.28 (일) / 경기 | 하남역사박물관",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_그림_속으로_들어온_자연_경기_하남역사박물관_20261223",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_그림_속으로_들어온_자연_경기_하남역사박물관_20261223",
+            "start_date": "2026-12-23",
+            "end_date": "2027-03-28",
+            "venue": "경기 | 하남역사박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80450"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3c61ad71a42b",
+      "name": "2026년 하반기 기획전시 《도시의 경계, 중랑천》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026년 하반기 기획전시 《도시의 경계, 중랑천》 / 2026.11.17 (화) ~ 2027.03.28 (일) / 청계천박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026년_하반기_기획전시_도시의_경계_중랑천_서울_청계천박물관_20261117",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026년_하반기_기획전시_도시의_경계_중랑천_서울_청계천박물관_20261117",
+            "start_date": "2026-11-17",
+            "end_date": "2027-03-28",
+            "venue": "청계천박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80048"
+          }
+        ]
+      }
+    },
+    {
+      "id": "3e06064ca8af",
+      "name": "포폄단자",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "포폄단자 / 2026.11.25 (수) ~ 2027.01.26 (화) / 대전시립박물관 우리놀이터",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_포폄단자_대전시립박물관_20261125",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_포폄단자_대전시립박물관_20261125",
+            "start_date": "2026-11-25",
+            "end_date": "2027-01-26",
+            "venue": "대전시립박물관 우리놀이터",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78953"
+          }
+        ]
+      }
+    },
+    {
+      "id": "40bf9de7135b",
+      "name": "2026 K-뮤지엄 지역 순회 전시 및 투어 지원사업 <우주, 보이지 않는 것을 구성하는 방식 II>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026 K-뮤지엄 지역 순회 전시 및 투어 지원사업 <우주, 보이지 않는 것을 구성하는 방식 II> / 2026.11.25 (수) ~ 2026.12.31 (목) / 국립중앙과학관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026_K_뮤지엄_지역_순회_전시_및_투어_지원사업_우주_보이지_않는_것을_e325defa",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026_K_뮤지엄_지역_순회_전시_및_투어_지원사업_우주_보이지_않는_것을_e325defa",
+            "start_date": "2026-11-25",
+            "end_date": "2026-12-31",
+            "venue": "국립중앙과학관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79108"
+          }
+        ]
+      }
+    },
+    {
+      "id": "436039bb4926",
+      "name": "78LIVE, 지수연",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "78LIVE, 지수연 / 2027.01.14 (목) / 엠피엠지 LOUNGE M.",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_78LIVE_지수연_엠피엠지_LOUNGE_M_20270114",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_78LIVE_지수연_엠피엠지_LOUNGE_M_20270114",
+            "start_date": "2027-01-14",
+            "end_date": "2027-01-14",
+            "venue": "엠피엠지 LOUNGE M.",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309306"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4d9ff8c677c4",
+      "name": "그리스가 로마에게, 로마가 그리스에게",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "그리스가 로마에게, 로마가 그리스에게 / 2023.06.15 (목) ~ 2027.05.30 (일) / 국립중앙박물관",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_그리스가_로마에게_로마가_그리스에게_서울_국립중앙박물관_20230615",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_그리스가_로마에게_로마가_그리스에게_서울_국립중앙박물관_20230615",
+            "start_date": "2023-06-15",
+            "end_date": "2027-05-30",
+            "venue": "국립중앙박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=38122"
+          }
+        ]
+      }
+    },
+    {
+      "id": "516014d03392",
+      "name": "뮤지컬 〈소맥거핀 : 찰칵! 세계여행〉 - 서울어린이대공원",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "뮤지컬 〈소맥거핀 : 찰칵! 세계여행〉 - 서울어린이대공원 / 2026.12.12 (토) ~ 2027.03.01 (월) / 서울어린이대공원 아트센터",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_뮤지컬_소맥거핀_찰칵_세계여행_서울어린이대공원_서울어린이대공원_97c7158e",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_뮤지컬_소맥거핀_찰칵_세계여행_서울어린이대공원_서울어린이대공원_97c7158e",
+            "start_date": "2026-12-12",
+            "end_date": "2027-03-01",
+            "venue": "서울어린이대공원 아트센터",
+            "source_url": "https://tickets.interpark.com/goods/26013954"
+          }
+        ]
+      }
+    },
+    {
+      "id": "562f919b90d6",
+      "name": "사단법인 더뮤즈오페라단 ＜창작오페라 초련소신가＞ - 2026년 창작산실 올해의신작 창작오페라",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "사단법인 더뮤즈오페라단 ＜창작오페라 초련소신가＞ - 2026년 창작산실 올해의신작 창작오페라 / 2027.01.29 (금) ~ 2027.01.31 (일) / 아르코예술극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_사단법인_더뮤즈오페라단_창작오페라_초련소신가_2026년_창작산실_올해_8369b427",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_사단법인_더뮤즈오페라단_창작오페라_초련소신가_2026년_창작산실_올해_8369b427",
+            "start_date": "2027-01-29",
+            "end_date": "2027-01-31",
+            "venue": "아르코예술극장",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79968"
+          }
+        ]
+      }
+    },
+    {
+      "id": "595a7e02fe2e",
+      "name": "국립심포니오케스트라 2027 시즌 오프닝 콘서트",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립심포니오케스트라 2027 시즌 오프닝 콘서트 / 2027.01.20 (수) / 예술의전당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립심포니오케스트라_2027_시즌_오프닝_콘서트_예술의전당_콘서트홀_20270120",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립심포니오케스트라_2027_시즌_오프닝_콘서트_예술의전당_콘서트홀_20270120",
+            "start_date": "2027-01-20",
+            "end_date": "2027-01-20",
+            "venue": "예술의전당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79727"
+          }
+        ]
+      }
+    },
+    {
+      "id": "59998345bc01",
+      "name": "일상의 클래식 ＜MU 舞＞ - 2026년 창작산실 올해의신작 음악",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "일상의 클래식 ＜MU 舞＞ - 2026년 창작산실 올해의신작 음악 / 2027.01.22 (금) ~ 2027.01.24 (일) / 아르코예술극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_일상의_클래식_MU_2026년_창작산실_올해의신작_음악_서울_아르코예술극장_c84c3ad4",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_일상의_클래식_MU_2026년_창작산실_올해의신작_음악_서울_아르코예술극장_c84c3ad4",
+            "start_date": "2027-01-22",
+            "end_date": "2027-01-24",
+            "venue": "아르코예술극장",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79966"
+          }
+        ]
+      }
+    },
+    {
+      "id": "59d658591a1f",
+      "name": "2027 MIYEON FAN-CON [this is MY scene]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2027 MIYEON FAN-CON [this is MY scene] / 2027.01.30 (토) / YES24 LIVE HALL",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2027_MIYEON_FAN_CON_this_is_MY_scene_YES24_LIVE_HALL_20270130",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2027_MIYEON_FAN_CON_this_is_MY_scene_YES24_LIVE_HALL_20270130",
+            "start_date": "2027-01-30",
+            "end_date": "2027-01-30",
+            "venue": "YES24 LIVE HALL",
+            "source_url": "https://ticket.yes24.com/Perf/61661"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5b4ebf4efd4b",
+      "name": "2027 김장훈 전국투어 콘서트 : 원맨쇼 '김장훈, 다시 날다' - 진주",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2027 김장훈 전국투어 콘서트 : 원맨쇼 '김장훈, 다시 날다' - 진주 / 2027.03.21 (일) / 경남문화예술회관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2027_김장훈_전국투어_콘서트_원맨쇼_김장훈_다시_날다_진주_경남문화예_5b3212f4",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2027_김장훈_전국투어_콘서트_원맨쇼_김장훈_다시_날다_진주_경남문화예_5b3212f4",
+            "start_date": "2027-03-21",
+            "end_date": "2027-03-21",
+            "venue": "경남문화예술회관",
+            "source_url": "https://tickets.interpark.com/goods/26017924"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5dec7d66855d",
+      "name": "NEW! The경주; 경주연대기",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "NEW! The경주; 경주연대기 / 2025.12.02 (화) ~ 2026.12.31 (목) / 경주예술의전당 알천미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "museum_NEW_The경주_경주연대기",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "museum_NEW_The경주_경주연대기",
+            "start_date": "2025-12-02",
+            "end_date": "2026-12-31",
+            "venue": "경주예술의전당 알천미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=62578"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5e79d3be560d",
+      "name": "《적응의 역학》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "《적응의 역학》 / 2026.12.09 (수) ~ 2027.04.11 (일) / 서울시립 남서울미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_적응의_역학_서울시립미술관_남서울미술관_20261209",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_적응의_역학_서울시립미술관_남서울미술관_20261209",
+            "start_date": "2026-12-09",
+            "end_date": "2027-04-11",
+            "venue": "서울시립 남서울미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79656"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5eb1555e77f3",
+      "name": "두암 김용두 기증 30년 기념 특별전 '나의 인생 박물관'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "두암 김용두 기증 30년 기념 특별전 '나의 인생 박물관' / 2026.09.22 (화) ~ 2027.02.28 (일) / 경남 | 국립진주박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_두암_김용두_기증_30년_기념_특별전_나의_인생_박물관_경남_국립진주박물관_20260922",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_두암_김용두_기증_30년_기념_특별전_나의_인생_박물관_경남_국립진주박물관_20260922",
+            "start_date": "2026-09-22",
+            "end_date": "2027-02-28",
+            "venue": "경남 | 국립진주박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=68830"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5f6e96702759",
+      "name": "한지루트: ROOT to ROUTE",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "한지루트: ROOT to ROUTE / 2026.11.24 (화) ~ 2027.03.21 (일) / 국립농업박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_한지루트_ROOT_to_ROUTE_국립농업박물관_20261124",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_한지루트_ROOT_to_ROUTE_국립농업박물관_20261124",
+            "start_date": "2026-11-24",
+            "end_date": "2027-03-21",
+            "venue": "국립농업박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78951"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5ff1a5f7b158",
+      "name": "수자 라인하르트: More Familiar and Much Stranger",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "수자 라인하르트: More Familiar and Much Stranger / 2026.12.04 (금) ~ 2027.01.16 (토) / 갤러리JJ",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_수자_라인하르트_More_Familiar_and_Much_Stranger_갤러리JJ_20261204",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_수자_라인하르트_More_Familiar_and_Much_Stranger_갤러리JJ_20261204",
+            "start_date": "2026-12-04",
+            "end_date": "2027-01-16",
+            "venue": "갤러리JJ",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78411"
+          }
+        ]
+      }
+    },
+    {
+      "id": "602b142a1a89",
+      "name": "연극 <런투패밀리>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "연극 <런투패밀리> / 2026.01.07 (수) ~ 2026.12.31 (목) / 서울 | 나인진홀 2관 B1층",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_연극_런투패밀리_서울_나인진홀_2관_B1층_20260107",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_연극_런투패밀리_서울_나인진홀_2관_B1층_20260107",
+            "start_date": "2026-01-07",
+            "end_date": "2026-12-31",
+            "venue": "서울 | 나인진홀 2관 B1층",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=63039"
+          }
+        ]
+      }
+    },
+    {
+      "id": "60bbcccaedcc",
+      "name": "국립광주박물관 도자문화관 개관",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립광주박물관 도자문화관 개관 / 2025.12.18 (목) ~ 2035.12.31 (월) / 광주 | 국립광주박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립광주박물관_도자문화관_개관_광주_국립광주박물관_20251218",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립광주박물관_도자문화관_개관_광주_국립광주박물관_20251218",
+            "start_date": "2025-12-18",
+            "end_date": "2035-12-31",
+            "venue": "광주 | 국립광주박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=63422"
+          }
+        ]
+      }
+    },
+    {
+      "id": "61c90a0db35e",
+      "name": "이한나 개인전 《Layer: 두 개의 층위》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "이한나 개인전 《Layer: 두 개의 층위》 / 2026.12.17 (목) ~ 2027.01.02 (토) / KT&G 상상마당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_이한나_개인전_Layer_두_개의_층위_KT_G_상상마당_20261217",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_이한나_개인전_Layer_두_개의_층위_KT_G_상상마당_20261217",
+            "start_date": "2026-12-17",
+            "end_date": "2027-01-02",
+            "venue": "KT&G 상상마당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79883"
+          }
+        ]
+      }
+    },
+    {
+      "id": "64cefa3c1627",
+      "name": "홍련 Red Lotus [전남 광주]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "홍련 Red Lotus [전남 광주] / 2027.01.08 (금) ~ 2027.01.09 (토) / 국립아시아문화전당",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_홍련_Red_Lotus_전남_광주_국립아시아문화전당_20270108",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_홍련_Red_Lotus_전남_광주_국립아시아문화전당_20270108",
+            "start_date": "2027-01-08",
+            "end_date": "2027-01-09",
+            "venue": "국립아시아문화전당",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309190"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6616951522e2",
+      "name": "국립춘천박물관 브랜드2 '강원의 불교미술, 깨달음을 찾는 길'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립춘천박물관 브랜드2 '강원의 불교미술, 깨달음을 찾는 길' / 2025.11.25 (화) ~ 2026.12.31 (목) / 국립춘천박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립춘천박물관_브랜드2_강원의_불교미술_깨달음을_찾는_길_강원_국립춘천박물관_20251125",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립춘천박물관_브랜드2_강원의_불교미술_깨달음을_찾는_길_강원_국립춘천박물관_20251125",
+            "start_date": "2025-11-25",
+            "end_date": "2026-12-31",
+            "venue": "국립춘천박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=62216"
+          }
+        ]
+      }
+    },
+    {
+      "id": "73bbed6eccc9",
+      "name": "늦은 봄날",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "늦은 봄날 / 2026.07.17 (금) ~ 2027.01.03 (일) / 엠스테이지 , 블랙박스 1357",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_늦은_봄날_엠스테이지_구_인사아트홀_블랙박스_1357_20260717",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_늦은_봄날_엠스테이지_구_인사아트홀_블랙박스_1357_20260717",
+            "start_date": "2026-07-17",
+            "end_date": "2027-01-03",
+            "venue": "엠스테이지 , 블랙박스 1357",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF295172"
+          }
+        ]
+      }
+    },
+    {
+      "id": "74eb8785899d",
+      "name": "쉿!",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "쉿! / 2027.01.20 (수) ~ 2027.04.04 (일) / 남극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_쉿_남극장_20270120",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_쉿_남극장_20270120",
+            "start_date": "2027-01-20",
+            "end_date": "2027-04-04",
+            "venue": "남극장",
+            "source_url": "https://tickets.interpark.com/goods/26017967"
+          }
+        ]
+      }
+    },
+    {
+      "id": "77b55db35597",
+      "name": "듀오 윈 제 1회 정기연주회 ‘우리의 심연’",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "듀오 윈 제 1회 정기연주회 ‘우리의 심연’ / 2027.01.13 (수) / 예술의전당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_듀오_윈_제_1회_정기연주회_우리의_심연_예술의전당_인춘아트홀_20270113",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_듀오_윈_제_1회_정기연주회_우리의_심연_예술의전당_인춘아트홀_20270113",
+            "start_date": "2027-01-13",
+            "end_date": "2027-01-13",
+            "venue": "예술의전당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79112"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7abe066b282a",
+      "name": "최예인 피아노 독주회",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "최예인 피아노 독주회 / 2027.01.06 (수) / 금호아트홀 연세",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_최예인_피아노_독주회_서울_금호아트홀_연세_20270106",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_최예인_피아노_독주회_서울_금호아트홀_연세_20270106",
+            "start_date": "2027-01-06",
+            "end_date": "2027-01-06",
+            "venue": "금호아트홀 연세",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78734"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7b104d5f39c8",
+      "name": "내게 주는 선물: Blue to White",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "내게 주는 선물: Blue to White / 2026.12.02 (수) ~ 2027.02.23 (화) / 소울아트스페이스",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_내게_주는_선물_Blue_to_White_소울아트스페이스_20261202",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_내게_주는_선물_Blue_to_White_소울아트스페이스_20261202",
+            "start_date": "2026-12-02",
+            "end_date": "2027-02-23",
+            "venue": "소울아트스페이스",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78922"
+          }
+        ]
+      }
+    },
+    {
+      "id": "7e0e8dab95fb",
+      "name": "돼지책 [구리]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "돼지책 [구리] / 2027.01.23 (토) ~ 2027.01.24 (일) / 구리아트홀 유채꽃소극장",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_돼지책_구리_구리아트홀_유채꽃소극장_20270123",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_돼지책_구리_구리아트홀_유채꽃소극장_20270123",
+            "start_date": "2027-01-23",
+            "end_date": "2027-01-24",
+            "venue": "구리아트홀 유채꽃소극장",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307347"
+          }
+        ]
+      }
+    },
+    {
+      "id": "805c2a3548cc",
+      "name": "《눈을 감으면》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "《눈을 감으면》 / 2026.12.18 (금) ~ 2027.04.04 (일) / 서울시립사진미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_눈을_감으면_서울_서울시립_사진미술관_20261218",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_눈을_감으면_서울_서울시립_사진미술관_20261218",
+            "start_date": "2026-12-18",
+            "end_date": "2027-04-04",
+            "venue": "서울시립사진미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80054"
+          }
+        ]
+      }
+    },
+    {
+      "id": "879b23c4821c",
+      "name": "2027 김종서 크리스마스 콘서트 - 대전",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2027 김종서 크리스마스 콘서트 - 대전 / 2027.03.06 (토) / 관저문예회관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2027_김종서_크리스마스_콘서트_대전_관저문예회관_20270306",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2027_김종서_크리스마스_콘서트_대전_관저문예회관_20270306",
+            "start_date": "2027-03-06",
+            "end_date": "2027-03-06",
+            "venue": "관저문예회관",
+            "source_url": "https://tickets.interpark.com/goods/26017889"
+          }
+        ]
+      }
+    },
+    {
+      "id": "88032385d24c",
+      "name": "읽기의 기술: 종이에서 픽셀로",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "읽기의 기술: 종이에서 픽셀로 / 2026.11.20 (금) ~ 2027.04.04 (일) / 국립현대미술관 서울",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_읽기의_기술_종이에서_픽셀로_서울_국립현대미술관_서울관_20261120",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_읽기의_기술_종이에서_픽셀로_서울_국립현대미술관_서울관_20261120",
+            "start_date": "2026-11-20",
+            "end_date": "2027-04-04",
+            "venue": "국립현대미술관 서울",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=64450"
+          }
+        ]
+      }
+    },
+    {
+      "id": "89cb05284f6c",
+      "name": "국립춘천박물관 '강원의 삶과 이상향'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립춘천박물관 '강원의 삶과 이상향' / 2025.12.17 (수) ~ 2028.12.31 (일) / 국립춘천박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립춘천박물관_강원의_삶과_이상향_강원_국립춘천박물관_20251217",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립춘천박물관_강원의_삶과_이상향_강원_국립춘천박물관_20251217",
+            "start_date": "2025-12-17",
+            "end_date": "2028-12-31",
+            "venue": "국립춘천박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=63333"
+          }
+        ]
+      }
+    },
+    {
+      "id": "89f3d08a7211",
+      "name": "브루클린 박물관 소장 고대 이집트 특별전 〈미라, 봉인된 신비〉",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "브루클린 박물관 소장 고대 이집트 특별전 〈미라, 봉인된 신비〉 / 2026.12.11 (금) ~ 2027.04.11 (일) / 예술의전당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_브루클린_박물관_소장_고대_이집트_특별전_미라_봉인된_신비_예술의전_72a1ee5d",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_브루클린_박물관_소장_고대_이집트_특별전_미라_봉인된_신비_예술의전_72a1ee5d",
+            "start_date": "2026-12-11",
+            "end_date": "2027-04-11",
+            "venue": "예술의전당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79662"
+          }
+        ]
+      }
+    },
+    {
+      "id": "90024e3bbd9a",
+      "name": "2027 김경호 전국투어 콘서트 : 발라드를 위한 時 - 성남",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2027 김경호 전국투어 콘서트 : 발라드를 위한 時 - 성남 / 2027.03.13 (토) / 성남아트리움",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2027_김경호_전국투어_콘서트_발라드를_위한_성남_성남아트리움_대극장_20270313",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2027_김경호_전국투어_콘서트_발라드를_위한_성남_성남아트리움_대극장_20270313",
+            "start_date": "2027-03-13",
+            "end_date": "2027-03-13",
+            "venue": "성남아트리움",
+            "source_url": "https://tickets.interpark.com/goods/26018048"
+          }
+        ]
+      }
+    },
+    {
+      "id": "913df725260f",
+      "name": "라킷키 개인전 《점을 놓는 방법》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "라킷키 개인전 《점을 놓는 방법》 / 2026.12.17 (목) ~ 2027.01.02 (토) / KT&G 상상마당",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_라킷키_개인전_점을_놓는_방법_KT_G_상상마당_20261217",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_라킷키_개인전_점을_놓는_방법_KT_G_상상마당_20261217",
+            "start_date": "2026-12-17",
+            "end_date": "2027-01-02",
+            "venue": "KT&G 상상마당",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79884"
+          }
+        ]
+      }
+    },
+    {
+      "id": "916d174e7839",
+      "name": "케이팝 뮤지컬 〈조선 마법사관 진준〉",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "케이팝 뮤지컬 〈조선 마법사관 진준〉 / 2026.11.07 (토) ~ 2026.12.31 (목) / 국립중앙박물관 집결지 확인 필수",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_케이팝_뮤지컬_조선_마법사관_진준_국립중앙박물관_극장_용_20261107",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_케이팝_뮤지컬_조선_마법사관_진준_국립중앙박물관_극장_용_20261107",
+            "start_date": "2026-11-07",
+            "end_date": "2026-12-31",
+            "venue": "국립중앙박물관 집결지 확인 필수",
+            "source_url": "https://tickets.interpark.com/goods/26013281"
+          }
+        ]
+      }
+    },
+    {
+      "id": "91caf1126a35",
+      "name": "어린이박물관 새단장 <알기 덜기 잇기 문화유산 속 마음>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "어린이박물관 새단장 <알기 덜기 잇기 문화유산 속 마음> / 2024.11.19 (화) ~ 2027.12.31 (금) / 서울 | 국립중앙박물관 어린이박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_어린이박물관_새단장_알기_덜기_잇기_문화유산_속_마음_서울_국립중앙박물관_어린이박물관_20241119",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_어린이박물관_새단장_알기_덜기_잇기_문화유산_속_마음_서울_국립중앙박물관_어린이박물관_20241119",
+            "start_date": "2024-11-19",
+            "end_date": "2027-12-31",
+            "venue": "서울 | 국립중앙박물관 어린이박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=47781"
+          }
+        ]
+      }
+    },
+    {
+      "id": "91eed867f557",
+      "name": "호두까기인형 [시흥]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "호두까기인형 [시흥] / 2027.01.17 (일) / 시흥ABC행복학습센터 ABC홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_호두까기인형_시흥_시흥ABC행복학습센터_ABC홀_20270117",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_호두까기인형_시흥_시흥ABC행복학습센터_ABC홀_20270117",
+            "start_date": "2027-01-17",
+            "end_date": "2027-01-17",
+            "venue": "시흥ABC행복학습센터 ABC홀",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF308485"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9435d215f9a7",
+      "name": "홍영철의 유산, 부산영화를 담다",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "홍영철의 유산, 부산영화를 담다 / 2018.10.05 (금) ~ 2030.12.31 (화) / 부산영화체험박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_홍영철의_유산_부산영화를_담다_부산_부산영화체험박물관_20181005",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_홍영철의_유산_부산영화를_담다_부산_부산영화체험박물관_20181005",
+            "start_date": "2018-10-05",
+            "end_date": "2030-12-31",
+            "venue": "부산영화체험박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=41510"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9825f9292f3d",
+      "name": "북구청갤러리 기획초대전 '최순임개인전_환상여행도'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "북구청갤러리 기획초대전 '최순임개인전_환상여행도' / 2026.12.07 (월) ~ 2026.12.31 (목) / 광주 | 광주시 문화시설관리 광주 북구청 내",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_북구청갤러리_기획초대전_최순임개인전_환상여행도_광주_광주시_문화_76395cdf",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_북구청갤러리_기획초대전_최순임개인전_환상여행도_광주_광주시_문화_76395cdf",
+            "start_date": "2026-12-07",
+            "end_date": "2026-12-31",
+            "venue": "광주 | 광주시 문화시설관리 광주 북구청 내",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80413"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9a5016b378d7",
+      "name": "MMCA 과천 상설전《한국근현대미술 II》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "MMCA 과천 상설전《한국근현대미술 II》 / 2025.06.26 (목) ~ 2027.06.27 (일) / 국립현대미술관 과천",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_MMCA_과천_상설전_한국근현대미술_II_경기_국립현대미술관_과천관_20250626",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_MMCA_과천_상설전_한국근현대미술_II_경기_국립현대미술관_과천관_20250626",
+            "start_date": "2025-06-26",
+            "end_date": "2027-06-27",
+            "venue": "국립현대미술관 과천",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=54718"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9bae310298c8",
+      "name": "연극 〈델타 보이즈〉",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "연극 〈델타 보이즈〉 / 2027.02.27 (토) ~ 2027.02.28 (일) / 진해아트홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_연극_델타_보이즈_진해아트홀_20270227",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_연극_델타_보이즈_진해아트홀_20270227",
+            "start_date": "2027-02-27",
+            "end_date": "2027-02-28",
+            "venue": "진해아트홀",
+            "source_url": "https://ticket.yes24.com/Perf/61675"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a188d17d5d04",
+      "name": "삼익 자일러 아티스트 시리즈 II. 교수와 제자 - 음악의 계보를 잇다 (2026.11~2027.02)",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "삼익 자일러 아티스트 시리즈 II. 교수와 제자 - 음악의 계보를 잇다 (2026.11~2027.02) / 2026.11.25 (수) ~ 2027.02.26 (금) / 삼익문화재단",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_삼익_자일러_아티스트_시리즈_II_교수와_제자_음악의_계보를_잇다_2026_11_9c13f639",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_삼익_자일러_아티스트_시리즈_II_교수와_제자_음악의_계보를_잇다_2026_11_9c13f639",
+            "start_date": "2026-11-25",
+            "end_date": "2027-02-26",
+            "venue": "삼익문화재단",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78674"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a23140cbbb38",
+      "name": "10/10: 미술관 10년의 선택",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "10/10: 미술관 10년의 선택 / 2026.02.10 (화) ~ 2026.12.31 (목) / 제주도립김창열미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_10_10_미술관_10년의_선택_제주_제주도립김창열미술관_20260210",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_10_10_미술관_10년의_선택_제주_제주도립김창열미술관_20260210",
+            "start_date": "2026-02-10",
+            "end_date": "2026-12-31",
+            "venue": "제주도립김창열미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=65446"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a57e8443b17d",
+      "name": "패트릭 블랑: 수직정원",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "패트릭 블랑: 수직정원 / 2018.06.16 (토) ~ 2028.12.31 (일) / 부산현대미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_패트릭_블랑_수직정원_부산_부산현대미술관_20180616",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_패트릭_블랑_수직정원_부산_부산현대미술관_20180616",
+            "start_date": "2018-06-16",
+            "end_date": "2028-12-31",
+            "venue": "부산현대미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=50842"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a65f19e67660",
+      "name": "LODIENTA IN JAPAN : Rising 〈YOUNITE〉 ~CONNECTING FLIGHT~",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "LODIENTA IN JAPAN : Rising 〈YOUNITE〉 ~CONNECTING FLIGHT~ / 2027.02.21 (일) / 森のホ-ル21 모리노홀21",
+      "count": 2,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_LODIENTA_IN_JAPAN_Rising_YOUNITE_CONNECTING_FLIGHT_21_모리노홀21_20270221",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_LODIENTA_IN_JAPAN_Rising_YOUNITE_CONNECTING_FLIGHT_21_모리노홀21_20270221",
+            "start_date": "2027-02-21",
+            "end_date": "2027-02-21",
+            "venue": "森のホ-ル21 모리노홀21",
+            "source_url": "https://tickets.interpark.com/goods/26017926"
+          },
+          {
+            "id": "perf_LODIENTA_IN_JAPAN_Rising_YOUNITE_CONNECTING_FLIGHT_21_모리노홀21_도쿄_지바현_20270221",
+            "start_date": "2027-02-21",
+            "end_date": "2027-02-21",
+            "venue": "森のホール21(모리노홀21) - 도쿄 지바현",
+            "source_url": "https://tickets.interpark.com/goods/26017926"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ab38507e5fea",
+      "name": "국립춘천박물관 상설전시 '깨달음을 찾는 길'",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립춘천박물관 상설전시 '깨달음을 찾는 길' / 2025.11.18 (화) ~ 2026.12.31 (목) / 국립춘천박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립춘천박물관_상설전시_35_39_깨달음을_찾는_길_35_39_강원_국립춘천박물관_20251118",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립춘천박물관_상설전시_35_39_깨달음을_찾는_길_35_39_강원_국립춘천박물관_20251118",
+            "start_date": "2025-11-18",
+            "end_date": "2026-12-31",
+            "venue": "국립춘천박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=59312"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ac8f8555e632",
+      "name": "난타(NANTA) - 명동공연",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "난타(NANTA) - 명동공연 / 2022.07.08 (금) ~ 2026.12.31 (목) / 명동난타극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_난타_NANTA_명동공연_명동난타극장_20220708",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_난타_NANTA_명동공연_명동난타극장_20220708",
+            "start_date": "2022-07-08",
+            "end_date": "2026-12-31",
+            "venue": "명동난타극장",
+            "source_url": "https://tickets.interpark.com/goods/22006637"
+          }
+        ]
+      }
+    },
+    {
+      "id": "af9c9c797149",
+      "name": "이승환 콘서트: 눈물의 역사",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "이승환 콘서트: 눈물의 역사 / 2027.02.27 (토) ~ 2027.03.01 (월) / 블루스퀘어 우리WON뱅킹홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_이승환_콘서트_눈물의_역사_블루스퀘어_우리WON뱅킹홀_구_SOL트래블홀_20270227",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_이승환_콘서트_눈물의_역사_블루스퀘어_우리WON뱅킹홀_구_SOL트래블홀_20270227",
+            "start_date": "2027-02-27",
+            "end_date": "2027-03-01",
+            "venue": "블루스퀘어 우리WON뱅킹홀",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309733"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b1039d8cbd06",
+      "name": "국립중앙박물관 기증관 재개관",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국립중앙박물관 기증관 재개관 / 2024.01.12 (금) ~ 2026.12.31 (목) / 국립중앙박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국립중앙박물관_기증관_재개관_서울_국립중앙박물관_20240112",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국립중앙박물관_기증관_재개관_서울_국립중앙박물관_20240112",
+            "start_date": "2024-01-12",
+            "end_date": "2026-12-31",
+            "venue": "국립중앙박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=41746"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2e56b2c6c39",
+      "name": "페인터즈 - 광화문전용관",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "페인터즈 - 광화문전용관 / 2022.11.01 (화) ~ 2026.12.31 (목) / 광화문광장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_페인터즈_광화문전용관_광화문_전용관_경향아트힐_20221101",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_페인터즈_광화문전용관_광화문_전용관_경향아트힐_20221101",
+            "start_date": "2022-11-01",
+            "end_date": "2026-12-31",
+            "venue": "광화문광장",
+            "source_url": "https://tickets.interpark.com/goods/22014959"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b31794d98ccc",
+      "name": "《The Origin》석고 원형, 최초의 형태",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "《The Origin》석고 원형, 최초의 형태 / 2026.02.24 (화) ~ 2027.08.29 (일) / 창원시립문신미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_The_Origin_석고_원형_최초의_형태_경남_창원시립마산문신미술관_20260224",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_The_Origin_석고_원형_최초의_형태_경남_창원시립마산문신미술관_20260224",
+            "start_date": "2026-02-24",
+            "end_date": "2027-08-29",
+            "venue": "창원시립문신미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=65879"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b3a4ad6f3f42",
+      "name": "2027 국립오페라단 신년음악회",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2027 국립오페라단 신년음악회 / 2027.01.03 (일) / 국립극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2027_국립오페라단_신년음악회_서울_국립극장_해오름극장_20270103",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2027_국립오페라단_신년음악회_서울_국립극장_해오름극장_20270103",
+            "start_date": "2027-01-03",
+            "end_date": "2027-01-03",
+            "venue": "국립극장",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79964"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b58570f747d3",
+      "name": "특별수장고: 국립현대미술관 드로잉·일본 현대 판화 소장품",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "특별수장고: 국립현대미술관 드로잉·일본 현대 판화 소장품 / 2025.07.22 (화) ~ 2026.12.31 (목) / 국립현대미술관 청주관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_특별수장고_국립현대미술관_드로잉_일본_현대_판화_소장품_국립현대미술관_청주관_20250722",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_특별수장고_국립현대미술관_드로잉_일본_현대_판화_소장품_국립현대미술관_청주관_20250722",
+            "start_date": "2025-07-22",
+            "end_date": "2026-12-31",
+            "venue": "국립현대미술관 청주관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=56126"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b6cf3eab8e7b",
+      "name": "송수련컬렉션 기증기획전 《관조-추상》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "송수련컬렉션 기증기획전 《관조-추상》 / 2026.12.17 (목) ~ 2027.03.21 (일) / 서울시립미술관 서소문본관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_송수련컬렉션_기증기획전_관조_추상_서울_서울시립미술관_20261217",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_송수련컬렉션_기증기획전_관조_추상_서울_서울시립미술관_20261217",
+            "start_date": "2026-12-17",
+            "end_date": "2027-03-21",
+            "venue": "서울시립미술관 서소문본관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80051"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b8b0e1155808",
+      "name": "막걸리, 거친 일상의 벗",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "막걸리, 거친 일상의 벗 / 2020.12.24 (목) ~ 2030.12.31 (화) / 국립민속박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_막걸리_거친_일상의_벗_서울_국립민속박물관_20201224",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_막걸리_거친_일상의_벗_서울_국립민속박물관_20201224",
+            "start_date": "2020-12-24",
+            "end_date": "2030-12-31",
+            "venue": "국립민속박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=37472"
+          }
+        ]
+      }
+    },
+    {
+      "id": "b9570fac32e5",
+      "name": "OPCI",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "OPCI / ~ 2026.12.31 (목) / 타임스퀘어 B1 GATE 11 밖",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_OPCI_타임스퀘어_B1_GATE_11_밖_~",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_OPCI_타임스퀘어_B1_GATE_11_밖_~",
+            "start_date": "2026-12-31",
+            "end_date": "2026-12-31",
+            "venue": "타임스퀘어 B1 GATE 11 밖",
+            "source_url": "https://timeticket.co.kr/product/6225"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bc230ef9882f",
+      "name": "아기상어 쿵짝쿵짝 뮤지컬 in 영등포",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "아기상어 쿵짝쿵짝 뮤지컬 in 영등포 / 2026.12.02 (수) ~ 2027.03.28 (일) / CGV 영등포타임스퀘어",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_아기상어_쿵짝쿵짝_뮤지컬_in_영등포_서울_타임스퀘어_20261202",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_아기상어_쿵짝쿵짝_뮤지컬_in_영등포_서울_타임스퀘어_20261202",
+            "start_date": "2026-12-02",
+            "end_date": "2027-03-28",
+            "venue": "CGV 영등포타임스퀘어",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79206"
+          }
+        ]
+      }
+    },
+    {
+      "id": "be100809db9a",
+      "name": "2025년 박물관 미술관 주간 「뮤지엄×만나다」 - 큰이빨부리고래 전신 골격",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2025년 박물관 미술관 주간 「뮤지엄×만나다」 - 큰이빨부리고래 전신 골격 / 2025.03.01 (토) ~ 2026.12.31 (목) / 부산 | 부산해양자연사박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2025년_박물관_미술관_주간_뮤지엄_만나다_큰이빨부리고래_전신_골격_부산_부산해양자연사박물관_20250301",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2025년_박물관_미술관_주간_뮤지엄_만나다_큰이빨부리고래_전신_골격_부산_부산해양자연사박물관_20250301",
+            "start_date": "2025-03-01",
+            "end_date": "2026-12-31",
+            "venue": "부산 | 부산해양자연사박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=57481"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bef805f0293a",
+      "name": "즐거운 생활 ＜살아가기에 알맞은 서식지＞ - 2026년 창작산실 올해의신작 연극",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "즐거운 생활 ＜살아가기에 알맞은 서식지＞ - 2026년 창작산실 올해의신작 연극 / 2027.01.23 (토) ~ 2027.01.31 (일) / 대학로예술극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_즐거운_생활_살아가기에_알맞은_서식지_2026년_창작산실_올해의신작_연_0f3ff1ce",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_즐거운_생활_살아가기에_알맞은_서식지_2026년_창작산실_올해의신작_연_0f3ff1ce",
+            "start_date": "2027-01-23",
+            "end_date": "2027-01-31",
+            "venue": "대학로예술극장",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79967"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c219ca8a595c",
+      "name": "양진산 피아노 독주회 [안산]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "양진산 피아노 독주회 [안산] / 2027.01.14 (목) / 안산문화예술의전당 달맞이극장",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_양진산_피아노_독주회_안산_안산문화예술의전당_달맞이극장_20270114",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_양진산_피아노_독주회_안산_안산문화예술의전당_달맞이극장_20270114",
+            "start_date": "2027-01-14",
+            "end_date": "2027-01-14",
+            "venue": "안산문화예술의전당 달맞이극장",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309066"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c348f6b8d233",
+      "name": "대구 근대 회화의 흐름",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "대구 근대 회화의 흐름 / 2025.01.14 (화) ~ 2028.02.29 (화) / 대구미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_대구_근대_회화의_흐름_대구_대구미술관_20250114",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_대구_근대_회화의_흐름_대구_대구미술관_20250114",
+            "start_date": "2025-01-14",
+            "end_date": "2028-02-29",
+            "venue": "대구미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=47557"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c42635ba87b1",
+      "name": "강원의 통일신라",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "강원의 통일신라 / 2026.11.24 (화) ~ 2028.12.31 (일) / 국립춘천박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_강원의_통일신라_강원_국립춘천박물관_20261124",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_강원의_통일신라_강원_국립춘천박물관_20261124",
+            "start_date": "2026-11-24",
+            "end_date": "2028-12-31",
+            "venue": "국립춘천박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=65041"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c7322bae5b9e",
+      "name": "어느 건축가의 흔적",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "어느 건축가의 흔적 / 2023.09.05 (화) ~ 2030.12.31 (화) / 경기 | 김중업건축박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_어느_건축가의_흔적_경기_김중업건축박물관_20230905",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_어느_건축가의_흔적_경기_김중업건축박물관_20230905",
+            "start_date": "2023-09-05",
+            "end_date": "2030-12-31",
+            "venue": "경기 | 김중업건축박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=39182"
+          }
+        ]
+      }
+    },
+    {
+      "id": "c88bc9fc058c",
+      "name": "백설공주 [안동]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "백설공주 [안동] / 2027.01.16 (토) / 안동시청 대동관 구. 안동시민회관",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_백설공주_안동_안동시청_대동관_구_안동시민회관_20270116",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_백설공주_안동_안동시청_대동관_구_안동시민회관_20270116",
+            "start_date": "2027-01-16",
+            "end_date": "2027-01-16",
+            "venue": "안동시청 대동관 구. 안동시민회관",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307632"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cdc8637c9d07",
+      "name": "월출미술인회 기획전 <영암-생태적 공존>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "월출미술인회 기획전 <영암-생태적 공존> / 2026.11.26 (목) ~ 2027.02.14 (일) / 광주 | 영암군립 하정웅미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_월출미술인회_기획전_영암_생태적_공존_광주_영암군립_하정웅미술관_20261126",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_월출미술인회_기획전_영암_생태적_공존_광주_영암군립_하정웅미술관_20261126",
+            "start_date": "2026-11-26",
+            "end_date": "2027-02-14",
+            "venue": "광주 | 영암군립 하정웅미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79005"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cf882d9dcc5a",
+      "name": "《청자골 색을 머금다》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "《청자골 색을 머금다》 / 2026.12.01 (화) ~ 2026.12.31 (목) / 광주 | 한국민화뮤지엄",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_청자골_색을_머금다_광주_한국민화뮤지엄_20261201",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_청자골_색을_머금다_광주_한국민화뮤지엄_20261201",
+            "start_date": "2026-12-01",
+            "end_date": "2026-12-31",
+            "venue": "광주 | 한국민화뮤지엄",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79316"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d09cae78b1e0",
+      "name": "정글북",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "정글북 / 2027.01.17 (일) / 부산민주공원 공연장 큰방",
+      "count": 1,
+      "reason": "ambiguous",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "ambiguous",
+      "raw_id": "perf_정글북_부산민주공원_공연장_큰방_중극장_20270117",
+      "candidates": [
+        "perf_정글북_남동소래아트홀_20270109",
+        "perf_정글북_부산민주공원_공연장_20270117",
+        "perf_정글북_빛고을시민문화관_20270321"
+      ],
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_정글북_부산민주공원_공연장_큰방_중극장_20270117",
+            "start_date": "2027-01-17",
+            "end_date": "2027-01-17",
+            "venue": "부산민주공원 공연장 큰방",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF307782"
+          }
+        ],
+        "candidates_count": 3
+      }
+    },
+    {
+      "id": "d36375705ea0",
+      "name": "증평의 보물찾기",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "증평의 보물찾기 / 2021.02.16 (화) ~ 2030.12.31 (화) / 충북 | 증평민속체험박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_증평의_보물찾기_충북_증평민속체험박물관_20210216",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_증평의_보물찾기_충북_증평민속체험박물관_20210216",
+            "start_date": "2021-02-16",
+            "end_date": "2030-12-31",
+            "venue": "충북 | 증평민속체험박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=46995"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d3aa7de2416f",
+      "name": "SeMA 공용공간 프로젝트 《영원히 교차하는 춤》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "SeMA 공용공간 프로젝트 《영원히 교차하는 춤》 / 2025.08.13 (수) ~ 2026.12.31 (목) / 서울 | 서울시립미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_SeMA_공용공간_프로젝트_영원히_교차하는_춤_서울_서울시립미술관_20250813",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_SeMA_공용공간_프로젝트_영원히_교차하는_춤_서울_서울시립미술관_20250813",
+            "start_date": "2025-08-13",
+            "end_date": "2026-12-31",
+            "venue": "서울 | 서울시립미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=57077"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d88c882dba53",
+      "name": "2027 진성 단독 토크콘서트 ＂진성쑈＂-안성",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2027 진성 단독 토크콘서트 ＂진성쑈＂-안성 / 2027.02.13 (토) / 안성맞춤홀 대공연장",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2027_진성_단독_토크콘서트_진성쑈_안성_안성맞춤홀_대공연장_20270213",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2027_진성_단독_토크콘서트_진성쑈_안성_안성맞춤홀_대공연장_20270213",
+            "start_date": "2027-02-13",
+            "end_date": "2027-02-13",
+            "venue": "안성맞춤홀 대공연장",
+            "source_url": "https://tickets.interpark.com/goods/26017948"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d8d4eb4ffe83",
+      "name": "실감콘텐츠 체험전 <조선의 하늘과 땅>",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "실감콘텐츠 체험전 <조선의 하늘과 땅> / 2023.09.12 (화) ~ 2028.12.31 (일) / 경기 | 실학박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "museum_실감콘텐츠_체험전_조선의_하늘과_땅",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "museum_실감콘텐츠_체험전_조선의_하늘과_땅",
+            "start_date": "2023-09-12",
+            "end_date": "2028-12-31",
+            "venue": "경기 | 실학박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=41601"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d9d37dc6ff90",
+      "name": "국제교류전 《사운드는 언제나 살아있다》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "국제교류전 《사운드는 언제나 살아있다》 / 2026.12.10 (목) ~ 2027.03.21 (일) / 서울시립 북서울미술관",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_국제교류전_사운드는_언제나_살아있다_서울_서울시립_북서울미술관_20261210",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_국제교류전_사운드는_언제나_살아있다_서울_서울시립_북서울미술관_20261210",
+            "start_date": "2026-12-10",
+            "end_date": "2027-03-21",
+            "venue": "서울시립 북서울미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79658"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dcf57bc0a819",
+      "name": "[2026년] 하리보 해피월드 인 제주",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "[2026년] 하리보 해피월드 인 제주 / 2026.01.01 (목) ~ 2026.12.31 (목) / 하리보 해피월드 인 제주",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "etc_2026년_하리보_해피월드_인_제주",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "etc_2026년_하리보_해피월드_인_제주",
+            "start_date": "2026-01-01",
+            "end_date": "2026-12-31",
+            "venue": "하리보 해피월드 인 제주",
+            "source_url": "https://tickets.interpark.com/goods/25018526"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e0ae60a5bd2c",
+      "name": "연극 <투셰> : 극단 소년 10주년 기념 공연",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "연극 <투셰> : 극단 소년 10주년 기념 공연 / 2026.11.28 (토) ~ 2027.01.24 (일) / 대학로 자유극장 자유문화발전소",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_연극_투셰_극단_소년_10주년_기념_공연_대학로_자유극장_자유문화발전소_20261128",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_연극_투셰_극단_소년_10주년_기념_공연_대학로_자유극장_자유문화발전소_20261128",
+            "start_date": "2026-11-28",
+            "end_date": "2027-01-24",
+            "venue": "대학로 자유극장 자유문화발전소",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78927"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e0d27aef7281",
+      "name": "귀환: 독도 강치",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "귀환: 독도 강치 / 2026.11.10 (화) ~ 2027.08.29 (일) / 국립해양생물자원관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_귀환_독도_강치_국립해양생물자원관_씨큐리움_20261110",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_귀환_독도_강치_국립해양생물자원관_씨큐리움_20261110",
+            "start_date": "2026-11-10",
+            "end_date": "2027-08-29",
+            "venue": "국립해양생물자원관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78183"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e0d66765c396",
+      "name": "공예협력전시 《안동별궁, 시간의 겹》",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "공예협력전시 《안동별궁, 시간의 겹》 / 2026.04.28 (화) ~ 2027.08.29 (일) / 서울공예박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_공예협력전시_안동별궁_시간의_겹_서울_서울공예박물관_20260428",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_공예협력전시_안동별궁_시간의_겹_서울_서울공예박물관_20260428",
+            "start_date": "2026-04-28",
+            "end_date": "2027-08-29",
+            "venue": "서울공예박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=69045"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e528ba73405f",
+      "name": "가장 긴, 시작 The Longest Beginning",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "가장 긴, 시작 The Longest Beginning / 2026.11.20 (금) ~ 2027.01.29 (금) / DDP 동대문디자인플라자",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_가장_긴_시작_The_Longest_Beginning_DDP_동대문디자인플라자_20261120",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_가장_긴_시작_The_Longest_Beginning_DDP_동대문디자인플라자_20261120",
+            "start_date": "2026-11-20",
+            "end_date": "2027-01-29",
+            "venue": "DDP 동대문디자인플라자",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=78191"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e77cac467357",
+      "name": "2026 부산현대미술관 플랫폼_공생 직조",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026 부산현대미술관 플랫폼_공생 직조 / 2026.12.11 (금) ~ 2027.03.07 (일) / 부산현대미술관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026_부산현대미술관_플랫폼_공생_직조_부산현대미술관_20261211",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026_부산현대미술관_플랫폼_공생_직조_부산현대미술관_20261211",
+            "start_date": "2026-12-11",
+            "end_date": "2027-03-07",
+            "venue": "부산현대미술관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79660"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f23077248ab5",
+      "name": "진연",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "진연 / 2025.06.13 (금) ~ 2026.12.31 (목) / 지지대악",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_진연_지지대악_20250613",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_진연_지지대악_20250613",
+            "start_date": "2025-06-13",
+            "end_date": "2026-12-31",
+            "venue": "지지대악",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF266985"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f76af5187ee8",
+      "name": "〈가갸거겨고!〉 - 부산",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "〈가갸거겨고!〉 - 부산 / 2026.10.05 (월) ~ 2027.02.14 (일) / KT&G 상상마당 부산 갤러리 5F",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_가갸거겨고_부산_KT_G_상상마당_부산_갤러리_5F_20261005",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_가갸거겨고_부산_KT_G_상상마당_부산_갤러리_5F_20261005",
+            "start_date": "2026-10-05",
+            "end_date": "2027-02-14",
+            "venue": "KT&G 상상마당 부산 갤러리 5F",
+            "source_url": "https://tickets.interpark.com/goods/26013213"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f7eee22d6783",
+      "name": "신데렐라 [시흥]",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "신데렐라 [시흥] / 2027.01.30 (토) / 시흥ABC행복학습센터 ABC홀",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_신데렐라_시흥_시흥ABC행복학습센터_ABC홀_20270130",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_신데렐라_시흥_시흥ABC행복학습센터_ABC홀_20270130",
+            "start_date": "2027-01-30",
+            "end_date": "2027-01-30",
+            "venue": "시흥ABC행복학습센터 ABC홀",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309077"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f7f6b62feacd",
+      "name": "피노키오",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "피노키오 / 2027.03.28 (일) / 민주공원 큰방",
+      "count": 1,
+      "reason": "stale",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_피노키오_부산민주공원_공연장_큰방_중극장_20270328",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_피노키오_부산민주공원_공연장_큰방_중극장_20270328",
+            "start_date": "2027-03-28",
+            "end_date": "2027-03-28",
+            "venue": "민주공원 큰방",
+            "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309393"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f902c4e6ac04",
+      "name": "사대부본색 정원용",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "사대부본색 정원용 / 2026.12.18 (금) ~ 2027.03.28 (일) / 서울역사박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_사대부본색_정원용_서울_서울역사박물관_20261218",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_사대부본색_정원용_서울_서울역사박물관_20261218",
+            "start_date": "2026-12-18",
+            "end_date": "2027-03-28",
+            "venue": "서울역사박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80053"
+          }
+        ]
+      }
+    },
+    {
+      "id": "fe88709eca91",
+      "name": "한국중고제판소리진흥원 ＜웅어의 여행＞ - 2026년 창작산실 올해의신작 전통예술",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "한국중고제판소리진흥원 ＜웅어의 여행＞ - 2026년 창작산실 올해의신작 전통예술 / 2027.02.19 (금) ~ 2027.02.21 (일) / 대학로예술극장",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_한국중고제판소리진흥원_웅어의_여행_2026년_창작산실_올해의신작_전통_619d0003",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_한국중고제판소리진흥원_웅어의_여행_2026년_창작산실_올해의신작_전통_619d0003",
+            "start_date": "2027-02-19",
+            "end_date": "2027-02-21",
+            "venue": "대학로예술극장",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79969"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ffb6a7f13b39",
+      "name": "2026년 서울우리소리박물관 기획전 ‘다시, 아리랑’",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "2026년 서울우리소리박물관 기획전 ‘다시, 아리랑’ / 2026.06.18 (목) ~ 2027.05.30 (일) / 서울우리소리박물관",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2026-12-31",
+      "last_seen": "2026-12-31",
+      "status": "open",
+      "raw_id": "perf_2026년_서울우리소리박물관_기획전_다시_아리랑_서울_서울우리소리박물_1bd89662",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_2026년_서울우리소리박물관_기획전_다시_아리랑_서울_서울우리소리박물_1bd89662",
+            "start_date": "2026-06-18",
+            "end_date": "2027-05-30",
+            "venue": "서울우리소리박물관",
+            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=80046"
+          }
+        ]
+      }
+    }
+  ]
+}
