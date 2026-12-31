@@ -1,6 +1,6 @@
 // 평문 링크화: 정확 1건 상세, 동명 검색, 모호 평문(SDK 규칙)
 (function(){
- var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230';
+ var SDK='https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261230';
  var RULES=[['[data-person],.person-name,.author-name','person'],['[data-org],.org-name,.company-name','org']];
  var NAMES={org:['서울특별시','헌법재판소','대통령실','대법원','국회']};
  function mark(){
