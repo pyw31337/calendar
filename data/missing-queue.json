@@ -1,7 +1,7 @@
 {
   "schema": "lets.missing_queue.v1",
   "service": "calendar",
-  "updated_at": "2027-01-01T02:31:36+09:00",
+  "updated_at": "2027-01-02T02:45:01+09:00",
   "rule": "정확 1건 상세, 동명 검색, 모호 평문; 미해결 이름은 이 큐에 쌓는다",
   "items": [
     {
@@ -952,6 +952,34 @@
             "end_date": "2027-01-14",
             "venue": "엠피엠지 LOUNGE M.",
             "source_url": "https://www.kopis.or.kr/por/db/pblprfr/pblprfrView.do?menuId=MNU_00020&mt20Id=PF309306"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4443c872ce6b",
+      "name": "최현우 30주년 기념 공연 : LEGACY",
+      "entity_kind": "culture_item",
+      "owner": "culture",
+      "source_service": "calendar",
+      "context_url": "https://pyw31337.github.io/calendar/",
+      "context_snippet": "최현우 30주년 기념 공연 : LEGACY / 2026.11.28 (토) ~ 2027.01.03 (일) / 우리금융아트홀",
+      "count": 1,
+      "reason": "not_found",
+      "first_seen": "2027-01-02",
+      "last_seen": "2027-01-02",
+      "status": "open",
+      "raw_id": "perf_최현우_30주년_기념_공연_LEGACY_우리금융아트홀_20261128",
+      "ext": {
+        "generated_by": "culture-ledger",
+        "feed": "culture-performances.json",
+        "events": [
+          {
+            "id": "perf_최현우_30주년_기념_공연_LEGACY_우리금융아트홀_20261128",
+            "start_date": "2026-11-28",
+            "end_date": "2027-01-03",
+            "venue": "우리금융아트홀",
+            "source_url": "https://timeticket.co.kr/product/7650"
           }
         ]
       }
