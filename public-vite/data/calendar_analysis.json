@@ -1,25 +1,25 @@
 {
  "schema": "lets_calendar_analysis_v1",
- "generated_at": "2026-12-31T23:44:25.048297+00:00",
+ "generated_at": "2027-01-01T23:52:26.454230+00:00",
  "ok": true,
  "metrics_count": 3,
  "sections": {
   "feeds": {
-   "records": 3397,
-   "upcoming": 2847,
-   "expired": 529,
+   "records": 3399,
+   "upcoming": 2822,
+   "expired": 546,
    "by_feed": [
     {
      "file": "culture-performances.json",
      "label": "공연·전시",
-     "records": 2813,
-     "generated_at": "2026-12-31T17:31:34.092Z",
-     "declared_count": 2813,
-     "expired": 513,
-     "ending_today": 12,
-     "ending_within_7d": 188,
-     "undated": 15,
-     "upcoming": 2285,
+     "records": 2815,
+     "generated_at": "2027-01-01T17:45:00.934Z",
+     "declared_count": 2815,
+     "expired": 515,
+     "ending_today": 35,
+     "ending_within_7d": 262,
+     "undated": 25,
+     "upcoming": 2275,
      "by_genre": [
       {
        "key": "classic_tradition",
@@ -47,7 +47,7 @@
       },
       {
        "key": "etc",
-       "count": 140
+       "count": 142
       },
       {
        "key": "museum",
@@ -57,7 +57,7 @@
      "by_region": [
       {
        "key": "서울",
-       "count": 1273
+       "count": 1274
       },
       {
        "key": "경기",
@@ -77,7 +77,7 @@
       },
       {
        "key": "인천",
-       "count": 87
+       "count": 88
       },
       {
        "key": "대전",
@@ -96,13 +96,13 @@
      "file": "culture-festivals.json",
      "label": "축제",
      "records": 35,
-     "generated_at": "2026-12-31T17:31:34.145Z",
+     "generated_at": "2027-01-01T17:45:01.000Z",
      "declared_count": 35,
-     "expired": 4,
-     "ending_today": 11,
-     "ending_within_7d": 12,
+     "expired": 15,
+     "ending_today": 0,
+     "ending_within_7d": 1,
      "undated": 0,
-     "upcoming": 31,
+     "upcoming": 20,
      "by_genre": [
       {
        "key": "exhibition",
@@ -151,13 +151,13 @@
      "file": "culture-sports.json",
      "label": "스포츠",
      "records": 467,
-     "generated_at": "2026-12-31T17:31:34.171Z",
+     "generated_at": "2027-01-01T17:45:01.042Z",
      "declared_count": 467,
-     "expired": 0,
+     "expired": 4,
      "ending_today": 4,
-     "ending_within_7d": 30,
+     "ending_within_7d": 33,
      "undated": 0,
-     "upcoming": 467,
+     "upcoming": 463,
      "by_genre": [
       {
        "key": "basketball",
@@ -214,10 +214,10 @@
      "file": "culture-movies.json",
      "label": "영화",
      "records": 82,
-     "generated_at": "2026-12-31T17:31:36.690Z",
+     "generated_at": "2027-01-01T17:45:01.064Z",
      "declared_count": 82,
      "expired": 12,
-     "ending_today": 0,
+     "ending_today": 2,
      "ending_within_7d": 9,
      "undated": 6,
      "upcoming": 64,
@@ -243,7 +243,7 @@
    "region_total": [
     {
      "key": "서울",
-     "count": 1354
+     "count": 1355
     },
     {
      "key": "경기",
@@ -267,7 +267,7 @@
     },
     {
      "key": "인천",
-     "count": 107
+     "count": 108
     },
     {
      "key": "대전",
@@ -284,11 +284,11 @@
    ],
    "owner": {
     "repo": "pyw31337/culture",
-    "version": "1798734332",
-    "item_count": 7094,
-    "generated_at": "2026-12-31T16:25:33.253Z"
+    "version": "1798796836",
+    "item_count": 7095,
+    "generated_at": "2027-01-01T09:47:18.122Z"
    },
-   "owner_vs_local": 3697
+   "owner_vs_local": 3696
   },
   "living_outing": {
    "generated_at": "2026-12-03T10:02:09.481579+09:00",
@@ -366,20 +366,27 @@
   }
  },
  "quality": {
-  "issue_count": 6,
+  "issue_count": 7,
   "issues": [
    {
     "severity": "low",
     "key": "expired-culture-performances.json",
     "title": "공연·전시: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "513건 / 앞으로 열리는 2285건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
-    "count": 513
+    "detail": "515건 / 앞으로 열리는 2275건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 515
    },
    {
     "severity": "low",
     "key": "expired-culture-festivals.json",
     "title": "축제: 종료일이 지난 일정이 스냅샷에 남아 있어요",
-    "detail": "4건 / 앞으로 열리는 31건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "detail": "15건 / 앞으로 열리는 20건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
+    "count": 15
+   },
+   {
+    "severity": "low",
+    "key": "expired-culture-sports.json",
+    "title": "스포츠: 종료일이 지난 일정이 스냅샷에 남아 있어요",
+    "detail": "4건 / 앞으로 열리는 463건 — 원천 수집의 lookback(최대 45일) 때문에 지난 일정이 함께 실립니다. 화면 노출 규칙과 무관하게 전체 건수가 부풀어 보입니다.",
     "count": 4
    },
    {
@@ -407,7 +414,7 @@
     "severity": "low",
     "key": "owner-gap",
     "title": "원본(컬처플로우) 전체 건수와 달력에 싣는 건수가 달라요",
-    "detail": "원본 7094건 → 달력 3397건(차이 3697) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다.",
+    "detail": "원본 7095건 → 달력 3399건(차이 3696) — 달력은 공연·축제·스포츠·영화만 싣고 박물관·클래스·체험을 빼는 설계입니다.",
     "count": null
    }
   ]
