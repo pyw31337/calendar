@@ -1,7 +1,7 @@
 {
   "schema": "lets.missing_queue.v1",
   "service": "calendar",
-  "updated_at": "2027-01-02T02:45:01+09:00",
+  "updated_at": "2027-01-03T01:37:28+09:00",
   "rule": "정확 1건 상세, 동명 검색, 모호 평문; 미해결 이름은 이 큐에 쌓는다",
   "items": [
     {
@@ -1349,34 +1349,6 @@
       }
     },
     {
-      "id": "61c90a0db35e",
-      "name": "이한나 개인전 《Layer: 두 개의 층위》",
-      "entity_kind": "culture_item",
-      "owner": "culture",
-      "source_service": "calendar",
-      "context_url": "https://pyw31337.github.io/calendar/",
-      "context_snippet": "이한나 개인전 《Layer: 두 개의 층위》 / 2026.12.17 (목) ~ 2027.01.02 (토) / KT&G 상상마당",
-      "count": 1,
-      "reason": "not_found",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
-      "status": "open",
-      "raw_id": "perf_이한나_개인전_Layer_두_개의_층위_KT_G_상상마당_20261217",
-      "ext": {
-        "generated_by": "culture-ledger",
-        "feed": "culture-performances.json",
-        "events": [
-          {
-            "id": "perf_이한나_개인전_Layer_두_개의_층위_KT_G_상상마당_20261217",
-            "start_date": "2026-12-17",
-            "end_date": "2027-01-02",
-            "venue": "KT&G 상상마당",
-            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79883"
-          }
-        ]
-      }
-    },
-    {
       "id": "73bbed6eccc9",
       "name": "늦은 봄날",
       "entity_kind": "culture_item",
@@ -1708,34 +1680,6 @@
             "end_date": "2027-03-13",
             "venue": "성남아트리움",
             "source_url": "https://tickets.interpark.com/goods/26018048"
-          }
-        ]
-      }
-    },
-    {
-      "id": "913df725260f",
-      "name": "라킷키 개인전 《점을 놓는 방법》",
-      "entity_kind": "culture_item",
-      "owner": "culture",
-      "source_service": "calendar",
-      "context_url": "https://pyw31337.github.io/calendar/",
-      "context_snippet": "라킷키 개인전 《점을 놓는 방법》 / 2026.12.17 (목) ~ 2027.01.02 (토) / KT&G 상상마당",
-      "count": 1,
-      "reason": "not_found",
-      "first_seen": "2026-12-31",
-      "last_seen": "2026-12-31",
-      "status": "open",
-      "raw_id": "perf_라킷키_개인전_점을_놓는_방법_KT_G_상상마당_20261217",
-      "ext": {
-        "generated_by": "culture-ledger",
-        "feed": "culture-performances.json",
-        "events": [
-          {
-            "id": "perf_라킷키_개인전_점을_놓는_방법_KT_G_상상마당_20261217",
-            "start_date": "2026-12-17",
-            "end_date": "2027-01-02",
-            "venue": "KT&G 상상마당",
-            "source_url": "https://www.mcst.go.kr/kor/s_culture/culture/cultureView.jsp?pSeq=79884"
           }
         ]
       }
